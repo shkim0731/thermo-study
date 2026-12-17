@@ -140,7 +140,33 @@ export const pvWorkVisualSchema = z
   })
   .refine((v) => v.p2 !== undefined || v.paths.every((p) => p.n !== undefined && !p.via), "n이 없거나 via를 쓰는 경로가 있으면 p2가 필요합니다");
 
-export const visualSchema = z.union([pressureVisualSchema, phaseVisualSchema, pistonVisualSchema, pvWorkVisualSchema]);
+/** 정상유동 장치의 단위 질량당 에너지 수지 q − w = Δh + Δke (kJ/kg) */
+export const steadyFlowVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("steady-flow"),
+  devices: z
+    .array(
+      z
+        .object({
+          name: text,
+          /** 그림 모양 */
+          shape: z.enum(["nozzle", "diffuser", "turbine", "compressor", "pump", "valve", "hex"]),
+          /** 가정(Markdown 한 줄) */
+          assume: text,
+          /** 줄어든 식(TeX, $ 없이) */
+          eq: text,
+          note: z.string().optional(),
+          q: z.number(),
+          w: z.number(),
+          dh: z.number(),
+          dke: z.number().default(0),
+        })
+        .refine((d) => Math.abs(d.q - d.w - d.dh - d.dke) <= 0.01 * Math.max(1, Math.abs(d.q), Math.abs(d.w), Math.abs(d.dh), Math.abs(d.dke)), "q − w = Δh + Δke가 맞지 않습니다"),
+    )
+    .min(1),
+});
+
+export const visualSchema = z.union([pressureVisualSchema, phaseVisualSchema, pistonVisualSchema, pvWorkVisualSchema, steadyFlowVisualSchema]);
 
 /** content/<module>/data/<이름>.yaml: 물성표 같은 숫자 표 */
 export const dataTableSchema = z

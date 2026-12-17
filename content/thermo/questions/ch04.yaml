@@ -1,0 +1,271 @@
+# 열역학 4장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-04-ox-001
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [continuity, steady]
+  source: 자체
+  inChapter: true
+  q: 정상상태의 검사체적에서는 들어오는 질량유량의 합과 나가는 질량유량의 합이 같다.
+  answer: true
+  explain: '정상상태에서는 $dm_{cv}/dt = 0$이므로 연속방정식에서 $\sum\dot m_i = \sum\dot m_e$입니다.'
+- id: thermo-04-ox-002
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [throttle]
+  source: 자체
+  inChapter: true
+  q: 교축 밸브를 지나는 유체는 압력과 함께 엔탈피도 크게 줄어든다.
+  answer: false
+  explain: '교축은 단열·일 없음·운동에너지 변화 무시로 $h_i = h_e$입니다. 압력은 떨어지지만 엔탈피는 그대로입니다.'
+- id: thermo-04-ox-003
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [flowwork]
+  source: 자체
+  inChapter: true
+  q: 흐르는 유체가 실어 나르는 에너지에 내부에너지 대신 엔탈피가 쓰이는 까닭은 유체를 밀어 넣는 유동일 $Pv$ 때문이다.
+  answer: true
+  explain: '경계를 넘는 유체 1 kg에는 유동일 $Pv$가 더해져 $i + Pv = h$가 됩니다.'
+- id: thermo-04-ox-004
+  type: ox
+  chapters: [4]
+  difficulty: 2
+  keywords: [nozzle]
+  source: 자체
+  inChapter: true
+  q: 단열 노즐에서 유체의 속도가 커지면 그만큼 엔탈피는 줄어든다.
+  answer: true
+  explain: '$h_i + \tfrac12U_i^2 = h_e + \tfrac12U_e^2$이므로 운동에너지가 늘어난 만큼 엔탈피가 줄어듭니다.'
+- id: thermo-04-ox-005
+  type: ox
+  chapters: [4]
+  difficulty: 2
+  keywords: [plant]
+  source: 자체
+  inChapter: true
+  q: 증기 동력 사이클의 순 일은 보일러에서 받은 열과 같다.
+  answer: false
+  explain: '사이클 전체에서 $\dot W_{net} = \dot Q_H - \dot Q_L$입니다. 응축기에서 버리는 열 $\dot Q_L$만큼 작습니다.'
+- id: thermo-04-mc-001
+  type: mc
+  chapters: [4]
+  difficulty: 1
+  keywords: [turbine, sfee]
+  source: 자체
+  inChapter: true
+  q: 단열 터빈에서 운동·위치에너지 변화를 무시할 때 단위 질량당 일 $w$는?
+  options:
+    - '$h_i - h_e$'
+    - '$h_e - h_i$'
+    - '$i_i - i_e$'
+    - '$h_i + h_e$'
+  answer: 0
+  explain: '정상유동 에너지 방정식에서 $q = 0$, $\Delta ke = \Delta pe = 0$이면 $w = h_i - h_e$입니다. 유동이 있으므로 내부에너지가 아니라 엔탈피 차입니다.'
+- id: thermo-04-mc-002
+  type: mc
+  chapters: [4]
+  difficulty: 1
+  keywords: [throttle]
+  source: 자체
+  inChapter: true
+  q: 교축 과정에서 입구와 출구가 같은 성질은?
+  options:
+    - 압력
+    - 온도
+    - 엔탈피
+    - 비체적
+  answer: 2
+  explain: '$h_i = h_e$입니다. 압력은 떨어지고, 증기·냉매는 온도도 내려갑니다. 이상기체만 $h$가 온도만의 함수라 온도가 같습니다.'
+- id: thermo-04-mc-003
+  type: mc
+  chapters: [4]
+  difficulty: 2
+  keywords: [continuity]
+  source: 자체
+  inChapter: true
+  q: 물이 흐르는 관의 지름이 절반으로 줄어드는 곳에서 평균 속도는 몇 배가 되는가? (정상유동, 물은 비압축성)
+  options:
+    - 1/2배
+    - 2배
+    - 4배
+    - 1/4배
+  answer: 2
+  explain: '$\dot m = \rho AU$가 일정하고 $A \propto D^2$이므로 지름이 1/2이면 넓이는 1/4, 속도는 4배입니다.'
+- id: thermo-04-mc-004
+  type: mc
+  chapters: [4]
+  difficulty: 2
+  keywords: [transient]
+  source: 자체
+  inChapter: true
+  q: 300 K 공기가 흐르는 공급관에서 단열 진공 탱크를 채웠다. 채운 직후 탱크 안 공기의 온도는?
+  options:
+    - 300 K보다 낮다
+    - 300 K와 같다
+    - 300 K보다 높다
+    - 탱크 체적을 모르면 알 수 없다
+  answer: 2
+  explain: '$i_2 = h_i$에서 $T_2 = kT_i \approx 420\ \text{K}$입니다. 공기를 밀어 넣는 유동일이 내부에너지로 바뀌어 온도가 오릅니다. 탱크 체적과는 무관합니다.'
+- id: thermo-04-mc-005
+  type: mc
+  chapters: [4]
+  difficulty: 1
+  keywords: [hex, mixing]
+  source: 자체
+  inChapter: true
+  q: 외부와 단열이고 일이 없는 열교환기에서 두 유체 A, B에 대해 성립하는 식은?
+  options:
+    - '$h_{A,i} = h_{A,e}$'
+    - '$\dot m_A(h_{A,i} - h_{A,e}) = \dot m_B(h_{B,e} - h_{B,i})$'
+    - '$\dot m_A h_{A,i} = \dot m_B h_{B,i}$'
+    - '$\dot m_A = \dot m_B$'
+  answer: 1
+  explain: 열교환기 전체를 검사체적으로 잡으면 한 유체가 잃은 엔탈피를 다른 유체가 얻습니다. 두 유체는 섞이지 않으므로 질량유량은 각자 보존되며 서로 같을 필요는 없습니다.
+
+- id: thermo-04-calc-001
+  type: calc
+  chapters: [4]
+  difficulty: 1
+  keywords: [nozzle, sfee]
+  source: 자체
+  q: '공기가 단열 노즐에 {T1} K, {U1} m/s로 들어가 온도가 {D} K 떨어져 나옵니다. 출구 속도는? ($C_{p0} = 1.004\ \text{kJ/kg·K}$)'
+  params:
+    T1: { min: 400, max: 600, step: 50 }
+    U1: { min: 5, max: 30, step: 5 }
+    D: { min: 20, max: 80, step: 10 }
+  answer: sqrt(U1^2 + 2 * 1004 * D)
+  unit: m/s
+  explain: '$U_e = \sqrt{U_i^2 + 2C_{p0}(T_i - T_e)}$이고, 엔탈피 차를 J/kg로 바꾸려고 $C_{p0}$에 1000을 곱합니다. $U_e$ ≈ {answer} m/s.'
+- id: thermo-04-calc-002
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [compressor, sfee]
+  source: 자체
+  q: '공기 압축기가 {m} kg/s의 공기를 300 K에서 {T2} K로 압축하며 케이싱으로 {Ql} kW의 열을 잃습니다. 필요한 동력(크기)은? ($C_{p0} = 1.004\ \text{kJ/kg·K}$, 운동·위치에너지 무시)'
+  params:
+    m: { min: 0.2, max: 1, step: 0.2 }
+    T2: { min: 400, max: 550, step: 50 }
+    Ql: { min: 0, max: 15, step: 5 }
+  answer: m * 1.004 * (T2 - 300) + Ql
+  unit: kW
+  explain: '$\dot W_{cv} = \dot Q_{cv} + \dot m C_{p0}(T_i - T_e)$이고 $\dot Q_{cv}$는 잃은 열이므로 음수입니다. 따라서 필요한 동력은 $\dot m C_{p0}(T_e - T_i) + |\dot Q_{cv}|$ ≈ {answer} kW.'
+- id: thermo-04-calc-003
+  type: calc
+  chapters: [4]
+  difficulty: 1
+  keywords: [mixing]
+  source: 자체
+  q: '단열 혼합실에서 {T1} °C 물 {m1} kg/s와 {T2} °C 물 {m2} kg/s를 섞습니다. 나가는 물의 온도는? (액체 비열 일정)'
+  params:
+    m1: { min: 1, max: 4, step: 1 }
+    T1: { min: 60, max: 90, step: 10 }
+    m2: { min: 1, max: 5, step: 1 }
+    T2: { min: 10, max: 30, step: 5 }
+  answer: (m1 * T1 + m2 * T2) / (m1 + m2)
+  unit: °C
+  explain: '$\dot m_3 = \dot m_1 + \dot m_2$, $\dot m_1h_1 + \dot m_2h_2 = \dot m_3h_3$이고 액체는 $h \approx CT$이므로 $T_3 = (\dot m_1T_1 + \dot m_2T_2)/\dot m_3$ ≈ {answer} °C.'
+- id: thermo-04-calc-004
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [continuity]
+  source: 자체
+  q: '안지름 {D} cm인 관으로 공기가 {P} kPa, {T} °C, 평균 속도 {U} m/s로 흐릅니다. 질량유량은? (공기는 이상기체, $R = 0.287\ \text{kJ/kg·K}$)'
+  params:
+    D: { min: 5, max: 15, step: 5 }
+    P: { min: 100, max: 500, step: 100 }
+    T: { min: 20, max: 60, step: 20 }
+    U: { min: 5, max: 25, step: 5 }
+  answer: P / (0.287 * (T + 273.15)) * pi * (D / 100)^2 / 4 * U
+  unit: kg/s
+  explain: '밀도 $\rho = P/(RT)$, 단면적 $A = \pi D^2/4$로 $\dot m = \rho AU$ ≈ {answer} kg/s.'
+- id: thermo-04-calc-005
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [transient]
+  source: 자체
+  q: '{Ti} K 공기가 흐르는 공급관에 연결된 단열 진공 탱크를, 압력이 공급관과 같아질 때까지 채웁니다. 탱크 안 공기의 최종 온도는? ($C_{p0} = 1.004$, $C_{v0} = 0.717\ \text{kJ/kg·K}$)'
+  params:
+    Ti: { min: 280, max: 340, step: 10 }
+  answer: 1.004 / 0.717 * Ti
+  unit: K
+  explain: '$m_1 = 0$, $Q = W = 0$이므로 $i_2 = h_i$, 즉 $C_{v0}T_2 = C_{p0}T_i$입니다. $T_2$ ≈ {answer} K.'
+- id: thermo-04-calc-006
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [throttle]
+  source: 자체
+  q: '1 MPa의 포화액 물이 밸브를 지나 200 kPa로 교축됩니다. 출구의 건도는? (1 MPa: $h_f = 762.79$, 200 kPa: $h_f = 504.68$, $h_{fg} = 2201.96\ \text{kJ/kg}$)'
+  answer: (762.79 - 504.68) / 2201.96
+  unit: ''
+  explain: '$h_e = h_i = 762.79\ \text{kJ/kg}$이고 $x_e = (h_e - h_f)/h_{fg}$ ≈ {answer}.'
+- id: thermo-04-calc-007
+  type: calc
+  chapters: [4]
+  difficulty: 1
+  keywords: [compressor]
+  source: 자체
+  q: '펌프가 물 {m} kg/s를 100 kPa에서 {P2} kPa로 올립니다. 필요한 동력은? (물의 비체적 $0.001\ \text{m}^3/\text{kg}$, 단열)'
+  params:
+    m: { min: 1, max: 10, step: 1 }
+    P2: { min: 1000, max: 5000, step: 1000 }
+  answer: m * 0.001 * (P2 - 100)
+  unit: kW
+  explain: '$-w \approx v(P_e - P_i)$이므로 필요한 동력은 $\dot m\,v\,(P_e - P_i)$ ≈ {answer} kW.'
+- id: thermo-04-calc-008
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [plant]
+  source: 자체
+  q: '간단한 증기 동력 사이클에서 물 1 kg당 보일러 열입력이 {QH} kJ, 터빈 일이 {WT} kJ, 펌프에 들어간 일이 {WP} kJ입니다. 응축기에서 버리는 열은 1 kg당 얼마인가?'
+  params:
+    QH: { min: 2500, max: 3000, step: 100 }
+    WT: { min: 800, max: 1000, step: 50 }
+    WP: { min: 3, max: 10, step: 1 }
+  answer: QH - (WT - WP)
+  unit: kJ/kg
+  explain: '사이클 전체에서 $w_{net} = w_T - w_P = q_H - q_L$이므로 $q_L = q_H - (w_T - w_P)$ ≈ {answer} kJ/kg.'
+
+- id: thermo-04-derive-001
+  type: derive
+  chapters: [4]
+  difficulty: 2
+  keywords: [sfee, steady]
+  source: 자체
+  q: 정상유동 에너지 방정식을 유도하는 단계를 올바른 순서로 배열하세요.
+  derivation: steady-flow-energy
+  mode: order
+  explain: 일반 에너지 방정식에서 출발해 정상상태 가정으로 시간 변화 항을 없애고, 질량유량으로 나누어 단위 질량당 식을 얻습니다.
+- id: thermo-04-derive-002
+  type: derive
+  chapters: [4]
+  difficulty: 1
+  keywords: [throttle]
+  source: 자체
+  q: 교축 과정에서 $h_i = h_e$가 되는 유도에서 가려진 가정을 고르세요.
+  derivation: throttling
+  mode: assume
+  distractors:
+    - '압력이 일정합니다: $P_i = P_e$'
+    - '온도가 일정합니다: $T_i = T_e$'
+  explain: 밸브는 열을 거의 주고받지 않고(단열) 일도 없으며 속도·높이 변화가 작습니다. 압력은 오히려 크게 떨어집니다.
+- id: thermo-04-derive-003
+  type: derive
+  chapters: [4]
+  difficulty: 2
+  keywords: [transient]
+  source: 자체
+  q: 진공 탱크를 채울 때의 최종 온도 유도에서 가려진 결과식을 고르세요.
+  derivation: tank-filling
+  mode: fill
+  distractors:
+    - 'T_2 = T_i'
+    - 'T_2 = \frac{C_{v0}}{C_{p0}}\,T_i'
+  explain: '$i_2 = h_i$에 $i = C_{v0}T$, $h = C_{p0}T$를 넣으면 $T_2 = (C_{p0}/C_{v0})T_i = kT_i$입니다.'

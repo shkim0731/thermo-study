@@ -1,0 +1,297 @@
+# 열역학 4장 — 강의노트 4장을 참조해 자체 작성 (교수님 검토 필요)
+no: 4
+title: 검사체적의 에너지 해석
+en: Energy analysis for a control volume
+objectives:
+  - 검사체적에 연속방정식과 에너지 방정식을 세울 수 있다.
+  - 노즐·교축·터빈·압축기·열교환기·혼합실에 맞는 가정으로 정상유동 에너지 방정식을 줄여 쓸 수 있다.
+  - 여러 장치로 이루어진 동력 사이클과 탱크를 채우는 과도 과정을 해석할 수 있다.
+lead: 3장의 제1법칙을 질량이 드나드는 장치로 넓힙니다. 경계를 넘는 유체가 에너지를 실어 나르므로 열과 일에 더해 엔탈피와 운동·위치에너지의 흐름을 함께 셈합니다.
+summary:
+  - 검사체적은 질량이 드나드는 공간이며, 질량 변화율은 들어온 질량유량에서 나간 질량유량을 뺀 값입니다(연속방정식).
+  - '유체를 밀어 넣는 유동일 $Pv$ 때문에 흐르는 유체가 실어 나르는 에너지는 $h + \tfrac12U^2 + gz$입니다.'
+  - '정상상태에서는 검사체적 안이 시간에 따라 변하지 않으며, 입구·출구가 하나씩이면 $q + h_i + \tfrac12U_i^2 + gz_i = h_e + \tfrac12U_e^2 + gz_e + w$입니다.'
+  - '장치마다 가정이 다릅니다. 노즐은 엔탈피를 속도로, 터빈은 엔탈피를 일로 바꾸고, 교축 밸브에서는 $h_i = h_e$입니다.'
+  - 동력 사이클 전체에서는 순 일이 보일러에서 받은 열과 응축기에서 버린 열의 차이입니다.
+  - '진공 탱크를 단열 상태로 채우면 $i_2 = h_i$이고, 이상기체는 $T_2 = kT_i$로 공급관보다 뜨거워집니다.'
+keywords:
+  - id: cvol
+    term: 검사체적
+    en: Control volume
+    kind: concept
+    desc: 질량이 경계(검사면)를 넘나드는, 공간에 고정된 해석 영역. 개방계.
+  - id: continuity
+    term: 연속방정식
+    en: Continuity equation
+    kind: law
+    desc: 질량 보존. $dm_{cv}/dt=\sum\dot m_i-\sum\dot m_e$, $\dot m=\rho AU=AU/v$.
+  - id: flowwork
+    term: 유동일
+    en: Flow work
+    kind: concept
+    desc: 유체를 검사체적 안으로 밀어 넣는 일. 단위 질량당 $Pv$이며, 내부에너지와 합쳐 엔탈피가 됩니다.
+  - id: steady
+    term: 정상상태
+    en: Steady state
+    kind: condition
+    desc: 검사체적 안의 질량·에너지·상태가 시간에 따라 변하지 않음. $dm_{cv}/dt=0$, $dE_{cv}/dt=0$.
+  - id: sfee
+    term: 정상유동 에너지 방정식
+    en: Steady-flow energy equation
+    kind: equation
+    desc: 입구·출구 하나씩인 정상유동에서 단위 질량당 에너지 보존.
+    eq: 'q+h_i+\tfrac12U_i^2+gz_i=h_e+\tfrac12U_e^2+gz_e+w'
+  - id: nozzle
+    term: 노즐·디퓨저
+    en: Nozzle and diffuser
+    kind: application
+    desc: 압력을 낮춰 속도를 높이는 유로(디퓨저는 반대). 단열·일 없음 → $h_i+\tfrac12U_i^2=h_e+\tfrac12U_e^2$.
+  - id: throttle
+    term: 교축
+    en: Throttling
+    kind: application
+    desc: 밸브·모세관으로 유로를 좁혀 압력을 떨어뜨림. 단열·일 없음·운동에너지 무시 → $h_i=h_e$.
+  - id: turbine
+    term: 터빈
+    en: Turbine
+    kind: application
+    desc: 유체의 에너지로 축일을 얻는 장치. 단열이면 $w=h_i-h_e$.
+  - id: compressor
+    term: 압축기·펌프
+    en: Compressor and pump
+    kind: application
+    desc: 일을 들여 압력을 높이는 장치(기체는 압축기, 액체는 펌프). 펌프 일 $w\approx-v(P_e-P_i)$.
+  - id: hex
+    term: 열교환기
+    en: Heat exchanger
+    kind: application
+    desc: 두 유체 사이에서 열을 주고받는 장치(보일러, 응축기 등). 외부와 단열이면 한 유체가 잃은 엔탈피를 다른 유체가 얻습니다.
+  - id: mixing
+    term: 혼합실
+    en: Mixing chamber
+    kind: application
+    desc: 두 흐름을 섞는 장치. 단열·일 없음 → $\dot m_1h_1+\dot m_2h_2=\dot m_3h_3$.
+  - id: plant
+    term: 증기 동력 사이클
+    en: Steam power plant
+    kind: application
+    desc: 보일러 → 터빈 → 응축기 → 펌프. 전체에서 $\dot W_{net}=\dot Q_H-\dot Q_L$.
+  - id: transient
+    term: 과도 과정
+    en: Transient process
+    kind: condition
+    desc: 검사체적 안의 상태가 시간에 따라 변하는 과정(탱크 채우기·비우기). $m_2i_2-m_1i_1=Q-W+m_ih_i-m_eh_e$.
+map:
+  nodes:
+    - {k: cvol, x: 0.5, y: 0}
+    - {k: continuity, x: 0.12, y: 0.18}
+    - {k: flowwork, x: 0.88, y: 0.18}
+    - {k: sfee, x: 0.5, y: 0.4}
+    - {k: steady, x: 0.1, y: 0.48}
+    - {k: transient, x: 0.9, y: 0.5}
+    - {k: nozzle, x: 0.04, y: 0.78}
+    - {k: turbine, x: 0.3, y: 0.78}
+    - {k: hex, x: 0.62, y: 0.78}
+    - {k: mixing, x: 0.92, y: 0.8}
+    - {k: throttle, x: 0.16, y: 1}
+    - {k: compressor, x: 0.44, y: 1}
+    - {k: plant, x: 0.74, y: 1}
+  edges:
+    - [cvol, continuity, 질량 보존]
+    - [cvol, flowwork, 경계를 넘는 유체]
+    - [flowwork, sfee, h = i + Pv]
+    - [continuity, sfee, ṁᵢ = ṁₑ]
+    - [steady, sfee, d/dt = 0, condition]
+    - [cvol, transient, 시간에 따라 변함]
+    - [sfee, nozzle, q = w = 0]
+    - [sfee, throttle, hᵢ = hₑ]
+    - [sfee, turbine, w = hᵢ − hₑ]
+    - [sfee, compressor, 일 입력]
+    - [sfee, hex, w = 0]
+    - [sfee, mixing, 두 입구]
+    - [turbine, plant, 장치를 이어]
+    - [hex, plant, 보일러·응축기]
+
+formulas:
+  - name: 연속방정식
+    tex: '\begin{gathered} \frac{dm_{cv}}{dt} = \sum \dot m_i - \sum \dot m_e \\ \dot m = \rho A U = \frac{AU}{v} \end{gathered}'
+    when: 모든 검사체적. 정상상태면 $\sum\dot m_i = \sum\dot m_e$
+  - name: 검사체적의 에너지 방정식
+    tex: '\frac{dE_{cv}}{dt} = \dot Q_{cv} - \dot W_{cv} + \sum \dot m_i\left(h_i + \tfrac12U_i^2 + gz_i\right) - \sum \dot m_e\left(h_e + \tfrac12U_e^2 + gz_e\right)'
+    when: $\dot W_{cv}$에는 유동일이 포함되지 않음
+  - name: 정상유동 에너지 방정식 (단위 질량당)
+    tex: 'q + h_i + \tfrac12U_i^2 + gz_i = h_e + \tfrac12U_e^2 + gz_e + w'
+    when: 정상상태, 입구·출구 하나씩. $q = \dot Q_{cv}/\dot m$, $w = \dot W_{cv}/\dot m$
+  - name: 교축 과정
+    tex: 'h_i = h_e'
+    when: 단열, 일 없음, 운동·위치에너지 변화 무시
+  - name: 펌프 일 (비압축성 액체)
+    tex: 'w \approx -v\,(P_e - P_i)'
+    when: 단열·가역에 가까운 펌프, 액체의 비체적 일정
+  - name: 과도 과정 (균일 상태·균일 유동)
+    tex: '\begin{gathered} m_2 - m_1 = m_i - m_e \\ m_2 i_2 - m_1 i_1 = Q_{1-2} - W_{1-2} + m_i h_i - m_e h_e \end{gathered}'
+    when: 입구·출구 상태가 일정하고 검사체적 안 상태가 균일, 운동·위치에너지 무시
+derivations:
+  - id: steady-flow-energy
+    title: 정상유동 에너지 방정식
+    steps:
+      - label: 출발식
+        text: 검사체적의 에너지 방정식 (입구·출구 하나씩)
+        tex: '\frac{dE_{cv}}{dt} = \dot Q_{cv} - \dot W_{cv} + \dot m_i\left(h_i + \tfrac12U_i^2 + gz_i\right) - \dot m_e\left(h_e + \tfrac12U_e^2 + gz_e\right)'
+      - label: 가정
+        text: 정상상태이므로 검사체적 안이 변하지 않고, 연속방정식에서 두 질량유량이 같습니다.
+        tex: '\frac{dE_{cv}}{dt} = 0,\qquad \dot m_i = \dot m_e = \dot m'
+      - label: 정리
+        text: 열·일 항을 왼쪽과 오른쪽으로 나누어 옮깁니다.
+        tex: '\dot Q_{cv} + \dot m\left(h_i + \tfrac12U_i^2 + gz_i\right) = \dot m\left(h_e + \tfrac12U_e^2 + gz_e\right) + \dot W_{cv}'
+      - label: 결과식
+        text: 양변을 $\dot m$으로 나누면 단위 질량당 식이 됩니다.
+        tex: 'q + h_i + \tfrac12U_i^2 + gz_i = h_e + \tfrac12U_e^2 + gz_e + w'
+  - id: throttling
+    title: 교축 과정의 h₁ = h₂
+    steps:
+      - label: 출발식
+        text: 단위 질량당 정상유동 에너지 방정식
+        tex: 'q + h_i + \tfrac12U_i^2 + gz_i = h_e + \tfrac12U_e^2 + gz_e + w'
+      - label: 가정
+        text: 밸브는 짧아 열을 거의 주고받지 않고, 움직이는 부분이 없어 일이 없으며, 속도·높이 변화도 작습니다.
+        tex: 'q = 0,\quad w = 0,\quad \Delta ke \approx 0,\quad \Delta pe \approx 0'
+      - label: 결과식
+        tex: 'h_i = h_e'
+  - id: tank-filling
+    title: 진공 탱크를 채울 때의 온도 T₂ = kTᵢ
+    steps:
+      - label: 출발식
+        text: 과도 과정의 에너지 방정식 (출구 없음)
+        tex: 'm_2 i_2 - m_1 i_1 = Q_{1-2} - W_{1-2} + m_i h_i'
+      - label: 가정
+        text: 처음에 탱크는 비어 있고($m_1 = 0$), 단열이며 강체 탱크라 일이 없습니다.
+        tex: 'm_1 = 0,\quad Q_{1-2} = 0,\quad W_{1-2} = 0,\quad m_2 = m_i'
+      - label: 정리
+        tex: 'i_2 = h_i'
+      - label: 결과식
+        text: 이상기체이고 비열이 일정하면 $C_{v0}T_2 = C_{p0}T_i$
+        tex: 'T_2 = \frac{C_{p0}}{C_{v0}}\,T_i = k\,T_i'
+examples:
+  - id: ex-4-1
+    source: 자체 예제
+    question: |
+      공기가 단열 노즐에 $500\ \text{K}$, $10\ \text{m/s}$로 들어가 $450\ \text{K}$로 나옵니다. 출구 속도를 구하세요. 공기의 $C_{p0} = 1.004\ \text{kJ/kg·K}$로 일정하다고 봅니다.
+    solution: |
+      단열이고 일이 없으므로 $h_i + \tfrac12U_i^2 = h_e + \tfrac12U_e^2$입니다. 엔탈피 차를 J/kg로 바꿔 씁니다.
+
+      $$U_e = \sqrt{U_i^2 + 2C_{p0}(T_i - T_e)} = \sqrt{10^2 + 2 \times 1004 \times 50} = \sqrt{100\,500} \approx 317\ \text{m/s}$$
+    answer: '$U_e \approx 317\ \text{m/s}$'
+  - id: ex-4-2
+    source: 자체 예제
+    question: |
+      $1\ \text{MPa}$의 포화액 물이 팽창 밸브를 지나 $200\ \text{kPa}$로 교축됩니다. 출구의 건도와 온도를 구하세요. ($1\ \text{MPa}$: $h_f = 762.79$, $200\ \text{kPa}$: $T_{sat} = 120.23\ {}^\circ\text{C}$, $h_f = 504.68$, $h_{fg} = 2201.96\ \text{kJ/kg}$)
+    solution: |
+      교축 과정이므로 $h_e = h_i = 762.79\ \text{kJ/kg}$입니다. $200\ \text{kPa}$의 $h_f < h_e < h_g$이므로 출구는 포화 혼합물입니다.
+
+      $$x_e = \frac{h_e - h_f}{h_{fg}} = \frac{762.79 - 504.68}{2201.96} \approx 0.117$$
+
+      온도는 포화온도 $120.23\ {}^\circ\text{C}$입니다. 압력이 떨어지며 액체 일부가 증발(플래시)하고, 그 증발열만큼 온도가 내려갑니다.
+    answer: '$x_e \approx 0.117$, $T_e = 120.2\ {}^\circ\text{C}$'
+  - id: ex-4-3
+    source: 자체 예제
+    question: |
+      공기 압축기가 $0.5\ \text{kg/s}$의 공기를 $300\ \text{K}$에서 $500\ \text{K}$로 압축하며, 케이싱을 통해 $10\ \text{kW}$의 열을 잃습니다. 운동·위치에너지 변화를 무시할 때 필요한 동력을 구하세요. ($C_{p0} = 1.004\ \text{kJ/kg·K}$)
+    solution: |
+      정상유동 에너지 방정식 $\dot Q_{cv} + \dot m h_i = \dot m h_e + \dot W_{cv}$에서
+
+      $$\dot W_{cv} = \dot Q_{cv} + \dot m C_{p0}(T_i - T_e) = -10 + 0.5 \times 1.004 \times (300 - 500) = -110.4\ \text{kW}$$
+
+      일이 음수이므로 외부에서 $110.4\ \text{kW}$를 넣어야 합니다. 열을 잃은 만큼 더 많은 동력이 필요합니다.
+    answer: '필요한 동력 $110.4\ \text{kW}$ ($\dot W_{cv} = -110.4\ \text{kW}$)'
+  - id: ex-4-4
+    source: 자체 예제
+    question: |
+      단열 혼합실에서 $80\ {}^\circ\text{C}$ 물 $2\ \text{kg/s}$와 $20\ {}^\circ\text{C}$ 물 $3\ \text{kg/s}$를 섞습니다. 나가는 물의 온도는? 액체의 비열은 $4.18\ \text{kJ/kg·K}$로 일정하다고 봅니다.
+    solution: |
+      연속방정식에서 $\dot m_3 = 2 + 3 = 5\ \text{kg/s}$, 에너지 방정식은 $\dot m_1h_1 + \dot m_2h_2 = \dot m_3h_3$입니다. 액체는 $h \approx CT$이므로
+
+      $$T_3 = \frac{\dot m_1T_1 + \dot m_2T_2}{\dot m_3} = \frac{2 \times 80 + 3 \times 20}{5} = 44\ {}^\circ\text{C}$$
+    answer: '$T_3 = 44\ {}^\circ\text{C}$'
+  - id: ex-4-5
+    source: 자체 예제
+    question: |
+      $300\ \text{K}$ 공기가 흐르는 공급관에 연결된 단열 진공 탱크의 밸브를 열어, 압력이 공급관과 같아질 때까지 채웁니다. 탱크 안 공기의 최종 온도는? ($C_{p0} = 1.004$, $C_{v0} = 0.717\ \text{kJ/kg·K}$)
+    solution: |
+      과도 과정에서 $m_1 = 0$, $Q = W = 0$이므로 $m_2 i_2 = m_i h_i$, $m_2 = m_i$에서 $i_2 = h_i$입니다.
+
+      $$T_2 = \frac{C_{p0}}{C_{v0}}T_i = \frac{1.004}{0.717} \times 300 \approx 420\ \text{K}$$
+
+      공급관 공기를 밀어 넣는 유동일이 탱크 안 내부에너지로 바뀌어 온도가 $120\ \text{K}$나 오릅니다.
+    answer: '$T_2 \approx 420\ \text{K}$ ($147\ {}^\circ\text{C}$)'
+visuals:
+  - id: steady-devices
+    kind: steady-flow
+    section: 정상유동 장치
+    title: 정상유동 장치의 에너지 수지 (단위 질량당)
+    devices:
+      - name: 노즐
+        shape: nozzle
+        assume: 단열, 일 없음
+        eq: 'h_i + \tfrac12U_i^2 = h_e + \tfrac12U_e^2'
+        note: 공기 500 K, 10 m/s → 450 K, 317 m/s (예제 4-1). 엔탈피가 줄어든 만큼 운동에너지가 늘어납니다.
+        q: 0
+        w: 0
+        dh: -50.2
+        dke: 50.2
+      - name: 디퓨저
+        shape: diffuser
+        assume: 단열, 일 없음
+        eq: 'h_i + \tfrac12U_i^2 = h_e + \tfrac12U_e^2'
+        note: 공기 250 m/s → 20 m/s. 속도를 줄여 엔탈피(압력·온도)를 높입니다.
+        q: 0
+        w: 0
+        dh: 31.05
+        dke: -31.05
+      - name: 터빈
+        shape: turbine
+        assume: 운동·위치에너지 변화 무시, 열손실 작음
+        eq: 'w = q + h_i - h_e'
+        note: 증기 터빈의 예시값. 엔탈피 감소 700 kJ/kg 중 열손실 10 kJ/kg을 뺀 690 kJ/kg이 축일이 됩니다.
+        q: -10
+        w: 690
+        dh: -700
+        dke: 0
+      - name: 압축기
+        shape: compressor
+        assume: 운동·위치에너지 변화 무시
+        eq: '-w = h_e - h_i - q'
+        note: 공기 300 K → 500 K, 열손실 20 kJ/kg (예제 4-3). 넣은 일 220.8 kJ/kg 중 일부가 열로 빠져나갑니다.
+        q: -20
+        w: -220.8
+        dh: 200.8
+        dke: 0
+      - name: 펌프
+        shape: pump
+        assume: 단열, 액체의 비체적 일정
+        eq: '-w \approx v\,(P_e - P_i)'
+        note: 물 0.001 m³/kg을 3000 kPa 올림. 같은 압력 상승에도 기체 압축기보다 일이 매우 작습니다.
+        q: 0
+        w: -3
+        dh: 3
+        dke: 0
+      - name: 교축 밸브
+        shape: valve
+        assume: 단열, 일 없음, 운동에너지 변화 무시
+        eq: 'h_i = h_e'
+        note: '압력은 크게 떨어지지만(예제 4-2, 1 MPa → 200 kPa) 모든 항이 0이라 엔탈피가 그대로입니다.'
+        q: 0
+        w: 0
+        dh: 0
+        dke: 0
+      - name: 보일러 (열교환기)
+        shape: hex
+        assume: 일 없음, 운동·위치에너지 변화 무시
+        eq: 'q = h_e - h_i'
+        note: 물이 받은 열이 모두 엔탈피 증가가 됩니다(예시값 2000 kJ/kg).
+        q: 2000
+        w: 0
+        dh: 2000
+        dke: 0
+    caption: |
+      장치를 고르면 단위 질량당 에너지 수지 $q - w = \Delta h + \Delta ke$가 막대로 보입니다. 왼쪽 두 막대(들어온 열 $q$, 받은 일 $-w$)의 합이 오른쪽 두 막대(엔탈피 변화, 운동에너지 변화)의 합과 같습니다. 0인 항이 곧 그 장치의 가정입니다. 위치에너지 변화는 모두 무시했습니다.

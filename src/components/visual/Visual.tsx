@@ -3,6 +3,7 @@ import PhaseDiagram from "./PhaseDiagram";
 import PistonProcess from "./PistonProcess";
 import PressureGauge from "./PressureGauge";
 import PvWork from "./PvWork";
+import SteadyFlow from "./SteadyFlow";
 
 const html = (s: string) => ({ __html: s });
 
@@ -20,6 +21,7 @@ export default function Visual({ v }: { v: VisualView }) {
       {v.kind === "phase" && <PhaseDiagram {...v} />}
       {v.kind === "piston" && <PistonProcess {...v} />}
       {v.kind === "pv-work" && <PvWork {...v} />}
+      {v.kind === "steady-flow" && <SteadyFlow {...v} />}
       {v.caption && <figcaption className="prose text-[15px] text-mute [&>p]:my-1" dangerouslySetInnerHTML={html(v.caption)} />}
     </figure>
   );

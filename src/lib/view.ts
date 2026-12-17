@@ -138,6 +138,12 @@ export function visualView(m: Module, c: Chapter, v: Visual) {
         table: series(m.data[v.table]),
         states: v.states.map((s) => ({ label: s.label, P: s.P, T: s.T, v: s.v, note: s.note ? mdInline(s.note) : undefined })),
       };
+    case "steady-flow":
+      return {
+        ...base,
+        kind: v.kind,
+        devices: v.devices.map((d) => ({ name: d.name, shape: d.shape, assume: mdInline(d.assume), eq: tex(d.eq, true), note: d.note ? mdInline(d.note) : undefined, q: d.q, w: d.w, dh: d.dh, dke: d.dke })),
+      };
     case "pv-work":
       return { ...base, kind: v.kind, start: v.start, v2: v.v2, p2: v.p2, paths: v.paths.map((p) => ({ label: p.label, n: p.n, via: p.via })) };
   }

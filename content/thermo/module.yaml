@@ -39,6 +39,8 @@ map:
     - {k: enthalpy, x: 0.86, y: 0.66}
     - {k: cv, x: 1.0, y: 0.28}
     - {k: cp, x: 0.92, y: 0.9}
+    # 4장
+    - {k: cvol, x: 0.79, y: 1.0}
   edges:
     - [sys, state, 가 가지는]
     - [state, process, 변화]
@@ -65,3 +67,4 @@ map:
     - [bwork, poly, PVⁿ = C]
     - [internal, cv, ∂i/∂T]
     - [enthalpy, cp, ∂h/∂T]
+    - [enthalpy, cvol, 흐르는 유체의 에너지]
