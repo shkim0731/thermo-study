@@ -16,8 +16,14 @@ const processor = unified()
   .use(rehypeKatex)
   .use(rehypeStringify);
 
+/**
+ * 한 줄에 `$$…$$`만 있으면 블록 수식으로 바꿉니다. remark-math는 `$$`가 따로 줄에 있어야
+ * 블록으로 보므로, 그대로 두면 문장 속 인라인 수식이 되어 가운데 정렬·가로 스크롤이 안 됩니다.
+ */
+const displayLines = (s: string) => s.replace(/^([ \t]*)\$\$(?!\$)(.+?)\$\$[ \t]*$/gm, (_m, ind: string, body: string) => `${ind}$$\n${ind}${body}\n${ind}$$`);
+
 /** 여러 문단의 Markdown 본문 */
-export const md = (s: string): string => String(processor.processSync(s));
+export const md = (s: string): string => String(processor.processSync(displayLines(s)));
 
 /** 한 줄짜리 YAML 문자열: 바깥 <p>를 벗겨 인라인으로 씁니다. */
 export function mdInline(s: string): string {

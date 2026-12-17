@@ -6,11 +6,13 @@ import { z } from "zod";
 import {
   caseSchema,
   chapterSchema,
+  dataTableSchema,
   moduleSchema,
   notationSchema,
   questionFileSchema,
   type CaseData,
   type ChapterData,
+  type DataTable,
   type ModuleMeta,
   type Notation,
   type Question,
@@ -36,6 +38,8 @@ export type Module = ModuleMeta & {
   /** 폴더가 있는(작성된) 챕터만, 장 번호 순 */
   chapterData: Chapter[];
   cases: CaseData[];
+  /** data/<이름>.yaml 숫자 표 */
+  data: Record<string, DataTable>;
 };
 
 export const chapterSlug = (no: number) => `ch${String(no).padStart(2, "0")}`;
@@ -99,6 +103,13 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
     questionsByFile.set(slug, qs);
   }
 
+  // 숫자 표: data/<이름>.yaml
+  const data: Record<string, DataTable> = {};
+  for (const f of files(path.join(dir, "data"), ".yaml")) {
+    const tb = readParsed(path.join(dir, "data", f), dataTableSchema, problems);
+    if (tb) data[f.replace(/\.yaml$/, "")] = tb;
+  }
+
   const chapterData: Chapter[] = [];
   for (const d of dirs(dir).filter((n) => /^ch\d{2}$/.test(n))) {
     const c = readParsed(path.join(dir, d, "chapter.yaml"), chapterSchema, problems);
@@ -111,6 +122,19 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
       for (const h of k.sections ?? [])
         if (!sections.some((s) => s.h === h))
           problems.push(`${rel(dir)}/${d}/chapter.yaml › keywords.${k.id}.sections: concepts.md에 "## ${h}" 제목이 없습니다`);
+    }
+    for (const v of c.visuals) {
+      const where = `${rel(dir)}/${d}/chapter.yaml › visuals.${v.id}`;
+      if (v.section && !sections.some((s) => s.h === v.section)) problems.push(`${where}.section: concepts.md에 "## ${v.section}" 제목이 없습니다`);
+      const need: [string, string[]][] =
+        v.kind === "phase" ? [v.table, v.sublimation, v.fusion].filter((x): x is string => !!x).map((x) => [x, ["T", "P"]] as [string, string[]])
+        : v.kind === "piston" ? [[v.table, ["T", "P", "vf", "vg"]]]
+        : [];
+      for (const [name, cols] of need) {
+        const tb = data[name];
+        if (!tb) problems.push(`${where}: data/${name}.yaml이 없습니다`);
+        else for (const col of cols) if (!tb.columns.includes(col)) problems.push(`${where}: data/${name}.yaml에 '${col}' 열이 없습니다`);
+      }
     }
     chapterData.push({
       ...c,
@@ -137,6 +161,7 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
     notation: exists(notationFile) ? readParsed(notationFile, notationSchema, problems) : undefined,
     chapterData,
     cases,
+    data,
   };
 }
 

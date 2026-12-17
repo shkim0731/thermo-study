@@ -7,6 +7,7 @@ import Derivation from "@/components/Derivation";
 import FormulaCards from "@/components/FormulaCards";
 import KeywordMap from "@/components/KeywordMap";
 import NotationBox from "@/components/NotationBox";
+import Visual from "@/components/visual/Visual";
 import { chapterSlug, getModule, getModules } from "@/lib/content/load";
 import { band, block, card, hint, kicker, lead, mainPad, wrap } from "@/lib/ui";
 import { chapterView } from "@/lib/view";
@@ -39,6 +40,7 @@ const pagerLink = "rounded-xl border border-line px-4 py-3 text-ink no-underline
 export default async function ChapterPage({ params }: { params: Params }) {
   const { m, i, raw } = await load(params);
   const c = chapterView(m, raw);
+  const loose = c.visuals.filter((v) => !v.sectionId);
   const prev = m.chapterData[i - 1];
   const next = m.chapterData[i + 1];
   const items = m.chapters.map((no) => ({
@@ -54,7 +56,7 @@ export default async function ChapterPage({ params }: { params: Params }) {
           <ChapterList module={m.id} items={items} variant="side" />
         </aside>
 
-        <article>
+        <article className="min-w-0">
           <p className={kicker}>
             {c.no}장 · {c.en}
           </p>
@@ -103,11 +105,36 @@ export default async function ChapterPage({ params }: { params: Params }) {
             <section className={block} id="concepts">
               <h3>핵심 개념</h3>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-4">
-                {c.sections.map((s) => (
-                  <article key={s.id} id={s.id} className="rounded-b-[14px] border-t-3 border-accent-line bg-soft px-5 py-[18px]">
-                    <h4 className="mb-2 text-[19px]">{s.h}</h4>
-                    <div className="prose" dangerouslySetInnerHTML={html(s.body)} />
-                  </article>
+                {c.sections.map((s) => {
+                  const vs = c.visuals.filter((v) => v.sectionId === s.id);
+                  return (
+                    <article
+                      key={s.id}
+                      id={s.id}
+                      className={`min-w-0 rounded-b-[14px] border-t-3 border-accent-line bg-soft px-5 py-[18px] ${vs.length ? "col-span-full" : ""}`}
+                    >
+                      <h4 className="mb-2 text-[19px]">{s.h}</h4>
+                      <div className="prose" dangerouslySetInnerHTML={html(s.body)} />
+                      {vs.length > 0 && (
+                        <div className="mt-4 grid gap-4">
+                          {vs.map((v) => (
+                            <Visual key={v.id} v={v} />
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {loose.length > 0 && (
+            <section className={block} id="visuals">
+              <h3>그래프로 보기</h3>
+              <div className="grid gap-4">
+                {loose.map((v) => (
+                  <Visual key={v.id} v={v} />
                 ))}
               </div>
             </section>

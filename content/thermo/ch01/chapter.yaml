@@ -151,3 +151,28 @@ examples:
 
       $$P = 100\ \text{kPa} + \frac{50 \times 9.81}{0.01}\ \text{Pa} = 100 + 49.05 = 149.05\ \text{kPa}$$
     answer: '$P \approx 149\ \text{kPa}$'
+visuals:
+  - id: pressure-gauge
+    kind: pressure
+    section: 압력
+    title: 절대압력·게이지압력과 액주계
+    patm: 101.325
+    fluid: 수은
+    rho: 13600
+    range: [10, 250]
+    caption: |
+      슬라이더로 탱크 압력을 바꿔 보세요. 압력은 **완전 진공(0)** 에서 재면 절대압력, **대기압** 에서 재면 게이지압력입니다. 탱크 압력이 대기압보다 낮으면 게이지압력은 음수가 되며 이를 진공압으로 부릅니다. 액주계의 높이차는 $\Delta P=\rho g\,\Delta h$로 압력 차이를 보여 줍니다.
+  - id: path-work
+    kind: pv-work
+    section: 상태함수와 경로함수
+    title: 같은 두 상태, 다른 경로 — 일은 경로함수
+    start: [300, 0.1]
+    v2: 0.3
+    p2: 100
+    paths:
+      - { label: 'A: 정압 → 정적', via: pv }
+      - { label: 'B: 정적 → 정압', via: vp }
+      - { label: 'C: 직선', via: line }
+      - { label: 'D: PV = 일정', }
+    caption: |
+      상태 1(300 kPa, 0.1 m³)과 상태 2(100 kPa, 0.3 m³)는 같지만, 경로마다 곡선 아래 넓이 $W_{1-2}=\int P\,dV$가 다릅니다. 반면 $P$·$V$ 같은 성질의 변화량은 경로와 상관없이 같습니다. 그래서 일(과 열)은 **경로함수**, 성질은 **상태함수**입니다. 아래 띠는 같은 순간의 피스톤 위치입니다.

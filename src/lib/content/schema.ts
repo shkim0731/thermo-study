@@ -72,6 +72,81 @@ export const derivationSchema = z.object({ id, title: text, steps: z.array(deriv
 
 export const exampleSchema = z.object({ id, source: text, question: text, solution: text, answer: text });
 
+// ── 시각화 (상태 그래프·피스톤 그림) ─────────────────────
+// 그리는 방법은 코드(src/components/visual), 상태값·설명은 여기 YAML에 둡니다.
+const pos = z.number().positive();
+const visualBase = {
+  id,
+  title: text,
+  /** 그림 아래 설명(Markdown) */
+  caption: z.string().optional(),
+  /** 넣을 섹션(concepts.md의 ## 제목). 없으면 '그래프로 보기' 블록에 모읍니다. */
+  section: z.string().optional(),
+};
+
+/** 절대압력·게이지압력·대기압 관계와 액주계 */
+export const pressureVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("pressure"),
+  /** 대기압 kPa */
+  patm: pos,
+  /** 액주계 액체 이름과 밀도 kg/m³ */
+  fluid: text,
+  rho: pos,
+  /** 슬라이더 범위(절대압력 kPa) */
+  range: z.tuple([z.number().min(0), pos]),
+});
+
+/** P-T 상평형도: 온도·압력을 골라 상(phase)을 찾습니다 */
+export const phaseVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("phase"),
+  /** 포화표 data/<이름>.yaml (열: T, P, …) */
+  table: id,
+  /** 승화선 data/<이름>.yaml (열: T, P) */
+  sublimation: id.optional(),
+  /** 융해선 data/<이름>.yaml (열: T, P) */
+  fusion: id.optional(),
+  /** 재생 장면: 시작 [T °C, P kPa]에서 끝 [T, P]로 점을 옮깁니다 */
+  scenes: z.array(z.object({ label: text, from: z.tuple([z.number(), pos]), to: z.tuple([z.number(), pos]) })).default([]),
+});
+
+/** 피스톤-실린더 과정: 상태점들을 잇는 경로를 T-v 또는 P-v 선도와 함께 움직여 봅니다 */
+export const pistonVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("piston"),
+  /** 포화표 data/<이름>.yaml (열: T, P, vf, vg) */
+  table: id,
+  diagram: z.enum(["Tv", "Pv"]),
+  /** 멈춤쇠(stops) 위치의 비체적 m³/kg */
+  stops: pos.optional(),
+  /** 상태점: 압력 kPa, 온도 °C, 비체적 m³/kg. note는 이 상태로 가는 구간 설명 */
+  states: z.array(z.object({ label: text, P: pos, T: z.number(), v: pos, note: z.string().optional() })).min(2),
+});
+
+/** P-V 선도 위 경계 이동 일(면적) 비교 */
+export const pvWorkVisualSchema = z
+  .object({
+    ...visualBase,
+    kind: z.literal("pv-work"),
+    /** 상태 1 [P kPa, V m³] */
+    start: z.tuple([pos, pos]),
+    /** 상태 2의 체적 m³ */
+    v2: pos,
+    /** 상태 2의 압력 kPa. via 경로나 n을 적지 않은 경로에 필요 */
+    p2: pos.optional(),
+    /** n: 폴리트로픽 지수(없으면 상태 1·2를 잇는 값) · via: pv(정압→정적), vp(정적→정압), line(직선) */
+    paths: z.array(z.object({ label: text, n: z.number().min(0).optional(), via: z.enum(["pv", "vp", "line"]).optional() })).min(1),
+  })
+  .refine((v) => v.p2 !== undefined || v.paths.every((p) => p.n !== undefined && !p.via), "n이 없거나 via를 쓰는 경로가 있으면 p2가 필요합니다");
+
+export const visualSchema = z.union([pressureVisualSchema, phaseVisualSchema, pistonVisualSchema, pvWorkVisualSchema]);
+
+/** content/<module>/data/<이름>.yaml: 물성표 같은 숫자 표 */
+export const dataTableSchema = z
+  .object({ title: text, source: text, columns: z.array(text).min(2), rows: z.array(z.array(z.number())).min(2) })
+  .refine((t) => t.rows.every((r) => r.length === t.columns.length), "각 행의 값 개수가 columns와 같아야 합니다");
+
 export const chapterSchema = z.object({
   no: chapterNo,
   title: text,
@@ -84,6 +159,7 @@ export const chapterSchema = z.object({
   formulas: z.array(formulaSchema).default([]),
   derivations: z.array(derivationSchema).default([]),
   examples: z.array(exampleSchema).default([]),
+  visuals: z.array(visualSchema).default([]),
 });
 
 // ── 문제 ────────────────────────────────────────────────
@@ -171,3 +247,5 @@ export type ChapterData = z.infer<typeof chapterSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type CaseData = z.infer<typeof caseSchema>;
 export type Notation = z.infer<typeof notationSchema>;
+export type Visual = z.infer<typeof visualSchema>;
+export type DataTable = z.infer<typeof dataTableSchema>;

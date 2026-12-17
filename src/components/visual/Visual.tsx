@@ -1,0 +1,26 @@
+import type { VisualView } from "@/lib/view";
+import PhaseDiagram from "./PhaseDiagram";
+import PistonProcess from "./PistonProcess";
+import PressureGauge from "./PressureGauge";
+import PvWork from "./PvWork";
+
+const html = (s: string) => ({ __html: s });
+
+/** 시각화 하나: 제목 + 조작 그림 + 설명. 종류(kind)에 맞는 컴포넌트를 고릅니다. */
+export default function Visual({ v }: { v: VisualView }) {
+  return (
+    <figure id={`fig-${v.id}`} className="m-0 grid scroll-mt-20 gap-3 rounded-xl border border-line bg-page p-[clamp(12px,2vw,18px)]">
+      <p className="m-0 font-bold">
+        <span className="mr-1.5 text-hot" aria-hidden="true">
+          ◆
+        </span>
+        <span dangerouslySetInnerHTML={html(v.title)} />
+      </p>
+      {v.kind === "pressure" && <PressureGauge {...v} />}
+      {v.kind === "phase" && <PhaseDiagram {...v} />}
+      {v.kind === "piston" && <PistonProcess {...v} />}
+      {v.kind === "pv-work" && <PvWork {...v} />}
+      {v.caption && <figcaption className="prose text-[15px] text-mute [&>p]:my-1" dangerouslySetInnerHTML={html(v.caption)} />}
+    </figure>
+  );
+}

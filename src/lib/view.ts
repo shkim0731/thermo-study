@@ -1,6 +1,6 @@
 // 콘텐츠 데이터를 화면용(HTML 문자열이 렌더링된) 형태로 바꿉니다. 클라이언트 컴포넌트에는 이 형태만 넘깁니다.
 import type { Chapter, Module } from "./content/load";
-import type { Keyword, KeywordKind, KeywordMap, Question } from "./content/schema";
+import type { DataTable, Keyword, KeywordKind, KeywordMap, Question, Visual } from "./content/schema";
 import { md, mdInline, tex } from "./markdown";
 
 export type LinkView = { href: string; label: string };
@@ -93,6 +93,7 @@ export function chapterView(m: Module, c: Chapter) {
       steps: d.steps.map((s) => ({ label: s.label, tex: s.tex ? tex(s.tex, true) : undefined, text: s.text ? mdInline(s.text) : undefined })),
     })),
     examples: c.examples.map((e) => ({ id: e.id, source: e.source, question: md(e.question), solution: md(e.solution), answer: mdInline(e.answer) })),
+    visuals: c.visuals.map((v) => visualView(m, c, v)),
     questions: c.questions
       .filter(checkable)
       .map(questionView)
@@ -101,3 +102,46 @@ export function chapterView(m: Module, c: Chapter) {
 }
 
 export type DerivationView = ReturnType<typeof chapterView>["derivations"][number];
+
+/** 숫자 표를 열 이름 → 값 배열로 바꿉니다(브라우저 컴포넌트에 넘기기 쉽게). */
+function series(t: DataTable | undefined): Series {
+  if (!t) return {};
+  return Object.fromEntries(t.columns.map((col, i) => [col, t.rows.map((r) => r[i])]));
+}
+
+/** 시각화: 설명은 HTML로, 참조한 물성표는 값 배열로 붙여 넘깁니다. */
+export function visualView(m: Module, c: Chapter, v: Visual) {
+  const base = {
+    id: v.id,
+    title: mdInline(v.title),
+    caption: v.caption ? md(v.caption) : undefined,
+    sectionId: v.section ? c.sections.find((s) => s.h === v.section)?.id : undefined,
+  };
+  switch (v.kind) {
+    case "pressure":
+      return { ...base, kind: v.kind, patm: v.patm, fluid: v.fluid, rho: v.rho, range: v.range };
+    case "phase":
+      return {
+        ...base,
+        kind: v.kind,
+        sat: series(m.data[v.table]),
+        sub: v.sublimation ? series(m.data[v.sublimation]) : undefined,
+        fusion: v.fusion ? series(m.data[v.fusion]) : undefined,
+        scenes: v.scenes,
+      };
+    case "piston":
+      return {
+        ...base,
+        kind: v.kind,
+        diagram: v.diagram,
+        stops: v.stops,
+        table: series(m.data[v.table]),
+        states: v.states.map((s) => ({ label: s.label, P: s.P, T: s.T, v: s.v, note: s.note ? mdInline(s.note) : undefined })),
+      };
+    case "pv-work":
+      return { ...base, kind: v.kind, start: v.start, v2: v.v2, p2: v.p2, paths: v.paths.map((p) => ({ label: p.label, n: p.n, via: p.via })) };
+  }
+}
+
+export type Series = Record<string, number[]>;
+export type VisualView = ReturnType<typeof visualView>;
