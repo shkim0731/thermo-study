@@ -106,7 +106,9 @@ export default async function ChapterPage({ params }: { params: Params }) {
               <h3>핵심 개념</h3>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-4">
                 {c.sections.map((s) => {
-                  const vs = c.visuals.filter((v) => v.sectionId === s.id);
+                  const all = c.visuals.filter((v) => v.sectionId === s.id);
+                  const lead = all.filter((v) => v.light);
+                  const vs = all.filter((v) => !v.light);
                   return (
                     <article
                       key={s.id}
@@ -114,6 +116,13 @@ export default async function ChapterPage({ params }: { params: Params }) {
                       className={`min-w-0 rounded-b-[14px] border-t-3 border-accent-line bg-soft px-5 py-[18px] ${vs.length ? "col-span-full" : ""}`}
                     >
                       <h4 className="mb-2 text-[19px]">{s.h}</h4>
+                      {lead.length > 0 && (
+                        <div className="mb-3 grid gap-3">
+                          {lead.map((v) => (
+                            <Visual key={v.id} v={v} />
+                          ))}
+                        </div>
+                      )}
                       <div className="prose" dangerouslySetInnerHTML={html(s.body)} />
                       {vs.length > 0 && (
                         <div className="mt-4 grid gap-4">

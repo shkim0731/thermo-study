@@ -269,3 +269,28 @@
     - 'T_2 = T_i'
     - 'T_2 = \frac{C_{v0}}{C_{p0}}\,T_i'
   explain: '$i_2 = h_i$에 $i = C_{v0}T$, $h = C_{p0}T$를 넣으면 $T_2 = (C_{p0}/C_{v0})T_i = kT_i$입니다.'
+
+# ── 보강 문항 (자체 작성, 교수님 검토 필요) ──
+- id: thermo-04-calc-009
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [multicv, turbine]
+  source: 자체
+  q: '단열 터빈에 증기 {m1} kg/s가 3375 kJ/kg로 들어가 {m2} kg/s는 중간에서 2900 kJ/kg로, 나머지는 2300 kJ/kg로 나갑니다. 터빈 출력은? (운동·위치에너지 무시)'
+  params:
+    m1: { min: 8, max: 14, step: 2 }
+    m2: { min: 1, max: 3, step: 1 }
+  answer: m1 * 3375 - m2 * 2900 - (m1 - m2) * 2300
+  unit: kW
+  explain: '터빈 전체를 검사체적으로 잡으면 $\dot m_3 = \dot m_1 - \dot m_2$, $\dot W_T = \dot m_1h_1 - \dot m_2h_2 - \dot m_3h_3$ ≈ {answer} kW.'
+- id: thermo-04-ox-006
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [continuity]
+  source: 자체
+  inChapter: false
+  q: 정상유동에서 질량유량이 보존되듯이 체적유량도 입구와 출구에서 항상 같다.
+  answer: false
+  explain: '$\dot V = \dot m\,v$이므로 비체적이 변하면(가열, 압력 강하) 체적유량도 변합니다. 보존되는 것은 질량유량입니다.'

@@ -1,8 +1,12 @@
 import type { VisualView } from "@/lib/view";
+import Balance from "./Balance";
+import Compressibility from "./Compressibility";
+import FlowSteps from "./FlowSteps";
 import PhaseDiagram from "./PhaseDiagram";
 import PistonProcess from "./PistonProcess";
 import PressureGauge from "./PressureGauge";
 import PvWork from "./PvWork";
+import Schematic from "./Schematic";
 import SteadyFlow from "./SteadyFlow";
 
 const html = (s: string) => ({ __html: s });
@@ -22,6 +26,10 @@ export default function Visual({ v }: { v: VisualView }) {
       {v.kind === "piston" && <PistonProcess {...v} />}
       {v.kind === "pv-work" && <PvWork {...v} />}
       {v.kind === "steady-flow" && <SteadyFlow {...v} />}
+      {v.kind === "compressibility" && <Compressibility {...v} />}
+      {v.kind === "schematic" && <Schematic {...v} />}
+      {v.kind === "flow" && <FlowSteps {...v} />}
+      {v.kind === "balance" && <Balance {...v} />}
       {v.caption && <figcaption className="prose text-[15px] text-mute [&>p]:my-1" dangerouslySetInnerHTML={html(v.caption)} />}
     </figure>
   );

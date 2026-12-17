@@ -172,3 +172,84 @@
     - '체적이 일정해 일은 $W_{1-2} = 0$입니다.'
     - '과정이 단열이라 $Q_{1-2} = 0$입니다.'
   explain: '압력이 일정해야 $W = P(V_2 - V_1)$로 쓸 수 있고, 그래야 $PV$ 항이 내부에너지와 묶여 엔탈피가 됩니다.'
+
+# ── 보강 문항 (자체 작성, 교수님 검토 필요) ──
+- id: thermo-03-ox-004
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [igenergy]
+  source: 자체
+  inChapter: true
+  q: 이상기체에서는 정적 과정이 아니어도 $\Delta i = C_{v0}\,\Delta T$로 내부에너지 변화를 계산할 수 있다(비열 일정).
+  answer: true
+  explain: 이상기체의 내부에너지는 온도만의 함수이므로 과정의 종류와 상관없이 성립합니다.
+- id: thermo-03-ox-005
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [workforms]
+  source: 자체
+  inChapter: false
+  q: 강체 용기 안의 전기 히터에 전류가 흐를 때, 히터를 포함해 계를 잡으면 들어오는 전기 에너지는 음의 일이다.
+  answer: true
+  explain: 경계를 지나 들어오는 전기 에너지는 계가 받는 일이므로 부호 약속에 따라 음수입니다. 히터를 빼고 공기만 계로 잡으면 열이 됩니다.
+- id: thermo-03-mc-006
+  type: mc
+  chapters: [3]
+  difficulty: 2
+  keywords: [cyclelaw, first]
+  source: 자체
+  inChapter: true
+  q: 사이클에 대한 제1법칙 $\oint\delta Q = \oint\delta W$에서 바로 나오는 결론은?
+  options:
+    - 열은 모두 일로 바꿀 수 있다
+    - 에너지 $E$는 경로와 무관한 성질이다
+    - 일과 열은 상태함수이다
+    - 모든 과정은 가역이다
+  answer: 1
+  explain: '$\delta Q - \delta W$의 적분이 경로와 무관하므로 $dE = \delta Q - \delta W$로 정의한 $E$는 성질입니다. 일과 열 각각은 여전히 경로함수입니다.'
+- id: thermo-03-mc-007
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [heat, adiabatic]
+  source: 자체
+  inChapter: false
+  q: 열과 일의 공통점으로 옳지 않은 것은?
+  options:
+    - 경계에서만 관찰되는 에너지 전달이다
+    - 경로함수이다
+    - 계가 가지고 있는 성질이다
+    - 미소량을 δQ, δW로 쓴다
+  answer: 2
+  explain: 계는 열이나 일을 가지고 있지 않습니다. 둘은 경계를 지나는 동안에만 존재하는 에너지의 이동입니다.
+- id: thermo-03-calc-004
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [workforms, first]
+  source: 자체
+  q: '단열된 강체 용기에 공기 {m} kg이 300 K로 들어 있습니다. 용기 안의 {Pe} kW 전기 히터를 {t} 분 동안 켜면 공기의 나중 온도는? ($C_{v0} = 0.717\ \text{kJ/kg·K}$)'
+  params:
+    m: { min: 1, max: 4, step: 1 }
+    Pe: { min: 0.2, max: 1, step: 0.2 }
+    t: { min: 5, max: 20, step: 5 }
+  answer: 300 + Pe * t * 60 / (m * 0.717)
+  unit: K
+  explain: '강체·단열이므로 $Q = 0$, 경계 이동 일 0. 전기 일 $W = -\dot W\,\Delta t$이므로 $mC_{v0}(T_2 - T_1) = \dot W\,\Delta t$입니다. $T_2$ ≈ {answer} K.'
+- id: thermo-03-calc-005
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [poly, bwork]
+  source: 자체
+  q: '공기 {m} kg이 $PV^n$ = 일정 과정으로 {T1} K에서 {T2} K까지 팽창합니다. n = {n}일 때 경계 이동 일은? ($R = 0.287\ \text{kJ/kg·K}$)'
+  params:
+    m: { min: 0.5, max: 2, step: 0.5 }
+    T1: { min: 800, max: 1000, step: 100 }
+    T2: { min: 500, max: 600, step: 50 }
+    n: { min: 1.2, max: 1.4, step: 0.1 }
+  answer: m * 0.287 * (T2 - T1) / (1 - n)
+  unit: kJ
+  explain: '이상기체 폴리트로픽 일 $W = mR(T_2 - T_1)/(1 - n)$. 팽창이므로 양수입니다. $W$ ≈ {answer} kJ.'

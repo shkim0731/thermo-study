@@ -112,6 +112,8 @@ function series(t: DataTable | undefined): Series {
 /** 시각화: 설명은 HTML로, 참조한 물성표는 값 배열로 붙여 넘깁니다. */
 export function visualView(m: Module, c: Chapter, v: Visual) {
   const base = {
+    /** 가벼운 그림(도식·순서도·수지)은 카드 본문 위에 놓고 카드 폭을 넓히지 않습니다 */
+    light: v.kind === "schematic" || v.kind === "flow" || v.kind === "balance",
     id: v.id,
     title: mdInline(v.title),
     caption: v.caption ? md(v.caption) : undefined,
@@ -144,6 +146,19 @@ export function visualView(m: Module, c: Chapter, v: Visual) {
         kind: v.kind,
         devices: v.devices.map((d) => ({ name: d.name, shape: d.shape, assume: mdInline(d.assume), eq: tex(d.eq, true), note: d.note ? mdInline(d.note) : undefined, q: d.q, w: d.w, dh: d.dh, dke: d.dke })),
       };
+    case "compressibility": {
+      const t = v.saturated ? series(m.data[v.saturated.table]) : undefined;
+      const sat = v.saturated && t
+        ? { label: mdInline(v.saturated.label), pts: t.T.map((T, i) => [t.P[i] / v.saturated!.Pc, (t.P[i] * t.vg[i]) / (v.saturated!.R * (T + 273.15))] as [number, number]) }
+        : undefined;
+      return { ...base, kind: v.kind, tr: v.tr, prMax: v.prMax, sat };
+    }
+    case "schematic":
+      return { ...base, kind: v.kind, figure: v.figure, labels: v.labels };
+    case "flow":
+      return { ...base, kind: v.kind, steps: v.steps.map((s) => ({ title: mdInline(s.title), text: s.text ? mdInline(s.text) : undefined })) };
+    case "balance":
+      return { ...base, kind: v.kind, unit: v.unit, max: v.max, inLabel: v.inLabel, outLabel: v.outLabel, rateLabel: v.rateLabel, storeLabel: v.storeLabel, up: v.up, steady: v.steady, down: v.down };
     case "pv-work":
       return { ...base, kind: v.kind, start: v.start, v2: v.v2, p2: v.p2, paths: v.paths.map((p) => ({ label: p.label, n: p.n, via: p.via })) };
   }

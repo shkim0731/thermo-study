@@ -47,7 +47,7 @@ scripts/validate.ts        `npm run validate`
   - `image`: `chNN/img/` 안의 파일 이름. `npm run images`(dev·build 전에 자동)가 `public/img/<module>/chNN/`로 복사한다(`public/img`는 gitignore).
   - `sections?`: 관련 섹션(concepts.md `##` 제목). 없으면 제목→본문 순으로 용어를 찾아 자동 연결. 관련 문제는 문항 `keywords` 태그로 자동 연결.
 - 맵: `nodes[{k, x?, y?}]`(좌표 0~1, 없으면 자동 배치), `edges[[from, to, label, 'condition'?]]`.
-- 시각화 `visuals[{id, kind, title, section?, caption?, …}]`: kind = `pressure`(절대·게이지압·액주계) · `phase`(P-T 상평형도) · `piston`(피스톤-실린더 + T-v/P-v 선도, 상태점·멈춤쇠) · `pv-work`(P-V 면적=일, 경로 비교). `section`(concepts.md `##` 제목)을 주면 그 개념 카드 안에, 없으면 '그래프로 보기' 블록에 놓인다. 그리는 방법은 `src/components/visual/`, 상태값·설명은 YAML에.
+- 시각화 `visuals[{id, kind, title, section?, caption?, …}]`: kind = `pressure`(절대·게이지압·액주계) · `phase`(P-T 상평형도) · `piston`(피스톤-실린더 + T-v/P-v 선도, 상태점·멈춤쇠) · `pv-work`(P-V 면적=일, 경로 비교) · `steady-flow`(정상유동 장치 에너지 수지) · `compressibility`(Z–Pr 선도) · `schematic`(개념 도식: `figure` + 그림 속 글자 `labels`, 필요한 키는 schema.ts `SCHEMATIC_LABELS`) · `flow`(순서도 `steps`) · `balance`(검사체적 수지 슬라이더). schematic·flow·balance는 카드 본문 위에 놓이고 나머지는 본문 아래(카드가 전체 폭). `section`(concepts.md `##` 제목)을 주면 그 개념 카드 안에, 없으면 '그래프로 보기' 블록에 놓인다. 그리는 방법은 `src/components/visual/`, 상태값·설명은 YAML에.
   - 물성 숫자표는 `content/<module>/data/<이름>.yaml`(`title, source, columns, rows`). phase·piston이 `table`로 참조한다(예: `water-sat`: T, P, vf, vg).
   - 그래프는 강의노트 그림을 옮기지 않고 이 컴포넌트로 새로 그린다.
 - 한 줄에 `$…$`만 있으면 블록 수식으로 렌더링된다(`src/lib/markdown.ts`).

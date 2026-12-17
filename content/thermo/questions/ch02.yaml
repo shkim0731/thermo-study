@@ -130,3 +130,84 @@
     - 'v = v_g + x\,v_{fg}'
     - 'v = x\,v_f + (1 - x)\,v_g'
   explain: '$(1-x)v_f + x v_g$를 $v_f$로 묶으면 $v_f + x(v_g - v_f)$가 됩니다.'
+
+# ── 보강 문항 (자체 작성, 교수님 검토 필요) ──
+- id: thermo-02-ox-004
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [compressed]
+  source: 자체
+  inChapter: true
+  q: 압축액표가 없으면 압축액의 비체적과 내부에너지를 같은 온도의 포화액 값으로 근사할 수 있다.
+  answer: true
+  explain: '액체는 압력이 올라도 성질이 거의 변하지 않으므로 $v \approx v_f(T)$, $i \approx i_f(T)$로 근사합니다.'
+- id: thermo-02-ox-005
+  type: ox
+  chapters: [2]
+  difficulty: 2
+  keywords: [zfactor]
+  source: 자체
+  inChapter: false
+  q: 압축성 인자 $Z$가 1보다 작으면, 같은 압력·온도의 이상기체보다 실제 기체의 비체적이 크다.
+  answer: false
+  explain: '$v = Z\,RT/P$이므로 $Z < 1$이면 비체적이 이상기체보다 작습니다. 분자 사이 인력이 우세한 경우입니다.'
+- id: thermo-02-mc-005
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [corresponding, zfactor]
+  source: 자체
+  inChapter: true
+  q: 실제 기체가 이상기체에서 가장 크게 벗어나는 조건은?
+  options:
+    - $P_r \ll 1$, 모든 온도
+    - $P_r \approx 1$, $T_r \approx 1$ (임계점 부근)
+    - $T_r \ge 2$, $P_r \approx 1$
+    - $P_r \to 0$, $T_r \approx 1$
+  answer: 1
+  explain: 임계점 부근에서 $Z$가 가장 작아집니다(실제 기체 0.23~0.31). 압력이 매우 낮거나 온도가 충분히 높으면 $Z \approx 1$입니다.
+- id: thermo-02-mc-006
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [eos]
+  source: 자체
+  inChapter: false
+  q: '판데르발스 식 $(P + a/v^2)(v - b) = RT$에서 상수 $b$가 뜻하는 것은?'
+  options:
+    - 분자 사이 인력의 세기
+    - 분자 자체가 차지하는 체적
+    - 임계점의 압축성 인자
+    - 기체상수의 보정값
+  answer: 1
+  explain: '$b$는 분자 자체의 체적으로, 분자가 움직일 수 있는 공간을 $v - b$로 줄입니다. 분자 인력은 $a/v^2$ 항이 보정합니다.'
+- id: thermo-02-mc-007
+  type: mc
+  chapters: [2]
+  difficulty: 1
+  keywords: [pvt, phase]
+  source: 자체
+  inChapter: false
+  q: P–v–T 상태면을 위에서 내려다본 P–T 선도에서 액체-증기 2상 영역은 어떻게 보이는가?
+  options:
+    - 넓은 면
+    - 선(증발선)
+    - 점
+    - 보이지 않는다
+  answer: 1
+  explain: 2상 영역은 P–T 평면에 수직인 면이므로 P–T 선도에 투영하면 선이 됩니다. 세 2상 영역이 만나는 삼중선은 점(삼중점)으로 보입니다.
+- id: thermo-02-calc-003
+  type: calc
+  chapters: [2]
+  difficulty: 2
+  keywords: [zfactor, ideal]
+  source: 자체
+  q: '용기 {V} m³에 기체가 들어 있고, 이상기체 식으로 계산한 질량은 {mi} kg입니다. 압축성 선도에서 $Z$ = {Z}를 읽었다면 실제 질량은?'
+  params:
+    V: { min: 0.1, max: 0.5, step: 0.1 }
+    mi: { min: 10, max: 30, step: 5 }
+    Z: { min: 0.7, max: 0.95, step: 0.05 }
+  answer: mi / Z
+  unit: kg
+  explain: '$PV = mZRT$이므로 실제 질량은 이상기체 계산값을 $Z$로 나눈 값입니다. $m$ ≈ {answer} kg. 체적은 답에 영향을 주지 않습니다.'

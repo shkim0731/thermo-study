@@ -122,3 +122,84 @@
   derivation: hydrostatic
   mode: order
   explain: 유체 기둥의 힘의 평형에서 출발해, 밀도가 일정하다는 가정으로 질량을 바꿔 쓰고, 단면적으로 나누어 정리합니다.
+
+# ── 보강 문항 (자체 작성, 교수님 검토 필요) ──
+- id: thermo-01-ox-005
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [postulate]
+  source: 자체
+  inChapter: true
+  q: 물이 끓고 있는 포화 혼합물은 압력과 온도만 알면 상태가 완전히 정해진다.
+  answer: false
+  explain: 포화 상태에서는 압력을 정하면 온도도 정해지므로 두 값이 독립이 아닙니다. 액체와 증기의 비율(건도나 비체적)이 하나 더 필요합니다.
+- id: thermo-01-ox-006
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [quasi]
+  source: 자체
+  inChapter: false
+  q: 경로를 P–V 선도 위의 선으로 그리고 $\int P\,dV$로 일을 계산하려면 과정이 준평형이어야 한다.
+  answer: true
+  explain: 준평형이 아니면 계 내부의 압력이 한 값으로 정해지지 않아 상태를 선도의 한 점으로 나타낼 수 없습니다.
+- id: thermo-01-mc-004
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [intensive, extensive, specvol]
+  source: 자체
+  inChapter: true
+  q: 다음 중 강성적 성질이 아닌 것은?
+  options:
+    - 비체적
+    - 온도
+    - 내부에너지
+    - 밀도
+  answer: 2
+  explain: 내부에너지 $I$는 질량에 비례하는 종량적 성질입니다. 질량으로 나눈 비내부에너지 $i$는 강성적 성질입니다.
+- id: thermo-01-mc-005
+  type: mc
+  chapters: [1]
+  difficulty: 2
+  keywords: [eforms]
+  source: 자체
+  inChapter: false
+  q: 다음 중 계의 내부에너지에 포함되지 않는 것은?
+  options:
+    - 분자의 병진 운동에너지
+    - 분자 사이의 결합 에너지
+    - 계 전체가 움직이는 운동에너지
+    - 분자의 회전·진동 에너지
+  answer: 2
+  explain: 계 전체의 운동에너지 $\tfrac12 mU^2$는 거시적 에너지로 내부에너지와 따로 셉니다. 내부에너지는 분자 수준의 미시적 에너지의 합입니다.
+- id: thermo-01-mc-006
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [abstemp]
+  source: 자체
+  inChapter: false
+  q: 기체의 온도가 20 ℃에서 50 ℃로 올랐다. 온도 변화와 나중 절대온도를 바르게 짝지은 것은?
+  options:
+    - 30 K, 323.15 K
+    - 303.15 K, 323.15 K
+    - 30 K, 50 K
+    - 2.5배, 323.15 K
+  answer: 0
+  explain: 온도 차이는 K와 ℃에서 같으므로 30 K입니다. 절대온도는 $50 + 273.15 = 323.15\ \text{K}$입니다. 온도 비는 반드시 절대온도로 계산해야 합니다($323.15/293.15 \approx 1.1$).
+- id: thermo-01-calc-003
+  type: calc
+  chapters: [1]
+  difficulty: 2
+  keywords: [pressure]
+  source: 자체
+  q: '수직 실린더의 기체를 질량 {mp} kg, 단면적 {A} m²인 피스톤이 막고 있습니다. 대기압이 {P0} kPa이고 마찰이 없을 때 기체의 압력은?'
+  params:
+    mp: { min: 20, max: 100, step: 20 }
+    A: { min: 0.005, max: 0.02, step: 0.005 }
+    P0: { min: 95, max: 101, step: 2 }
+  answer: P0 + mp * 9.81 / A / 1000
+  unit: kPa
+  explain: '피스톤의 힘 평형 $PA = P_0A + m_pg$에서 $P = P_0 + m_pg/A$입니다. $m_pg/A$는 Pa이므로 1000으로 나눠 kPa로 바꿉니다. $P$ ≈ {answer} kPa.'

@@ -5,6 +5,7 @@ en: Energy analysis for a control volume
 objectives:
   - 검사체적에 연속방정식과 에너지 방정식을 세울 수 있다.
   - 노즐·교축·터빈·압축기·열교환기·혼합실에 맞는 가정으로 정상유동 에너지 방정식을 줄여 쓸 수 있다.
+  - 여러 장치를 묶을 때 검사체적의 경계를 알맞게 잡을 수 있다.
   - 여러 장치로 이루어진 동력 사이클과 탱크를 채우는 과도 과정을 해석할 수 있다.
 lead: 3장의 제1법칙을 질량이 드나드는 장치로 넓힙니다. 경계를 넘는 유체가 에너지를 실어 나르므로 열과 일에 더해 엔탈피와 운동·위치에너지의 흐름을 함께 셈합니다.
 summary:
@@ -81,6 +82,11 @@ keywords:
     en: Transient process
     kind: condition
     desc: 검사체적 안의 상태가 시간에 따라 변하는 과정(탱크 채우기·비우기). $m_2i_2-m_1i_1=Q-W+m_ih_i-m_eh_e$.
+  - id: multicv
+    term: 다중 장치 해석
+    en: Multiple flow devices
+    kind: application
+    desc: 여러 장치를 하나의 검사체적으로 묶으면 경계 안쪽의 중간 상태가 식에서 사라집니다. 모르는 값이 경계 위에 오지 않게 잡습니다.
 map:
   nodes:
     - {k: cvol, x: 0.5, y: 0}
@@ -96,6 +102,7 @@ map:
     - {k: throttle, x: 0.16, y: 1}
     - {k: compressor, x: 0.44, y: 1}
     - {k: plant, x: 0.74, y: 1}
+    - {k: multicv, x: 0.3, y: 0.6}
   edges:
     - [cvol, continuity, 질량 보존]
     - [cvol, flowwork, 경계를 넘는 유체]
@@ -109,6 +116,8 @@ map:
     - [sfee, compressor, 일 입력]
     - [sfee, hex, w = 0]
     - [sfee, mixing, 두 입구]
+    - [sfee, multicv, 경계를 넓혀]
+    - [multicv, plant, 사이클 전체]
     - [turbine, plant, 장치를 이어]
     - [hex, plant, 보일러·응축기]
 
@@ -224,6 +233,23 @@ examples:
 
       공급관 공기를 밀어 넣는 유동일이 탱크 안 내부에너지로 바뀌어 온도가 $120\ \text{K}$나 오릅니다.
     answer: '$T_2 \approx 420\ \text{K}$ ($147\ {}^\circ\text{C}$)'
+  - id: ex-4-6
+    source: 자체 예제
+    question: |
+      증기 터빈에 $10\ \text{kg/s}$의 증기가 $h_1 = 3375\ \text{kJ/kg}$로 들어갑니다. 중간에서 $2\ \text{kg/s}$를 $h_2 = 2900\ \text{kJ/kg}$로 뽑아 급수 가열에 쓰고, 나머지는 $h_3 = 2300\ \text{kJ/kg}$로 나갑니다. 터빈은 단열이고 운동·위치에너지 변화는 무시합니다. 터빈 출력은? (엔탈피는 설명을 위해 정한 값)
+    solution: |
+      **경계**: 터빈 전체를 하나의 검사체적으로 잡습니다. 입구 1개, 출구 2개인 정상유동입니다.
+
+      질량 보존: $\dot m_3 = \dot m_1 - \dot m_2 = 10 - 2 = 8\ \text{kg/s}$
+
+      에너지 방정식($\dot Q = 0$):
+
+      $$\dot W_T = \dot m_1h_1 - \dot m_2h_2 - \dot m_3h_3 = 10(3375) - 2(2900) - 8(2300)$$
+
+      $$\dot W_T = 33\,750 - 5800 - 18\,400 = 9550\ \text{kW}$$
+
+      터빈 내부에서 증기가 나뉘는 지점의 상태는 몰라도 됩니다. 경계 안쪽에 있기 때문입니다.
+    answer: '$\dot W_T = 9550\ \text{kW} \approx 9.55\ \text{MW}$'
 visuals:
   - id: steady-devices
     kind: steady-flow
@@ -295,3 +321,79 @@ visuals:
         dke: 0
     caption: |
       장치를 고르면 단위 질량당 에너지 수지 $q - w = \Delta h + \Delta ke$가 막대로 보입니다. 왼쪽 두 막대(들어온 열 $q$, 받은 일 $-w$)의 합이 오른쪽 두 막대(엔탈피 변화, 운동에너지 변화)의 합과 같습니다. 0인 항이 곧 그 장치의 가정입니다. 위치에너지 변화는 모두 무시했습니다.
+  - id: mass-balance
+    kind: balance
+    section: 검사체적과 질량 보존
+    title: 들어온 만큼 나가지 않으면 안에 쌓입니다
+    unit: kg/s
+    max: 10
+    inLabel: ṁ_i
+    outLabel: ṁ_e
+    rateLabel: dm/dt
+    storeLabel: 검사체적 안의 질량 m_cv
+    up: 들어오는 질량유량이 더 큽니다 → 검사체적 안의 질량이 늘어납니다 (과도 과정).
+    steady: 들어오는 질량유량과 나가는 질량유량이 같습니다 → 안의 질량이 변하지 않습니다 (정상상태).
+    down: 나가는 질량유량이 더 큽니다 → 검사체적 안의 질량이 줄어듭니다 (과도 과정).
+    caption: 두 슬라이더로 입구·출구 질량유량을 바꿔 보세요. 점선이 검사면이고, 안에 쌓인 질량의 변화율이 연속방정식의 좌변입니다. 에너지 등 다른 물리량의 수지도 같은 틀(안의 변화 = 들어온 것 − 나간 것)로 씁니다.
+  - id: flow-work
+    kind: schematic
+    section: 유동일과 엔탈피
+    title: 유체를 밀어 넣는 일 — 유동일
+    figure: flow-work
+    labels:
+      cv: 검사체적
+      plug: 유체 덩어리 (m, V)
+      push: '뒤따르는 유체가 미는 힘 F = PA'
+      dx: 밀려 들어간 거리 dx
+      work: '유동일 = F·dx = PA·dx = PV  →  1 kg당 Pv'
+      carry: '유체 1 kg이 실어 오는 에너지: i + Pv = h (엔탈피)'
+    caption: 유체 덩어리가 검사면을 넘으려면 뒤따르는 유체가 피스톤처럼 밀어 줘야 합니다. 이 일이 유체와 함께 검사체적으로 들어오므로, 흐르는 유체의 에너지는 내부에너지에 $Pv$를 더한 엔탈피로 셉니다.
+  - id: sfee-cv
+    kind: schematic
+    section: 정상유동 에너지 방정식
+    title: 검사체적을 드나드는 에너지
+    figure: sfee-cv
+    labels:
+      cv: 검사체적 (검사면은 점선)
+      inside: '정상상태: 안의 m, E 일정'
+      inlet: '입구 ṁ (h_i + ½U_i² + gz_i)'
+      exit: '출구 ṁ (h_e + ½U_e² + gz_e)'
+      q: '열 Q̇'
+      w: '축일 Ẇ'
+  - id: multi-cv
+    kind: schematic
+    section: 여러 장치를 묶어 해석하기
+    title: 터빈 전체를 하나의 검사체적으로
+    figure: multi-cv
+    labels:
+      cv: 검사체적 — 내부의 중간 상태는 몰라도 됨
+      turbine: 터빈
+      s1: '① ṁ_1, h_1'
+      s2: '② 추기 ṁ_2, h_2'
+      s3: '③ ṁ_3, h_3'
+      w: 'Ẇ_T'
+  - id: power-plant
+    kind: schematic
+    section: 동력 사이클 전체 해석
+    title: 간단한 증기 동력 플랜트
+    figure: power-plant
+    labels:
+      boiler: 보일러
+      turbine: 터빈
+      condenser: 응축기
+      pump: 펌프
+      qh: 'Q̇_H'
+      wt: 'Ẇ_T'
+      ql: 'Q̇_L'
+      wp: 'Ẇ_P'
+    caption: '파란 선은 물(증기)이 도는 길입니다. 전체를 하나의 계로 보면 사이클이므로 $\dot W_T - \dot W_P = \dot Q_H - \dot Q_L$입니다.'
+  - id: tank-fill
+    kind: schematic
+    section: '과도 과정: 탱크 채우기'
+    title: 공급관에서 진공 탱크 채우기
+    figure: tank-fill
+    labels:
+      line: '공급관 (P_i, T_i, h_i 일정)'
+      valve: 밸브
+      tank: '단열 탱크: 처음 진공'
+      result: 'i_2 = h_i  →  T_2 = kT_i'

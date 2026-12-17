@@ -3,15 +3,21 @@ no: 2
 title: 순수물질의 성질
 en: Properties of a pure substance
 objectives:
+  - P–v–T 상태면과 P–T·T–v·P–v 선도의 관계를 설명할 수 있다.
   - T–v, P–v 선도에서 압축액·포화 혼합물·과열증기 영역을 구분할 수 있다.
   - 건도를 써서 포화 혼합물의 비체적·내부에너지·엔탈피를 계산할 수 있다.
-  - 물성표와 선형 보간, 또는 이상기체 상태식으로 상태량을 구할 수 있다.
+  - 압축액을 같은 온도의 포화액 값으로 근사하고, 과열증기표에서 값을 읽을 수 있다.
+  - 이상기체 상태식이 맞는 조건을 판단하고, 압축성 인자와 상태방정식으로 실제 기체를 다룰 수 있다.
+  - 물성표와 선형 보간으로 상태량을 구할 수 있다.
 lead: 물처럼 화학 조성이 균일한 순수물질은 압력과 온도에 따라 액체, 증기, 또는 둘이 섞인 포화 혼합물로 존재합니다. 상태를 정하고 물성표에서 값을 읽는 방법이 이후 모든 계산의 바탕이 됩니다.
 summary:
   - 순수물질은 화학 조성이 균일하고 변하지 않는 물질입니다. 상이 섞여 있어도 순수물질이며, 공기도 화학 변화가 없으면 순수물질로 봅니다.
   - P–T 상선도에는 삼중점과 임계점이 있고, T–v 선도에서 상태는 압축액, 포화 혼합물, 과열증기로 나뉩니다.
   - '포화 혼합물에서 건도 $x$는 전체 질량 중 증기의 질량 비율이며, 비체적 등은 $v = v_f + x\,v_{fg}$로 계산합니다.'
+  - P, v, T의 관계는 하나의 상태면이며, P–T·T–v·P–v 선도는 이 면의 투영과 단면입니다.
+  - 압축액은 같은 온도의 포화액 값으로 근사하고, 과열증기는 압력과 온도로 과열증기표에서 값을 읽습니다.
   - 포화 증기선에서 멀리 떨어진 기체는 이상기체 Pv = RT로 근사할 수 있습니다.
+  - '실제 기체가 이상기체에서 벗어난 정도는 압축성 인자 $Z = Pv/RT$로 나타내며, 환산 성질 $P_r$, $T_r$로 그리면 여러 기체가 거의 같은 곡선에 모입니다(대응 상태 원리).'
   - 상태는 먼저 포화표(B.1.1, B.1.2)와 비교해 상을 판정한 뒤, 해당 표(B.1.3 과열증기, B.1.4 압축액)에서 값을 읽고 필요하면 선형 보간합니다.
 keywords:
   - id: pure
@@ -69,21 +75,48 @@ keywords:
     en: Interpolation
     kind: equation
     desc: 표의 두 값 사이를 직선으로 추정. $y_3=y_1+(x_3-x_1)\dfrac{y_2-y_1}{x_2-x_1}$.
+  - id: pvt
+    term: P–v–T 상태면
+    en: P-v-T surface
+    kind: concept
+    desc: 순수물질의 모든 평형 상태를 P, v, T 3차원 공간에 나타낸 곡면. P–T·T–v·P–v 선도는 이 면의 투영과 단면입니다.
+  - id: zfactor
+    term: 압축성 인자
+    en: Compressibility factor
+    kind: equation
+    desc: '실제 기체가 이상기체에서 벗어난 정도 $Z = Pv/RT$. 이상기체는 1, 분자 인력이 우세하면 1보다 작습니다.'
+    eq: 'Z = \frac{Pv}{RT}'
+  - id: corresponding
+    term: 대응 상태 원리
+    en: Principle of corresponding states
+    kind: law
+    desc: '압력·온도를 임계값으로 나눈 환산 성질 $P_r = P/P_c$, $T_r = T/T_c$가 같으면 여러 기체의 $Z$가 거의 같다.'
+  - id: eos
+    term: 상태방정식
+    en: Equation of state
+    kind: equation
+    desc: '실제 기체의 P–v–T 관계를 나타내는 식. 판데르발스 식은 분자 체적 $b$와 분자 인력 $a/v^2$를 보정합니다.'
+    eq: '\left(P + \frac{a}{v^2}\right)(v - b) = RT'
 map:
   nodes:
-    - {k: pure, x: 0.5, y: 0.1}
-    - {k: phase, x: 0.22, y: 0.3}
-    - {k: triple, x: 0.1, y: 0.58}
-    - {k: critical, x: 0.3, y: 0.62}
-    - {k: sat, x: 0.56, y: 0.44}
-    - {k: compressed, x: 0.36, y: 0.88}
-    - {k: superheated, x: 0.86, y: 0.5}
-    - {k: quality, x: 0.62, y: 0.76}
-    - {k: ideal, x: 0.88, y: 0.18}
-    - {k: table, x: 0.86, y: 0.86}
-    - {k: interp, x: 0.62, y: 0.98}
+    - {k: pure, x: 0.42, y: 0.02}
+    - {k: pvt, x: 0.16, y: 0.16}
+    - {k: phase, x: 0.2, y: 0.42}
+    - {k: triple, x: 0.04, y: 0.66}
+    - {k: critical, x: 0.26, y: 0.7}
+    - {k: sat, x: 0.5, y: 0.36}
+    - {k: compressed, x: 0.36, y: 0.96}
+    - {k: superheated, x: 0.76, y: 0.42}
+    - {k: quality, x: 0.56, y: 0.7}
+    - {k: ideal, x: 0.76, y: 0.12}
+    - {k: zfactor, x: 0.96, y: 0.28}
+    - {k: corresponding, x: 0.98, y: 0.56}
+    - {k: eos, x: 0.96, y: 0.02}
+    - {k: table, x: 0.8, y: 0.84}
+    - {k: interp, x: 0.6, y: 1}
   edges:
-    - [pure, phase, 상 구분]
+    - [pure, pvt, 상태 전체]
+    - [pvt, phase, 투영·단면]
     - [phase, triple, '']
     - [phase, critical, '']
     - [phase, sat, 경계선]
@@ -91,6 +124,10 @@ map:
     - [sat, superheated, T > Tsat]
     - [sat, quality, 혼합 비율]
     - [superheated, ideal, P↓ T↑ 근사]
+    - [ideal, zfactor, 벗어난 정도]
+    - [critical, corresponding, Pc·Tc로 나눔]
+    - [corresponding, zfactor, Pr·Tr로 읽음]
+    - [ideal, eos, 보정]
     - [quality, table, 'vf, vg']
     - [superheated, table, B.1.3]
     - [table, interp, 표 사이 값]
@@ -112,6 +149,15 @@ formulas:
   - name: 선형 보간
     tex: 'y = y_1 + (x - x_1)\,\frac{y_2 - y_1}{x_2 - x_1}'
     when: 물성표의 두 값 사이 상태
+  - name: 압축액 근사
+    tex: 'v \approx v_f(T),\quad h \approx h_f(T) + v_f\,(P - P_{sat})'
+    when: 압축액표가 없을 때. 같은 온도의 포화액 값을 씀
+  - name: 압축성 인자
+    tex: 'Z = \frac{Pv}{RT},\qquad P_r = \frac{P}{P_c},\ T_r = \frac{T}{T_c}'
+    when: 실제 기체. 일반화 압축성 선도에서 $P_r$, $T_r$로 $Z$를 읽음
+  - name: 판데르발스 상태방정식
+    tex: '\left(P + \frac{a}{v^2}\right)(v - b) = RT,\quad a = \frac{27R^2T_c^2}{64P_c},\ b = \frac{RT_c}{8P_c}'
+    when: 실제 기체의 경향을 볼 때(정량 정확도는 낮음)
 derivations:
   - id: mixture-volume
     title: '포화 혼합물의 비체적 $v = v_f + x\,v_{fg}$'
@@ -154,6 +200,38 @@ examples:
 
       단위: $\text{kPa·m}^3 = \text{kJ}$이므로 $\text{kJ} / (\text{kJ/kg·K} \cdot \text{K}) = \text{kg}$입니다.
     answer: '$m \approx 1.17\ \text{kg}$'
+  - id: ex-2-3
+    source: 자체 예제
+    question: |
+      $80\ {}^\circ\text{C}$, $5\ \text{MPa}$의 물이 있습니다. 상을 판정하고 비체적과 엔탈피를 근사하세요. 80 ℃ 포화표: $P_{sat} = 47.39\ \text{kPa}$, $v_f = 0.001029\ \text{m}^3/\text{kg}$, $h_f = 334.88\ \text{kJ/kg}$.
+    solution: |
+      주어진 압력 5 MPa가 80 ℃의 포화압력 47.39 kPa보다 훨씬 높으므로 **압축액**입니다(같은 말로, 5 MPa의 포화온도 약 264 ℃보다 온도가 낮습니다).
+
+      압축액은 같은 온도의 포화액 값으로 근사합니다.
+
+      $$v \approx v_f = 0.001029\ \text{m}^3/\text{kg}$$
+
+      $$h \approx h_f + v_f\,(P - P_{sat}) = 334.88 + 0.001029 \times (5000 - 47.39) = 334.88 + 5.10 = 339.98\ \text{kJ/kg}$$
+
+      압력 보정항은 5 kJ/kg 정도로 작습니다. 압력을 100배 이상 높여도 액체의 성질은 거의 변하지 않습니다.
+    answer: '압축액, $v \approx 0.001029\ \text{m}^3/\text{kg}$, $h \approx 340\ \text{kJ/kg}$'
+  - id: ex-2-4
+    source: 자체 예제
+    question: |
+      체적 $0.1\ \text{m}^3$인 용기에 질소가 $10\ \text{MPa}$, $-100\ {}^\circ\text{C}$로 들어 있습니다. 질소의 $R = 0.2968\ \text{kJ/kg·K}$, $T_c = 126.2\ \text{K}$, $P_c = 3.39\ \text{MPa}$입니다. 일반화 압축성 선도에서 $Z = 0.79$를 읽었다면, 이상기체로 계산한 질량과 얼마나 다른가요?
+    solution: |
+      환산 성질을 먼저 확인합니다: $T = 173.15\ \text{K}$이므로
+
+      $$T_r = \frac{173.15}{126.2} = 1.37,\qquad P_r = \frac{10}{3.39} = 2.95$$
+
+      임계점에서 멀지 않아 이상기체에서 벗어날 것으로 예상됩니다.
+
+      $$m_{ideal} = \frac{PV}{RT} = \frac{10\,000 \times 0.1}{0.2968 \times 173.15} = 19.5\ \text{kg}$$
+
+      $$m = \frac{PV}{ZRT} = \frac{19.5}{0.79} = 24.6\ \text{kg}$$
+
+      실제로는 이상기체 계산보다 약 27% 많은 질소가 들어 있습니다. 분자 인력 때문에 같은 압력에서 더 촘촘히 채워지기 때문입니다.
+    answer: '이상기체 $19.5\ \text{kg}$, 실제 약 $24.6\ \text{kg}$ (약 27% 많음)'
 visuals:
   - id: water-phase
     kind: phase
@@ -180,3 +258,40 @@ visuals:
       - { label: '4', P: 100, T: 300, v: 2.6388, note: '3→4: 액체가 다 증발한 뒤에는 증기의 온도가 다시 오릅니다(과열증기).' }
     caption: |
       추가 올려진 피스톤이 압력을 100 kPa로 유지합니다. 상태 2(포화액, $x=0$)와 3(포화증기, $x=1$) 사이의 포화 혼합물에서는 $v=v_f+x\,v_{fg}$로 건도를 구합니다. 보라색 곡선이 포화 돔이며, 왼쪽 가지는 포화액선, 오른쪽 가지는 포화증기선입니다. 비체적은 1000배 넘게 변하므로 가로축과 피스톤 높이를 로그 눈금으로 그렸습니다.
+  - id: z-chart
+    kind: compressibility
+    section: 압축성 인자
+    title: 압축성 인자 — 실제 기체는 이상기체에서 얼마나 벗어날까
+    tr: [1.0, 1.2, 1.5, 2.0, 3.0]
+    prMax: 5
+    saturated:
+      table: water-sat
+      label: 물 포화증기(증기표)
+      R: 0.4615
+      Pc: 22090
+    caption: |
+      곡선은 판데르발스 식을 환산형 $P_r = \dfrac{8T_r}{3v_r - 1} - \dfrac{3}{v_r^2}$으로 계산한 $Z$입니다. 환산 온도를 고르고 슬라이더로 압력을 올려 보세요. 압력이 낮으면 모든 곡선이 $Z = 1$(이상기체)에 모이고, 임계점 부근($T_r \approx 1$, $P_r \approx 1$)에서 가장 크게 내려갑니다. 아주 높은 압력에서는 분자 자체의 크기 때문에 $Z > 1$이 됩니다. 파란 점은 증기표에서 계산한 **실제 물의 포화증기** $Z = P v_g / RT$로, 임계점에 다가가면 0.23까지 내려갑니다. 판데르발스 식의 임계값 $Z_c = 0.375$보다 작으므로, 식은 경향을 보는 데 쓰고 정확한 값은 표나 선도에서 읽습니다.
+  - id: phase-check
+    kind: schematic
+    section: 물성표로 상태 정하기
+    title: 포화표 값과 비교해 상을 판정합니다
+    figure: phase-check
+    labels:
+      axis: 주어진 압력에서 비체적 v (또는 온도 T)가 커지는 방향 →
+      vf: v_f
+      vg: v_g
+      liquid: 압축액
+      mix: 포화 혼합물
+      vapor: 과열증기
+      cond1: 'v < v_f · T < T_sat'
+      cond2: 'v_f < v < v_g · T = T_sat'
+      cond3: 'v > v_g · T > T_sat'
+  - id: table-steps
+    kind: flow
+    section: 물성표로 상태 정하기
+    title: 물성표 읽는 순서
+    steps:
+      - { title: 상 판정, text: '포화표의 $v_f$, $v_g$, $T_{sat}$와 비교' }
+      - { title: 표 고르기, text: 압축액 · 포화 · 과열증기 }
+      - { title: 값 읽기, text: '혼합물은 $y_f + x\,y_{fg}$' }
+      - { title: 보간, text: 표의 두 값 사이면 선형 보간 }

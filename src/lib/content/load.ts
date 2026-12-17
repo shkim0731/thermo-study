@@ -129,6 +129,7 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
       const need: [string, string[]][] =
         v.kind === "phase" ? [v.table, v.sublimation, v.fusion].filter((x): x is string => !!x).map((x) => [x, ["T", "P"]] as [string, string[]])
         : v.kind === "piston" ? [[v.table, ["T", "P", "vf", "vg"]]]
+        : v.kind === "compressibility" && v.saturated ? [[v.saturated.table, ["T", "P", "vg"]]]
         : [];
       for (const [name, cols] of need) {
         const tb = data[name];

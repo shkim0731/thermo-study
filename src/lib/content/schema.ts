@@ -166,7 +166,83 @@ export const steadyFlowVisualSchema = z.object({
     .min(1),
 });
 
-export const visualSchema = z.union([pressureVisualSchema, phaseVisualSchema, pistonVisualSchema, pvWorkVisualSchema, steadyFlowVisualSchema]);
+/** 압축성 인자 Z–Pr 선도: 판데르발스 식(환산형)으로 Tr별 곡선을 그리고, 포화증기 실측값을 겹쳐 봅니다 */
+export const compressibilityVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("compressibility"),
+  /** 그릴 환산 온도 Tr (1 이상: 2상 영역을 피함) */
+  tr: z.array(z.number().min(1)).min(1),
+  /** 가로축 최대 환산 압력 */
+  prMax: pos.default(8),
+  /** 겹쳐 볼 포화증기 표 data/<이름>.yaml (열: T °C, P kPa, vg) */
+  saturated: z.object({ table: id, label: text, R: pos, Pc: pos }).optional(),
+});
+
+/** 개념 도식: 모양은 코드(Schematic.tsx), 그림 속 글자는 labels. 도식마다 꼭 필요한 글자 키가 정해져 있습니다. */
+export const SCHEMATIC_LABELS = {
+  "system-types": ["isolated", "closed", "open", "mass", "heat", "work"],
+  "split-properties": ["whole", "half", "same", "split", "extensive", "intensive"],
+  "pv-cycle": ["p", "v", "a", "b"],
+  "energy-forms": ["internal", "kinetic", "potential", "ground"],
+  "zeroth-law": ["c", "eq1", "eq2", "result"],
+  "phase-check": ["axis", "vf", "vg", "liquid", "mix", "vapor", "cond1", "cond2", "cond3"],
+  "energy-balance": ["system", "de", "q", "qNote", "w", "wNote"],
+  "work-forms": ["boundary", "boundaryEq", "shaft", "shaftEq", "electric", "electricEq", "spring", "springEq"],
+  "heat-modes": ["conduction", "conductionNote", "convection", "convectionNote", "radiation", "radiationNote", "hot", "cold", "flow"],
+  "cv-cp": ["cv", "cvNote", "cp", "cpNote", "heat", "work"],
+  "flow-work": ["cv", "plug", "push", "dx", "work", "carry"],
+  "sfee-cv": ["cv", "inside", "inlet", "exit", "q", "w"],
+  "multi-cv": ["cv", "turbine", "s1", "s2", "s3", "w"],
+  "power-plant": ["boiler", "turbine", "condenser", "pump", "qh", "wt", "ql", "wp"],
+  "tank-fill": ["line", "valve", "tank", "result"],
+} as const;
+type SchematicFigure = keyof typeof SCHEMATIC_LABELS;
+
+export const schematicVisualSchema = z
+  .object({
+    ...visualBase,
+    kind: z.literal("schematic"),
+    figure: z.enum(Object.keys(SCHEMATIC_LABELS) as [SchematicFigure, ...SchematicFigure[]]),
+    labels: z.record(z.string(), z.string()),
+  })
+  .superRefine((v, ctx) => {
+    for (const k of SCHEMATIC_LABELS[v.figure]) if (!v.labels[k]) ctx.addIssue({ code: "custom", message: `도식 ${v.figure}에는 labels.${k}가 필요합니다` });
+  });
+
+/** 순서도: 단계 상자를 화살표로 잇습니다 */
+export const flowVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("flow"),
+  steps: z.array(z.object({ title: text, text: z.string().optional() })).min(2),
+});
+
+/** 검사체적 수지: 들어오는 양·나가는 양을 바꾸면 안에 쌓인 양이 변합니다 */
+export const balanceVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("balance"),
+  unit: text,
+  max: pos,
+  inLabel: text,
+  outLabel: text,
+  rateLabel: text,
+  storeLabel: text,
+  /** 늘어날 때·같을 때·줄어들 때 보여 줄 설명 */
+  up: text,
+  steady: text,
+  down: text,
+});
+
+export const visualSchema = z.union([
+  pressureVisualSchema,
+  phaseVisualSchema,
+  pistonVisualSchema,
+  pvWorkVisualSchema,
+  steadyFlowVisualSchema,
+  compressibilityVisualSchema,
+  schematicVisualSchema,
+  flowVisualSchema,
+  balanceVisualSchema,
+]);
 
 /** content/<module>/data/<이름>.yaml: 물성표 같은 숫자 표 */
 export const dataTableSchema = z

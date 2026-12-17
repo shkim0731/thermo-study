@@ -3,16 +3,21 @@ no: 1
 title: 서론과 기본 개념
 en: Introduction
 objectives:
-  - 질량·열·일의 출입으로 계를 고립계·밀폐계·개방계로 구분할 수 있다.
-  - 강성적·종량적 성질과 상태함수·경로함수를 구별할 수 있다.
-  - 절대압력·게이지압력의 관계와 정지 유체의 압력차로 압력을 계산할 수 있다.
+  - 거시적 관점과 연속체 가정의 의미를 설명할 수 있다.
+  - 질량·열·일의 출입으로 계를 고립계·밀폐계·개방계로 구분하고, 문제에 맞게 경계를 정할 수 있다.
+  - 강성적·종량적 성질, 상태 원리, 준평형 과정을 설명할 수 있다.
+  - 절대압력·게이지압력의 관계와 정지 유체·피스톤의 힘 평형으로 압력을 계산할 수 있다.
+  - 에너지를 내부·운동·위치에너지로 나누고 크기를 비교할 수 있다.
+  - 제0법칙과 절대온도 눈금을 설명하고 상태함수와 경로함수를 구별할 수 있다.
 lead: 열역학은 열과 일의 형태로 에너지가 전달될 때 물질의 상태가 어떻게 변하는지를 다룹니다. 분석의 출발점은 경계를 정한 계와, 그 계의 상태를 나타내는 압력·온도 같은 성질입니다.
 summary:
-  - 계(system)는 질량·에너지 출입에 따라 고립계, 밀폐계, 개방계로 나뉩니다.
-  - 상태는 압력·온도 등에 대해 평형인 계의 조건이고, 과정은 상태 사이의 변화이며, 사이클은 처음 상태로 되돌아오는 과정의 합입니다.
-  - 절대압력은 게이지압력과 대기압의 합이고, 대기압은 기압계의 액주 높이로 잽니다.
-  - 두 물체가 각각 제3의 물체와 열평형이면 서로도 열평형이다(열역학 제0법칙).
-  - 단순 압축성 계의 상태는 두 개의 독립적인 강성적 성질로 완전히 결정됩니다.
+  - 열역학은 거시적 관점에서 물질을 연속체로 보고, 압력·온도 같은 측정 가능한 성질로 상태를 나타냅니다.
+  - 계(system)는 질량·에너지 출입에 따라 고립계, 밀폐계, 개방계로 나뉘며, 경계를 어디에 잡느냐가 해석의 출발점입니다.
+  - 단순 압축성 계의 상태는 두 개의 독립적인 강성적 성질로 완전히 결정됩니다(상태 원리).
+  - 상태는 평형인 계의 조건이고, 과정은 상태 사이의 변화이며, 사이클은 처음 상태로 되돌아오는 과정의 합입니다. 준평형 과정이어야 경로를 선도에 그릴 수 있습니다.
+  - 절대압력은 게이지압력과 대기압의 합이고, 정지 유체의 압력차는 $\rho g H$입니다.
+  - 계의 에너지는 내부에너지, 운동에너지, 위치에너지의 합입니다.
+  - 두 물체가 각각 제3의 물체와 열평형이면 서로도 열평형이다(열역학 제0법칙). 열역학 식에는 절대온도를 씁니다.
   - 성질(온도, 에너지, 엔탈피 등)은 상태함수이고, 일과 열은 경로에 따라 달라지는 경로함수입니다.
 keywords:
   - id: sys
@@ -70,31 +75,73 @@ keywords:
     en: Path function
     kind: concept
     desc: 과정의 경로에 따라 값이 달라지는 양. 일과 열. 미소량은 $\delta W,\ \delta Q$로 씁니다.
+  - id: macro
+    term: 거시적 관점
+    en: Macroscopic viewpoint
+    kind: concept
+    desc: 수많은 분자의 평균 효과를 압력·온도 같은 측정 가능한 성질로 다루는 관점. 물질을 연속체로 봅니다.
+  - id: postulate
+    term: 상태 원리
+    en: State postulate
+    kind: law
+    desc: 단순 압축성 물질의 상태는 독립적인 강성적 성질 두 개로 정해진다. 포화 상태에서는 압력과 온도가 독립이 아닙니다.
+  - id: quasi
+    term: 준평형 과정
+    en: Quasi-equilibrium process
+    kind: condition
+    desc: 매 순간을 평형 상태로 볼 수 있을 만큼 천천히 진행하는 과정. 경로를 선도에 그리고 $\int P\,dV$로 일을 계산하는 전제.
+  - id: specvol
+    term: 비체적
+    en: Specific volume
+    kind: concept
+    desc: '단위 질량당 체적 $v = V/m = 1/\rho$. 물(액체) 약 0.001, 상온 공기 약 0.84 m³/kg.'
+  - id: eforms
+    term: 에너지의 형태
+    en: Forms of energy
+    kind: concept
+    desc: '계의 에너지 $E = I + \tfrac12 mU^2 + mgz$. 내부에너지는 분자의 병진·회전·진동·결합 에너지의 합입니다.'
+  - id: abstemp
+    term: 절대온도
+    en: Absolute temperature
+    kind: concept
+    desc: '물질과 무관한 켈빈 눈금. $T[\text{K}] = T[{}^\circ\text{C}] + 273.15$. 온도 값이 들어가는 식에는 반드시 K를 씁니다.'
 map:
   center: 계와 상태
   nodes:
-    - {k: sys, x: 0.5, y: 0.14}
-    - {k: state, x: 0.5, y: 0.5}
-    - {k: process, x: 0.8, y: 0.36}
-    - {k: cycle, x: 0.86, y: 0.7}
-    - {k: pressure, x: 0.18, y: 0.3}
-    - {k: temp, x: 0.16, y: 0.62}
-    - {k: zeroth, x: 0.16, y: 0.9}
-    - {k: intensive, x: 0.42, y: 0.84}
-    - {k: extensive, x: 0.42, y: 0.98}
-    - {k: statefn, x: 0.7, y: 0.88}
-    - {k: pathfn, x: 0.92, y: 0.1}
+    - {k: sys, x: 0.5, y: 0.04}
+    - {k: macro, x: 0.16, y: 0.04}
+    - {k: state, x: 0.5, y: 0.4}
+    - {k: postulate, x: 0.24, y: 0.4}
+    - {k: process, x: 0.78, y: 0.3}
+    - {k: quasi, x: 0.86, y: 0.52}
+    - {k: cycle, x: 0.92, y: 0.08}
+    - {k: pressure, x: 0.1, y: 0.62}
+    - {k: temp, x: 0.3, y: 0.66}
+    - {k: zeroth, x: 0.1, y: 0.9}
+    - {k: abstemp, x: 0.32, y: 0.92}
+    - {k: intensive, x: 0.52, y: 0.72}
+    - {k: specvol, x: 0.52, y: 0.98}
+    - {k: extensive, x: 0.74, y: 0.98}
+    - {k: statefn, x: 0.7, y: 0.6}
+    - {k: pathfn, x: 0.92, y: 0.8}
+    - {k: eforms, x: 0.78, y: 0.14}
   edges:
+    - [macro, sys, 연속체로 보고]
     - [sys, state, 가 가지는]
+    - [sys, eforms, 의 에너지]
     - [state, process, 변화]
     - [process, cycle, 모이면]
-    - [pressure, state, 결정]
-    - [temp, state, 결정]
+    - [process, quasi, 천천히, condition]
+    - [postulate, state, 성질 2개로 결정]
+    - [pressure, postulate, '']
+    - [temp, postulate, '']
     - [zeroth, temp, 측정 근거]
-    - [intensive, state, 2개로 결정]
-    - [extensive, intensive, ÷ 질량]
+    - [temp, abstemp, 켈빈 눈금]
+    - [intensive, postulate, 독립 2개]
+    - [extensive, specvol, ÷ 질량]
+    - [specvol, intensive, 의 예]
     - [statefn, state, 에만 의존]
-    - [process, pathfn, 일·열]
+    - [quasi, pathfn, '∫P dV'] 
 
 # ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
 formulas:
@@ -113,6 +160,12 @@ formulas:
   - name: 비체적과 밀도
     tex: 'v = \frac{V}{m} = \frac{1}{\rho}'
     when: 비체적은 강성적 성질
+  - name: 피스톤 힘 평형
+    tex: 'P\,A = P_0\,A + m_p\,g'
+    when: 마찰 없이 정지(또는 천천히 이동)하는 피스톤. 피스톤 질량·대기압이 일정하면 정압 과정
+  - name: 계의 에너지
+    tex: 'E = I + \tfrac12 mU^2 + mgz'
+    when: 내부·운동·위치에너지. 대부분 운동·위치에너지 변화는 무시
 derivations:
   - id: hydrostatic
     title: 정지 유체의 압력차 ΔP = ρgH
@@ -151,6 +204,36 @@ examples:
 
       $$P = 100\ \text{kPa} + \frac{50 \times 9.81}{0.01}\ \text{Pa} = 100 + 49.05 = 149.05\ \text{kPa}$$
     answer: '$P \approx 149\ \text{kPa}$'
+  - id: ex-1-3
+    source: 자체 예제
+    question: |
+      질량 $1500\ \text{kg}$인 자동차가 $100\ \text{km/h}$로 달릴 때의 운동에너지와, 같은 에너지로 물 $10\ \text{kg}$을 데울 때 오르는 온도를 비교하세요. 물의 비열은 $4.18\ \text{kJ/kg·K}$입니다.
+    solution: |
+      속도를 m/s로 바꿉니다: $U = 100/3.6 = 27.8\ \text{m/s}$.
+
+      $$KE = \tfrac12 mU^2 = \tfrac12 \times 1500 \times 27.8^2 = 578\,700\ \text{J} \approx 579\ \text{kJ}$$
+
+      이 에너지가 모두 물의 내부에너지로 가면
+
+      $$\Delta T = \frac{KE}{m\,C} = \frac{579}{10 \times 4.18} \approx 13.8\ \text{K}$$
+
+      고속으로 달리는 자동차의 운동에너지도 물 10 kg을 14 ℃ 정도 데우는 데 그칩니다. 열역학 문제에서 내부에너지 변화에 비해 운동·위치에너지 변화를 무시하는 경우가 많은 이유입니다.
+    answer: '$KE \approx 579\ \text{kJ}$, 물의 온도 상승 약 $13.8\ \text{K}$'
+  - id: ex-1-4
+    source: 자체 예제
+    question: |
+      산 아래에서 기압계 수은 기둥의 높이는 $760\ \text{mm}$, 산 위에서는 $710\ \text{mm}$입니다. 공기의 평균 밀도를 $1.15\ \text{kg/m}^3$로 볼 때 산의 높이는? 수은 밀도는 $13\,600\ \text{kg/m}^3$입니다.
+    solution: |
+      두 지점의 대기압 차이는 수은 기둥 높이 차이로 구합니다.
+
+      $$\Delta P = \rho_{Hg}\,g\,\Delta h = 13\,600 \times 9.81 \times 0.050 = 6671\ \text{Pa}$$
+
+      이 압력 차이는 두 지점 사이 공기 기둥의 무게 때문입니다: $\Delta P = \rho_{air}\,g\,H$.
+
+      $$H = \frac{\Delta P}{\rho_{air}\,g} = \frac{6671}{1.15 \times 9.81} \approx 591\ \text{m}$$
+
+      실제로는 높이에 따라 공기 밀도가 줄어들므로 평균 밀도를 쓴 근사값입니다.
+    answer: '$H \approx 590\ \text{m}$'
 visuals:
   - id: pressure-gauge
     kind: pressure
@@ -176,3 +259,60 @@ visuals:
       - { label: 'D: PV = 일정', }
     caption: |
       상태 1(300 kPa, 0.1 m³)과 상태 2(100 kPa, 0.3 m³)는 같지만, 경로마다 곡선 아래 넓이 $W_{1-2}=\int P\,dV$가 다릅니다. 반면 $P$·$V$ 같은 성질의 변화량은 경로와 상관없이 같습니다. 그래서 일(과 열)은 **경로함수**, 성질은 **상태함수**입니다. 아래 띠는 같은 순간의 피스톤 위치입니다.
+  - id: system-types
+    kind: schematic
+    section: 계의 종류
+    title: 경계를 넘나드는 것으로 계를 구분합니다
+    figure: system-types
+    labels:
+      isolated: 고립계
+      closed: 밀폐계 (검사질량)
+      open: 개방계 (검사체적)
+      mass: 질량
+      heat: 열
+      work: 일
+    caption: 화살표가 경계를 지나면 출입할 수 있고, ✕는 막혀 있다는 뜻입니다. 개방계의 경계(검사면)는 가상의 면이라 점선으로 그렸습니다.
+  - id: split-properties
+    kind: schematic
+    section: 성질과 상태
+    title: 계를 반으로 나누면 — 종량적 성질과 강성적 성질
+    figure: split-properties
+    labels:
+      whole: 'm, V, E'
+      half: 'm/2, V/2, E/2'
+      same: 'T, P, ρ'
+      split: 반으로 나눔
+      extensive: '종량적 성질(m, V, E): 절반이 됨'
+      intensive: '강성적 성질(T, P, ρ): 그대로'
+  - id: process-cycle
+    kind: schematic
+    section: 과정과 사이클
+    title: 과정, 경로, 사이클
+    figure: pv-cycle
+    labels:
+      p: P
+      v: V
+      a: 과정 1 → 2
+      b: 과정 2 → 1
+      area: 사이클
+    caption: 상태 1에서 2로 가는 선이 경로입니다. 다른 경로로 1에 돌아오면 사이클이 되고, 모든 성질은 처음 값으로 돌아옵니다.
+  - id: energy-forms
+    kind: schematic
+    section: 에너지
+    title: 계가 가진 에너지의 세 부분
+    figure: energy-forms
+    labels:
+      internal: '내부에너지 I (분자 수준)'
+      kinetic: '운동에너지 ½mU²'
+      potential: '위치에너지 mgz'
+      ground: 기준면 (z = 0)
+  - id: zeroth-law
+    kind: schematic
+    section: 온도와 열평형
+    title: 열역학 제0법칙
+    figure: zeroth-law
+    labels:
+      c: C = 온도계
+      eq1: A와 C가 열평형
+      eq2: B와 C가 열평형
+      result: A와 B도 열평형
