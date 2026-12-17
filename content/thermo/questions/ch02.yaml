@@ -89,3 +89,44 @@
   q: 이상기체 식 Pv = RT는 포화 증기선 가까이의 증기에서 가장 정확하다.
   answer: false
   explain: 이상기체 근사는 포화 증기선에서 멀리 떨어진 저압·고온 영역에서 잘 맞고, 포화선 근처에서는 오차가 큽니다.
+
+# ── 3단계 추가: 계산·유도 (자체 작성, 교수님 검토 필요) ──
+- id: thermo-02-calc-001
+  type: calc
+  chapters: [2]
+  difficulty: 1
+  keywords: [ideal]
+  source: 자체
+  q: '체적 {V} m³인 탱크에 공기가 {P} kPa, {T} °C로 들어 있습니다. 공기를 이상기체($R = 0.287\ \text{kJ/kg·K}$)로 볼 때 질량은?'
+  params:
+    V: { min: 0.1, max: 1, step: 0.1 }
+    P: { min: 100, max: 800, step: 50 }
+    T: { min: 0, max: 60, step: 10 }
+  answer: P * V / (0.287 * (T + 273.15))
+  unit: kg
+  explain: '온도를 절대온도로 바꾼 뒤 $m = PV/(RT)$로 계산합니다. $m$ ≈ {answer} kg. kPa·m³ = kJ이므로 단위가 kg로 맞습니다.'
+- id: thermo-02-calc-002
+  type: calc
+  chapters: [2]
+  difficulty: 2
+  keywords: [quality, table]
+  source: 자체
+  q: '200 kPa의 물이 비체적 {v} m³/kg인 포화 혼합물입니다. 건도 $x$는? (200 kPa 포화표: $v_f = 0.001061$, $v_g = 0.88573\ \text{m}^3/\text{kg}$)'
+  params:
+    v: { min: 0.1, max: 0.8, step: 0.05 }
+  answer: (v - 0.001061) / (0.88573 - 0.001061)
+  unit: ''
+  explain: '$v = v_f + x\,v_{fg}$에서 $x = (v - v_f)/(v_g - v_f)$ ≈ {answer}.'
+- id: thermo-02-derive-001
+  type: derive
+  chapters: [2]
+  difficulty: 2
+  keywords: [quality]
+  source: 자체
+  q: 포화 혼합물의 비체적 유도에서 가려진 결과식을 고르세요.
+  derivation: mixture-volume
+  mode: fill
+  distractors:
+    - 'v = v_g + x\,v_{fg}'
+    - 'v = x\,v_f + (1 - x)\,v_g'
+  explain: '$(1-x)v_f + x v_g$를 $v_f$로 묶으면 $v_f + x(v_g - v_f)$가 됩니다.'

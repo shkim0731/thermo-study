@@ -1,0 +1,58 @@
+# 복합형 (자체 작성, 교수님 검토 필요): 2장 이상기체 + 3장 경계 이동 일·제1법칙
+id: air-polytropic
+title: 피스톤-실린더 공기의 폴리트로픽 압축
+chapters: [2, 3]
+difficulty: 2
+keywords: [ideal, poly, bwork, first]
+source: 자체
+intro: '피스톤-실린더에 공기가 $P_1$ = {P1} kPa, $T_1$ = {T1} K, $V_1$ = {V1} m³로 들어 있습니다. 이 공기를 $PV^{1.3} = C$를 따라 체적이 처음의 1/{r}로 줄어들 때까지 압축합니다. 공기는 이상기체로 보고 $R = 0.287$, $C_{v0} = 0.717\ \text{kJ/kg·K}$를 씁니다.'
+steps:
+  - key: m
+    type: calc
+    q: 공기의 질량은?
+    params:
+      P1: { min: 100, max: 200, step: 20 }
+      T1: { min: 280, max: 320, step: 10 }
+      V1: { min: 0.05, max: 0.1, step: 0.01 }
+      r: { min: 2, max: 4, step: 0.5 }
+    answer: P1 * V1 / (0.287 * T1)
+    unit: kg
+    explain: '이상기체 상태식 $m = P_1V_1/(RT_1)$ ≈ {answer} kg.'
+  - key: p2
+    type: calc
+    q: '압축 후 압력 $P_2$는?'
+    answer: P1 * r^1.3
+    unit: kPa
+    explain: '$P_2 = P_1(V_1/V_2)^{1.3}$이고 $V_1/V_2$ = {r}이므로 $P_2$ ≈ {answer} kPa.'
+  - key: t2
+    type: calc
+    q: '압축 후 온도 $T_2$는? (앞 단계 결과: 질량 {m} kg, $P_2$ = {p2} kPa)'
+    uses: [m, p2]
+    answer: p2 * (V1 / r) / (m * 0.287)
+    unit: K
+    explain: '$T_2 = P_2V_2/(mR)$, $V_2 = V_1/r$ ≈ {answer} K.'
+  - key: w
+    type: calc
+    q: '경계 이동 일 $W_{1-2}$는?'
+    uses: [p2]
+    answer: (p2 * V1 / r - P1 * V1) / (1 - 1.3)
+    unit: kJ
+    explain: '$W_{1-2} = (P_2V_2 - P_1V_1)/(1 - n)$ ≈ {answer} kJ. 음수이므로 외부가 공기에 일을 했습니다.'
+  - key: q
+    type: calc
+    q: '열전달량 $Q_{1-2}$는? (앞 단계 결과: $T_2$ = {t2} K, $W_{1-2}$ = {w} kJ)'
+    uses: [m, t2, w]
+    answer: m * 0.717 * (t2 - T1) + w
+    unit: kJ
+    explain: '제1법칙 $Q_{1-2} = m C_{v0}(T_2 - T_1) + W_{1-2}$ ≈ {answer} kJ.'
+  - key: heat
+    type: mc
+    q: 이 압축 과정에서 열의 방향은?
+    uses: [q]
+    options:
+      - 열이 공기로 들어온다
+      - 열이 공기에서 나간다
+      - 열 출입이 없다(단열)
+      - 주어진 정보로는 알 수 없다
+    answer: 1
+    explain: '$Q_{1-2} < 0$이므로 열이 나갑니다. 공기($k \approx 1.4$)를 $n = 1.3 < k$로 압축하면 단열 압축보다 온도가 덜 오르므로 열을 내보내야 합니다.'

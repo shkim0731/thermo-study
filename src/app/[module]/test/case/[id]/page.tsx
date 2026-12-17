@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseRunner from "@/components/quiz/CaseRunner";
+import TestPlaceholder from "@/components/TestPlaceholder";
 import { getModule, getModules } from "@/lib/content/load";
+import { buildCase } from "@/lib/quiz/bank";
+import { band, hint, kicker, mainPad, wrap } from "@/lib/ui";
 
 type Params = Promise<{ module: string; id: string }>;
 
@@ -29,30 +33,29 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: `${cs?.title ?? "복합형"} · ${m.title}` };
 }
 
+/** 복합형 문제 1개: 단계별로 풀고 앞 단계 정답을 다음 단계에 넘깁니다 (설계서 5절). */
 export default async function CaseTest({ params }: { params: Params }) {
   const { m, cs } = await load(params);
   if (!cs)
     return (
-      <main className="band">
-        <div className="wrap">
-          <h2>복합형</h2>
-          <p className="empty">아직 등록된 복합형 문제가 없습니다.</p>
-          <p>
-            <Link href={`/${m.id}/test`}>← 테스트 방식 선택으로</Link>
-          </p>
-        </div>
-      </main>
+      <TestPlaceholder module={m.id} title="복합형">
+        아직 등록된 복합형 문제가 없습니다.
+      </TestPlaceholder>
     );
   return (
-    <main className="band">
-      <div className="wrap">
-        <p className="kicker">복합형 · {cs.chapters.join(", ")}장</p>
-        <h2>{cs.title}</h2>
-        <p className="lead">단계 {cs.steps.length}개. 앞 단계의 답을 다음 단계에서 이어 씁니다.</p>
-        <p className="notice">다음 단계에서 구현합니다.</p>
-        <p>
-          <Link href={`/${m.id}/test`}>← 테스트 방식 선택으로</Link>
+    <main className={`${band} ${mainPad}`}>
+      <div className={`${wrap} max-w-[880px]`}>
+        <p className={kicker}>
+          <Link href={`/${m.id}/test`} className="text-hot no-underline">
+            테스트
+          </Link>{" "}
+          · 복합형 · {cs.chapters.join(", ")}장
         </p>
+        <h2>{cs.title}</h2>
+        <p className={`${hint} mb-5`}>
+          단계 {cs.steps.length}개 · 출처: {cs.source}
+        </p>
+        <CaseRunner cs={buildCase(cs)} />
       </div>
     </main>
   );

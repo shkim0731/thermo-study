@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { btnGhost, btnPrimary, feedback, OPT_STATE, optBase, qCard } from "@/lib/ui";
 import type { QuestionView } from "@/lib/view";
 
 type Value = boolean | number;
@@ -8,6 +9,8 @@ type Saved = { ans: Record<string, Value>; done: Record<string, boolean> };
 
 const MARK = "①②③④";
 const html = (s: string) => ({ __html: s });
+
+const optState = OPT_STATE;
 
 /**
  * 학습 페이지 확인문제. 문항별 정답·해설만 보여 주고 점수·정답률은 집계하지 않습니다(설계서 1·5절).
@@ -32,8 +35,8 @@ export default function CheckQuestions({ questions, storageKey }: { questions: Q
   };
 
   return (
-    <div className="qs">
-      {questions.map((q) => {
+    <div className="grid gap-3.5">
+      {questions.map((q, i) => {
         const sel = st.ans[q.id];
         const done = !!st.done[q.id];
         const ok = sel === q.answer;
@@ -44,21 +47,29 @@ export default function CheckQuestions({ questions, storageKey }: { questions: Q
                 [false, "X"],
               ]
             : q.options.map((o, n) => [n, `${MARK[n]} ${o}`]);
-        const cls = (v: Value) => {
-          if (done) return v === q.answer ? "right" : sel === v ? "wrong" : "";
-          return sel === v ? "sel" : "";
+        const state = (v: Value) => {
+          if (done) return v === q.answer ? "right" : sel === v ? "wrong" : "idle";
+          return sel === v ? "sel" : "idle";
         };
         const answerLabel = q.type === "ox" ? (q.answer ? "O" : "X") : MARK[q.answer];
 
         return (
-          <div key={q.id} className="q">
-            <span className="tag">{q.type === "ox" ? "O/X" : "4지선다"}</span>
-            <div className="stem" dangerouslySetInnerHTML={html(q.q)} />
-            <div className={`opts ${q.type}`}>
+          // id 규칙은 view.ts의 questionAnchor와 같습니다(키워드 패널 '관련 문제' 링크 대상).
+          <div
+            key={q.id}
+            id={`q-${q.id}`}
+            className={`${qCard} scroll-mt-20 target:border-hot target:ring-2 target:ring-hot/30`}
+          >
+            <span className="mr-2 inline-block text-[13px] font-bold text-cool">{q.type === "ox" ? "O/X" : "4지선다"}</span>
+            <div className="mt-1.5 mb-3 font-medium">
+              <span className="font-bold text-hot">Q{i + 1}. </span>
+              <span dangerouslySetInnerHTML={html(q.q)} />
+            </div>
+            <div className={q.type === "ox" ? "flex flex-wrap gap-2" : "grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2"}>
               {opts.map(([v, label]) => (
                 <button
                   key={String(v)}
-                  className={cls(v)}
+                  className={`${optBase} ${optState[state(v)]} ${q.type === "ox" ? "w-[72px] text-center text-[22px] font-bold" : ""}`}
                   disabled={done}
                   aria-pressed={sel === v}
                   onClick={() => update({ ...st, ans: { ...st.ans, [q.id]: v } })}
@@ -66,10 +77,10 @@ export default function CheckQuestions({ questions, storageKey }: { questions: Q
                 />
               ))}
             </div>
-            <div className="qa">
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
               {done ? (
                 <button
-                  className="re"
+                  className={btnGhost}
                   onClick={() => {
                     const ans = { ...st.ans };
                     const d = { ...st.done };
@@ -81,15 +92,19 @@ export default function CheckQuestions({ questions, storageKey }: { questions: Q
                   다시 풀기
                 </button>
               ) : (
-                <button disabled={sel === undefined} onClick={() => update({ ...st, done: { ...st.done, [q.id]: true } })}>
+                <button
+                  className={btnPrimary}
+                  disabled={sel === undefined}
+                  onClick={() => update({ ...st, done: { ...st.done, [q.id]: true } })}
+                >
                   정답 확인
                 </button>
               )}
             </div>
             {done && (
-              <div className="ex" aria-live="polite">
-                <b className={ok ? "r" : "w"}>{ok ? "정답입니다." : "오답입니다."}</b> 정답: {answerLabel}
-                <div dangerouslySetInnerHTML={html(q.explain)} />
+              <div className={feedback} aria-live="polite">
+                <b className={ok ? "text-ok" : "text-bad"}>{ok ? "정답입니다." : "오답입니다."}</b> 정답: {answerLabel}
+                <div className="prose mt-1.5" dangerouslySetInnerHTML={html(q.explain)} />
               </div>
             )}
           </div>

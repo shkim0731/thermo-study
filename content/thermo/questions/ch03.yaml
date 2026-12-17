@@ -104,3 +104,71 @@
   q: 비압축성에 가까운 액체에서는 정적비열과 정압비열이 거의 같다.
   answer: true
   explain: $dh=di+d(Pv)\approx di$이므로 $C_v\approx C_p\approx C$입니다.
+
+# ── 3단계 추가: 계산·유도 (자체 작성, 교수님 검토 필요) ──
+- id: thermo-03-calc-001
+  type: calc
+  chapters: [3]
+  difficulty: 1
+  keywords: [enthalpy, cp]
+  source: 자체
+  q: '공기 {m} kg을 압력을 일정하게 유지하며 {T1} K에서 {T2} K까지 가열합니다. 필요한 열전달량은? ($C_{p0} = 1.004\ \text{kJ/kg·K}$, 비열 일정)'
+  params:
+    m: { min: 0.5, max: 3, step: 0.5 }
+    T1: { min: 280, max: 320, step: 10 }
+    T2: { min: 400, max: 700, step: 50 }
+  answer: m * 1.004 * (T2 - T1)
+  unit: kJ
+  explain: '정압 과정이므로 $Q_{1-2} = H_2 - H_1 = mC_{p0}(T_2 - T_1)$ ≈ {answer} kJ.'
+- id: thermo-03-calc-002
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [poly, bwork]
+  source: 자체
+  q: '기체가 $P_1$ = {P1} kPa, $V_1$ = {V1} m³에서 $V_2$ = {V2} m³까지 $PV^n = C$ (n = {n})를 따라 압축됩니다. 경계 이동 일 $W_{1-2}$는?'
+  params:
+    P1: { min: 100, max: 300, step: 50 }
+    V1: { min: 0.1, max: 0.2, step: 0.05 }
+    V2: { min: 0.03, max: 0.06, step: 0.01 }
+    n: { min: 1.2, max: 1.4, step: 0.1 }
+  answer: (P1 * (V1 / V2)^n * V2 - P1 * V1) / (1 - n)
+  unit: kJ
+  explain: '$P_2 = P_1(V_1/V_2)^n$를 먼저 구하고 $W_{1-2} = (P_2V_2 - P_1V_1)/(1-n)$ ≈ {answer} kJ. 압축이므로 음수(외부가 기체에 일을 함)입니다.'
+- id: thermo-03-calc-003
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [bwork, poly]
+  source: 자체
+  q: '이상기체가 $P_1$ = {P1} kPa, $V_1$ = {V1} m³에서 온도를 일정하게 유지하며 $V_2$ = {V2} m³까지 팽창합니다. 경계 이동 일은?'
+  params:
+    P1: { min: 200, max: 500, step: 100 }
+    V1: { min: 0.05, max: 0.1, step: 0.05 }
+    V2: { min: 0.2, max: 0.4, step: 0.1 }
+  answer: P1 * V1 * log(V2 / V1)
+  unit: kJ
+  explain: '등온 이상기체는 $PV = C$ (n = 1)이므로 $W_{1-2} = P_1V_1\ln(V_2/V_1)$ ≈ {answer} kJ.'
+- id: thermo-03-derive-001
+  type: derive
+  chapters: [3]
+  difficulty: 2
+  keywords: [poly, bwork]
+  source: 자체
+  q: 폴리트로픽 과정의 경계 이동 일을 유도하는 단계를 올바른 순서로 배열하세요.
+  derivation: polytropic-work
+  mode: order
+  explain: '$W = \int P\,dV$에 $P = CV^{-n}$을 넣어 적분하고, 상수 $C$를 상태 1·2의 값으로 바꿉니다.'
+- id: thermo-03-derive-002
+  type: derive
+  chapters: [3]
+  difficulty: 2
+  keywords: [enthalpy]
+  source: 자체
+  q: 정압 과정의 열이 엔탈피 변화와 같다는 유도에서 가려진 가정을 고르세요.
+  derivation: enthalpy-constant-p
+  mode: assume
+  distractors:
+    - '체적이 일정해 일은 $W_{1-2} = 0$입니다.'
+    - '과정이 단열이라 $Q_{1-2} = 0$입니다.'
+  explain: '압력이 일정해야 $W = P(V_2 - V_1)$로 쓸 수 있고, 그래야 $PV$ 항이 내부에너지와 묶여 엔탈피가 됩니다.'

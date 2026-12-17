@@ -1,24 +1,72 @@
 // 콘텐츠 데이터를 화면용(HTML 문자열이 렌더링된) 형태로 바꿉니다. 클라이언트 컴포넌트에는 이 형태만 넘깁니다.
-import type { Chapter } from "./content/load";
-import type { KeywordKind, KeywordMap, Question } from "./content/schema";
+import type { Chapter, Module } from "./content/load";
+import type { Keyword, KeywordKind, KeywordMap, Question } from "./content/schema";
 import { md, mdInline, tex } from "./markdown";
 
-export type KeywordView = { id: string; term: string; en: string; kind: KeywordKind; desc: string; eq?: string };
+export type LinkView = { href: string; label: string };
+
+export type KeywordView = {
+  id: string;
+  term: string;
+  en: string;
+  kind: KeywordKind;
+  desc: string;
+  eq?: string;
+  /** 응용 노드 도식 URL */
+  image?: string;
+  /** 키워드가 나온 챕터 (모듈 맵·용어집에서 표시) */
+  chapter: LinkView & { no: number };
+  /** 관련 섹션: concepts.md의 ## 제목 */
+  sections: LinkView[];
+  /** 관련 문제: 학습 페이지에 실린 확인문제 중 이 키워드 태그가 붙은 것 */
+  questions: LinkView[];
+};
 
 export type QuestionView =
   | { id: string; type: "ox"; q: string; answer: boolean; explain: string }
   | { id: string; type: "mc"; q: string; options: string[]; answer: number; explain: string };
 
-export const keywordView = (k: Chapter["keywords"][number]): KeywordView => ({
-  id: k.id,
-  term: k.term,
-  en: k.en,
-  kind: k.kind,
-  desc: mdInline(k.desc),
-  eq: k.eq ? tex(k.eq) : undefined,
-});
+/** 학습 페이지 확인문제로 쓸 수 있는 유형만(ox·mc). blank·calc·derive는 테스트에서 냅니다. */
+const checkable = (q: Question) => q.inChapter && (q.type === "ox" || q.type === "mc");
 
-/** 학습 페이지 확인문제로 쓸 수 있는 유형만(1단계: ox·mc) */
+/** 문항 카드의 HTML id. 키워드 패널의 '관련 문제' 링크가 이 id로 이동합니다. */
+export const questionAnchor = (id: string) => `q-${id}`;
+
+/** Markdown 기호를 걷어 낸 본문(용어 찾기용) */
+const plain = (s: string) => s.replace(/\$\$?[^$]*\$\$?/g, " ").replace(/[*_`#>|]/g, "");
+
+/**
+ * 관련 섹션: 작성자가 sections를 적었으면 그대로, 없으면 제목에 용어가 들어간 섹션,
+ * 그것도 없으면 본문에 용어가 들어간 섹션(두 글자 이상 용어만, 최대 3개)을 연결합니다.
+ */
+function relatedSections(k: Keyword, c: Chapter) {
+  if (k.sections?.length) return c.sections.filter((s) => k.sections!.includes(s.h));
+  const inTitle = c.sections.filter((s) => s.h.includes(k.term));
+  if (inTitle.length) return inTitle;
+  if (k.term.length < 2) return [];
+  return c.sections.filter((s) => plain(s.body).includes(k.term)).slice(0, 3);
+}
+
+export function keywordView(m: Module, c: Chapter, k: Keyword): KeywordView {
+  const base = `/${m.id}/${c.slug}`;
+  const shown = c.questions.filter(checkable);
+  return {
+    id: k.id,
+    term: k.term,
+    en: k.en,
+    kind: k.kind,
+    desc: mdInline(k.desc),
+    eq: k.eq ? tex(k.eq) : undefined,
+    image: k.image ? `/img/${m.id}/${c.slug}/${k.image}` : undefined,
+    chapter: { no: c.no, href: base, label: `${c.no}장 ${c.title}` },
+    sections: relatedSections(k, c).map((s) => ({ href: `${base}#${s.id}`, label: s.h })),
+    questions: shown.flatMap((q, i) => (q.keywords.includes(k.id) ? [{ href: `${base}#${questionAnchor(q.id)}`, label: `Q${i + 1}` }] : [])),
+  };
+}
+
+/** 모듈의 모든 키워드 화면용 (모듈 맵·용어집) */
+export const moduleKeywordViews = (m: Module) => m.chapterData.flatMap((c) => c.keywords.map((k) => keywordView(m, c, k)));
+
 export function questionView(q: Question): QuestionView | undefined {
   if (q.type === "ox") return { id: q.id, type: "ox", q: mdInline(q.q), answer: q.answer, explain: md(q.explain) };
   if (q.type === "mc")
@@ -26,7 +74,7 @@ export function questionView(q: Question): QuestionView | undefined {
   return undefined;
 }
 
-export function chapterView(c: Chapter) {
+export function chapterView(m: Module, c: Chapter) {
   return {
     no: c.no,
     slug: c.slug,
@@ -35,18 +83,21 @@ export function chapterView(c: Chapter) {
     objectives: c.objectives.map(mdInline),
     lead: mdInline(c.lead),
     summary: c.summary.map(mdInline),
-    keywords: c.keywords.map(keywordView),
+    keywords: c.keywords.map((k) => keywordView(m, c, k)),
     map: c.map as KeywordMap | undefined,
     sections: c.sections.map((s) => ({ id: s.id, h: s.h, body: md(s.body) })),
+    formulas: c.formulas.map((f) => ({ name: f.name, tex: tex(f.tex, true), when: mdInline(f.when) })),
     derivations: c.derivations.map((d) => ({
       id: d.id,
-      title: d.title,
+      title: mdInline(d.title),
       steps: d.steps.map((s) => ({ label: s.label, tex: s.tex ? tex(s.tex, true) : undefined, text: s.text ? mdInline(s.text) : undefined })),
     })),
     examples: c.examples.map((e) => ({ id: e.id, source: e.source, question: md(e.question), solution: md(e.solution), answer: mdInline(e.answer) })),
     questions: c.questions
-      .filter((q) => q.inChapter)
+      .filter(checkable)
       .map(questionView)
       .filter((q): q is QuestionView => !!q),
   };
 }
+
+export type DerivationView = ReturnType<typeof chapterView>["derivations"][number];

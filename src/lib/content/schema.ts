@@ -37,7 +37,8 @@ export const moduleSchema = z.object({
   chapters: z.array(chapterNo).min(1),
   /** 범위에 대한 짧은 메모(예: 5장은 집중용량법만) */
   scopeNote: z.string().optional(),
-  overview: z.string().optional(),
+  /** 모듈 폴더 안의 Markdown 파일 이름 */
+  overview: z.string().regex(/^[\w.-]+\.md$/, "모듈 폴더 안의 .md 파일 이름만 쓸 수 있습니다").optional(),
   map: keywordMapSchema.optional(),
 });
 
@@ -52,8 +53,13 @@ export const keywordSchema = z.object({
   desc: text,
   /** 대표 수식(TeX, $ 없이) */
   eq: z.string().optional(),
-  /** 응용 노드 도식 파일(챕터 img/ 기준) */
-  image: z.string().optional(),
+  /** 응용 노드 도식 파일 이름(챕터 폴더의 img/ 안). 예: nozzle.svg */
+  image: z
+    .string()
+    .regex(/^[\w.-]+\.(svg|png|jpg|jpeg|webp)$/, "img/ 폴더 안의 그림 파일 이름(svg·png·jpg·webp)만 쓸 수 있습니다")
+    .optional(),
+  /** 관련 섹션(concepts.md의 ## 제목). 없으면 제목·본문에서 용어를 찾아 자동으로 연결합니다. */
+  sections: z.array(text).optional(),
 });
 
 export const formulaSchema = z.object({ name: text, tex: text, when: text });
@@ -110,7 +116,7 @@ export const calcSchema = z.object({
   ...questionBase,
   type: z.literal("calc"),
   params: z.record(z.string(), paramSchema).optional(),
-  /** mathjs 식 또는 고정 수치 */
+  /** mathjs 식 또는 고정 수치. q·explain에서 {변수}는 매개변수 값, {answer}는 정답으로 바뀝니다(수식 $…$ 밖에서만) */
   answer: z.union([z.number(), text]),
   unit: z.string().default(""),
   tol: z.number().positive().default(0.02),
@@ -119,10 +125,14 @@ export const calcSchema = z.object({
 export const deriveSchema = z.object({
   ...questionBase,
   type: z.literal("derive"),
+  /** 챕터 derivations의 id */
   derivation: id,
+  /** order: 단계 순서 배열 · fill: 가려진 단계의 식 고르기 · assume: 필요한 가정 고르기 */
   mode: z.enum(["order", "fill", "assume"]),
-  options: z.array(text).optional(),
-  answer: z.union([z.number().int(), z.array(z.number().int())]).optional(),
+  /** fill에서 가릴 단계 번호(1부터). 없으면 마지막 수식 단계(결과식) */
+  step: z.number().int().positive().optional(),
+  /** fill·assume의 오답 선지(fill은 TeX, assume은 Markdown). 모자라면 같은 모듈의 다른 유도에서 채웁니다 */
+  distractors: z.array(text).default([]),
 });
 
 export const questionSchema = z.discriminatedUnion("type", [oxSchema, mcSchema, calcSchema, deriveSchema]);

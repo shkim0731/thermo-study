@@ -2,11 +2,15 @@
 no: 2
 title: 순수물질의 성질
 en: Properties of a pure substance
+objectives:
+  - T–v, P–v 선도에서 압축액·포화 혼합물·과열증기 영역을 구분할 수 있다.
+  - 건도를 써서 포화 혼합물의 비체적·내부에너지·엔탈피를 계산할 수 있다.
+  - 물성표와 선형 보간, 또는 이상기체 상태식으로 상태량을 구할 수 있다.
 lead: 물처럼 화학 조성이 균일한 순수물질은 압력과 온도에 따라 액체, 증기, 또는 둘이 섞인 포화 혼합물로 존재합니다. 상태를 정하고 물성표에서 값을 읽는 방법이 이후 모든 계산의 바탕이 됩니다.
 summary:
   - 순수물질은 화학 조성이 균일하고 변하지 않는 물질입니다. 상이 섞여 있어도 순수물질이며, 공기도 화학 변화가 없으면 순수물질로 봅니다.
   - P–T 상선도에는 삼중점과 임계점이 있고, T–v 선도에서 상태는 압축액, 포화 혼합물, 과열증기로 나뉩니다.
-  - 포화 혼합물에서 건도 x는 전체 질량 중 증기의 질량 비율이며, 비체적 등은 v = v_f + x v_fg로 계산합니다.
+  - '포화 혼합물에서 건도 $x$는 전체 질량 중 증기의 질량 비율이며, 비체적 등은 $v = v_f + x\,v_{fg}$로 계산합니다.'
   - 포화 증기선에서 멀리 떨어진 기체는 이상기체 Pv = RT로 근사할 수 있습니다.
   - 상태는 먼저 포화표(B.1.1, B.1.2)와 비교해 상을 판정한 뒤, 해당 표(B.1.3 과열증기, B.1.4 압축액)에서 값을 읽고 필요하면 선형 보간합니다.
 keywords:
@@ -34,17 +38,17 @@ keywords:
     term: 포화 상태
     en: Saturated state
     kind: concept
-    desc: 주어진 압력에서 상변화가 일어나는 상태. 포화온도 T_sat와 포화압력 P_sat는 일대일로 대응합니다.
+    desc: 주어진 압력에서 상변화가 일어나는 상태. 포화온도 $T_{sat}$와 포화압력 $P_{sat}$는 일대일로 대응합니다.
   - id: compressed
     term: 압축액
     en: Compressed (subcooled) liquid
     kind: concept
-    desc: 주어진 압력에서 포화온도보다 낮은 액체(v < v_f). 표 B.1.4.
+    desc: 주어진 압력에서 포화온도보다 낮은 액체($v < v_f$). 표 B.1.4.
   - id: superheated
     term: 과열증기
     en: Superheated vapor
     kind: concept
-    desc: 주어진 압력에서 포화온도보다 높은 증기(v > v_g). 표 B.1.3.
+    desc: 주어진 압력에서 포화온도보다 높은 증기($v > v_g$). 표 B.1.3.
   - id: quality
     term: 건도
     en: Quality, x
@@ -83,10 +87,70 @@ map:
     - [phase, triple, '']
     - [phase, critical, '']
     - [phase, sat, 경계선]
-    - [sat, compressed, T < T_sat]
-    - [sat, superheated, T > T_sat]
+    - [sat, compressed, T < Tsat]
+    - [sat, superheated, T > Tsat]
     - [sat, quality, 혼합 비율]
     - [superheated, ideal, P↓ T↑ 근사]
-    - [quality, table, 'v_f, v_g']
+    - [quality, table, 'vf, vg']
     - [superheated, table, B.1.3]
     - [table, interp, 표 사이 값]
+
+# ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
+formulas:
+  - name: 건도
+    tex: 'x = \frac{m_{vap}}{m_{liq} + m_{vap}}'
+    when: 포화 혼합물에서만 정의($0 \le x \le 1$)
+  - name: 포화 혼합물의 성질
+    tex: '\begin{gathered} v = v_f + x\,v_{fg} \\ i = i_f + x\,i_{fg},\quad h = h_f + x\,h_{fg} \end{gathered}'
+    when: 포화 혼합물. $v_{fg} = v_g - v_f$
+  - name: 이상기체 상태식
+    tex: 'Pv = RT,\qquad PV = mRT'
+    when: 저압·고온으로 포화선에서 멀리 떨어진 기체. T는 절대온도
+  - name: 기체상수
+    tex: 'R = \frac{\bar R}{M},\quad \bar R = 8.3145\ \text{kJ/kmol·K}'
+    when: 공기 $R = 0.287\ \text{kJ/kg·K}$
+  - name: 선형 보간
+    tex: 'y = y_1 + (x - x_1)\,\frac{y_2 - y_1}{x_2 - x_1}'
+    when: 물성표의 두 값 사이 상태
+derivations:
+  - id: mixture-volume
+    title: '포화 혼합물의 비체적 $v = v_f + x\,v_{fg}$'
+    steps:
+      - label: 출발식
+        text: 전체 체적은 액체와 증기 체적의 합입니다.
+        tex: 'V = V_{liq} + V_{vap}'
+      - label: 가정
+        text: 두 상이 같은 압력·온도의 포화 상태이므로 액체는 $v_f$, 증기는 $v_g$를 가집니다.
+        tex: 'm v = m_{liq} v_f + m_{vap} v_g'
+      - label: 정리
+        text: 양변을 $m$으로 나누고 $x = m_{vap}/m$, $m_{liq}/m = 1 - x$를 씁니다.
+        tex: 'v = (1 - x)\,v_f + x\,v_g'
+      - label: 결과식
+        tex: 'v = v_f + x\,(v_g - v_f) = v_f + x\,v_{fg}'
+examples:
+  - id: ex-2-1
+    source: 자체 예제
+    question: |
+      체적 $0.5\ \text{m}^3$인 강체 용기에 물 $5\ \text{kg}$이 $200\ \text{kPa}$로 들어 있습니다. 상태와 건도, 증기의 질량을 구하세요. 200 kPa 포화표: $T_{sat} = 120.23\ {}^\circ\text{C}$, $v_f = 0.001061$, $v_g = 0.88573\ \text{m}^3/\text{kg}$.
+    solution: |
+      비체적을 구해 포화표 값과 비교합니다.
+
+      $$v = \frac{V}{m} = \frac{0.5}{5} = 0.1\ \text{m}^3/\text{kg}$$
+
+      $v_f < v < v_g$이므로 포화 혼합물이고 온도는 $T_{sat} = 120.23\ {}^\circ\text{C}$입니다.
+
+      $$x = \frac{v - v_f}{v_g - v_f} = \frac{0.1 - 0.001061}{0.88573 - 0.001061} = 0.112$$
+
+      $$m_{vap} = x\,m = 0.112 \times 5 = 0.56\ \text{kg}$$
+    answer: '포화 혼합물, $T = 120.23\ {}^\circ\text{C}$, $x \approx 0.112$, $m_{vap} \approx 0.56\ \text{kg}$'
+  - id: ex-2-2
+    source: 자체 예제
+    question: |
+      체적 $0.2\ \text{m}^3$인 탱크에 공기가 $500\ \text{kPa}$, $25\ {}^\circ\text{C}$로 들어 있습니다. 공기를 이상기체($R = 0.287\ \text{kJ/kg·K}$)로 볼 때 질량은?
+    solution: |
+      온도를 절대온도로 바꿉니다: $T = 25 + 273.15 = 298.15\ \text{K}$.
+
+      $$m = \frac{PV}{RT} = \frac{500 \times 0.2}{0.287 \times 298.15} = \frac{100}{85.57} = 1.169\ \text{kg}$$
+
+      단위: $\text{kPa·m}^3 = \text{kJ}$이므로 $\text{kJ} / (\text{kJ/kg·K} \cdot \text{K}) = \text{kg}$입니다.
+    answer: '$m \approx 1.17\ \text{kg}$'

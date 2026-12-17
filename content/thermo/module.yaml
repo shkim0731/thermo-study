@@ -8,4 +8,60 @@ order: 1
 chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14]
 scopeNote: 14장은 상평형 일부만. 11·13·15장은 추후.
 overview: overview.md
-# map: 모듈 키워드 맵(20~40 노드)은 2단계에서 작성
+# 모듈 키워드 맵(20~40 노드): 챕터 키워드를 id로 참조합니다. 장이 늘면 노드를 더합니다.
+map:
+  nodes:
+    # 1장
+    - {k: sys, x: 0.05, y: 0.02}
+    - {k: state, x: 0.05, y: 0.3}
+    - {k: process, x: 0.2, y: 0.16}
+    - {k: cycle, x: 0.3, y: 0.02}
+    - {k: pathfn, x: 0.33, y: 0.3}
+    - {k: statefn, x: 0.2, y: 0.46}
+    - {k: pressure, x: 0.0, y: 0.6}
+    - {k: temp, x: 0.14, y: 0.78}
+    - {k: zeroth, x: 0.1, y: 1.0}
+    # 2장
+    - {k: table, x: 0.43, y: 0.47}
+    - {k: ideal, x: 0.3, y: 0.64}
+    - {k: pure, x: 0.45, y: 0.66}
+    - {k: phase, x: 0.36, y: 0.84}
+    - {k: sat, x: 0.52, y: 0.84}
+    - {k: quality, x: 0.66, y: 1.0}
+    # 3장
+    - {k: first, x: 0.64, y: 0.02}
+    - {k: energy, x: 0.88, y: 0.14}
+    - {k: work, x: 0.52, y: 0.24}
+    - {k: heat, x: 0.74, y: 0.3}
+    - {k: bwork, x: 0.6, y: 0.44}
+    - {k: poly, x: 0.7, y: 0.62}
+    - {k: internal, x: 0.86, y: 0.42}
+    - {k: enthalpy, x: 0.86, y: 0.66}
+    - {k: cv, x: 1.0, y: 0.28}
+    - {k: cp, x: 0.92, y: 0.9}
+  edges:
+    - [sys, state, 가 가지는]
+    - [state, process, 변화]
+    - [process, cycle, 모이면]
+    - [cycle, first, "∮δQ = ∮δW"]
+    - [pathfn, work, 예]
+    - [pathfn, heat, 예]
+    - [statefn, state, 에만 의존]
+    - [pressure, state, 결정]
+    - [temp, state, 결정]
+    - [zeroth, temp, 측정 근거]
+    - [state, table, 두 성질로 찾기]
+    - [pressure, ideal, Pv = RT]
+    - [pure, phase, 상변화]
+    - [phase, sat, 경계선]
+    - [sat, quality, 혼합물, condition]
+    - [quality, table, "vf, vg"]
+    - [first, energy, ΔE]
+    - [first, work, − W]
+    - [first, heat, + Q]
+    - [energy, internal, 주된 항]
+    - [internal, enthalpy, + PV]
+    - [work, bwork, ∫P dV]
+    - [bwork, poly, PVⁿ = C]
+    - [internal, cv, ∂i/∂T]
+    - [enthalpy, cp, ∂h/∂T]

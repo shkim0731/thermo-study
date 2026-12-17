@@ -84,3 +84,41 @@
   q: 한 사이클을 마친 계의 에너지 변화량은 0이다.
   answer: true
   explain: '사이클은 처음 상태로 돌아오므로 상태함수인 에너지의 변화는 0입니다: $\oint dE = 0$.'
+
+# ── 3단계 추가: 계산·유도 (자체 작성, 교수님 검토 필요). {변수}는 출제할 때마다 바뀝니다. ──
+- id: thermo-01-calc-001
+  type: calc
+  chapters: [1]
+  difficulty: 1
+  keywords: [pressure]
+  source: 자체
+  q: 'U자관 수은 액주계로 탱크 압력을 잽니다. 두 수은 면의 높이차는 {H} cm이고 탱크 쪽 면이 더 낮습니다. 대기압이 {Patm} kPa일 때 탱크의 절대압력은? (수은 밀도 $13\,600\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    H: { min: 10, max: 40, step: 5 }
+    Patm: { min: 95, max: 105, step: 1 }
+  answer: Patm + 13600 * 9.81 * (H / 100) / 1000
+  unit: kPa
+  explain: '높이차를 m로 바꿔 $\Delta P = \rho g H$를 구하고 대기압을 더합니다: $P_{abs} = P_{atm} + \rho g H$ ≈ {answer} kPa.'
+- id: thermo-01-calc-002
+  type: calc
+  chapters: [1]
+  difficulty: 1
+  keywords: [pressure]
+  source: 자체
+  q: '질량 {mp} kg, 단면적 {A} cm²인 피스톤이 수직 실린더 안의 기체를 막고 정지해 있습니다. 대기압이 100 kPa이고 마찰이 없을 때 기체의 압력은?'
+  params:
+    mp: { min: 10, max: 80, step: 10 }
+    A: { min: 50, max: 200, step: 25 }
+  answer: 100 + mp * 9.81 / (A / 10000) / 1000
+  unit: kPa
+  explain: '힘의 평형 $PA = P_0A + m_pg$에서 $P = P_0 + m_pg/A$입니다. 단면적을 m²로 바꾸면 $P$ ≈ {answer} kPa.'
+- id: thermo-01-derive-001
+  type: derive
+  chapters: [1]
+  difficulty: 1
+  keywords: [pressure]
+  source: 자체
+  q: 정지 유체의 압력차 식을 유도하는 단계를 올바른 순서로 배열하세요.
+  derivation: hydrostatic
+  mode: order
+  explain: 유체 기둥의 힘의 평형에서 출발해, 밀도가 일정하다는 가정으로 질량을 바꿔 쓰고, 단면적으로 나누어 정리합니다.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import { band, wrap } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: { default: "열유체 공학 학습", template: "%s · 열유체 공학 학습" },
@@ -22,8 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteHeader />
         {children}
-        <footer className="band">
-          <div className="wrap">열유체 공학 학습 · 1단계 시제품</div>
+        <footer className={`${band} border-t border-line py-6 text-sm text-mute`}>
+          <div className={wrap}>열유체 공학 학습 · 1단계 시제품</div>
         </footer>
       </body>
     </html>

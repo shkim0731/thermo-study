@@ -83,7 +83,7 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
   const meta = readParsed(path.join(dir, "module.yaml"), moduleSchema, problems);
   if (!meta) return undefined;
 
-  const overviewFile = path.join(dir, meta.overview ?? "overview.md");
+  const overviewFile = path.join(/*turbopackIgnore: true*/ dir, meta.overview ?? "overview.md");
   const notationFile = path.join(dir, "notation.yaml");
 
   // 문제: questions/chNN.yaml → 챕터별 배열
@@ -104,10 +104,18 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
     const c = readParsed(path.join(dir, d, "chapter.yaml"), chapterSchema, problems);
     if (!c) continue;
     const conceptsFile = path.join(dir, d, "concepts.md");
+    const sections = exists(conceptsFile) ? splitSections(fs.readFileSync(conceptsFile, "utf8")) : [];
+    for (const k of c.keywords) {
+      if (k.image && !exists(path.join(dir, d, "img", k.image)))
+        problems.push(`${rel(dir)}/${d}/chapter.yaml › keywords.${k.id}.image: ${d}/img/${k.image} 파일이 없습니다`);
+      for (const h of k.sections ?? [])
+        if (!sections.some((s) => s.h === h))
+          problems.push(`${rel(dir)}/${d}/chapter.yaml › keywords.${k.id}.sections: concepts.md에 "## ${h}" 제목이 없습니다`);
+    }
     chapterData.push({
       ...c,
       slug: d,
-      sections: exists(conceptsFile) ? splitSections(fs.readFileSync(conceptsFile, "utf8")) : [],
+      sections,
       questions: questionsByFile.get(d) ?? [],
     });
   }
@@ -125,7 +133,7 @@ function loadModule(dir: string, problems: string[]): Module | undefined {
   return {
     ...meta,
     dir: path.basename(dir),
-    overviewMd: exists(overviewFile) ? fs.readFileSync(overviewFile, "utf8") : undefined,
+    overviewMd: exists(overviewFile) ? fs.readFileSync(/*turbopackIgnore: true*/ overviewFile, "utf8") : undefined,
     notation: exists(notationFile) ? readParsed(notationFile, notationSchema, problems) : undefined,
     chapterData,
     cases,
@@ -144,10 +152,12 @@ export function loadAll(): { modules: Module[]; problems: string[] } {
 }
 
 let cache: Module[] | undefined;
+/** 개발 서버에서는 YAML·MD를 고치면 새로고침만으로 반영되도록 매번 다시 읽습니다. */
+const useCache = process.env.NODE_ENV === "production";
 
-/** 페이지에서 쓰는 진입점. 콘텐츠에 오류가 있으면 빌드를 멈춥니다. */
+/** 페이지에서 쓰는 진입점. 콘텐츠에 오류가 있으면 빌드를 멈추고, 개발 서버에서는 오류 화면에 목록을 보여 줍니다. */
 export function getModules(): Module[] {
-  if (cache) return cache;
+  if (useCache && cache) return cache;
   const { modules, problems } = loadAll();
   if (problems.length) throw new ContentError(problems);
   return (cache = modules);
@@ -158,6 +168,3 @@ export const getModule = (id: string) => getModules().find((m) => m.id === id);
 export const getChapter = (moduleId: string, slug: string) =>
   getModule(moduleId)?.chapterData.find((c) => c.slug === slug);
 
-/** 모듈의 모든 키워드 (등장 챕터 포함) */
-export const moduleKeywords = (m: Module) =>
-  m.chapterData.flatMap((c) => c.keywords.map((k) => ({ ...k, chapter: c.no, chapterSlug: c.slug })));

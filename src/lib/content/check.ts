@@ -1,6 +1,7 @@
 // 스키마만으로는 잡을 수 없는 교차 검사 (설계서 7절 끝: id 중복, 없는 키워드 id, 범위 밖 챕터, calc 식 계산 가능 여부)
 import { evaluate } from "mathjs";
 import type { Module } from "./load";
+import { checkVars } from "../quiz/vars";
 import type { KeywordMap } from "./schema";
 
 export function checkModules(modules: Module[]): string[] {
@@ -34,7 +35,7 @@ export function checkModules(modules: Module[]): string[] {
     if (m.map) out.push(...checkMap(m.map, new Set(kwChapter.keys()), `${at("module.yaml")} › map`));
 
     // 문제
-    const derivations = new Set(m.chapterData.flatMap((c) => c.derivations.map((d) => d.id)));
+    const derivations = new Map(m.chapterData.flatMap((c) => c.derivations.map((d) => [d.id, d] as const)));
     const qids = new Set<string>();
     for (const c of m.chapterData) {
       for (const q of c.questions) {
@@ -49,8 +50,20 @@ export function checkModules(modules: Module[]): string[] {
         if (q.type === "calc") {
           const err = checkCalc(q.answer, q.params);
           if (err) out.push(`${file} › answer: ${err}`);
+          const allowed = new Set([...Object.keys(q.params ?? {}), "answer"]);
+          for (const [field, t] of [["q", q.q], ["explain", q.explain]] as const)
+            for (const e of checkVars(t, allowed)) out.push(`${file} › ${field}: ${e}`);
         }
-        if (q.type === "derive" && !derivations.has(q.derivation)) out.push(`${file} › derivation: '${q.derivation}' 유도가 챕터에 없습니다`);
+        if (q.type === "derive") {
+          const d = derivations.get(q.derivation);
+          if (!d) out.push(`${file} › derivation: '${q.derivation}' 유도가 챕터에 없습니다`);
+          else if (q.mode === "fill") {
+            const i = q.step ? q.step - 1 : d.steps.findLastIndex((st) => st.tex);
+            if (!d.steps[i]?.tex) out.push(`${file} › step: 가릴 단계에 tex(수식)가 없습니다`);
+          } else if (q.mode === "assume" && !d.steps.some((st) => st.label.includes("가정")))
+            out.push(`${file} › mode: assume에는 label이 '가정'인 단계가 있어야 합니다`);
+          else if (q.mode === "order" && d.steps.length < 3) out.push(`${file} › mode: order는 단계가 3개 이상이어야 합니다`);
+        }
       }
     }
 
@@ -59,12 +72,19 @@ export function checkModules(modules: Module[]): string[] {
       const file = at(`cases/${cs.id}.yaml`);
       for (const n of cs.chapters) if (!scope.has(n)) out.push(`${file} › chapters: ${n}장은 모듈 범위 밖입니다`);
       for (const k of cs.keywords) if (!kwChapter.has(k)) out.push(`${file} › keywords: '${k}'는 이 모듈에 없는 키워드입니다`);
+      // 매개변수는 앞 단계에서 정한 것도 이어 쓸 수 있고, 앞 단계 답은 key 이름으로 씁니다.
       const seen: string[] = [];
+      const params: Record<string, { min: number; max: number; step: number }> = {};
       for (const s of cs.steps) {
+        if (!/^[a-z][a-z0-9]*$/.test(s.key)) out.push(`${file} › ${s.key}.key: 식에서 쓰므로 영문 소문자·숫자만 씁니다(하이픈 없이)`);
         for (const u of s.uses) if (!seen.includes(u)) out.push(`${file} › ${s.key}.uses: '${u}'는 앞 단계 key가 아닙니다`);
+        if (s.type === "calc") Object.assign(params, s.params ?? {});
+        const allowed = new Set([...Object.keys(params), ...seen, "answer"]);
+        for (const [field, t] of [["q", s.q], ["explain", s.explain]] as const)
+          for (const e of checkVars(t, allowed)) out.push(`${file} › ${s.key}.${field}: ${e}`);
         if (s.type === "calc") {
           const scopeVars = Object.fromEntries(seen.map((k) => [k, 1]));
-          const err = checkCalc(s.answer, s.params, scopeVars);
+          const err = checkCalc(s.answer, params, scopeVars);
           if (err) out.push(`${file} › ${s.key}.answer: ${err}`);
         }
         seen.push(s.key);

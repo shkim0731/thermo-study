@@ -2,6 +2,10 @@
 no: 1
 title: 서론과 기본 개념
 en: Introduction
+objectives:
+  - 질량·열·일의 출입으로 계를 고립계·밀폐계·개방계로 구분할 수 있다.
+  - 강성적·종량적 성질과 상태함수·경로함수를 구별할 수 있다.
+  - 절대압력·게이지압력의 관계와 정지 유체의 압력차로 압력을 계산할 수 있다.
 lead: 열역학은 열과 일의 형태로 에너지가 전달될 때 물질의 상태가 어떻게 변하는지를 다룹니다. 분석의 출발점은 경계를 정한 계와, 그 계의 상태를 나타내는 압력·온도 같은 성질입니다.
 summary:
   - 계(system)는 질량·에너지 출입에 따라 고립계, 밀폐계, 개방계로 나뉩니다.
@@ -91,3 +95,59 @@ map:
     - [extensive, intensive, ÷ 질량]
     - [statefn, state, 에만 의존]
     - [process, pathfn, 일·열]
+
+# ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
+formulas:
+  - name: 압력
+    tex: 'P = \frac{F_n}{A}'
+    when: 면에 수직인 힘. 1 Pa = 1 N/m²
+  - name: 절대압력
+    tex: 'P_{abs} = P_{atm} + P_{gauge}'
+    when: 대기압보다 낮으면 게이지압력이 음수(진공압 $P_{vac} = P_{atm} - P_{abs}$)
+  - name: 정지 유체의 압력차
+    tex: '\Delta P = \rho g H'
+    when: 정지해 있고 밀도가 일정한 유체(액주계·기압계)
+  - name: 절대온도
+    tex: 'T\,[\text{K}] = T\,[{}^\circ\text{C}] + 273.15'
+    when: 열역학 식에는 항상 절대온도를 씁니다
+  - name: 비체적과 밀도
+    tex: 'v = \frac{V}{m} = \frac{1}{\rho}'
+    when: 비체적은 강성적 성질
+derivations:
+  - id: hydrostatic
+    title: 정지 유체의 압력차 ΔP = ρgH
+    steps:
+      - label: 출발식
+        text: '단면적 $A$, 높이 $H$인 유체 기둥에 걸리는 수직 방향 힘의 평형'
+        tex: 'P_{bot}A = P_{top}A + mg'
+      - label: 가정
+        text: 유체가 정지해 있고 밀도 $\rho$가 일정합니다.
+        tex: 'm = \rho V = \rho A H'
+      - label: 정리
+        text: 질량을 대입하고 양변을 $A$로 나눕니다.
+        tex: 'P_{bot}A = P_{top}A + \rho A H g'
+      - label: 결과식
+        tex: '\Delta P = P_{bot} - P_{top} = \rho g H'
+examples:
+  - id: ex-1-1
+    source: 자체 예제
+    question: |
+      한쪽 끝이 대기에 열린 U자관 수은 액주계로 탱크의 기체 압력을 잽니다. 두 수은 면의 높이차는 $H = 0.25\ \text{m}$이고 탱크 쪽 수은 면이 더 낮습니다. 대기압은 $101\ \text{kPa}$, 수은 밀도는 $13\,600\ \text{kg/m}^3$입니다. 탱크의 절대압력은?
+    solution: |
+      탱크 쪽 면이 낮으므로 탱크 압력이 대기압보다 높습니다. 높이차만큼의 압력차는
+
+      $$\Delta P = \rho g H = 13\,600 \times 9.81 \times 0.25 = 33\,354\ \text{Pa} \approx 33.4\ \text{kPa}$$
+
+      $$P_{abs} = P_{atm} + \Delta P = 101 + 33.4 = 134.4\ \text{kPa}$$
+    answer: '$P_{abs} \approx 134\ \text{kPa}$ (게이지압력 33.4 kPa)'
+  - id: ex-1-2
+    source: 자체 예제
+    question: |
+      수직 실린더 안의 기체를 질량 $50\ \text{kg}$, 단면적 $0.01\ \text{m}^2$인 피스톤이 막고 있습니다. 바깥 대기압이 $100\ \text{kPa}$이고 마찰이 없을 때, 피스톤이 정지해 있다면 기체의 압력은?
+    solution: |
+      피스톤에 걸리는 힘의 평형: 기체가 위로 미는 힘 = 대기가 아래로 미는 힘 + 피스톤 무게
+
+      $$P A = P_0 A + m_p g \quad\Rightarrow\quad P = P_0 + \frac{m_p g}{A}$$
+
+      $$P = 100\ \text{kPa} + \frac{50 \times 9.81}{0.01}\ \text{Pa} = 100 + 49.05 = 149.05\ \text{kPa}$$
+    answer: '$P \approx 149\ \text{kPa}$'

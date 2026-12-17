@@ -9,3 +9,6 @@ npm-debug.log*
 
 # 숙제·시험 원본 (설계서 9절: 공개 저장소에 올리지 않음)
 sources/
+
+# content/*/chNN/img 에서 복사되는 도식 (scripts/copy-images.ts)
+public/img/

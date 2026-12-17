@@ -2,6 +2,10 @@
 no: 3
 title: 열역학 제1법칙과 에너지
 en: First law and energy
+objectives:
+  - 밀폐계에 제1법칙을 적용해 열·일·에너지 변화 중 모르는 값을 구할 수 있다.
+  - 정압·등온·폴리트로픽 과정의 경계 이동 일을 계산할 수 있다.
+  - 엔탈피와 비열로 이상기체의 내부에너지·엔탈피 변화를 구할 수 있다.
 lead: 제1법칙은 에너지 보존입니다. 계의 에너지 변화는 들어온 열에서 계가 한 일을 뺀 값과 같습니다. 일과 열을 계산하는 방법, 그리고 엔탈피와 비열이라는 편리한 성질을 함께 배웁니다.
 summary:
   - '계의 총에너지는 내부에너지, 운동에너지, 위치에너지의 합이며, 변화량은 열 전달에서 일을 뺀 값입니다: E₂ − E₁ = Q₁₋₂ − W₁₋₂.'
@@ -9,7 +13,7 @@ summary:
   - 경계 이동 일은 W = ∫P dV이며, 폴리트로픽 과정 PVⁿ = C에서 n에 따라 정압·등온·정적 과정이 됩니다.
   - 열은 온도 차로 전달되는 에너지이며 전도, 대류, 복사의 세 방식이 있습니다. Q = 0이면 단열 과정입니다.
   - 엔탈피 H ≡ I + PV를 쓰면 정압 과정의 열전달이 Q₁₋₂ = H₂ − H₁로 간단해집니다.
-  - 정적비열 C_v와 정압비열 C_p는 온도 변화에 따른 내부에너지·엔탈피 변화를 나타내며, 이상기체에서는 C_p0 = C_v0 + R입니다.
+  - '정적비열 $C_v$와 정압비열 $C_p$는 온도 변화에 따른 내부에너지·엔탈피 변화를 나타내며, 이상기체에서는 $C_{p0} = C_{v0} + R$입니다.'
 keywords:
   - id: first
     term: 열역학 제1법칙
@@ -90,3 +94,80 @@ map:
     - [heat, mech, 전도·대류·복사]
     - [internal, cv, ∂i/∂T]
     - [enthalpy, cp, ∂h/∂T]
+
+# ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
+formulas:
+  - name: 제1법칙 (밀폐계)
+    tex: '\begin{gathered} E_2 - E_1 = Q_{1-2} - W_{1-2} \\ E = m\left(i + \tfrac12 U^2 + gz\right) \end{gathered}'
+    when: 질량 출입이 없는 계. 계가 외부에 한 일이 양수
+  - name: 경계 이동 일
+    tex: 'W_{1-2} = \int_1^2 P\,dV'
+    when: 준평형 과정
+  - name: 폴리트로픽 과정의 일
+    tex: 'W_{1-2} = \frac{P_2V_2 - P_1V_1}{1 - n}'
+    when: $PV^n = C$, $n \ne 1$
+  - name: 등온 과정의 일 (이상기체)
+    tex: 'W_{1-2} = P_1V_1 \ln\frac{V_2}{V_1}'
+    when: 이상기체, $n = 1$
+  - name: 정압 과정의 열
+    tex: 'Q_{1-2} = H_2 - H_1,\qquad H \equiv I + PV'
+    when: 정압이고 경계 이동 일만 있는 밀폐계(운동·위치에너지 변화 무시)
+  - name: 이상기체의 에너지 변화
+    tex: '\begin{gathered} i_2 - i_1 = C_{v0}(T_2 - T_1) \\ h_2 - h_1 = C_{p0}(T_2 - T_1) \end{gathered}'
+    when: 이상기체, 비열 일정. $C_{p0} = C_{v0} + R$
+derivations:
+  - id: polytropic-work
+    title: 폴리트로픽 과정의 경계 이동 일
+    steps:
+      - label: 출발식
+        tex: 'W_{1-2} = \int_1^2 P\,dV'
+      - label: 가정
+        text: 준평형 폴리트로픽 과정 $PV^n = C$ (상수), $n \ne 1$
+        tex: 'P = C\,V^{-n}'
+      - label: 정리
+        text: 적분한 뒤 $C = P_1V_1^{\,n} = P_2V_2^{\,n}$를 대입합니다.
+        tex: 'W_{1-2} = C\,\frac{V_2^{\,1-n} - V_1^{\,1-n}}{1 - n} = \frac{P_2V_2^{\,n}V_2^{\,1-n} - P_1V_1^{\,n}V_1^{\,1-n}}{1 - n}'
+      - label: 결과식
+        tex: 'W_{1-2} = \frac{P_2V_2 - P_1V_1}{1 - n}'
+  - id: enthalpy-constant-p
+    title: 정압 과정의 열 Q = H₂ − H₁
+    steps:
+      - label: 출발식
+        text: 운동·위치에너지 변화를 무시한 밀폐계의 제1법칙
+        tex: 'Q_{1-2} = I_2 - I_1 + W_{1-2}'
+      - label: 가정
+        text: 압력이 일정하고($P_1 = P_2 = P$) 일은 경계 이동 일뿐입니다.
+        tex: 'W_{1-2} = \int_1^2 P\,dV = P(V_2 - V_1)'
+      - label: 정리
+        text: 일을 대입하고 상태 1과 2의 항끼리 묶습니다.
+        tex: 'Q_{1-2} = (I_2 + P_2V_2) - (I_1 + P_1V_1)'
+      - label: 결과식
+        text: '$H \equiv I + PV$로 정의하면'
+        tex: 'Q_{1-2} = H_2 - H_1'
+examples:
+  - id: ex-3-1
+    source: 자체 예제
+    question: |
+      피스톤-실린더에 공기 $0.5\ \text{kg}$이 $200\ \text{kPa}$, $300\ \text{K}$로 들어 있습니다. 압력을 일정하게 유지하며 $600\ \text{K}$까지 가열할 때 일, 내부에너지 변화, 열전달량을 구하세요. 공기는 이상기체, $R = 0.287$, $C_{v0} = 0.717$, $C_{p0} = 1.004\ \text{kJ/kg·K}$.
+    solution: |
+      정압이므로 $W = P(V_2 - V_1) = mR(T_2 - T_1)$입니다.
+
+      $$W_{1-2} = 0.5 \times 0.287 \times (600 - 300) = 43.05\ \text{kJ}$$
+
+      $$I_2 - I_1 = m C_{v0}(T_2 - T_1) = 0.5 \times 0.717 \times 300 = 107.55\ \text{kJ}$$
+
+      $$Q_{1-2} = I_2 - I_1 + W_{1-2} = 107.55 + 43.05 = 150.6\ \text{kJ}$$
+
+      검산: 정압 과정이므로 $Q_{1-2} = m C_{p0}(T_2 - T_1) = 0.5 \times 1.004 \times 300 = 150.6\ \text{kJ}$로 같습니다.
+    answer: '$W = 43.1\ \text{kJ}$, $\Delta I = 107.6\ \text{kJ}$, $Q = 150.6\ \text{kJ}$'
+  - id: ex-3-2
+    source: 자체 예제
+    question: |
+      실린더 안의 기체가 $P_1 = 100\ \text{kPa}$, $V_1 = 0.1\ \text{m}^3$에서 $V_2 = 0.04\ \text{m}^3$까지 $PV^{1.3} = C$로 압축됩니다. 최종 압력과 경계 이동 일을 구하세요.
+    solution: |
+      $$P_2 = P_1\left(\frac{V_1}{V_2}\right)^{n} = 100 \times 2.5^{1.3} = 329.1\ \text{kPa}$$
+
+      $$W_{1-2} = \frac{P_2V_2 - P_1V_1}{1 - n} = \frac{329.1 \times 0.04 - 100 \times 0.1}{1 - 1.3} = \frac{13.16 - 10}{-0.3} = -10.5\ \text{kJ}$$
+
+      일이 음수이므로 외부가 기체에 $10.5\ \text{kJ}$의 일을 했습니다(압축).
+    answer: '$P_2 \approx 329\ \text{kPa}$, $W_{1-2} \approx -10.5\ \text{kJ}$'
