@@ -1,6 +1,7 @@
 // 테스트 화면(브라우저)으로 넘기는 문제은행 형태. 문자열은 모두 렌더링된 HTML입니다.
 // 서버 전용 코드(markdown·mathjs)를 끌어오지 않도록 이 파일은 타입만 둡니다.
-import type { KeywordKind, KeywordMap } from "../content/schema";
+import type { KeywordKind } from "../content/schema";
+import type { MapView } from "../view";
 
 export type QType = "ox" | "mc" | "blank" | "derive" | "calc";
 export const Q_TYPES: QType[] = ["ox", "mc", "blank", "calc", "derive"];
@@ -35,7 +36,7 @@ export type DeriveItem = Base & {
 /** 키워드맵 빈칸: 챕터 맵에서 실행 시 노드 2~4개를 가립니다(저장하지 않는 문항). */
 export type BlankItem = Base & {
   type: "blank";
-  map: KeywordMap;
+  map: MapView;
   terms: Record<string, { term: string; kind: KeywordKind; desc: string }>;
   /** 단어 은행에 섞을 오답 용어(다른 장 키워드) */
   others: string[];

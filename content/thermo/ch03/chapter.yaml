@@ -24,116 +24,176 @@ keywords:
     term: 열역학 제1법칙
     en: First law
     kind: law
-    desc: 에너지 보존. $E_2-E_1=Q_{1-2}-W_{1-2}$, 사이클에서는 $\oint\delta Q=\oint\delta W$.
+    desc:
+      - '에너지 보존: 계의 에너지 변화 = 들어온 열 − 계가 한 일'
+      - '밀폐계: $E_2-E_1=Q_{1-2}-W_{1-2}$'
+      - '부호: 들어오는 열 +, 계가 하는 일 +'
+      - '운동·위치에너지 무시: $I_2-I_1=Q_{1-2}-W_{1-2}$'
   - id: energy
     term: 총에너지
     en: Total energy
     kind: concept
-    desc: $E=m(i+ke+pe)=mi+\tfrac12 mU^2+mgz$. 내부·운동·위치에너지의 합(U는 속도).
+    desc:
+      - '계가 가진 에너지 = 내부 + 운동 + 위치에너지'
+      - '$E=m(i+ke+pe)=mi+\tfrac12 mU^2+mgz$ ($U$는 속도)'
+      - '경로와 무관한 성질(상태함수)'
   - id: work
     term: 일
     en: Work
     kind: concept
-    desc: 힘이 변위를 따라 전달하는 에너지. $\delta W=F\,dx$. 계가 외부에 일을 하면 양수.
+    desc:
+      - '힘이 변위를 따라 전달하는 에너지: $\delta W=F\,dx$'
+      - '열역학의 정의: 계 밖의 효과를 추를 들어 올리는 것 하나로 바꿀 수 있는 에너지 전달'
+      - '부호: 계가 외부에 일을 하면 +'
+      - '경계에서만 관찰되는 경로함수 → $\delta W$'
   - id: bwork
     term: 경계 이동 일
     en: Boundary work
     kind: equation
-    desc: 준평형 과정에서 경계가 움직일 때의 일. $W_{1-2}=\int_1^2 P\,dV$, P–V 선도 아래 면적.
+    desc:
+      - '준평형 과정에서 경계가 움직일 때의 일'
+      - '$W_{1-2}=\int_1^2 P\,dV$ = P–V 선도의 곡선 아래 넓이'
+      - '팽창 +, 압축 −'
+      - '체적 일정(멈춤쇠) → 일 = 0, 여러 구간이면 구간별 합'
   - id: poly
     term: 폴리트로픽 과정
     en: Polytropic process
     kind: equation
-    desc: $PV^n=C$. n = 0 정압, n = 1 등온(이상기체), n = ∞ 정적.
+    desc:
+      - '$PV^n=C$ 꼴로 근사한 압축·팽창 과정'
+      - '$n=0$ 정압, $n=1$ 등온(이상기체), $n=\infty$ 정적'
+      - '일($n\ne1$): $W_{1-2}=(P_2V_2-P_1V_1)/(1-n)$'
+      - '$n$ ↑ → 같은 팽창비에서 일 ↓'
   - id: heat
     term: 열
     en: Heat
     kind: concept
-    desc: 온도 차에 의해 경계를 넘어 전달되는 에너지. Q = 0이면 단열 과정.
+    desc:
+      - '온도 차에 의해 경계를 넘어 전달되는 에너지'
+      - '부호: 계로 들어오면 +, 단위 질량당 $q=Q/m$'
+      - '경계에서만 관찰되는 경로함수 → $\delta Q$'
+      - '$Q=0$이면 단열 과정'
   - id: mech
     term: 열전달 방식
     en: Heat transfer modes
     kind: concept
-    desc: 전도 $\dot Q=-kA\,dT/dx$, 대류 $\dot Q=hA\Delta T$, 복사 $\dot Q=\varepsilon\sigma A(T_H^4-T_L^4)$.
+    desc:
+      - '전도: 정지한 물질 속 분자 충돌, $\dot Q=-kA\,dT/dx$'
+      - '대류: 움직이는 유체와 표면 사이, $\dot Q=hA\Delta T$'
+      - '복사: 전자기파(매질 불필요), $\dot Q=\varepsilon\sigma A(T_H^4-T_L^4)$'
   - id: internal
     term: 내부에너지
     en: Internal energy
     kind: concept
-    desc: 물질 내부 분자의 에너지. 총량 I, 비내부에너지 i (교재 표기 U, u).
+    desc:
+      - '물질 내부 분자의 에너지, 상태로 정해지는 성질'
+      - '총량 $I$, 비내부에너지 $i$ (교재 표기 $U$, $u$)'
+      - '물성표 값은 기준 상태에 대한 상대값 → 차이만 사용'
+      - '포화 혼합물: $i=i_f+x\,i_{fg}$'
   - id: enthalpy
     term: 엔탈피
     en: Enthalpy
     kind: concept
-    desc: $H\equiv I+PV$, $h\equiv i+Pv$. 정압 과정에서 $Q_{1-2}=H_2-H_1$.
+    desc:
+      - '$H\equiv I+PV$, $h\equiv i+Pv$ (성질의 조합 → 성질)'
+      - '정압 과정의 열: $Q_{1-2}=H_2-H_1$'
+      - '포화 혼합물: $h=h_f+x\,h_{fg}$'
+      - '4장: 내부에너지 + 유동일을 묶은 양으로 다시 사용'
   - id: cv
     term: 정적비열
     en: Cv
     kind: concept
-    desc: $C_v=(\partial i/\partial T)_v$. 체적 일정 시 단위 질량을 1도 올리는 데 필요한 열.
+    desc:
+      - '체적 일정에서 단위 질량을 1도 올리는 데 필요한 열'
+      - '$C_v=(\partial i/\partial T)_v$'
+      - '이상기체: 과정과 상관없이 $di=C_{v0}\,dT$'
+      - '공기 $C_{v0}=0.717\ \text{kJ/kg·K}$'
   - id: cp
     term: 정압비열
     en: Cp
     kind: concept
-    desc: $C_p=(\partial h/\partial T)_p$. 이상기체에서 $C_{p0}=C_{v0}+R$.
+    desc:
+      - '압력 일정에서 단위 질량을 1도 올리는 데 필요한 열'
+      - '$C_p=(\partial h/\partial T)_p$, 팽창 일만큼 $C_p\ge C_v$'
+      - '이상기체: $C_{p0}=C_{v0}+R$, 비열비 $k=C_{p0}/C_{v0}$'
+      - '액체·고체: $C_p\approx C_v$ (물 약 $4.18\ \text{kJ/kg·K}$)'
   - id: cyclelaw
     term: 사이클의 제1법칙
     en: First law for a cycle
     kind: law
-    desc: '한 사이클 동안 주고받은 열의 합과 일의 합이 같다: $\oint\delta Q = \oint\delta W$. 여기서 에너지가 성질임이 나옵니다.'
+    desc:
+      - '한 사이클 동안 주고받은 열의 합 = 일의 합'
+      - '$\oint\delta Q = \oint\delta W$ (줄의 실험으로 확인)'
+      - '$\int(\delta Q-\delta W)$가 경로와 무관 → 에너지 $E$는 성질'
   - id: workforms
     term: 여러 형태의 일
     en: Forms of work
     kind: concept
-    desc: '경계 이동 $\int P\,dV$, 축 회전 $\mathcal{T}\omega$, 전기 $\mathbf{E}i$, 선형 스프링 $\tfrac12 k_s(x_2^2 - x_1^2)$ 등. 계가 받는 일은 음수입니다.'
+    desc:
+      - '경계 이동 $\int P\,dV$, 선형 스프링 $\tfrac12 k_s(x_2^2 - x_1^2)$'
+      - '일률: 축 회전 $\mathcal{T}\omega$, 전기 $\mathbf{E}i$'
+      - '계가 받는 일은 음수'
+      - '일과 열의 구분은 경계를 어디에 잡느냐에 달림'
   - id: adiabatic
     term: 단열 과정
     en: Adiabatic process
     kind: condition
-    desc: 경계를 지나는 열이 없는 과정($Q = 0$). 단열재로 감싸거나 과정이 매우 빨라 열이 이동할 시간이 없을 때.
+    desc:
+      - '경계를 지나는 열이 없는 과정: $Q = 0$'
+      - '조건: 단열재로 감쌈, 또는 과정이 매우 빨라 열이 이동할 시간이 없음'
+      - '제1법칙: $E_2-E_1=-W_{1-2}$'
   - id: igenergy
     term: 이상기체의 내부에너지
     en: Internal energy of an ideal gas
     kind: law
-    desc: '이상기체의 $i$와 $h$는 온도만의 함수. 과정과 상관없이 $di = C_{v0}\,dT$, $dh = C_{p0}\,dT$.'
+    desc:
+      - '이상기체의 $i$와 $h$는 온도만의 함수: $i=i(T)$, $h=i+RT$'
+      - '과정과 상관없이 $di = C_{v0}\,dT$, $dh = C_{p0}\,dT$'
+      - '근거: 분자 사이 힘이 없음 (줄의 자유팽창 실험)'
+      - '온도 범위가 넓으면 이상기체 성질표(A.7) 사용'
   - id: masscons
     term: 질량 보존
     en: Conservation of mass
     kind: law
-    desc: '열역학의 에너지 변화로 생기는 질량 변화($\Delta E/c^2$)는 무시할 만큼 작아 질량과 에너지를 따로 보존합니다. 밀폐계는 $m_1 = m_2$.'
+    desc:
+      - '에너지 변화에 따른 질량 변화 $\Delta E/c^2$는 무시할 만큼 작음'
+      - '→ 질량과 에너지를 따로 보존'
+      - '밀폐계: $m_1 = m_2$'
+      - '검사체적: 안의 질량 변화 = 들어온 질량 − 나간 질량 (4장)'
 map:
   nodes:
-    - {k: cyclelaw, x: 0.5, y: 0}
-    - {k: first, x: 0.5, y: 0.2}
-    - {k: masscons, x: 0.16, y: 0.02}
-    - {k: energy, x: 0.16, y: 0.3}
-    - {k: internal, x: 0.12, y: 0.58}
-    - {k: igenergy, x: 0.1, y: 0.82}
-    - {k: enthalpy, x: 0.34, y: 0.72}
-    - {k: work, x: 0.56, y: 0.44}
-    - {k: workforms, x: 0.82, y: 0.52}
-    - {k: bwork, x: 0.56, y: 0.72}
-    - {k: poly, x: 0.6, y: 0.98}
-    - {k: heat, x: 0.86, y: 0.2}
-    - {k: adiabatic, x: 0.98, y: 0.36}
-    - {k: mech, x: 0.92, y: 0.76}
-    - {k: cv, x: 0.18, y: 1}
-    - {k: cp, x: 0.38, y: 1}
+    - {k: cyclelaw, row: 0, col: 2, note: '$\oint\delta Q = \oint\delta W$'}
+    - {k: masscons, row: 1, col: 0.5, note: '밀폐계: $m$ 일정'}
+    - {k: first, row: 1, col: 2, note: '$E_2 - E_1 = Q - W$'}
+    - {k: energy, row: 2, col: 0.5, note: '$E = I + KE + PE$'}
+    - {k: heat, row: 2, col: 2, note: 온도 차로 전달}
+    - {k: work, row: 2, col: 3.5, note: '$W = \int F\,dx$'}
+    - {k: internal, row: 3, col: 0, note: '$I$: 분자 수준 에너지'}
+    - {k: adiabatic, row: 3, col: 1, note: '$Q = 0$'}
+    - {k: mech, row: 3, col: 2, note: 전도 · 대류 · 복사}
+    - {k: bwork, row: 3, col: 3, note: '$W = \int P\,dV$'}
+    - {k: workforms, row: 3, col: 4, note: 축 · 전기 · 스프링}
+    - {k: igenergy, row: 4, col: 0, note: '$i = i(T)$'}
+    - {k: enthalpy, row: 4, col: 1, note: '$H = I + PV$'}
+    - {k: poly, row: 4, col: 3, note: '$PV^n = C$'}
+    - {k: cv, row: 5, col: 0, note: '$C_v = (\partial i/\partial T)_v$'}
+    - {k: cp, row: 5, col: 1, note: '$C_p = (\partial h/\partial T)_P$'}
   edges:
-    - [cyclelaw, first, 과정으로]
-    - [masscons, first, 따로 보존]
+    - [cyclelaw, first, 임의의 과정으로]
+    - [first, masscons, 질량은 따로 보존]
     - [first, energy, ΔE]
-    - [first, work, − W]
     - [first, heat, + Q]
-    - [heat, adiabatic, Q = 0, condition]
+    - [first, work, − W]
     - [energy, internal, 주된 항]
-    - [internal, enthalpy, + PV]
+    - [heat, adiabatic, 열 출입 없음, condition]
+    - [heat, mech, 전달 방식]
+    - [work, bwork, 부피 변화]
+    - [work, workforms, 그 밖의 일]
     - [internal, igenergy, 이상기체]
-    - [work, bwork, ∫P dV]
-    - [work, workforms, 축·전기·스프링]
-    - [bwork, poly, PVⁿ = C]
-    - [heat, mech, 전도·대류·복사]
-    - [igenergy, cv, dI = mCv0 dT]
-    - [enthalpy, cp, ∂h/∂T]
+    - [internal, enthalpy, + PV]
+    - [bwork, poly, 경로 가정]
+    - [igenergy, cv, 'di = Cv0 dT']
+    - [enthalpy, cp, 'dh = Cp0 dT']
 
 # ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
 formulas:

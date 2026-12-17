@@ -1,0 +1,260 @@
+# 열역학 8장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-08-ox-001
+  type: ox
+  chapters: [8]
+  difficulty: 1
+  keywords: [exergy, ex-dead]
+  source: 자체
+  inChapter: true
+  q: 주위와 평형인 사장 상태에 있는 계의 엑서지는 0이다.
+  answer: true
+  explain: '사장 상태($T = T_0$, $P = P_0$, 속도 0)에서는 주위와의 차이가 없어 더 얻을 수 있는 일이 없습니다. 엑서지는 이 상태를 기준으로 셉니다.'
+- id: thermo-08-ox-002
+  type: ox
+  chapters: [8]
+  difficulty: 1
+  keywords: [exergy, ex-dest]
+  source: 자체
+  inChapter: true
+  q: 엑서지는 에너지와 마찬가지로 모든 과정에서 보존된다.
+  answer: false
+  explain: '엑서지는 가역 과정에서만 보존되고, 비가역 과정에서는 $T_0S_{gen}$만큼 파괴됩니다. 보존되는 것은 에너지입니다.'
+- id: thermo-08-ox-003
+  type: ox
+  chapters: [8]
+  difficulty: 1
+  keywords: [ex-heat]
+  source: 자체
+  inChapter: true
+  q: 같은 양의 열이라도 더 높은 온도의 열원에서 나온 열이 엑서지가 더 크다. (열원 온도는 주위 온도보다 높다)
+  answer: true
+  explain: '열의 엑서지는 $(1 - T_0/T)Q$이므로 $T$가 높을수록 큽니다. 주위 온도에 가까운 열은 양이 많아도 일로 바꿀 수 있는 몫이 작습니다.'
+- id: thermo-08-ox-004
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-dest, throttle]
+  source: 자체
+  inChapter: true
+  q: 단열 교축 과정에서는 엔탈피가 변하지 않으므로 엑서지도 파괴되지 않는다.
+  answer: false
+  explain: '교축은 $h_i = h_e$이지만 비가역 과정이라 엔트로피가 늘어납니다. 유동 엑서지는 $T_0(s_e - s_i)$만큼 줄어듭니다.'
+- id: thermo-08-ox-005
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-closed, ex-dead]
+  source: 자체
+  inChapter: false
+  q: 주위와 압력은 같고 온도가 주위보다 낮은 밀폐계는 엑서지를 가지지 않는다.
+  answer: false
+  explain: '주위와 상태가 다르기만 하면 일을 얻을 수 있습니다. 주위를 고온 열원, 차가운 계를 저온 열원으로 하는 열기관을 돌릴 수 있으므로 엑서지는 양수입니다.'
+- id: thermo-08-ox-006
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-eta2, ex-revwork]
+  source: 자체
+  inChapter: true
+  q: 가역 장치의 제2법칙 효율은 1이다.
+  answer: true
+  explain: '가역 장치에서는 엑서지 파괴 $T_0S_{gen}$이 0이므로 공급한 엑서지를 모두 원하는 형태로 얻습니다. 열효율은 가역이어도 1보다 작지만 제2법칙 효율은 1입니다.'
+
+- id: thermo-08-mc-001
+  type: mc
+  chapters: [8]
+  difficulty: 1
+  keywords: [ex-heat, ex-unavail]
+  source: 자체
+  inChapter: true
+  q: '온도 $T$인 열원에서 열 $Q$를 받을 때 이 열의 엑서지는? (주위 온도 $T_0 < T$)'
+  options:
+    - '$\left(1 - \dfrac{T_0}{T}\right)Q$'
+    - '$\dfrac{T_0}{T}\,Q$'
+    - '$\left(1 - \dfrac{T}{T_0}\right)Q$'
+    - '$Q$'
+  answer: 0
+  explain: '$T$와 $T_0$ 사이에서 작동하는 가역 열기관의 일이 열의 엑서지입니다. $T_0Q/T$는 주위로 버려야 하는 무효 에너지입니다.'
+- id: thermo-08-mc-002
+  type: mc
+  chapters: [8]
+  difficulty: 1
+  keywords: [ex-dest, ex-revwork]
+  source: 자체
+  inChapter: true
+  q: '엑서지 파괴(비가역성) $X_{dest}$를 바르게 나타낸 것은?'
+  options:
+    - '$W - W_{rev}$'
+    - '$T_0\,S_{gen}$'
+    - '$T\,S_{gen}$ ($T$는 계의 온도)'
+    - '$Q - W$'
+  answer: 1
+  explain: '$X_{dest} = W_{rev} - W = T_0S_{gen}$입니다. 계의 온도가 아니라 주위 온도 $T_0$를 곱하며, 항상 0 이상입니다.'
+- id: thermo-08-mc-003
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-flow, enthalpy]
+  source: 자체
+  inChapter: true
+  q: 운동·위치에너지를 무시할 때 흐르는 유체의 단위 질량당 엑서지(유동 엑서지)는?
+  options:
+    - '$(i - i_0) + P_0(v - v_0) - T_0(s - s_0)$'
+    - '$(h - h_0) - T_0(s - s_0)$'
+    - '$(h - h_0) + T_0(s - s_0)$'
+    - '$(h - h_0) - T(s - s_0)$'
+  answer: 1
+  explain: '유동 엑서지는 $\psi = (h - h_0) - T_0(s - s_0)$입니다. 흐르는 유체는 유동일을 실어 나르므로 엔탈피를 씁니다. 내부에너지와 $P_0(v - v_0)$가 들어간 식은 밀폐계의 엑서지 $\phi$입니다.'
+- id: thermo-08-mc-004
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-closed, ex-transfer]
+  source: 자체
+  inChapter: true
+  q: '밀폐계의 엑서지 $\phi = (i - i_0) + P_0(v - v_0) - T_0(s - s_0)$에서 $P_0(v - v_0)$ 항이 뜻하는 것은?'
+  options:
+    - 유체를 검사체적으로 밀어 넣는 유동일
+    - 계의 부피가 변할 때 주위(대기)와 주고받는 일
+    - 주위로 버리는 열
+    - 마찰로 잃는 일
+  answer: 1
+  explain: '계가 팽창하면 대기를 밀어내는 데 $P_0\Delta V$의 일을 써야 하고, 이 일은 쓸모 있게 꺼내 쓸 수 없습니다. 그래서 유용 일은 $W - P_0\Delta V$로 셉니다.'
+- id: thermo-08-mc-005
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-eta2, ex-turbine, turbine]
+  source: 자체
+  inChapter: true
+  q: 단열 터빈의 제2법칙 효율을 바르게 정의한 것은?
+  options:
+    - 실제 일 ÷ 등엔트로피 과정의 일
+    - 실제 일 ÷ 입구 엔탈피
+    - '실제 일 ÷ 입구와 실제 출구의 유동 엑서지 차 $(\psi_i - \psi_e)$'
+    - '엑서지 파괴 ÷ 실제 일'
+  answer: 2
+  explain: '단열 터빈에 공급한 엑서지는 유체의 엑서지 감소 $\psi_i - \psi_e$(= 가역 일)이고 얻은 엑서지는 실제 일입니다. 첫 번째 선지는 등엔트로피 효율의 정의입니다.'
+- id: thermo-08-mc-006
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-balance, ex-transfer]
+  source: 자체
+  inChapter: true
+  q: 정상상태 검사체적의 엑서지 수지식에 나타나지 않는 항은?
+  options:
+    - '열과 함께 전달되는 엑서지 $(1 - T_0/T)\dot Q$'
+    - '질량과 함께 드나드는 엑서지 $\dot m\psi$'
+    - '엑서지 파괴 $T_0\dot S_{gen}$'
+    - '엑서지 생성 $T_0\dot S_{gen}$ (양의 공급원)'
+  answer: 3
+  explain: '엑서지는 열·일·질량과 함께 전달되고 비가역성 때문에 파괴될 뿐, 계 안에서 저절로 생기지 않습니다. $T_0\dot S_{gen}$은 항상 빼는 항입니다.'
+- id: thermo-08-mc-007
+  type: mc
+  chapters: [8]
+  difficulty: 3
+  keywords: [ex-hx, ex-dest, hex]
+  source: 자체
+  inChapter: false
+  q: 외부와 단열된 열교환기에서 고온 유체가 잃은 열을 저온 유체가 모두 얻었다. 엑서지에 대해 옳은 것은?
+  options:
+    - 열이 모두 전달되었으므로 엑서지도 보존된다
+    - 저온 유체가 얻은 엑서지가 고온 유체가 잃은 엑서지보다 크다
+    - 저온 유체가 얻은 엑서지가 고온 유체가 잃은 엑서지보다 작고, 그 차가 엑서지 파괴이다
+    - 단열이므로 엔트로피 생성과 엑서지 파괴가 모두 0이다
+  answer: 2
+  explain: '유한한 온도차의 열전달은 비가역 과정입니다. 같은 열이 더 낮은 온도로 옮겨 가면서 엑서지가 $T_0\dot S_{gen}$만큼 파괴됩니다. 외부와 단열이라는 조건은 열교환기 안의 열전달과는 무관합니다.'
+
+- id: thermo-08-calc-001
+  type: calc
+  chapters: [8]
+  difficulty: 1
+  keywords: [ex-heat]
+  source: 자체
+  q: '{T} K의 열원에서 열 {Q} kJ을 받습니다. 주위 온도가 300 K일 때 이 열의 엑서지는?'
+  params:
+    T: { min: 500, max: 1500, step: 100 }
+    Q: { min: 200, max: 2000, step: 200 }
+  answer: (1 - 300 / T) * Q
+  unit: kJ
+  explain: '열의 엑서지는 $X_Q = (1 - T_0/T)Q$입니다. $X_Q$ ≈ {answer} kJ. 나머지는 주위로 버려야 하는 무효 에너지입니다.'
+- id: thermo-08-calc-002
+  type: calc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-dest, ex-heat]
+  source: 자체
+  q: '열 {Q} kJ이 {TH} K의 열원에서 {TL} K의 열원으로 일을 하지 않고 그대로 전달되었습니다. 주위 온도가 300 K일 때 파괴된 엑서지는?'
+  params:
+    Q: { min: 500, max: 2000, step: 500 }
+    TH: { min: 800, max: 1200, step: 100 }
+    TL: { min: 400, max: 600, step: 50 }
+  answer: 300 * Q * (1 / TL - 1 / TH)
+  unit: kJ
+  explain: '엔트로피 생성은 $S_{gen} = Q/T_L - Q/T_H$이고 $X_{dest} = T_0S_{gen}$입니다. 두 온도에서 열의 엑서지 $(1 - T_0/T)Q$의 차로 구해도 같습니다. $X_{dest}$ ≈ {answer} kJ.'
+- id: thermo-08-calc-003
+  type: calc
+  chapters: [8]
+  difficulty: 3
+  keywords: [ex-turbine, ex-eta2, turbine]
+  source: 자체
+  q: '단열 공기 터빈에 공기가 800 kPa, {T1} K로 들어가 100 kPa로 나오며 온도가 {D} K 떨어집니다. 제2법칙 효율은 몇 %인가? ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$, $T_0 = 300\ \text{K}$, 운동·위치에너지 무시)'
+  params:
+    T1: { min: 600, max: 800, step: 100 }
+    D: { min: 150, max: 250, step: 50 }
+  answer: 100 * 1.004 * D / (1.004 * D + 300 * (1.004 * log((T1 - D) / T1) + 0.287 * log(8)))
+  unit: '%'
+  tol: 0.01
+  explain: '실제 일은 $w = C_{p0}(T_i - T_e)$, 엔트로피 생성은 $s_{gen} = C_{p0}\ln(T_e/T_i) - R\ln(P_e/P_i)$입니다. 가역 일은 $w_{rev} = w + T_0s_{gen}$이고 $\eta_{II} = w/w_{rev}$ ≈ {answer} %.'
+- id: thermo-08-calc-004
+  type: calc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-closed, ideal]
+  source: 자체
+  q: '탱크에 300 K, {P} kPa의 압축 공기 {m} kg이 들어 있습니다. 주위가 300 K, 100 kPa일 때 이 공기의 엑서지는? ($R = 0.287\ \text{kJ/kg·K}$, 공기는 이상기체)'
+  params:
+    P: { min: 500, max: 2000, step: 500 }
+    m: { min: 1, max: 5, step: 1 }
+  answer: m * 0.287 * 300 * (log(P / 100) - (1 - 100 / P))
+  unit: kJ
+  explain: '온도가 주위와 같으므로 $i - i_0 = 0$, $s - s_0 = -R\ln(P/P_0)$, $P_0(v - v_0) = RT_0(P_0/P - 1)$입니다. 따라서 $X = m\,RT_0\left[\ln(P/P_0) - (1 - P_0/P)\right]$ ≈ {answer} kJ.'
+- id: thermo-08-calc-005
+  type: calc
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-dest, ex-flow, throttle]
+  source: 자체
+  q: '공기 {m} kg/s가 단열 밸브를 지나 {P1} kPa에서 {P2} kPa로 교축됩니다. 주위 온도가 300 K일 때 엑서지 파괴율은? ($R = 0.287\ \text{kJ/kg·K}$, 공기는 이상기체)'
+  params:
+    m: { min: 0.5, max: 2, step: 0.5 }
+    P1: { min: 800, max: 1200, step: 200 }
+    P2: { min: 200, max: 500, step: 100 }
+  answer: m * 300 * 0.287 * log(P1 / P2)
+  unit: kW
+  explain: '교축에서 $h_i = h_e$이고 이상기체는 온도가 변하지 않으므로 $s_e - s_i = R\ln(P_i/P_e)$입니다. 단열이라 이것이 곧 엔트로피 생성이고, $\dot X_{dest} = \dot m\,T_0R\ln(P_i/P_e)$ ≈ {answer} kW.'
+
+- id: thermo-08-derive-001
+  type: derive
+  chapters: [8]
+  difficulty: 3
+  keywords: [ex-revwork, ex-dest, sfee]
+  source: 자체
+  q: '에너지 방정식과 엔트로피 방정식에서 가역 일과 엑서지 파괴 $T_0s_{gen}$을 얻는 단계를 올바른 순서로 배열하세요.'
+  derivation: exergy-rev-work
+  mode: order
+  explain: '두 방정식을 쓰고, 엔트로피 방정식에서 주위와의 열 $q_0$를 구해 에너지 방정식에 넣습니다. $s_{gen} = 0$으로 둔 일이 가역 일이고, 실제 일과의 차가 $T_0s_{gen}$입니다.'
+- id: thermo-08-derive-002
+  type: derive
+  chapters: [8]
+  difficulty: 2
+  keywords: [ex-flow, ex-dead]
+  source: 자체
+  q: 가역 일 식에서 유동 엑서지 $\psi$를 얻는 유도에서 가려진 가정을 고르세요.
+  derivation: exergy-flow
+  mode: assume
+  distractors:
+    - '유체가 입구와 같은 상태로 나갑니다: $h_e = h_i$, $s_e = s_i$'
+    - '과정이 등엔트로피이고 출구 압력만 주위와 같습니다: $s_e = s_i$, $P_e = P_0$'
+  explain: 엑서지는 유체가 주위와 완전히 평형인 사장 상태(온도·압력이 주위와 같고 속도 0)로 나갈 때까지 얻는 최대 일입니다. 압력만 주위와 같아서는 온도 차이로 얻을 수 있는 일이 남습니다.

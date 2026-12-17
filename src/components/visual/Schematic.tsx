@@ -674,6 +674,529 @@ function TankFill(l: L) {
   );
 }
 
+// ── 5~8장 ──────────────────────────────────────────────
+/** 고온·저온 열원 사이의 장치. engine: 열 → 일, pump: 일 → 열을 저온에서 고온으로 */
+function Reservoirs({ l, mode, x = 0 }: { l: L; mode: "engine" | "pump"; x?: number }) {
+  const up = mode === "pump";
+  return (
+    <g transform={`translate(${x})`}>
+      <rect x={90} y={14} width={180} height={40} rx={4} className="fill-hot/25 stroke-ink" strokeWidth={2} />
+      <Tx x={180} y={39} bold>
+        {l.hot}
+      </Tx>
+      <rect x={90} y={200} width={180} height={40} rx={4} className="fill-cool/25 stroke-ink" strokeWidth={2} />
+      <Tx x={180} y={225} bold>
+        {l.cold}
+      </Tx>
+      <circle cx={180} cy={127} r={31} className={box} strokeWidth={2} />
+      <Tx x={180} y={131} bold size={11}>
+        {l.device}
+      </Tx>
+      {up ? <Arr x1={180} y1={94} x2={180} y2={56} tone="heat" w={3.4} /> : <Arr x1={180} y1={56} x2={180} y2={94} tone="heat" w={3.4} />}
+      <Tx x={168} y={80} a="end" tone="heat" bold>
+        {l.qh}
+      </Tx>
+      {up ? <Arr x1={180} y1={198} x2={180} y2={160} tone="heat" w={3.4} /> : <Arr x1={180} y1={160} x2={180} y2={198} tone="heat" w={3.4} />}
+      <Tx x={168} y={184} a="end" tone="heat" bold>
+        {l.ql}
+      </Tx>
+      {up ? <Arr x1={300} y1={127} x2={214} y2={127} tone="work" w={3.4} /> : <Arr x1={213} y1={127} x2={300} y2={127} tone="work" w={3.4} />}
+      <Tx x={306} y={131} a="start" tone="work" bold>
+        {l.w}
+      </Tx>
+    </g>
+  );
+}
+
+function HeatEngine(l: L) {
+  return (
+    <Svg w={470} h={254} label={l.device}>
+      <Reservoirs l={l} mode="engine" />
+    </Svg>
+  );
+}
+
+function HeatPump(l: L) {
+  return (
+    <Svg w={470} h={254} label={l.device}>
+      <Reservoirs l={l} mode="pump" />
+    </Svg>
+  );
+}
+
+function SecondLaw(l: L) {
+  return (
+    <Svg w={560} h={262} label={`${l.kp} / ${l.cl}`}>
+      {/* 켈빈–플랑크: 열원 하나에서 받은 열을 모두 일로 */}
+      <rect x={60} y={14} width={150} height={36} rx={4} className="fill-hot/25 stroke-ink" strokeWidth={2} />
+      <Tx x={135} y={37} bold>
+        {l.hot}
+      </Tx>
+      <circle cx={135} cy={120} r={28} className={box} strokeWidth={2} />
+      <Arr x1={135} y1={52} x2={135} y2={90} tone="heat" w={3.4} />
+      <Tx x={123} y={76} a="end" tone="heat" bold>
+        {l.q}
+      </Tx>
+      <Arr x1={165} y1={120} x2={236} y2={120} tone="work" w={3.4} />
+      <Tx x={200} y={108} tone="work" bold>
+        {l.w}
+      </Tx>
+      <Tx x={135} y={186} tone="bad" bold size={26}>
+        ✕
+      </Tx>
+      <Tx x={135} y={222} bold>
+        {l.kp}
+      </Tx>
+      <Tx x={135} y={242} tone="mute" size={11}>
+        {l.kpNote}
+      </Tx>
+      {/* 클라우지우스: 일 없이 저온 → 고온 */}
+      <rect x={350} y={14} width={150} height={36} rx={4} className="fill-hot/25 stroke-ink" strokeWidth={2} />
+      <Tx x={425} y={37} bold>
+        {l.hot}
+      </Tx>
+      <rect x={350} y={150} width={150} height={36} rx={4} className="fill-cool/25 stroke-ink" strokeWidth={2} />
+      <Tx x={425} y={173} bold>
+        {l.cold}
+      </Tx>
+      <circle cx={425} cy={100} r={20} className={box} strokeWidth={2} />
+      <Arr x1={425} y1={148} x2={425} y2={122} tone="heat" w={3.4} />
+      <Arr x1={425} y1={78} x2={425} y2={52} tone="heat" w={3.4} />
+      <Tx x={413} y={140} a="end" tone="heat" bold>
+        {l.q}
+      </Tx>
+      <Tx x={413} y={70} a="end" tone="heat" bold>
+        {l.q}
+      </Tx>
+      <Tx x={476} y={108} tone="bad" bold size={26}>
+        ✕
+      </Tx>
+      <Tx x={425} y={222} bold>
+        {l.cl}
+      </Tx>
+      <Tx x={425} y={242} tone="mute" size={11}>
+        {l.clNote}
+      </Tx>
+    </Svg>
+  );
+}
+
+function StateDot({ x, y, n, dx = 0, dy = -9 }: { x: number; y: number; n: string; dx?: number; dy?: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={4.5} className="fill-page stroke-ink" strokeWidth={2} />
+      <Tx x={x + dx} y={y + dy} bold size={13}>
+        {n}
+      </Tx>
+    </g>
+  );
+}
+
+function CarnotCycle(l: L) {
+  return (
+    <Svg w={560} h={240} label={`${l.p}–${l.v}, ${l.t}–${l.s}`}>
+      {/* P–v */}
+      <path d="M80,45Q105,75 150,85Q175,140 225,165Q160,158 125,130Q92,100 80,45Z" className="fill-hot/15" />
+      <path d="M40,18V200H250" className="fill-none stroke-mute" strokeWidth={1.5} />
+      <Tx x={34} y={26} a="end" bold>
+        {l.p}
+      </Tx>
+      <Tx x={250} y={217} a="end" bold>
+        {l.v}
+      </Tx>
+      <path d="M80,45Q105,75 150,85" className="fill-none stroke-hot" strokeWidth={2.6} />
+      <path d="M150,85Q175,140 225,165" className="fill-none stroke-mute" strokeWidth={2.2} />
+      <path d="M225,165Q160,158 125,130" className="fill-none stroke-cool" strokeWidth={2.6} />
+      <path d="M125,130Q92,100 80,45" className="fill-none stroke-mute" strokeWidth={2.2} />
+      <Tx x={128} y={58} a="start" tone="heat" bold size={11}>
+        {l.th}
+      </Tx>
+      <Tx x={166} y={176} a="end" tone="mass" bold size={11}>
+        {l.tl}
+      </Tx>
+      <StateDot x={80} y={45} n="1" dx={-10} />
+      <StateDot x={150} y={85} n="2" dx={10} />
+      <StateDot x={225} y={165} n="3" dx={10} />
+      <StateDot x={125} y={130} n="4" dx={-12} dy={6} />
+      {/* T–s */}
+      <rect x={380} y={60} width={120} height={90} className="fill-hot/15" />
+      <rect x={380} y={150} width={120} height={50} className="fill-cool/15" />
+      <path d="M330,18V200H540" className="fill-none stroke-mute" strokeWidth={1.5} />
+      <Tx x={324} y={26} a="end" bold>
+        {l.t}
+      </Tx>
+      <Tx x={540} y={217} a="end" bold>
+        {l.s}
+      </Tx>
+      <path d="M380,60H500" className="fill-none stroke-hot" strokeWidth={2.6} />
+      <path d="M500,60V150M380,150V60" className="fill-none stroke-mute" strokeWidth={2.2} />
+      <path d="M500,150H380" className="fill-none stroke-cool" strokeWidth={2.6} />
+      <Tx x={324} y={64} a="end" tone="heat" bold size={11}>
+        {l.th}
+      </Tx>
+      <Tx x={324} y={154} a="end" tone="mass" bold size={11}>
+        {l.tl}
+      </Tx>
+      <Tx x={440} y={50} tone="heat" bold size={11}>
+        {l.qh}
+      </Tx>
+      <Tx x={440} y={109} bold size={11}>
+        {l.net}
+      </Tx>
+      <Tx x={440} y={180} tone="mass" bold size={11}>
+        {l.ql}
+      </Tx>
+      <StateDot x={380} y={60} n="1" dx={-10} />
+      <StateDot x={500} y={60} n="2" dx={10} />
+      <StateDot x={500} y={150} n="3" dx={11} dy={5} />
+      <StateDot x={380} y={150} n="4" dx={-11} dy={5} />
+    </Svg>
+  );
+}
+
+function TsArea(l: L) {
+  return (
+    <Svg w={380} h={230} label={l.area}>
+      <path d="M100,130Q190,70 300,60V190H100Z" className="fill-hot/20" />
+      <path d="M50,18V190H350" className="fill-none stroke-mute" strokeWidth={1.5} />
+      <Tx x={44} y={26} a="end" bold>
+        {l.t}
+      </Tx>
+      <Tx x={350} y={207} a="end" bold>
+        {l.s}
+      </Tx>
+      <path d="M100,130Q190,70 300,60" className="fill-none stroke-hot" strokeWidth={2.6} />
+      <path d="M100,130V190M300,60V190" className="fill-none stroke-mute" strokeDasharray="4 3" />
+      <Tx x={190} y={74} tone="heat" bold>
+        {l.path}
+      </Tx>
+      <Tx x={200} y={150} bold>
+        {l.area}
+      </Tx>
+      <StateDot x={100} y={130} n="1" dx={-10} />
+      <StateDot x={300} y={60} n="2" dx={10} />
+    </Svg>
+  );
+}
+
+function EntropyGen(l: L) {
+  return (
+    <Svg w={460} h={176} label={l.change}>
+      <Tx x={290} y={30} tone="mute" size={11}>
+        {l.system}
+      </Tx>
+      <rect x={190} y={40} width={200} height={100} rx={16} className="fill-cool/15 stroke-ink" strokeWidth={2} strokeDasharray="7 5" />
+      <Tx x={290} y={82} bold>
+        {l.change}
+      </Tx>
+      <Tx x={290} y={110} tone="bad" bold>
+        {l.gen}
+      </Tx>
+      <Arr x1={30} y1={90} x2={184} y2={90} tone="heat" w={3.4} />
+      <Tx x={104} y={78} tone="heat" bold>
+        {l.transfer}
+      </Tx>
+      <Tx x={104} y={110} tone="mute" size={11}>
+        {l.q}
+      </Tx>
+      <Tx x={230} y={164} size={11}>
+        {l.balance}
+      </Tx>
+    </Svg>
+  );
+}
+
+function IsentropicEff(l: L) {
+  return (
+    <Svg w={420} h={250} label={`${l.ideal} / ${l.actual}`}>
+      <path d="M50,18V215H390" className="fill-none stroke-mute" strokeWidth={1.5} />
+      <Tx x={44} y={26} a="end" bold>
+        {l.h}
+      </Tx>
+      <Tx x={390} y={232} a="end" bold>
+        {l.s}
+      </Tx>
+      <path d="M90,120Q200,90 330,30" className="fill-none stroke-mute" strokeWidth={1.8} />
+      <path d="M90,205Q200,175 330,115" className="fill-none stroke-mute" strokeWidth={1.8} />
+      <Tx x={336} y={30} a="start" tone="mute" size={11}>
+        {l.p1}
+      </Tx>
+      <Tx x={336} y={116} a="start" tone="mute" size={11}>
+        {l.p2}
+      </Tx>
+      <Arr x1={158} y1={104} x2={158} y2={179} tone="mass" />
+      <Arr x1={160} y1={103} x2={213} y2={159} tone="heat" dash="6 4" />
+      <Tx x={150} y={146} a="end" tone="mass" bold size={11}>
+        {l.ideal}
+      </Tx>
+      <Tx x={198} y={124} a="start" tone="heat" bold size={11}>
+        {l.actual}
+      </Tx>
+      <StateDot x={158} y={99} n="1" dx={-10} />
+      <StateDot x={158} y={184} n="2s" dx={-14} dy={16} />
+      <StateDot x={217} y={163} n="2" dx={12} dy={16} />
+    </Svg>
+  );
+}
+
+function BarSplit(l: L) {
+  const parts: [string, string][] = [
+    [l.a, "fill-cool/35"],
+    [l.b, "fill-hot/30"],
+  ];
+  if (l.c) parts.push([l.c, "fill-mute/25"]);
+  const w = l.c ? [190, 120, 90] : [240, 160];
+  let x = 30;
+  return (
+    <Svg w={460} h={128} label={l.total}>
+      <rect x={30} y={16} width={400} height={32} rx={4} className="fill-mute/25 stroke-ink" strokeWidth={1.5} />
+      <Tx x={230} y={37} bold>
+        {l.total}
+      </Tx>
+      <Tx x={230} y={66} tone="mute" size={14}>
+        =
+      </Tx>
+      {parts.map(([s, cls], k) => {
+        const x0 = x;
+        x += w[k];
+        return (
+          <g key={k}>
+            <rect x={x0} y={76} width={w[k]} height={32} className={`${cls} stroke-ink`} strokeWidth={1.5} />
+            <Tx x={x0 + w[k] / 2} y={97} bold size={11}>
+              {s}
+            </Tx>
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
+/** 함수 y = f(x)를 꺾은선 경로로 */
+function curve(f: (x: number) => number, a: number, b: number, n = 24) {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const x = a + ((b - a) * i) / n;
+    return `${i ? "L" : "M"}${x.toFixed(1)},${f(x).toFixed(1)}`;
+  }).join("");
+}
+
+function CycleLoop(l: L) {
+  const refrig = l.mode === "refrig";
+  const dev = (x: number, y: number, name: string) => (
+    <g>
+      <rect x={x - 50} y={y - 25} width={100} height={50} rx={5} className={box} strokeWidth={2} />
+      <Tx x={x} y={y + 4} bold>
+        {name}
+      </Tx>
+    </g>
+  );
+  return (
+    <Svg w={560} h={300} label={[l.left, l.top, l.right, l.bottom].join(" → ")}>
+      <g transform="translate(30,0)">
+        {/* 배관: 왼쪽 → 위 → 오른쪽 → 아래 */}
+        <path d="M100,125V60M300,60H400M400,175V240M200,240H100" className="fill-none stroke-cool" strokeWidth={2.6} />
+        <Arr x1={100} y1={60} x2={198} y2={60} tone="mass" />
+        <Arr x1={400} y1={60} x2={400} y2={123} tone="mass" />
+        <Arr x1={400} y1={240} x2={302} y2={240} tone="mass" />
+        <Arr x1={100} y1={240} x2={100} y2={177} tone="mass" />
+        {dev(100, 150, l.left)}
+        {dev(250, 60, l.top)}
+        {dev(400, 150, l.right)}
+        {dev(250, 240, l.bottom)}
+        <StateDot x={150} y={240} n="1" dy={20} />
+        <StateDot x={150} y={60} n="2" />
+        <StateDot x={350} y={60} n="3" />
+        <StateDot x={350} y={240} n="4" dy={20} />
+        {/* 열 */}
+        {refrig ? <Arr x1={250} y1={33} x2={250} y2={3} tone="heat" w={3.4} /> : <Arr x1={250} y1={3} x2={250} y2={33} tone="heat" w={3.4} />}
+        <Tx x={262} y={20} a="start" tone="heat" bold>
+          {l.topQ}
+        </Tx>
+        {refrig ? <Arr x1={250} y1={297} x2={250} y2={267} tone="heat" w={3.4} /> : <Arr x1={250} y1={267} x2={250} y2={297} tone="heat" w={3.4} />}
+        <Tx x={262} y={288} a="start" tone="heat" bold>
+          {l.bottomQ}
+        </Tx>
+        {/* 일 */}
+        <Arr x1={-22} y1={150} x2={48} y2={150} tone="work" w={3.4} />
+        <Tx x={12} y={138} tone="work" bold>
+          {l.leftW}
+        </Tx>
+        {l.rightW && (
+          <g>
+            <Arr x1={452} y1={150} x2={522} y2={150} tone="work" w={3.4} />
+            <Tx x={487} y={138} tone="work" bold>
+              {l.rightW}
+            </Tx>
+          </g>
+        )}
+      </g>
+    </Svg>
+  );
+}
+
+/** 포화 돔(T–s): 꼭대기가 임계점 */
+const domeL = (y: number) => 200 - 120 * Math.sqrt((y - 50) / 150);
+const domeR = (y: number) => 200 + 140 * Math.sqrt((y - 50) / 150);
+const DOME = curve((x) => 50 + 150 * ((200 - x) / 120) ** 2, 80, 200) + curve((x) => 50 + 150 * ((x - 200) / 140) ** 2, 200, 340).replace("M", "L");
+
+function TsAxes({ l, w = 400 }: { l: L; w?: number }) {
+  return (
+    <g>
+      <path d={`M50,14V200H${w - 20}`} className="fill-none stroke-mute" strokeWidth={1.5} />
+      <Tx x={44} y={24} a="end" bold>
+        {l.t}
+      </Tx>
+      <Tx x={w - 20} y={217} a="end" bold>
+        {l.s}
+      </Tx>
+    </g>
+  );
+}
+
+function RankineTs(l: L) {
+  const [lo, hi] = [165, 100];
+  const x1 = domeL(lo);
+  const x4 = domeR(lo) - 22;
+  const cyc = `M${x1},${lo}L${x1 + 2},${lo - 8}L${domeL(hi)},${hi}H${domeR(hi)}Q${x4 - 30},${hi - 8} ${x4},32V${lo}Z`;
+  return (
+    <Svg w={420} h={226} label={`${l.t}–${l.s}`}>
+      <path d={cyc} className="fill-hot/15" />
+      <path d={DOME} className="fill-none stroke-mute" strokeWidth={1.4} strokeDasharray="4 3" />
+      <TsAxes l={l} w={420} />
+      <path d={`M${x1},${lo}L${x1 + 2},${lo - 8}`} className="fill-none stroke-k-equation" strokeWidth={2.6} />
+      <path d={`M${x1 + 2},${lo - 8}L${domeL(hi)},${hi}H${domeR(hi)}Q${x4 - 30},${hi - 8} ${x4},32`} className="fill-none stroke-hot" strokeWidth={2.6} />
+      <path d={`M${x4},32V${lo}`} className="fill-none stroke-k-equation" strokeWidth={2.6} />
+      <path d={`M${x4},${lo}H${x1}`} className="fill-none stroke-cool" strokeWidth={2.6} />
+      <Tx x={200} y={hi - 8} tone="heat" bold size={11}>
+        {l.qin}
+      </Tx>
+      <Tx x={200} y={lo + 16} tone="mass" bold size={11}>
+        {l.qout}
+      </Tx>
+      <Tx x={x4 + 12} y={hi + 4} a="start" size={11}>
+        {l.high}
+      </Tx>
+      <Tx x={x4 + 12} y={lo + 4} a="start" size={11}>
+        {l.low}
+      </Tx>
+      <StateDot x={x1} y={lo} n="1" dx={-11} dy={8} />
+      <StateDot x={x1 + 2} y={lo - 8} n="2" dx={-11} dy={-4} />
+      <StateDot x={x4} y={32} n="3" dx={11} dy={4} />
+      <StateDot x={x4} y={lo} n="4" dx={4} dy={18} />
+    </Svg>
+  );
+}
+
+function RefrigTs(l: L) {
+  const [lo, hi] = [165, 105];
+  const x1 = domeR(lo);
+  const x3 = domeL(hi);
+  const x4 = x3 + 24;
+  return (
+    <Svg w={420} h={226} label={`${l.t}–${l.s}`}>
+      <path d={`M${x4},${lo}H${x1}V68Q${x1 - 8},${hi - 4} ${domeR(hi)},${hi}H${x3}Z`} className="fill-cool/15" />
+      <path d={DOME} className="fill-none stroke-mute" strokeWidth={1.4} strokeDasharray="4 3" />
+      <TsAxes l={l} w={420} />
+      <path d={`M${x1},${lo}V68`} className="fill-none stroke-k-equation" strokeWidth={2.6} />
+      <path d={`M${x1},68Q${x1 - 8},${hi - 4} ${domeR(hi)},${hi}H${x3}`} className="fill-none stroke-hot" strokeWidth={2.6} />
+      <path d={`M${x3},${hi}L${x4},${lo}`} className="fill-none stroke-mute" strokeWidth={2.2} strokeDasharray="5 4" />
+      <path d={`M${x4},${lo}H${x1}`} className="fill-none stroke-cool" strokeWidth={2.6} />
+      <Tx x={205} y={hi - 8} tone="heat" bold size={11}>
+        {l.qout}
+      </Tx>
+      <Tx x={215} y={lo + 16} tone="mass" bold size={11}>
+        {l.qin}
+      </Tx>
+      <Tx x={x1 + 14} y={hi + 4} a="start" size={11}>
+        {l.high}
+      </Tx>
+      <Tx x={x1 + 14} y={lo + 4} a="start" size={11}>
+        {l.low}
+      </Tx>
+      <StateDot x={x1} y={lo} n="1" dx={4} dy={18} />
+      <StateDot x={x1} y={68} n="2" dx={11} dy={2} />
+      <StateDot x={x3} y={hi} n="3" dx={-11} dy={2} />
+      <StateDot x={x4} y={lo} n="4" dx={-4} dy={18} />
+    </Svg>
+  );
+}
+
+function BraytonTs(l: L) {
+  const hi = (x: number) => 150 - 118 * ((x - 80) / 190) ** 1.6;
+  const lo = (x: number) => 192 - 92 * ((x - 80) / 230) ** 1.6;
+  const [a, b] = [115, 262];
+  return (
+    <Svg w={420} h={226} label={`${l.t}–${l.s}`}>
+      <path d={`${curve(hi, a, b)}V${lo(b)}${curve(lo, b, a).replace("M", "L")}Z`} className="fill-hot/15" />
+      <path d={curve(hi, 80, 270)} className="fill-none stroke-mute" strokeWidth={1.4} strokeDasharray="4 3" />
+      <path d={curve(lo, 80, 310)} className="fill-none stroke-mute" strokeWidth={1.4} strokeDasharray="4 3" />
+      <TsAxes l={l} w={420} />
+      <path d={`M${a},${lo(a)}V${hi(a)}M${b},${hi(b)}V${lo(b)}`} className="fill-none stroke-k-equation" strokeWidth={2.6} />
+      <path d={curve(hi, a, b)} className="fill-none stroke-hot" strokeWidth={2.6} />
+      <path d={curve(lo, a, b)} className="fill-none stroke-cool" strokeWidth={2.6} />
+      <Tx x={172} y={hi(185) - 12} a="end" tone="heat" bold size={11}>
+        {l.qin}
+      </Tx>
+      <Tx x={200} y={lo(190) + 18} a="start" tone="mass" bold size={11}>
+        {l.qout}
+      </Tx>
+      <Tx x={276} y={hi(270) + 2} a="start" size={11}>
+        {l.high}
+      </Tx>
+      <Tx x={316} y={lo(310) + 4} a="start" size={11}>
+        {l.low}
+      </Tx>
+      <StateDot x={a} y={lo(a)} n="1" dx={-11} dy={6} />
+      <StateDot x={a} y={hi(a)} n="2" dx={-11} dy={2} />
+      <StateDot x={b} y={hi(b)} n="3" dx={-4} dy={-10} />
+      <StateDot x={b} y={lo(b)} n="4" dx={11} dy={12} />
+    </Svg>
+  );
+}
+
+function AirCycles(l: L) {
+  const one = (x: number, title: string, diesel: boolean) => {
+    const add = diesel ? "M80,60H128" : "M90,95V35";
+    const exp = diesel ? "M128,60Q150,128 220,140" : "M90,35Q112,115 220,140";
+    const comp = diesel ? "M220,175Q112,160 80,60" : "M220,175Q120,160 90,95";
+    return (
+      <g transform={`translate(${x},0)`}>
+        <path d={`${comp}${add.replace("M", "L")}${exp.replace("M", "L")}L220,175Z`} className="fill-hot/15" />
+        <path d="M40,14V200H250" className="fill-none stroke-mute" strokeWidth={1.5} />
+        <Tx x={34} y={24} a="end" bold>
+          {l.p}
+        </Tx>
+        <Tx x={250} y={217} a="end" bold>
+          {l.v}
+        </Tx>
+        <Tx x={170} y={30} bold>
+          {title}
+        </Tx>
+        <path d={comp} className="fill-none stroke-mute" strokeWidth={2.2} />
+        <path d={exp} className="fill-none stroke-mute" strokeWidth={2.2} />
+        <path d={add} className="fill-none stroke-hot" strokeWidth={2.8} />
+        <path d="M220,140V175" className="fill-none stroke-cool" strokeWidth={2.8} />
+        <Tx x={diesel ? 104 : 80} y={diesel ? 50 : 68} a={diesel ? "middle" : "end"} tone="heat" bold size={11}>
+          {l.qin}
+        </Tx>
+        <Tx x={230} y={162} a="start" tone="mass" bold size={11}>
+          {l.qout}
+        </Tx>
+        <StateDot x={220} y={175} n="1" dy={18} />
+        <StateDot x={diesel ? 80 : 90} y={diesel ? 60 : 95} n="2" dx={diesel ? -10 : 11} dy={diesel ? 4 : 12} />
+        <StateDot x={diesel ? 128 : 90} y={diesel ? 60 : 35} n="3" dx={11} dy={diesel ? -6 : 0} />
+        <StateDot x={220} y={140} n="4" dx={4} />
+      </g>
+    );
+  };
+  return (
+    <Svg w={560} h={226} label={`${l.otto}, ${l.diesel}`}>
+      {one(0, l.otto, false)}
+      {one(280, l.diesel, true)}
+    </Svg>
+  );
+}
+
 const FIGURES: Record<Props["figure"], (l: L) => ReactNode> = {
   "system-types": SystemTypes,
   "split-properties": SplitProperties,
@@ -690,6 +1213,19 @@ const FIGURES: Record<Props["figure"], (l: L) => ReactNode> = {
   "multi-cv": MultiCv,
   "power-plant": PowerPlant,
   "tank-fill": TankFill,
+  "heat-engine": HeatEngine,
+  "heat-pump": HeatPump,
+  "second-law": SecondLaw,
+  "carnot-cycle": CarnotCycle,
+  "ts-area": TsArea,
+  "entropy-gen": EntropyGen,
+  "isentropic-eff": IsentropicEff,
+  "bar-split": BarSplit,
+  "cycle-loop": CycleLoop,
+  "rankine-ts": RankineTs,
+  "refrig-ts": RefrigTs,
+  "brayton-ts": BraytonTs,
+  "air-cycles": AirCycles,
 };
 
 /** 개념 도식: 모양은 여기서 그리고, 그림 속 글자는 YAML의 labels에서 받습니다. */

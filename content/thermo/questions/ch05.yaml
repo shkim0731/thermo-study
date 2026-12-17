@@ -1,0 +1,259 @@
+# 열역학 5장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-05-ox-001
+  type: ox
+  chapters: [5]
+  difficulty: 1
+  keywords: [kelvin, etath]
+  source: 자체
+  inChapter: true
+  q: 마찰이 전혀 없는 이상적인 열기관이라면 받은 열을 모두 일로 바꿀 수 있다.
+  answer: false
+  explain: '켈빈–플랑크 서술에 따라 열기관은 반드시 저온 열원에 열 $Q_L$을 버려야 합니다. 가역 기관도 효율은 $1 - T_L/T_H$로 1보다 작습니다.'
+- id: thermo-05-ox-002
+  type: ox
+  chapters: [5]
+  difficulty: 1
+  keywords: [cop, refrig]
+  source: 자체
+  inChapter: true
+  q: 냉동기의 성능계수는 1보다 클 수 있으며, 그렇다고 에너지 보존에 어긋나지 않는다.
+  answer: true
+  explain: '냉동기는 열을 만드는 것이 아니라 옮기는 장치입니다. $Q_H = Q_L + W$가 성립하는 한 $\beta = Q_L/W$가 1보다 커도 제1법칙에 맞습니다.'
+- id: thermo-05-ox-003
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [reversible, quasi]
+  source: 자체
+  inChapter: true
+  q: 과정을 거꾸로 진행해 계가 처음 상태로 돌아오기만 하면 그 과정은 가역 과정이다.
+  answer: false
+  explain: 가역 과정은 되돌렸을 때 계뿐 아니라 주위에도 아무 변화가 남지 않아야 합니다. 비가역 과정도 계는 처음 상태로 되돌릴 수 있지만 주위에 일이나 열의 흔적이 남습니다.
+- id: thermo-05-ox-004
+  type: ox
+  chapters: [5]
+  difficulty: 1
+  keywords: [carnotprop, carnot]
+  source: 자체
+  inChapter: true
+  q: 같은 두 열원 사이에서 작동하는 가역 열기관의 효율은 작동 유체가 공기이든 수증기이든 같다.
+  answer: true
+  explain: 카르노의 두 번째 명제입니다. 가역 기관의 효율은 작동 유체나 구조와 무관하고 두 열원의 온도로만 정해집니다.
+- id: thermo-05-ox-005
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [irrev]
+  source: 자체
+  inChapter: true
+  q: 단열된 용기 안에서 기체가 진공 쪽으로 자유 팽창하는 과정은 열 출입이 없으므로 가역 과정이다.
+  answer: false
+  explain: 자유 팽창은 일을 얻지 못한 채 일어나는 팽창으로 대표적인 비가역 요인입니다. 처음 상태로 되돌리려면 압축하는 일을 넣고 그만큼의 열을 주위로 내보내야 하므로 주위에 변화가 남습니다.
+- id: thermo-05-ox-006
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [carnotcop, hpump]
+  source: 자체
+  inChapter: false
+  q: 실내 온도가 같을 때 바깥 기온이 낮아질수록 열펌프가 낼 수 있는 최대 성능계수는 작아진다.
+  answer: true
+  explain: '$\beta^\prime_{Carnot} = T_H/(T_H - T_L)$이므로 온도 차 $T_H - T_L$이 커질수록 작아집니다. 한겨울에 열펌프 난방의 전력 소비가 느는 까닭입니다.'
+- id: thermo-05-mc-001
+  type: mc
+  chapters: [5]
+  difficulty: 1
+  keywords: [etath, hengine]
+  source: 자체
+  inChapter: true
+  q: '열기관이 고온 열원에서 $Q_H$를 받고 저온 열원에 $Q_L$을 버린다. 열효율을 바르게 나타낸 것은?'
+  options:
+    - '$1 - Q_L/Q_H$'
+    - '$Q_L/Q_H$'
+    - '$Q_H/(Q_H - Q_L)$'
+    - '$1 - Q_H/Q_L$'
+  answer: 0
+  explain: '$\eta_{th} = W/Q_H$이고 사이클에서 $W = Q_H - Q_L$이므로 $\eta_{th} = 1 - Q_L/Q_H$입니다.'
+- id: thermo-05-mc-002
+  type: mc
+  chapters: [5]
+  difficulty: 1
+  keywords: [cop, hpump, refrig]
+  source: 자체
+  inChapter: true
+  q: '같은 장치를 냉동기로 볼 때의 성능계수 $\beta$와 열펌프로 볼 때의 성능계수 $\beta^\prime$의 관계는?'
+  options:
+    - '$\beta^\prime = \beta$'
+    - '$\beta^\prime = \beta + 1$'
+    - '$\beta^\prime = \beta - 1$'
+    - '$\beta^\prime = 1/\beta$'
+  answer: 1
+  explain: '$Q_H = Q_L + W$이므로 $\beta^\prime = Q_H/W = (Q_L + W)/W = \beta + 1$입니다.'
+- id: thermo-05-mc-003
+  type: mc
+  chapters: [5]
+  difficulty: 1
+  keywords: [clausius, secondlaw]
+  source: 자체
+  inChapter: true
+  q: 클라우지우스 서술에 어긋나는 장치는?
+  options:
+    - 받은 열의 40%를 일로 바꾸고 나머지를 대기에 버리는 엔진
+    - 전력을 써서 실내의 열을 더운 바깥으로 내보내는 에어컨
+    - 아무 동력 없이 냉장실의 열을 더 따뜻한 부엌으로 계속 옮기는 사이클 장치
+    - 전기를 모두 열로 바꾸는 전기 히터
+  answer: 2
+  explain: 클라우지우스 서술은 다른 효과(일 입력) 없이 열을 저온에서 고온으로 옮기는 사이클 장치가 불가능하다는 것입니다. 일을 열로 모두 바꾸는 전기 히터는 제2법칙에 어긋나지 않습니다.
+- id: thermo-05-mc-004
+  type: mc
+  chapters: [5]
+  difficulty: 1
+  keywords: [carnot]
+  source: 자체
+  inChapter: true
+  q: 카르노 사이클을 이루는 네 과정은?
+  options:
+    - 가역 등온 과정 2개와 가역 정적 과정 2개
+    - 가역 등온 과정 2개와 가역 단열 과정 2개
+    - 가역 정압 과정 2개와 가역 단열 과정 2개
+    - 가역 정압 과정 2개와 가역 정적 과정 2개
+  answer: 1
+  explain: 열원과 열을 주고받는 두 과정은 열원과 같은 온도의 등온 과정이고, 두 온도 사이를 오가는 두 과정은 열 출입이 없는 단열 과정입니다.
+- id: thermo-05-mc-005
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [irrev, reversible]
+  source: 자체
+  inChapter: true
+  q: 과정을 비가역으로 만드는 요인이 아닌 것은?
+  options:
+    - 피스톤과 실린더 벽 사이의 마찰
+    - 온도 차가 큰 두 물체 사이의 열전달
+    - 두 가지 기체가 섞이는 혼합
+    - 마찰 없는 피스톤의 준평형 팽창
+  answer: 3
+  explain: 마찰, 유한한 온도 차의 열전달, 혼합, 자유 팽창이 대표적인 비가역 요인입니다. 마찰 없이 준평형으로 진행하는 팽창은 가역 과정의 조건에 해당합니다.
+- id: thermo-05-mc-006
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [realmachine, carnoteff]
+  source: 자체
+  inChapter: true
+  q: '$600\ \text{K}$와 $300\ \text{K}$의 두 열원 사이에서 작동하는 열기관의 효율이 55%라고 한다. 이 기관은?'
+  options:
+    - 가역 기관이다
+    - 비가역(실제) 기관이다
+    - 제2법칙에 어긋나 불가능하다
+    - 제1법칙에 어긋나 불가능하다
+  answer: 2
+  explain: '카르노 효율은 $1 - 300/600 = 0.50$입니다. 55%는 이 상한을 넘으므로 제2법칙에 어긋납니다. 에너지 수지는 맞출 수 있으므로 제1법칙 위반은 아닙니다.'
+- id: thermo-05-mc-007
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [thermotemp, abstemp]
+  source: 자체
+  inChapter: false
+  q: 열역학적 온도 눈금에 대한 설명으로 옳은 것은?
+  options:
+    - 수은의 열팽창을 기준으로 정한 눈금이다
+    - '가역 사이클의 열량 비 $Q_H/Q_L$로 온도의 비를 정의한 눈금이다'
+    - 이상기체 온도 눈금과 값이 서로 다르다
+    - 섭씨온도와 눈금 간격이 다르다
+  answer: 1
+  explain: '가역 기관의 효율이 열원 온도만의 함수라는 점을 이용해 $Q_H/Q_L = T_H/T_L$로 정의하므로 물질의 성질과 무관합니다. 이상기체 온도 눈금과 일치하며, 켈빈과 섭씨의 눈금 간격은 같습니다.'
+
+- id: thermo-05-calc-001
+  type: calc
+  chapters: [5]
+  difficulty: 1
+  keywords: [etath, hengine]
+  source: 자체
+  q: '열기관이 고온 열원에서 {QH} kW의 열을 받아 저온 열원에 {QL} kW를 버립니다. 열효율은 몇 %입니까?'
+  params:
+    QH: { min: 500, max: 1000, step: 100 }
+    QL: { min: 250, max: 400, step: 50 }
+  answer: (1 - QL / QH) * 100
+  unit: '%'
+  explain: '사이클에서 $\dot W = \dot Q_H - \dot Q_L$이므로 $\eta_{th} = 1 - \dot Q_L/\dot Q_H$ ≈ {answer} %.'
+- id: thermo-05-calc-002
+  type: calc
+  chapters: [5]
+  difficulty: 1
+  keywords: [cop, refrig]
+  source: 자체
+  q: '냉동기가 {W} kW의 동력을 써서 냉동실에서 {QL} kW의 열을 빼냅니다. 고온 쪽(주위)으로 내보내는 열은 얼마입니까?'
+  params:
+    W: { min: 1, max: 3, step: 0.5 }
+    QL: { min: 4, max: 9, step: 1 }
+  answer: QL + W
+  unit: kW
+  explain: '에너지 수지에서 $\dot Q_H = \dot Q_L + \dot W$ ≈ {answer} kW입니다. 이때 성능계수는 $\beta = \dot Q_L/\dot W$입니다.'
+- id: thermo-05-calc-003
+  type: calc
+  chapters: [5]
+  difficulty: 2
+  keywords: [carnoteff, abstemp]
+  source: 자체
+  q: '{TH} °C의 열원과 {TL} °C의 주위 사이에서 작동하는 열기관이 낼 수 있는 최대 열효율은 몇 %입니까?'
+  params:
+    TH: { min: 300, max: 700, step: 100 }
+    TL: { min: 15, max: 35, step: 5 }
+  answer: (1 - (TL + 273.15) / (TH + 273.15)) * 100
+  unit: '%'
+  explain: '온도를 켈빈으로 바꾼 뒤 $\eta_{Carnot} = 1 - T_L/T_H$에 넣습니다. 최대 효율 ≈ {answer} %. 섭씨온도를 그대로 넣으면 안 됩니다.'
+- id: thermo-05-calc-004
+  type: calc
+  chapters: [5]
+  difficulty: 2
+  keywords: [carnotcop, hpump]
+  source: 자체
+  q: '바깥 기온이 {TL} °C일 때 실내를 {TH} °C로 유지하려면 {Q} kW의 열을 공급해야 합니다. 열펌프에 필요한 최소 동력은?'
+  params:
+    TL: { min: -10, max: 5, step: 5 }
+    TH: { min: 20, max: 24, step: 2 }
+    Q: { min: 6, max: 14, step: 2 }
+  answer: Q * (TH - TL) / (TH + 273.15)
+  unit: kW
+  explain: '최소 동력은 카르노 열펌프일 때이며 $\beta^\prime_{Carnot} = T_H/(T_H - T_L)$(온도는 K)입니다. $\dot W_{min} = \dot Q_H/\beta^\prime_{Carnot}$ ≈ {answer} kW.'
+- id: thermo-05-calc-005
+  type: calc
+  chapters: [5]
+  difficulty: 2
+  keywords: [carnot, thermotemp]
+  source: 자체
+  q: '카르노 열기관이 {TH} K의 열원에서 한 사이클에 {QH} kJ의 열을 받고 {TL} K의 열원에 열을 버립니다. 한 사이클에 버리는 열은?'
+  params:
+    TH: { min: 600, max: 1000, step: 100 }
+    TL: { min: 280, max: 320, step: 20 }
+    QH: { min: 200, max: 800, step: 200 }
+  answer: QH * TL / TH
+  unit: kJ
+  explain: '가역 사이클에서는 $Q_H/Q_L = T_H/T_L$이므로 $Q_L = Q_H\,T_L/T_H$ ≈ {answer} kJ입니다. 나머지 $Q_H - Q_L$이 순 일입니다.'
+
+- id: thermo-05-derive-001
+  type: derive
+  chapters: [5]
+  difficulty: 2
+  keywords: [clausius, kelvin]
+  source: 자체
+  q: 클라우지우스 서술을 어기는 장치가 있으면 켈빈–플랑크 서술도 어기게 됨을 보이는 논증의 단계를 올바른 순서로 배열하세요.
+  derivation: clausius-to-kelvin
+  mode: order
+  explain: 일 없이 열을 저온에서 고온으로 옮기는 장치에 보통의 열기관을 묶으면 저온 열원에는 변화가 없고, 고온 열원 하나에서 받은 열이 모두 일이 됩니다. 이는 켈빈–플랑크 서술 위반이므로 두 서술은 같은 내용입니다.
+- id: thermo-05-derive-002
+  type: derive
+  chapters: [5]
+  difficulty: 3
+  keywords: [carnot, thermotemp, ideal]
+  source: 자체
+  q: '이상기체 카르노 사이클에서 $q_H/q_L = T_H/T_L$을 유도할 때 가려진 가정을 고르세요.'
+  derivation: carnot-ideal-gas
+  mode: assume
+  distractors:
+    - '비열이 온도와 무관하게 일정하고 네 과정이 모두 정압입니다: $C_{v0} = \text{일정},\ dP = 0$'
+    - '작동 유체가 포화 혼합물이어서 등온 과정에서 압력이 일정합니다: $P = P_{sat}$'
+    - '단열 과정에서 온도가 변하지 않습니다: $dT = 0$'
+  explain: '필요한 가정은 작동 유체가 이상기체($Pv = RT$, $di = C_{v0}\,dT$)이고 과정이 가역($\delta w = P\,dv$)이라는 것입니다. 단열 과정의 식을 $T$로 나누어 적분하므로 비열이 일정할 필요는 없습니다.'

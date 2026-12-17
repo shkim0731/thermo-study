@@ -1,0 +1,460 @@
+# 열역학 8장 — 강의노트 8장을 참조해 자체 작성 (교수님 검토 필요)
+# 표기: 엑서지 X, 비유동(밀폐계) 비엑서지 φ, 유동 비엑서지 ψ, 엑서지 파괴(비가역성) X_dest = T_0 S_gen.
+# 이 과목에서 I, i는 내부에너지이므로 비가역성 기호로 I를 쓰지 않습니다.
+no: 8
+title: 엑서지
+en: Exergy
+objectives:
+  - 주위와 사장 상태를 기준으로 엑서지(얻을 수 있는 최대 유용 일)의 뜻을 설명할 수 있다.
+  - 열, 흐르는 유체, 밀폐계의 엑서지를 계산할 수 있다.
+  - 에너지 방정식과 엔트로피 방정식을 묶어 가역 일과 엑서지 파괴를 구할 수 있다.
+  - 엑서지 수지식을 세우고 장치의 제2법칙 효율을 구할 수 있다.
+lead: 에너지는 보존되지만 일로 바꿀 수 있는 능력은 과정마다 줄어듭니다. 5~7장의 제2법칙과 엔트로피 생성을 주위 온도 $T_0$와 묶어, 에너지 가운데 일로 바꿀 수 있는 몫인 엑서지와 그 손실을 kJ 단위로 셈합니다.
+summary:
+  - '엑서지는 계가 주위($T_0$, $P_0$)와 평형인 사장 상태에 이를 때까지 얻을 수 있는 최대 유용 일입니다. 사장 상태에서는 엑서지가 0입니다.'
+  - '온도 $T$에서 주고받는 열 $Q$의 엑서지는 $(1 - T_0/T)Q$이고, 나머지 $T_0Q/T$는 일로 바꿀 수 없는 무효 에너지입니다.'
+  - '가역 일은 같은 상태 변화에서 얻을 수 있는 최대 일이며, 실제 일과의 차이가 엑서지 파괴 $X_{dest} = W_{rev} - W = T_0S_{gen}$입니다.'
+  - '흐르는 유체의 엑서지는 $\psi = (h - h_0) - T_0(s - s_0) + \tfrac12U^2 + gz$, 밀폐계의 엑서지는 $\phi = (i - i_0) + P_0(v - v_0) - T_0(s - s_0)$입니다.'
+  - '엑서지는 열·일·질량과 함께 전달되고, 비가역 과정에서 $T_0\dot S_{gen}$만큼 파괴됩니다. 에너지와 달리 보존되지 않습니다.'
+  - '제2법칙 효율은 공급한 엑서지 가운데 원하는 형태로 얻은 엑서지의 비율이며, 가역 장치에서 1입니다.'
+keywords:
+  - id: exergy
+    term: 엑서지
+    sections: [엑서지와 주위]
+    en: Exergy
+    kind: concept
+    desc:
+      - '계가 주위와 평형에 이를 때까지 얻을 수 있는 최대 유용 일'
+      - '계의 상태 + 주위($T_0$, $P_0$)로 정해짐, 단위 kJ'
+      - '에너지의 "양"이 아니라 "질"(일로 바꿀 수 있는 몫)'
+      - '보존되지 않음: 비가역 과정에서 파괴'
+  - id: ex-surround
+    term: 주위
+    sections: [엑서지와 주위]
+    en: Surroundings (ambient)
+    kind: concept
+    desc:
+      - '계를 둘러싼 매우 큰 환경: $T_0$, $P_0$ 일정'
+      - '보통 $T_0 = 25\ {}^\circ\text{C}$(298.15 K), $P_0 = 100\ \text{kPa}$'
+      - '주위와 주고받는 열 $Q_0$는 엑서지가 0'
+  - id: ex-dead
+    term: 사장 상태
+    en: Dead state
+    kind: condition
+    desc:
+      - '계가 주위와 열적·역학적 평형: $T = T_0$, $P = P_0$'
+      - '속도 0, 기준 높이 → 더 얻을 일 없음'
+      - '엑서지 = 0인 기준 상태 (성질 $h_0, i_0, v_0, s_0$)'
+  - id: ex-heat
+    term: 열의 엑서지
+    sections: [열의 엑서지, 엑서지 전달]
+    en: Exergy of heat transfer
+    kind: equation
+    desc:
+      - '온도 $T$에서 전달되는 열 $Q$로 얻을 수 있는 최대 일'
+      - '$T$와 $T_0$ 사이 카르노 기관의 일과 같음'
+      - '$T$ ↑ → 같은 열이라도 엑서지 ↑'
+    eq: 'X_Q = \left(1 - \frac{T_0}{T}\right)Q'
+  - id: ex-unavail
+    term: 무효 에너지
+    en: Unavailable energy
+    kind: concept
+    desc:
+      - '열 가운데 일로 바꿀 수 없어 주위로 버려야 하는 몫'
+      - '$Q_0 = T_0\,Q/T$ (= $T_0 \times$ 전달된 엔트로피)'
+      - '열 $Q$ = 엑서지 + 무효 에너지'
+  - id: ex-revwork
+    term: 가역 일
+    en: Reversible work
+    kind: concept
+    desc:
+      - '실제와 같은 입구·출구(처음·나중) 상태에서 얻을 수 있는 최대 일'
+      - '조건: $S_{gen} = 0$, 주위($T_0$)와는 가역적으로 열 교환'
+      - '일 입력 장치(압축기)에서는 필요한 최소 일'
+    eq: 'w_{rev} = \left(1 - \frac{T_0}{T_H}\right)q + (h_i - T_0s_i) - (h_e - T_0s_e)'
+  - id: ex-dest
+    term: 엑서지 파괴 (비가역성)
+    sections: [가역 일과 엑서지 파괴, 엑서지 수지식]
+    en: Exergy destruction (irreversibility)
+    kind: law
+    desc:
+      - '가역 일과 실제 일의 차 = 잃어버린 일'
+      - '주위 온도 × 엔트로피 생성 (구이–스토돌라 관계)'
+      - '항상 $\ge 0$, 가역 과정에서만 0'
+    eq: 'X_{dest} = W_{rev} - W = T_0\,S_{gen}'
+  - id: ex-flow
+    term: 유동 엑서지
+    sections: [유동 엑서지와 비유동 엑서지]
+    en: Flow exergy
+    kind: equation
+    desc:
+      - '흐르는 유체 1 kg이 사장 상태로 나갈 때까지 낼 수 있는 최대 일'
+      - '$\psi = (h - T_0s) - (h_0 - T_0s_0) + \tfrac12U^2 + gz$'
+      - '운동·위치에너지는 전부 엑서지'
+    eq: '\psi = (h - h_0) - T_0(s - s_0) + \tfrac12U^2 + gz'
+  - id: ex-closed
+    term: 비유동 엑서지
+    sections: [유동 엑서지와 비유동 엑서지]
+    en: Nonflow (closed-system) exergy
+    kind: equation
+    desc:
+      - '밀폐계 1 kg이 사장 상태에 이를 때까지 낼 수 있는 최대 유용 일'
+      - '$P_0(v - v_0)$: 대기를 밀어내는 데 쓰여 쓸 수 없는 일을 뺀 항'
+      - '전체: $X = m\phi$ (운동·위치에너지가 있으면 더함)'
+    eq: '\phi = (i - i_0) + P_0(v - v_0) - T_0(s - s_0)'
+  - id: ex-transfer
+    term: 엑서지 전달
+    en: Exergy transfer
+    kind: concept
+    desc:
+      - '열: $(1 - T_0/T)Q$ ($T$ = 열이 넘는 경계의 온도)'
+      - '일: $W - P_0\Delta V$ (축일·전기일은 전부 엑서지)'
+      - '질량: $m\psi$'
+  - id: ex-balance
+    term: 엑서지 수지식
+    en: Exergy balance
+    kind: equation
+    desc:
+      - '안의 엑서지 변화 = 들어온 엑서지 − 나간 엑서지 − 파괴'
+      - '에너지식 − $T_0 \times$ 엔트로피식으로 얻음'
+      - '정상상태: 들어온 엑서지 = 나간 엑서지 + 파괴'
+    eq: '\frac{dX_{cv}}{dt} = \sum\left(1 - \frac{T_0}{T}\right)\dot Q - \left(\dot W_{cv} - P_0\frac{dV_{cv}}{dt}\right) + \sum\dot m_i\psi_i - \sum\dot m_e\psi_e - T_0\dot S_{gen}'
+  - id: ex-decrease
+    term: 엑서지 감소 원리
+    sections: [엑서지 수지식]
+    en: Decrease of exergy principle
+    kind: law
+    desc:
+      - '고립계의 엑서지는 늘지 않음: $\Delta X_{isol} = -T_0S_{gen} \le 0$'
+      - '엔트로피 증가 원리를 일의 단위(kJ)로 쓴 것'
+      - '가역 과정에서만 엑서지 보존'
+  - id: ex-eta2
+    term: 제2법칙 효율
+    sections: [제2법칙 효율]
+    en: Second-law efficiency
+    kind: equation
+    desc:
+      - '공급한 엑서지 가운데 원하는 형태로 얻은 엑서지의 비'
+      - '$= 1 - $ 파괴(및 버린) 엑서지 / 공급한 엑서지'
+      - '가역 장치 = 1 (제1법칙 효율과 달리 최댓값이 1)'
+    eq: '\eta_{II} = \frac{\text{얻은 엑서지}}{\text{공급한 엑서지}}'
+  - id: ex-turbine
+    term: 터빈·압축기의 엑서지 해석
+    sections: [제2법칙 효율, 공학적 응용]
+    en: Exergy analysis of turbines and compressors
+    kind: application
+    desc:
+      - '단열 터빈: $w_{rev} = \psi_i - \psi_e$, $\eta_{II} = w/(\psi_i - \psi_e)$'
+      - '단열 압축기: $\eta_{II} = (\psi_e - \psi_i)/(-w)$'
+      - '파괴: $T_0(s_e - s_i)$'
+      - '등엔트로피 효율과 기준이 다름(출구 상태가 실제와 같음)'
+  - id: ex-hx
+    term: 열교환기의 엑서지 해석
+    sections: [제2법칙 효율, 공학적 응용]
+    en: Exergy analysis of heat exchangers
+    kind: application
+    desc:
+      - '에너지는 그대로 전달, 엑서지는 온도차 때문에 파괴'
+      - '$\eta_{II}$ = 저온 유체가 얻은 엑서지 / 고온 유체가 잃은 엑서지'
+      - '두 유체의 온도차 ↓ → 파괴 ↓'
+map:
+  nodes:
+    - {k: exergy, row: 0, col: 2, note: 최대 유용 일}
+    - {k: ex-surround, row: 1, col: 1, note: '$T_0,\ P_0$ 일정'}
+    - {k: ex-dead, row: 1, col: 2, note: '엑서지 = 0'}
+    - {k: ex-revwork, row: 1, col: 3.5, note: '$S_{gen} = 0$일 때의 일'}
+    - {k: ex-closed, row: 2, col: 0.5, note: '$\phi$ (밀폐계)'}
+    - {k: ex-heat, row: 2, col: 1.5, note: '$(1 - T_0/T)\,Q$'}
+    - {k: ex-flow, row: 2, col: 2.5, note: '$\psi$ (흐르는 유체)'}
+    - {k: ex-dest, row: 2, col: 3.5, note: '$X_{dest} = T_0S_{gen}$'}
+    - {k: ex-unavail, row: 3, col: 0.5, note: '$T_0\,Q/T$'}
+    - {k: ex-transfer, row: 3, col: 2, note: 열 · 일 · 질량}
+    - {k: ex-decrease, row: 3, col: 3.5, note: '$\Delta X_{isol} \le 0$'}
+    - {k: ex-balance, row: 4, col: 2, note: 변화 = 전달 − 파괴}
+    - {k: ex-eta2, row: 5, col: 1, note: 얻은 ÷ 공급한 엑서지}
+    - {k: ex-turbine, row: 5, col: 2, note: '$w_{rev} = \psi_i - \psi_e$'}
+    - {k: ex-hx, row: 5, col: 3, note: 온도차 → 파괴}
+  edges:
+    - [exergy, ex-surround, 기준 환경]
+    - [exergy, ex-dead, 기준 상태]
+    - [exergy, ex-revwork, 최대 일]
+    - [ex-surround, ex-dead, 평형, condition]
+    - [ex-dead, ex-closed, 밀폐계]
+    - [ex-dead, ex-heat, 열]
+    - [ex-dead, ex-flow, 유동]
+    - [ex-revwork, ex-dest, 실제 일과의 차]
+    - [ex-heat, ex-unavail, 나머지]
+    - [ex-heat, ex-transfer, '']
+    - [ex-flow, ex-transfer, '']
+    - [ex-dest, ex-decrease, 고립계]
+    - [ex-transfer, ex-balance, 들어옴·나감]
+    - [ex-dest, ex-balance, 파괴 항]
+    - [ex-balance, ex-eta2, 얻은/공급]
+    - [ex-balance, ex-turbine, 단열·정상]
+    - [ex-balance, ex-hx, 두 유체]
+
+formulas:
+  - name: 열의 엑서지
+    tex: 'X_Q = \left(1 - \frac{T_0}{T}\right)Q'
+    when: 온도 $T$(K)인 열원·경계에서 전달되는 열. 나머지 $T_0Q/T$는 무효 에너지
+  - name: 가역 일 (정상유동, 단위 질량당)
+    tex: 'w_{rev} = \left(1 - \frac{T_0}{T_H}\right)q + (h_i - T_0s_i) - (h_e - T_0s_e)'
+    when: 입구·출구 하나씩, 온도 $T_H$ 열원에서 열 $q$를 받음. 운동·위치에너지가 있으면 $h$에 더함
+  - name: 엑서지 파괴 (비가역성)
+    tex: 'X_{dest} = W_{rev} - W = T_0\,S_{gen} \ge 0'
+    when: 모든 과정. 변화율로는 $\dot X_{dest} = T_0\dot S_{gen}$
+  - name: 유동 엑서지
+    tex: '\psi = (h - h_0) - T_0(s - s_0) + \tfrac12U^2 + gz'
+    when: 검사면을 넘는 유체 1 kg. 아래첨자 0은 사장 상태($T_0$, $P_0$)
+  - name: 비유동(밀폐계) 엑서지
+    tex: '\phi = (i - i_0) + P_0(v - v_0) - T_0(s - s_0)'
+    when: 밀폐계 또는 검사체적 안에 저장된 질량 1 kg. 운동·위치에너지 무시
+  - name: 이상기체의 유동 엑서지 차
+    tex: '\psi_i - \psi_e = C_{p0}(T_i - T_e) - T_0\left(C_{p0}\ln\frac{T_i}{T_e} - R\ln\frac{P_i}{P_e}\right)'
+    when: 비열 일정 이상기체, 운동·위치에너지 변화 무시
+  - name: 밀폐계의 엑서지 수지식
+    tex: 'X_2 - X_1 = \sum\left(1 - \frac{T_0}{T}\right)Q - \left[W - P_0(V_2 - V_1)\right] - T_0S_{gen}'
+    when: 질량 출입이 없는 계. $X = m\phi$
+  - name: 검사체적의 엑서지 수지식
+    tex: '\frac{dX_{cv}}{dt} = \sum\left(1 - \frac{T_0}{T}\right)\dot Q - \left(\dot W_{cv} - P_0\frac{dV_{cv}}{dt}\right) + \sum\dot m_i\psi_i - \sum\dot m_e\psi_e - T_0\dot S_{gen}'
+    when: 일반식. 정상상태면 좌변과 $dV_{cv}/dt$가 0
+  - name: 제2법칙 효율
+    tex: '\begin{gathered} \eta_{II} = \frac{\text{얻은 엑서지}}{\text{공급한 엑서지}} \\ \text{터빈: } \frac{w}{\psi_i - \psi_e} \qquad \text{압축기: } \frac{\psi_e - \psi_i}{-w} \end{gathered}'
+    when: 단열 터빈·압축기. 열기관은 $\eta_{th}/\eta_{Carnot}$, 열교환기는 저온 유체가 얻은 엑서지 ÷ 고온 유체가 잃은 엑서지
+derivations:
+  - id: exergy-rev-work
+    title: 가역 일과 엑서지 파괴 T₀s_gen
+    steps:
+      - label: 가정
+        text: 정상상태이고 입구·출구가 하나씩입니다. 열은 온도 $T_H$인 열원($q$)과 온도 $T_0$인 주위($q_0$)하고만 주고받고, 운동·위치에너지 변화는 무시합니다.
+        tex: '\frac{d}{dt} = 0,\qquad \dot m_i = \dot m_e,\qquad \Delta ke \approx 0,\quad \Delta pe \approx 0'
+      - label: 출발식 (에너지)
+        text: 단위 질량당 정상유동 에너지 방정식
+        tex: 'q + q_0 + h_i = h_e + w'
+      - label: 출발식 (엔트로피)
+        text: 단위 질량당 엔트로피 방정식
+        tex: 's_e - s_i = \frac{q}{T_H} + \frac{q_0}{T_0} + s_{gen}'
+      - label: 소거
+        text: 엔트로피 방정식에 $T_0$를 곱해 $q_0$에 대해 풉니다.
+        tex: 'q_0 = T_0(s_e - s_i) - \frac{T_0}{T_H}\,q - T_0s_{gen}'
+      - label: 대입
+        text: 이 $q_0$를 에너지 방정식에 넣어 실제 일을 구합니다.
+        tex: 'w = \left(1 - \frac{T_0}{T_H}\right)q + (h_i - T_0s_i) - (h_e - T_0s_e) - T_0s_{gen}'
+      - label: 가역 일
+        text: 같은 입구·출구 상태에서 $s_{gen} = 0$일 때의 일이 최대입니다.
+        tex: 'w_{rev} = \left(1 - \frac{T_0}{T_H}\right)q + (h_i - T_0s_i) - (h_e - T_0s_e)'
+      - label: 결과식
+        text: 두 식의 차가 단위 질량당 엑서지 파괴입니다.
+        tex: 'w_{rev} - w = T_0\,s_{gen}'
+  - id: exergy-flow
+    title: 유동 엑서지 ψ
+    steps:
+      - label: 출발식
+        text: 운동·위치에너지를 포함한 단위 질량당 가역 일
+        tex: 'w_{rev} = \left(1 - \frac{T_0}{T_H}\right)q + \left(h_i + \tfrac12U_i^2 + gz_i - T_0s_i\right) - \left(h_e + \tfrac12U_e^2 + gz_e - T_0s_e\right)'
+      - label: 가정
+        text: 주위 말고는 열원이 없고, 유체가 사장 상태(주위와 평형, 속도 0, 기준 높이)로 나갑니다.
+        tex: 'q = 0,\qquad h_e = h_0,\quad s_e = s_0,\quad U_e = 0,\quad z_e = 0'
+      - label: 정리
+        text: 입구 상태의 첨자를 떼면 그 상태의 유체가 낼 수 있는 최대 일입니다.
+        tex: '\psi = \left(h + \tfrac12U^2 + gz - T_0s\right) - \left(h_0 - T_0s_0\right)'
+      - label: 결과식
+        tex: '\psi = (h - h_0) - T_0(s - s_0) + \tfrac12U^2 + gz'
+  - id: exergy-heat
+    title: 열의 엑서지 (1 − T₀/T)Q
+    steps:
+      - label: 가정
+        text: 온도 $T$인 열원에서 받은 열 $Q$를 가역 열기관(카르노 기관)에 넣고, 저온 열원으로 주위($T_0$)를 씁니다.
+      - label: 출발식 (에너지)
+        text: 사이클이므로 일은 받은 열과 주위로 버린 열 $Q_0$의 차입니다.
+        tex: 'W_{rev} = Q - Q_0'
+      - label: 출발식 (엔트로피)
+        text: 가역 사이클에서는 들어온 엔트로피와 나간 엔트로피가 같습니다.
+        tex: '\frac{Q}{T} = \frac{Q_0}{T_0} \quad\Rightarrow\quad Q_0 = T_0\,\frac{Q}{T}'
+      - label: 결과식
+        text: 버린 열 $Q_0$가 무효 에너지, 나머지가 열의 엑서지입니다.
+        tex: 'X_Q = W_{rev} = \left(1 - \frac{T_0}{T}\right)Q'
+examples:
+  - id: ex-8-1
+    source: 자체 예제
+    question: |
+      $1000\ \text{K}$의 열원에서 열 $1000\ \text{kJ}$을 받습니다. 주위 온도가 $300\ \text{K}$일 때 이 열의 엑서지와 무효 에너지를 구하세요.
+    solution: |
+      열원과 주위 사이에서 가역 열기관을 돌릴 때 얻는 일이 열의 엑서지입니다.
+
+      $$X_Q = \left(1 - \frac{T_0}{T}\right)Q = \left(1 - \frac{300}{1000}\right) \times 1000 = 700\ \text{kJ}$$
+
+      무효 에너지는 주위로 버려야 하는 열입니다.
+
+      $$Q_0 = T_0\,\frac{Q}{T} = 300 \times \frac{1000}{1000} = 300\ \text{kJ}$$
+    answer: '엑서지 $700\ \text{kJ}$, 무효 에너지 $300\ \text{kJ}$'
+  - id: ex-8-2
+    source: 자체 예제
+    question: |
+      예제 8-1의 열 $1000\ \text{kJ}$이 일을 하지 않고 $1000\ \text{K}$ 열원에서 $500\ \text{K}$ 열원으로 그대로 전달되었습니다. 파괴된 엑서지를 구하세요. ($T_0 = 300\ \text{K}$)
+    solution: |
+      **엑서지로 계산**: $500\ \text{K}$에서 같은 열의 엑서지는
+
+      $$X_{Q,L} = \left(1 - \frac{300}{500}\right) \times 1000 = 400\ \text{kJ}$$
+
+      이므로 $700 - 400 = 300\ \text{kJ}$이 사라졌습니다.
+
+      **엔트로피 생성으로 확인**:
+
+      $$S_{gen} = \frac{Q}{T_L} - \frac{Q}{T_H} = \frac{1000}{500} - \frac{1000}{1000} = 1.0\ \text{kJ/K}$$
+
+      $$X_{dest} = T_0S_{gen} = 300 \times 1.0 = 300\ \text{kJ}$$
+
+      에너지는 $1000\ \text{kJ}$ 그대로지만, 온도차를 그냥 흘려보낸 탓에 일로 바꿀 수 있는 몫이 $300\ \text{kJ}$ 줄었습니다.
+    answer: '$X_{dest} = 300\ \text{kJ}$'
+  - id: ex-8-3
+    source: 자체 예제
+    question: |
+      단열 공기 터빈에 공기가 $1000\ \text{kPa}$, $600\ \text{K}$로 들어가 $100\ \text{kPa}$, $350\ \text{K}$로 나옵니다. 단위 질량당 실제 일, 가역 일, 엑서지 파괴, 제2법칙 효율을 구하세요. ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$, $T_0 = 300\ \text{K}$, 운동·위치에너지 무시)
+    solution: |
+      **실제 일**(에너지 방정식, 단열):
+
+      $$w = h_i - h_e = C_{p0}(T_i - T_e) = 1.004 \times (600 - 350) = 251.0\ \text{kJ/kg}$$
+
+      **엔트로피 생성**(단열이므로 $s_{gen} = s_e - s_i$):
+
+      $$s_e - s_i = C_{p0}\ln\frac{T_e}{T_i} - R\ln\frac{P_e}{P_i} = 1.004\ln\frac{350}{600} - 0.287\ln\frac{100}{1000} = 0.1197\ \text{kJ/kg·K}$$
+
+      **엑서지 파괴**: $x_{dest} = T_0s_{gen} = 300 \times 0.1197 = 35.9\ \text{kJ/kg}$
+
+      **가역 일**: $w_{rev} = \psi_i - \psi_e = w + T_0s_{gen} = 251.0 + 35.9 = 286.9\ \text{kJ/kg}$
+
+      **제2법칙 효율**:
+
+      $$\eta_{II} = \frac{w}{w_{rev}} = \frac{251.0}{286.9} \approx 0.875$$
+
+      참고로 등엔트로피 출구 온도는 $600 \times 0.1^{0.287/1.004} \approx 310.7\ \text{K}$이므로 등엔트로피 효율은 $251.0 / [1.004 \times (600 - 310.7)] \approx 0.864$입니다. 실제 출구($350\ \text{K}$)의 공기는 등엔트로피 출구보다 뜨거워 엑서지가 더 남아 있으므로, 제2법칙 효율이 조금 더 높게 나옵니다.
+    answer: '$w = 251.0$, $w_{rev} = 286.9$, $x_{dest} = 35.9\ \text{kJ/kg}$, $\eta_{II} \approx 0.875$'
+  - id: ex-8-4
+    source: 자체 예제
+    question: |
+      주위와 같은 온도 $300\ \text{K}$, 압력 $1000\ \text{kPa}$의 압축 공기가 탱크에 들어 있습니다. 공기 $1\ \text{kg}$의 엑서지를 구하세요. ($P_0 = 100\ \text{kPa}$, $T_0 = 300\ \text{K}$, $R = 0.287\ \text{kJ/kg·K}$)
+    solution: |
+      밀폐계이므로 $\phi = (i - i_0) + P_0(v - v_0) - T_0(s - s_0)$를 씁니다.
+
+      - 온도가 같으므로 이상기체에서 $i - i_0 = 0$
+      - $v = RT/P = 0.287 \times 300 / 1000 = 0.0861$, $v_0 = 0.287 \times 300 / 100 = 0.861\ \text{m}^3/\text{kg}$
+      - $s - s_0 = -R\ln(P/P_0) = -0.287\ln 10 = -0.6608\ \text{kJ/kg·K}$
+
+      $$\phi = 0 + 100 \times (0.0861 - 0.861) - 300 \times (-0.6608) = -77.5 + 198.3 = 120.8\ \text{kJ/kg}$$
+
+      내부에너지는 주위 공기와 같지만 압력이 높아 일을 할 수 있습니다. $-77.5\ \text{kJ/kg}$은 팽창하며 대기를 밀어내는 데 쓰여 쓸 수 없는 일입니다.
+    answer: '$\phi \approx 120.8\ \text{kJ/kg}$'
+  - id: ex-8-5
+    source: 자체 예제
+    question: |
+      외부와 단열된 열교환기에서 온수 $2\ \text{kg/s}$가 $90\ {}^\circ\text{C}$에서 $50\ {}^\circ\text{C}$로 식으며 냉수 $4\ \text{kg/s}$를 $20\ {}^\circ\text{C}$에서 $40\ {}^\circ\text{C}$로 데웁니다. 엑서지 파괴율과 제2법칙 효율을 구하세요. (물의 비열 $4.18\ \text{kJ/kg·K}$, $T_0 = 20\ {}^\circ\text{C} = 293.15\ \text{K}$, 압력 강하 무시)
+    solution: |
+      **에너지 확인**: 온수가 잃은 열 $2 \times 4.18 \times 40 = 334.4\ \text{kW}$ = 냉수가 얻은 열 $4 \times 4.18 \times 20 = 334.4\ \text{kW}$
+
+      비압축성 액체는 $\Delta h = C\,\Delta T$, $\Delta s = C\ln(T_2/T_1)$이므로 엑서지 변화는 $\dot m\,C\left[(T_2 - T_1) - T_0\ln(T_2/T_1)\right]$입니다(온도는 K).
+
+      **온수가 잃은 엑서지**:
+
+      $$2 \times 4.18\left[(363.15 - 323.15) - 293.15\ln\frac{363.15}{323.15}\right] = 48.4\ \text{kW}$$
+
+      **냉수가 얻은 엑서지**:
+
+      $$4 \times 4.18\left[(313.15 - 293.15) - 293.15\ln\frac{313.15}{293.15}\right] = 10.9\ \text{kW}$$
+
+      **엑서지 파괴율**: $\dot X_{dest} = 48.4 - 10.9 = 37.5\ \text{kW}$
+
+      엔트로피 생성으로 확인하면 $\dot S_{gen} = 2 \times 4.18\ln\dfrac{323.15}{363.15} + 4 \times 4.18\ln\dfrac{313.15}{293.15} = -0.9756 + 1.1035 = 0.1279\ \text{kW/K}$, $T_0\dot S_{gen} = 293.15 \times 0.1279 = 37.5\ \text{kW}$로 같습니다.
+
+      **제2법칙 효율**: $\eta_{II} = 10.9 / 48.4 \approx 0.225$
+
+      열은 $334.4\ \text{kW}$가 하나도 빠짐없이 전달되었지만, 엑서지는 77 %가 파괴되었습니다.
+    answer: '$\dot X_{dest} \approx 37.5\ \text{kW}$, $\eta_{II} \approx 0.225$'
+  - id: ex-8-6
+    source: 자체 예제
+    question: |
+      공기가 밸브를 지나 $1000\ \text{kPa}$에서 $500\ \text{kPa}$로 교축됩니다. 공기 $1\ \text{kg}$당 엑서지 파괴를 구하세요. ($R = 0.287\ \text{kJ/kg·K}$, $T_0 = 300\ \text{K}$)
+    solution: |
+      교축에서는 $h_i = h_e$이고, 이상기체는 엔탈피가 온도만의 함수이므로 온도가 변하지 않습니다. 단열이므로 엔트로피 생성은 엔트로피 변화와 같습니다.
+
+      $$s_{gen} = s_e - s_i = C_{p0}\ln\frac{T_e}{T_i} - R\ln\frac{P_e}{P_i} = 0 + 0.287\ln 2 = 0.1989\ \text{kJ/kg·K}$$
+
+      $$x_{dest} = T_0s_{gen} = 300 \times 0.1989 = 59.7\ \text{kJ/kg}$$
+
+      에너지(엔탈피)는 조금도 줄지 않았지만, 터빈을 썼다면 얻었을 일 $59.7\ \text{kJ/kg}$을 잃었습니다.
+    answer: '$x_{dest} \approx 59.7\ \text{kJ/kg}$'
+visuals:
+  - id: exergy-heat-engine
+    kind: schematic
+    section: 열의 엑서지
+    title: 열의 엑서지 — 주위를 저온 열원으로 쓰는 가역 열기관
+    figure: heat-engine
+    labels:
+      hot: '열원 T'
+      cold: '주위 T_0'
+      device: 가역 기관
+      qh: 'Q'
+      ql: 'Q_0 = T_0·Q/T'
+      w: 'W_rev = (1 − T_0/T)Q'
+    caption: '열 $Q$를 가장 잘 써도 $Q_0 = T_0Q/T$는 주위로 버려야 합니다. 일로 나오는 $W_{rev}$가 열의 엑서지, 버리는 $Q_0$가 무효 에너지입니다.'
+  - id: exergy-heat-split
+    kind: schematic
+    section: 열의 엑서지
+    title: 열 = 엑서지 + 무효 에너지
+    figure: bar-split
+    labels:
+      total: '열 Q (온도 T에서 전달)'
+      a: '엑서지 (1 − T_0/T)Q'
+      b: '무효 에너지 T_0·Q/T'
+    caption: '예제 8-1: $1000\ \text{K}$의 열 $1000\ \text{kJ}$ = 엑서지 $700\ \text{kJ}$ + 무효 에너지 $300\ \text{kJ}$ ($T_0 = 300\ \text{K}$). 열원의 온도가 주위에 가까울수록 엑서지의 몫이 줄어듭니다.'
+  - id: exergy-work-split
+    kind: schematic
+    section: 가역 일과 엑서지 파괴
+    title: 가역 일 = 실제 일 + 엑서지 파괴
+    figure: bar-split
+    labels:
+      total: '가역 일 W_rev'
+      a: '실제 일 W'
+      b: '엑서지 파괴 T_0·S_gen'
+    caption: '예제 8-3의 터빈: 가역 일 $286.9$ = 실제 일 $251.0$ + 엑서지 파괴 $35.9\ \text{kJ/kg}$. 파괴된 몫은 다른 곳으로 간 것이 아니라 일로 바꿀 기회 자체가 사라진 것입니다.'
+  - id: exergy-balance-cv
+    kind: schematic
+    section: 엑서지 수지식
+    title: 엑서지는 전달되고, 안에서 파괴됩니다
+    figure: entropy-gen
+    labels:
+      system: 계 (경계 온도 T)
+      change: '엑서지 변화 ΔX'
+      gen: '파괴 T_0·S_gen ≥ 0'
+      transfer: '(1 − T_0/T)Q'
+      q: '열 Q와 함께 전달'
+      balance: 'ΔX = 전달된 엑서지 − 파괴된 엑서지'
+    caption: 엔트로피 수지와 같은 틀이지만 부호가 반대입니다. 엔트로피는 계 안에서 생성되고, 엑서지는 계 안에서 파괴됩니다. 일과 질량이 드나들면 그 엑서지도 전달 항에 더합니다.
+  - id: exergy-turbine-hs
+    kind: schematic
+    section: 제2법칙 효율
+    title: 등엔트로피 효율과 제2법칙 효율의 기준
+    figure: isentropic-eff
+    labels:
+      h: h
+      s: s
+      p1: 'P_1'
+      p2: 'P_2'
+      ideal: '등엔트로피 h_1 − h_2s'
+      actual: '실제 w = h_1 − h_2'
+    caption: '등엔트로피 효율은 실제 일을 상태 2s까지의 일과 비교합니다. 제2법칙 효율은 실제 일을 **실제 출구 상태 2**까지의 가역 일 $\psi_1 - \psi_2 = (h_1 - h_2) + T_0(s_2 - s_1)$과 비교합니다. 기준이 다르므로 두 값은 같지 않습니다.'
+  - id: exergy-steps
+    kind: flow
+    section: 엑서지 수지식
+    title: 엑서지 해석 순서
+    steps:
+      - title: 계와 주위 정하기
+        text: '경계, $T_0$, $P_0$'
+      - title: 에너지 방정식
+        text: '실제 열 $Q$, 일 $W$'
+      - title: 엔트로피 방정식
+        text: '$S_{gen}$ (0 이상인지 확인)'
+      - title: 엑서지 파괴
+        text: '$X_{dest} = T_0S_{gen}$'
+      - title: 가역 일 · 효율
+        text: '$W_{rev} = W + X_{dest}$, $\eta_{II}$'

@@ -24,113 +24,168 @@ keywords:
     term: 순수물질
     en: Pure substance
     kind: concept
-    desc: 화학 조성이 균일하고 변하지 않는 물질. 물의 모든 상(액체, 증기, 혼합물)이 해당합니다.
+    desc:
+      - '화학 조성이 균일하고 변하지 않는 물질'
+      - '상이 섞여 있어도 해당 (물: 액체·증기·혼합물)'
+      - '공기: 성분 비율이 일정한 기체 상태면 순수물질로 다룸'
   - id: phase
     term: 상선도
     en: Phase diagram
     kind: concept
-    desc: P–T 평면에 고체·액체·증기 영역과 경계(포화선)를 나타낸 그림. 온도를 올리거나 압력을 낮추면 증발합니다.
+    desc:
+      - 'P–T 평면에 고체·액체·증기 영역과 경계(포화선)를 나타낸 그림'
+      - '경계선: 승화선·융해선·증발선'
+      - '온도 ↑ 또는 압력 ↓ → 증발'
   - id: triple
     term: 삼중점
     en: Triple point
     kind: concept
-    desc: 고체·액체·증기가 공존하는 상태. 물은 약 0.01 ℃, 0.6113 kPa.
+    desc:
+      - '고체·액체·증기가 공존하는 상태'
+      - 'P–T 선도에서 세 경계선이 만나는 점'
+      - '물: 약 0.01 ℃, 0.6113 kPa'
+      - '이보다 낮은 압력: 고체 → 기체로 승화'
   - id: critical
     term: 임계점
     en: Critical point
     kind: concept
-    desc: 포화 액체선과 포화 증기선이 만나는 점. 이보다 높으면 액체와 증기의 구분이 사라집니다. 물은 약 374 ℃, 22.1 MPa.
+    desc:
+      - '포화 액체선과 포화 증기선이 만나는 점 (증발선의 끝)'
+      - '이보다 높으면 액체·증기의 구분이 사라짐 = 초임계 유체'
+      - '물: 약 374 ℃, 22.1 MPa'
   - id: sat
     term: 포화 상태
     en: Saturated state
     kind: concept
-    desc: 주어진 압력에서 상변화가 일어나는 상태. 포화온도 $T_{sat}$와 포화압력 $P_{sat}$는 일대일로 대응합니다.
+    desc:
+      - '주어진 압력에서 상변화가 일어나는 상태'
+      - '포화온도 $T_{sat}$ ↔ 포화압력 $P_{sat}$: 일대일 대응'
+      - '포화액 $x=0$ → 포화 혼합물 → 포화증기 $x=1$'
+      - '상변화 중 온도 일정, 넣은 열 = 증발 잠열'
   - id: compressed
     term: 압축액
     en: Compressed (subcooled) liquid
     kind: concept
-    desc: 주어진 압력에서 포화온도보다 낮은 액체($v < v_f$). 표 B.1.4.
+    desc:
+      - '주어진 압력에서 포화온도보다 낮은 액체 (과냉액)'
+      - '판정: $T < T_{sat}$ 또는 $v < v_f$'
+      - '근사: $v \approx v_f(T)$, $h \approx h_f(T) + v_f\,(P - P_{sat})$'
+      - '표 B.1.4'
   - id: superheated
     term: 과열증기
     en: Superheated vapor
     kind: concept
-    desc: 주어진 압력에서 포화온도보다 높은 증기($v > v_g$). 표 B.1.3.
+    desc:
+      - '주어진 압력에서 포화온도보다 높은 증기'
+      - '판정: $T > T_{sat}$, $P < P_{sat}$ 또는 $v > v_g$'
+      - '단상 → 압력과 온도가 독립, 두 값으로 상태 결정'
+      - '표 B.1.3'
   - id: quality
     term: 건도
     en: Quality, x
     kind: concept
-    desc: 포화 혼합물에서 증기 질량의 비율. $x=m_{vap}/m$, 포화액 x = 0, 포화증기 x = 1.
+    desc:
+      - '포화 혼합물에서 증기 질량의 비율 $x=m_{vap}/m$'
+      - '포화액 $x=0$, 포화증기 $x=1$'
+      - '성질 계산: $v=v_f+x\,v_{fg}$ ($i$, $h$, $s$도 같은 방식)'
+      - '포화 혼합물에서만 정의'
   - id: ideal
     term: 이상기체
     en: Ideal gas
     kind: equation
-    desc: 분자 간 힘을 무시할 수 있는 기체. $Pv=RT$, $R=\bar R/M$, $\bar R=8.3145\ \text{kJ/kmol}\cdot\text{K}$.
+    desc:
+      - '분자의 크기와 분자 간 힘을 무시할 수 있는 기체'
+      - '$Pv=RT$, $PV=mRT$'
+      - '$R=\bar R/M$, $\bar R=8.3145\ \text{kJ/kmol}\cdot\text{K}$'
+      - '조건: 저압·고온 (포화선·임계점에서 멀리 떨어짐)'
   - id: table
     term: 물성표
     en: Property table
     kind: application
-    desc: '부록 B.1(물): B.1.1 포화(온도 기준), B.1.2 포화(압력 기준), B.1.3 과열증기, B.1.4 압축액, B.1.5 포화 고체-증기.'
+    desc:
+      - '부록 B.1(물): 상태량을 정리한 표'
+      - 'B.1.1 포화(온도 기준), B.1.2 포화(압력 기준)'
+      - 'B.1.3 과열증기, B.1.4 압축액, B.1.5 포화 고체-증기'
+      - '순서: 포화표와 비교해 상 판정 → 해당 표에서 값 읽기'
   - id: interp
     term: 선형 보간
     en: Interpolation
     kind: equation
-    desc: 표의 두 값 사이를 직선으로 추정. $y_3=y_1+(x_3-x_1)\dfrac{y_2-y_1}{x_2-x_1}$.
+    desc:
+      - '표의 두 값 사이를 직선으로 추정'
+      - '$y_3=y_1+(x_3-x_1)\dfrac{y_2-y_1}{x_2-x_1}$'
+      - '쓰임: 물성표에 없는 중간 상태의 값'
   - id: pvt
     term: P–v–T 상태면
     en: P-v-T surface
     kind: concept
-    desc: 순수물질의 모든 평형 상태를 P, v, T 3차원 공간에 나타낸 곡면. P–T·T–v·P–v 선도는 이 면의 투영과 단면입니다.
+    desc:
+      - '순수물질의 모든 평형 상태를 P, v, T 3차원 공간에 나타낸 곡면'
+      - '단상 영역(고체·액체·증기) + 2상 영역'
+      - 'P–T 선도 = 투영, T–v·P–v 선도 = 단면'
   - id: zfactor
     term: 압축성 인자
     en: Compressibility factor
     kind: equation
-    desc: '실제 기체가 이상기체에서 벗어난 정도 $Z = Pv/RT$. 이상기체는 1, 분자 인력이 우세하면 1보다 작습니다.'
+    desc:
+      - '실제 기체가 이상기체에서 벗어난 정도 $Z = Pv/RT$'
+      - '이상기체: $Z = 1$ (압력 → 0이면 모든 기체 $Z \to 1$)'
+      - '$Z < 1$: 분자 인력 우세, $Z > 1$: 분자 크기(반발력) 우세'
+      - '쓰임: $Pv = ZRT$로 실제 기체의 질량·비체적 계산'
     eq: 'Z = \frac{Pv}{RT}'
   - id: corresponding
     term: 대응 상태 원리
     en: Principle of corresponding states
     kind: law
-    desc: '압력·온도를 임계값으로 나눈 환산 성질 $P_r = P/P_c$, $T_r = T/T_c$가 같으면 여러 기체의 $Z$가 거의 같다.'
+    desc:
+      - '환산 성질이 같으면 여러 기체의 $Z$가 거의 같음'
+      - '환산 성질: $P_r = P/P_c$, $T_r = T/T_c$ (임계값으로 나눔)'
+      - '쓰임: 일반화 압축성 선도에서 $P_r$, $T_r$로 $Z$를 읽음'
   - id: eos
     term: 상태방정식
     en: Equation of state
     kind: equation
-    desc: '실제 기체의 P–v–T 관계를 나타내는 식. 판데르발스 식은 분자 체적 $b$와 분자 인력 $a/v^2$를 보정합니다.'
+    desc:
+      - '실제 기체의 P–v–T 관계를 나타내는 식'
+      - '판데르발스 식: 분자 체적 $b$와 분자 인력 $a/v^2$를 보정'
+      - '경향 이해용 ($Z_c = 3/8$로 실제보다 큼)'
+      - '정밀 계산: Redlich–Kwong, Lee–Kesler 등'
     eq: '\left(P + \frac{a}{v^2}\right)(v - b) = RT'
 map:
   nodes:
-    - {k: pure, x: 0.42, y: 0.02}
-    - {k: pvt, x: 0.16, y: 0.16}
-    - {k: phase, x: 0.2, y: 0.42}
-    - {k: triple, x: 0.04, y: 0.66}
-    - {k: critical, x: 0.26, y: 0.7}
-    - {k: sat, x: 0.5, y: 0.36}
-    - {k: compressed, x: 0.36, y: 0.96}
-    - {k: superheated, x: 0.76, y: 0.42}
-    - {k: quality, x: 0.56, y: 0.7}
-    - {k: ideal, x: 0.76, y: 0.12}
-    - {k: zfactor, x: 0.96, y: 0.28}
-    - {k: corresponding, x: 0.98, y: 0.56}
-    - {k: eos, x: 0.96, y: 0.02}
-    - {k: table, x: 0.8, y: 0.84}
-    - {k: interp, x: 0.6, y: 1}
+    - {k: pure, row: 0, col: 1, note: 조성이 균일하고 일정}
+    - {k: pvt, row: 1, col: 1, note: '$P$–$v$–$T$ 관계 곡면'}
+    - {k: phase, row: 2, col: 0, note: 'P–T 투영: 상의 경계'}
+    - {k: sat, row: 2, col: 2, note: '두 상이 공존, $T_{sat}(P)$'}
+    - {k: triple, row: 3, col: 0, note: 세 상이 공존}
+    - {k: critical, row: 3, col: 1, note: 포화액 = 포화증기}
+    - {k: compressed, row: 3, col: 2, note: '$T < T_{sat}$, $v \approx v_f(T)$'}
+    - {k: quality, row: 3, col: 3, note: '$x = m_g/m$'}
+    - {k: superheated, row: 3, col: 4, note: '$T > T_{sat}$'}
+    - {k: corresponding, row: 4, col: 1, note: '$P_r = P/P_c$, $T_r = T/T_c$'}
+    - {k: table, row: 4, col: 3, note: 두 성질로 값 찾기}
+    - {k: ideal, row: 4, col: 4, note: '$Pv = RT$'}
+    - {k: zfactor, row: 5, col: 2, note: '$Z = Pv/RT$'}
+    - {k: interp, row: 5, col: 3, note: 표 사이 값}
+    - {k: eos, row: 5, col: 4, note: 판데르발스 등}
   edges:
     - [pure, pvt, 상태 전체]
-    - [pvt, phase, 투영·단면]
+    - [pvt, phase, P–T 투영]
+    - [pvt, sat, 포화 영역]
     - [phase, triple, '']
     - [phase, critical, '']
-    - [phase, sat, 경계선]
     - [sat, compressed, T < Tsat]
-    - [sat, superheated, T > Tsat]
     - [sat, quality, 혼합 비율]
-    - [superheated, ideal, P↓ T↑ 근사]
-    - [ideal, zfactor, 벗어난 정도]
-    - [critical, corresponding, Pc·Tc로 나눔]
-    - [corresponding, zfactor, Pr·Tr로 읽음]
-    - [ideal, eos, 보정]
+    - [sat, superheated, T > Tsat]
+    - [critical, corresponding, 기준값]
+    - [compressed, table, '']
     - [quality, table, 'vf, vg']
-    - [superheated, table, B.1.3]
-    - [table, interp, 표 사이 값]
+    - [superheated, table, '']
+    - [superheated, ideal, 저압·고온, condition]
+    - [corresponding, zfactor, Pr·Tr로 읽음]
+    - [ideal, zfactor, 벗어난 정도]
+    - [table, interp, 선형 보간]
+    - [ideal, eos, 보정]
 
 # ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
 formulas:

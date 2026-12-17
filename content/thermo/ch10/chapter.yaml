@@ -1,0 +1,559 @@
+# 열역학 10장 — 강의노트 10장을 참조해 자체 작성 (교수님 검토 필요)
+# 표기: 압력비 r_p, 압축비 r_v, 차단비 r_c, 평균유효압력 P_meff, 역일비 bwr, 재생기 효율 η_reg.
+# 계산은 모두 냉공기 가정(C_p0 = 1.004, C_v0 = 0.717, R = 0.287 kJ/kg·K, k = 1.4).
+no: 10
+title: 기체 동력·냉동 사이클
+en: Power and Refrigeration Systems — Gaseous Working Fluids
+objectives:
+  - 공기표준 가정과 냉공기 가정으로 실제 기관을 닫힌 이상 사이클로 바꿔 해석할 수 있다.
+  - 브레이튼 사이클의 열효율과 역일비를 구하고, 압축기·터빈 효율과 재생기가 미치는 영향을 설명할 수 있다.
+  - 중간냉각·재열·재생, 제트 추진, 공기표준 냉동 사이클의 원리를 설명할 수 있다.
+  - 압축비·차단비·평균유효압력을 써서 오토 사이클과 디젤 사이클의 상태와 효율을 계산하고 비교할 수 있다.
+  - 스털링·에릭슨 사이클이 재생으로 카르노 효율에 이르는 까닭을 설명할 수 있다.
+lead: 9장의 증기 사이클과 달리 가스터빈과 자동차 엔진에서는 작동유체가 끝까지 기체로 남습니다. 연소를 외부에서 받는 열로 바꿔 놓는 공기표준 가정을 쓰면, 4장의 에너지 방정식과 6장의 등엔트로피 관계만으로 브레이튼·오토·디젤 사이클의 효율을 압력비나 압축비의 간단한 식으로 얻을 수 있습니다.
+summary:
+  - '공기표준 가정은 작동유체를 일정 질량의 이상기체 공기로, 연소를 외부에서 받는 열로, 배기를 주위로 버리는 열로 바꾸고 모든 과정을 내부 가역으로 봅니다. 냉공기 가정은 여기에 비열이 일정하다는 조건을 더합니다.'
+  - '브레이튼 사이클(등엔트로피 압축 → 정압 가열 → 등엔트로피 팽창 → 정압 방열)의 열효율은 $\eta_{th} = 1 - r_p^{-(k-1)/k}$로 압력비만의 함수입니다.'
+  - '가스터빈은 터빈 일의 40~80 %를 압축기가 쓰므로(역일비), 압축기·터빈의 등엔트로피 효율이 조금만 낮아져도 순일과 열효율이 크게 떨어집니다.'
+  - '재생기는 터빈 배기로 압축 공기를 예열해 받을 열을 줄입니다. 이상 재생기에서 $\eta_{th} = 1 - (T_1/T_3)\,r_p^{(k-1)/k}$이고, 압력비가 높아 $T_2 \ge T_4$가 되면 쓸 수 없습니다.'
+  - '중간냉각과 재열은 역일비를 낮추고 순일을 늘리며, 재생기와 함께 단 수를 늘리면 에릭슨 사이클(카르노 효율)에 가까워집니다. 브레이튼 사이클을 거꾸로 돌리면 공기표준 냉동 사이클이 됩니다.'
+  - '오토 사이클의 열효율은 $\eta_{th} = 1 - r_v^{1-k}$로 압축비만의 함수이지만, 노킹 때문에 압축비를 마음대로 높일 수 없습니다.'
+  - '디젤 사이클은 정압으로 열을 받아 같은 압축비에서는 오토보다 효율이 낮습니다. 그러나 공기만 압축하므로 훨씬 높은 압축비를 쓸 수 있어 실제 효율은 더 높습니다.'
+keywords:
+  - id: air-standard
+    term: 공기표준 가정
+    sections: [공기표준 가정]
+    en: Air-standard assumptions
+    kind: condition
+    desc:
+      - '작동유체 = 일정 질량의 공기(이상기체)가 닫힌 사이클을 순환'
+      - '연소 → 외부에서 받는 열 $q_H$, 배기 → 주위로 버리는 열 $q_L$'
+      - '모든 과정은 내부 가역'
+      - '실제 개방 사이클 기관의 경향을 간단히 파악하는 모델'
+  - id: air-cold
+    term: 냉공기 가정
+    sections: [공기표준 가정]
+    en: Cold air-standard assumption
+    kind: condition
+    desc:
+      - '공기표준 가정 + 비열을 상온(300 K) 값으로 일정하게 둠'
+      - '$C_{p0} = 1.004$, $C_{v0} = 0.717\ \text{kJ/kg·K}$, $k = 1.4$'
+      - '$\Delta h = C_{p0}\Delta T$, $\Delta i = C_{v0}\Delta T$ → 효율이 닫힌 식으로 정리'
+  - id: brayton
+    term: 브레이튼 사이클
+    sections: [브레이튼 사이클]
+    en: Brayton cycle
+    kind: concept
+    desc:
+      - '가스터빈의 이상 사이클'
+      - '등엔트로피 압축 → 정압 가열 → 등엔트로피 팽창 → 정압 방열'
+      - '정상유동 장치 넷: 압축기, 연소기, 터빈, 열교환기(대기)'
+  - id: brayton-rp
+    term: 압력비
+    sections: [브레이튼 사이클]
+    en: Pressure ratio
+    kind: concept
+    desc:
+      - '압축기 출구 압력 ÷ 입구 압력'
+      - '등엔트로피 온도비: $T_2/T_1 = T_3/T_4 = r_p^{(k-1)/k}$'
+      - '순일이 최대인 압력비: $T_2 = T_4 = \sqrt{T_1T_3}$일 때'
+    eq: 'r_p = \frac{P_2}{P_1} = \frac{P_3}{P_4}'
+  - id: brayton-eta
+    term: 브레이튼 사이클의 열효율
+    sections: [브레이튼 사이클]
+    en: Thermal efficiency of the Brayton cycle
+    kind: equation
+    desc:
+      - '냉공기 가정에서 압력비만의 함수'
+      - '$r_p$ ↑ → $\eta_{th}$ ↑'
+      - '터빈 입구 온도 $T_3$는 효율이 아니라 순일의 크기를 정함'
+    eq: '\eta_{th} = 1 - \frac{1}{r_p^{(k-1)/k}}'
+  - id: gas-bwr
+    term: 역일비
+    sections: [브레이튼 사이클, 실제 가스터빈 사이클]
+    en: Back work ratio
+    kind: concept
+    desc:
+      - '터빈 일 가운데 압축기 구동에 쓰이는 몫'
+      - '가스터빈 40~80 % ↔ 랭킨 사이클의 펌프 1 % 안팎'
+      - '클수록 장치의 비가역성에 순일이 민감'
+    eq: '\text{bwr} = \frac{w_C}{w_T} = \frac{T_1}{T_3}\,r_p^{(k-1)/k}'
+  - id: gas-actual
+    term: 실제 가스터빈 사이클
+    sections: [실제 가스터빈 사이클]
+    en: Actual gas-turbine cycle
+    kind: application
+    desc:
+      - '압축기·터빈의 비가역성을 등엔트로피 효율 $\eta_C$, $\eta_T$로 반영'
+      - '$w_C = w_{C,s}/\eta_C$ (↑), $w_T = \eta_Tw_{T,s}$ (↓)'
+      - '순일·열효율이 이상 사이클보다 크게 감소'
+  - id: gas-regen
+    term: 재생기 (가스터빈)
+    sections: [재생 가스터빈 사이클]
+    en: Regenerator (gas turbine)
+    kind: application
+    desc:
+      - '터빈 배기로 압축기 출구 공기를 예열하는 열교환기'
+      - '일은 그대로, 받을 열 $q_H$ ↓ → 열효율 ↑'
+      - '이상 재생기: $\eta_{th} = 1 - (T_1/T_3)\,r_p^{(k-1)/k}$'
+      - '조건: $T_4 > T_2$ (압력비가 높으면 쓸 수 없음)'
+    eq: '\eta_{reg} = \frac{h_x - h_2}{h_4 - h_2}'
+  - id: gas-intercool
+    term: 중간냉각·재열
+    sections: [중간냉각·재열과 에릭슨 사이클]
+    en: Intercooling and reheat
+    kind: application
+    desc:
+      - '다단 압축 사이 냉각 → 압축 일 ↓, 다단 팽창 사이 재열 → 터빈 일 ↑'
+      - '역일비 ↓, 순일 ↑ (재생기와 함께 써야 효율 ↑)'
+      - '단 수 ↑ + 이상 재생 → 에릭슨 사이클(등온 2 + 정압 2, 카르노 효율)'
+  - id: gas-jet
+    term: 제트 추진 사이클
+    sections: [제트 추진 사이클]
+    en: Jet propulsion cycle
+    kind: application
+    desc:
+      - '터빈은 압축기를 돌릴 만큼만 팽창: $w_T = w_C$'
+      - '남은 엔탈피를 노즐에서 운동에너지로: $U_e^2/2 = h_i - h_e$'
+      - '추력 $F = \dot m(U_e - U_i)$'
+    eq: 'F = \dot m\,(U_e - U_i)'
+  - id: air-refrig
+    term: 공기표준 냉동 사이클
+    sections: [공기표준 냉동 사이클]
+    en: Air-standard refrigeration cycle
+    kind: concept
+    desc:
+      - '브레이튼 사이클을 거꾸로 돌린 냉동 사이클'
+      - '교축 밸브 대신 팽창기(터빈)로 온도를 낮추고 일을 회수'
+      - '쓰임: 항공기 객실 냉방, 극저온·가스 액화'
+    eq: '\beta = \frac{q_L}{w_C - w_E} = \frac{1}{r_p^{(k-1)/k} - 1}'
+  - id: air-cr
+    term: 압축비
+    sections: [왕복 기관의 용어]
+    en: Compression ratio
+    kind: concept
+    desc:
+      - '실린더의 최대 체적(하사점) ÷ 최소 체적(상사점)'
+      - '체적의 비 — 압력비와 다름'
+      - '행정 체적: $V_{displ} = V_{max} - V_{min}$'
+    eq: 'r_v = \frac{V_{max}}{V_{min}} = \frac{v_1}{v_2}'
+  - id: air-mep
+    term: 평균유효압력
+    sections: [왕복 기관의 용어]
+    en: Mean effective pressure
+    kind: equation
+    desc:
+      - '한 행정 내내 작용해 사이클과 같은 순일을 내는 가상의 일정 압력'
+      - '순일 ÷ 행정 체적'
+      - '크기가 다른 왕복 기관의 성능 비교에 사용'
+    eq: 'P_{meff} = \frac{w_{net}}{v_{max} - v_{min}}'
+  - id: otto
+    term: 오토 사이클
+    sections: [오토 사이클]
+    en: Otto cycle
+    kind: concept
+    desc:
+      - '불꽃 점화(가솔린) 기관의 이상 사이클'
+      - '등엔트로피 압축 → 정적 가열 → 등엔트로피 팽창 → 정적 방열'
+      - '열효율은 압축비만의 함수'
+      - '노킹 때문에 압축비 8~12로 제한'
+    eq: '\eta_{th} = 1 - \frac{1}{r_v^{\,k-1}}'
+  - id: diesel
+    term: 디젤 사이클
+    sections: [디젤 사이클]
+    en: Diesel cycle
+    kind: concept
+    desc:
+      - '압축 착화 기관의 이상 사이클'
+      - '등엔트로피 압축 → 정압 가열 → 등엔트로피 팽창 → 정적 방열'
+      - '같은 압축비에서는 오토보다 효율 ↓, 실제로는 높은 압축비(14~22)로 효율 ↑'
+    eq: '\eta_{th} = 1 - \frac{1}{r_v^{\,k-1}}\left[\frac{r_c^{\,k} - 1}{k\,(r_c - 1)}\right]'
+  - id: diesel-cutoff
+    term: 차단비
+    sections: [디젤 사이클]
+    en: Cutoff ratio
+    kind: concept
+    desc:
+      - '정압 가열(연료 분사)이 끝날 때 체적 ÷ 시작할 때 체적'
+      - '정압이므로 온도비와 같음'
+      - '$r_c$ ↑(부하 ↑) → 디젤 효율 ↓, $r_c \to 1$이면 오토 효율'
+    eq: 'r_c = \frac{v_3}{v_2} = \frac{T_3}{T_2}'
+  - id: air-stirling
+    term: 스털링 사이클
+    sections: [스털링 사이클과 그 밖의 사이클]
+    en: Stirling cycle
+    kind: concept
+    desc:
+      - '등온 압축 → 정적 가열 → 등온 팽창 → 정적 냉각'
+      - '두 정적 과정의 열을 재생기가 주고받음(이상 재생)'
+      - '외부 열 출입은 등온 과정뿐 → 카르노 효율'
+      - '외연 기관'
+    eq: '\eta_{th} = 1 - \frac{T_L}{T_H}'
+  - id: gas-combined
+    term: 복합 사이클
+    sections: [스털링 사이클과 그 밖의 사이클, 공학적 응용]
+    en: Combined (Brayton–Rankine) cycle
+    kind: application
+    desc:
+      - '가스터빈의 고온 배기로 증기 사이클의 보일러를 가열'
+      - '위쪽(브레이튼)이 버린 열을 아래쪽(랭킨)이 사용'
+      - '발전 효율 60 % 안팎'
+map:
+  nodes:
+    - {k: air-standard, row: 0, col: 2, note: 연소 → 외부 가열}
+    - {k: air-cold, row: 1, col: 0.5, note: '비열 일정, $k = 1.4$'}
+    - {k: brayton, row: 1, col: 1.5, note: 등엔트로피 2 + 정압 2}
+    - {k: air-stirling, row: 1, col: 2.5, note: '$1 - T_L/T_H$'}
+    - {k: air-cr, row: 1, col: 3.5, note: '$r_v = v_1/v_2$'}
+    - {k: air-refrig, row: 2, col: 0, note: 역브레이튼}
+    - {k: brayton-rp, row: 2, col: 1, note: '$r_p = P_2/P_1$'}
+    - {k: gas-bwr, row: 2, col: 2, note: '$w_C/w_T$'}
+    - {k: otto, row: 2, col: 3, note: '정적 가열'}
+    - {k: diesel, row: 2, col: 4, note: '정압 가열'}
+    - {k: brayton-eta, row: 3, col: 1, note: '$1 - r_p^{-(k-1)/k}$'}
+    - {k: gas-actual, row: 3, col: 2, note: '$\eta_C,\ \eta_T$ 반영'}
+    - {k: air-mep, row: 3, col: 3, note: '순일 ÷ 행정 체적'}
+    - {k: diesel-cutoff, row: 3, col: 4, note: '$r_c = v_3/v_2$'}
+    - {k: gas-regen, row: 4, col: 0.5, note: 배기로 예열}
+    - {k: gas-intercool, row: 4, col: 1.5, note: 다단 압축·팽창}
+    - {k: gas-jet, row: 4, col: 2.5, note: '$w_T = w_C$, 노즐'}
+    - {k: gas-combined, row: 5, col: 0.5, note: 브레이튼 + 랭킨}
+  edges:
+    - [air-standard, air-cold, 비열 일정, condition]
+    - [air-standard, brayton, 가스터빈]
+    - [air-standard, air-stirling, 재생·등온]
+    - [air-standard, air-cr, 왕복 기관]
+    - [brayton, air-refrig, 역방향]
+    - [brayton, brayton-rp, '']
+    - [brayton, gas-bwr, 압축기 몫]
+    - [air-cr, otto, 불꽃 점화]
+    - [air-cr, diesel, 압축 착화]
+    - [brayton-rp, brayton-eta, 효율 결정]
+    - [gas-bwr, gas-actual, 손실에 민감]
+    - [otto, air-mep, 성능 비교]
+    - [diesel, diesel-cutoff, 가열 길이]
+    - [brayton-eta, gas-regen, '$q_H$ 줄임']
+    - [gas-regen, gas-intercool, 함께 사용]
+    - [gas-actual, gas-jet, 추력으로]
+    - [gas-regen, gas-combined, 배기열 활용]
+
+formulas:
+  - name: 등엔트로피 관계 (비열 일정 이상기체)
+    tex: '\frac{T_2}{T_1} = \left(\frac{P_2}{P_1}\right)^{(k-1)/k} = \left(\frac{v_1}{v_2}\right)^{k-1}'
+    when: 사이클의 등엔트로피 압축·팽창 과정. 가스터빈은 압력비, 왕복 기관은 체적비로 씀
+  - name: 브레이튼 사이클의 열효율
+    tex: '\eta_{th} = 1 - \frac{T_1}{T_2} = 1 - \frac{1}{r_p^{(k-1)/k}}'
+    when: 이상 브레이튼 사이클, 냉공기 가정. $r_p = P_2/P_1$
+  - name: 역일비
+    tex: '\text{bwr} = \frac{w_C}{w_T} = \frac{h_2 - h_1}{h_3 - h_4}'
+    when: 가스터빈 사이클. 이상 사이클·냉공기 가정이면 $(T_1/T_3)\,r_p^{(k-1)/k}$
+  - name: 압축기·터빈의 등엔트로피 효율
+    tex: '\eta_C = \frac{h_{2s} - h_1}{h_2 - h_1},\qquad \eta_T = \frac{h_3 - h_4}{h_3 - h_{4s}}'
+    when: 실제 가스터빈 사이클. 2s, 4s는 같은 출구 압력까지의 등엔트로피 출구 상태
+  - name: 재생기 효율과 이상 재생 사이클의 열효율
+    tex: '\eta_{reg} = \frac{h_x - h_2}{h_4 - h_2},\qquad \eta_{th} = 1 - \frac{T_1}{T_3}\,r_p^{(k-1)/k}\ \ (\eta_{reg} = 1)'
+    when: 터빈 배기(4)로 압축 공기(2 → x)를 예열. $T_4 > T_2$일 때만 의미가 있음
+  - name: 제트 엔진의 노즐 출구 속도와 추력
+    tex: '\frac{U_e^2}{2} = h_i - h_e,\qquad F = \dot m\,(U_e - U_i)'
+    when: 단열 노즐(입구 속도 무시), 출구 압력 = 대기압. 추력식의 $U_i$는 엔진으로 들어오는 공기의 속도(비행 속도)
+  - name: 공기표준 냉동 사이클의 성능계수
+    tex: '\beta = \frac{q_L}{w_C - w_E} = \frac{1}{r_p^{(k-1)/k} - 1}'
+    when: 이상 역브레이튼 사이클, 냉공기 가정. $w_E$는 팽창기에서 회수한 일
+  - name: 압축비와 평균유효압력
+    tex: 'r_v = \frac{v_1}{v_2},\qquad P_{meff} = \frac{w_{net}}{v_1 - v_2}'
+    when: 왕복 기관. 상태 1은 압축 시작(하사점), 2는 압축 끝(상사점)
+  - name: 오토 사이클의 열효율
+    tex: '\eta_{th} = 1 - \frac{1}{r_v^{\,k-1}}'
+    when: 정적 가열·정적 방열, 냉공기 가정
+  - name: 디젤 사이클의 열효율
+    tex: '\eta_{th} = 1 - \frac{1}{r_v^{\,k-1}}\left[\frac{r_c^{\,k} - 1}{k\,(r_c - 1)}\right],\qquad r_c = \frac{v_3}{v_2}'
+    when: 정압 가열·정적 방열, 냉공기 가정. 대괄호 항 > 1이므로 같은 압축비의 오토보다 낮음
+derivations:
+  - id: brayton-efficiency
+    title: 브레이튼 사이클의 열효율
+    steps:
+      - label: 가정
+        text: 공기표준·냉공기 가정입니다. 작동유체는 비열이 일정한 이상기체이고, 압축과 팽창은 등엔트로피, 가열과 방열은 정압 과정입니다.
+        tex: 's_2 = s_1,\quad s_4 = s_3,\quad P_3 = P_2,\quad P_4 = P_1,\quad \Delta h = C_{p0}\,\Delta T'
+      - label: 출발식
+        text: 사이클의 열효율을 받은 열과 버린 열로 씁니다.
+        tex: '\eta_{th} = 1 - \frac{q_L}{q_H} = 1 - \frac{h_4 - h_1}{h_3 - h_2}'
+      - label: 비열 일정
+        text: 엔탈피 차를 온도 차로 바꾸고 $T_1$, $T_2$로 묶습니다.
+        tex: '\eta_{th} = 1 - \frac{T_4 - T_1}{T_3 - T_2} = 1 - \frac{T_1\,(T_4/T_1 - 1)}{T_2\,(T_3/T_2 - 1)}'
+      - label: 등엔트로피 관계
+        text: 두 등엔트로피 과정의 압력비가 같으므로 온도비도 같습니다.
+        tex: '\frac{T_2}{T_1} = \left(\frac{P_2}{P_1}\right)^{(k-1)/k} = \left(\frac{P_3}{P_4}\right)^{(k-1)/k} = \frac{T_3}{T_4} \quad\Rightarrow\quad \frac{T_4}{T_1} = \frac{T_3}{T_2}'
+      - label: 결과식
+        text: 괄호가 지워지고 압력비만 남습니다.
+        tex: '\eta_{th} = 1 - \frac{T_1}{T_2} = 1 - \frac{1}{r_p^{(k-1)/k}}'
+  - id: otto-efficiency
+    title: 오토 사이클의 열효율
+    steps:
+      - label: 가정
+        text: 공기표준·냉공기 가정입니다. 일정 질량의 공기(밀폐계)가 등엔트로피 압축·팽창을 하고, 가열과 방열은 정적 과정입니다.
+        tex: 's_2 = s_1,\quad s_4 = s_3,\quad v_3 = v_2,\quad v_4 = v_1,\quad \Delta i = C_{v0}\,\Delta T'
+      - label: 출발식
+        text: 정적 과정에서는 경계 일이 없으므로 열이 내부에너지 변화와 같습니다.
+        tex: 'q_H = i_3 - i_2,\qquad q_L = i_4 - i_1'
+      - label: 비열 일정
+        text: 열효율을 온도로 쓰고 $T_1$, $T_2$로 묶습니다.
+        tex: '\eta_{th} = 1 - \frac{q_L}{q_H} = 1 - \frac{T_4 - T_1}{T_3 - T_2} = 1 - \frac{T_1\,(T_4/T_1 - 1)}{T_2\,(T_3/T_2 - 1)}'
+      - label: 등엔트로피 관계
+        text: 압축과 팽창의 체적비가 같으므로 온도비도 같습니다.
+        tex: '\frac{T_2}{T_1} = \left(\frac{v_1}{v_2}\right)^{k-1} = \left(\frac{v_4}{v_3}\right)^{k-1} = \frac{T_3}{T_4} \quad\Rightarrow\quad \frac{T_4}{T_1} = \frac{T_3}{T_2}'
+      - label: 결과식
+        text: 괄호가 지워지고 압축비만 남습니다.
+        tex: '\eta_{th} = 1 - \frac{T_1}{T_2} = 1 - \frac{1}{r_v^{\,k-1}}'
+  - id: gas-regen-efficiency
+    title: 이상 재생기를 둔 브레이튼 사이클의 열효율
+    steps:
+      - label: 가정
+        text: 이상 브레이튼 사이클(냉공기 가정)에 이상 재생기를 붙입니다. 압축 공기가 터빈 배기 온도까지 예열됩니다.
+        tex: 'T_x = T_4 \quad (\eta_{reg} = 1)'
+      - label: 받는 열
+        text: 연소기는 상태 x에서 3까지만 가열하므로, 받는 열이 터빈 일과 같아집니다.
+        tex: 'q_H = h_3 - h_x = C_{p0}\,(T_3 - T_4) = w_T'
+      - label: 열효율
+        text: 순일을 받는 열로 나눕니다.
+        tex: '\eta_{th} = \frac{w_T - w_C}{q_H} = 1 - \frac{w_C}{w_T} = 1 - \frac{T_2 - T_1}{T_3 - T_4}'
+      - label: 등엔트로피 관계
+        text: 두 온도 차를 압력비로 정리합니다.
+        tex: 'T_2 - T_1 = T_1\left(r_p^{(k-1)/k} - 1\right),\qquad T_3 - T_4 = T_3\left(1 - r_p^{-(k-1)/k}\right)'
+      - label: 결과식
+        text: 압력비가 낮을수록, 온도비 $T_1/T_3$가 작을수록 효율이 높습니다.
+        tex: '\eta_{th} = 1 - \frac{T_1}{T_3}\,r_p^{(k-1)/k}'
+examples:
+  - id: ex-10-1
+    source: 자체 예제
+    question: |
+      이상 브레이튼 사이클에서 공기가 $100\ \text{kPa}$, $300\ \text{K}$로 압축기에 들어가 $1000\ \text{kPa}$로 압축되고, 터빈 입구 온도는 $1400\ \text{K}$입니다. 압축기 일, 터빈 일, 열효율, 역일비를 구하세요. (냉공기 가정: $C_{p0} = 1.004\ \text{kJ/kg·K}$, $k = 1.4$)
+    solution: |
+      압력비는 $r_p = 10$이고 $r_p^{(k-1)/k} = 10^{0.2857} = 1.931$입니다.
+
+      **상태점**(등엔트로피 압축·팽창):
+
+      $$T_2 = T_1\,r_p^{(k-1)/k} = 300 \times 1.931 = 579.2\ \text{K},\qquad T_4 = \frac{T_3}{r_p^{(k-1)/k}} = \frac{1400}{1.931} = 725.1\ \text{K}$$
+
+      **일과 열**(정상유동, $\Delta h = C_{p0}\Delta T$):
+
+      - 압축기: $w_C = 1.004 \times (579.2 - 300) = 280.3\ \text{kJ/kg}$
+      - 터빈: $w_T = 1.004 \times (1400 - 725.1) = 677.6\ \text{kJ/kg}$
+      - 연소기: $q_H = 1.004 \times (1400 - 579.2) = 824.1\ \text{kJ/kg}$
+
+      **열효율과 역일비**:
+
+      $$\eta_{th} = \frac{w_T - w_C}{q_H} = \frac{397.2}{824.1} = 0.482,\qquad \text{bwr} = \frac{w_C}{w_T} = \frac{280.3}{677.6} = 0.414$$
+
+      $1 - 1/1.931 = 0.482$로 효율식과 같습니다. 터빈이 낸 일의 41 %가 압축기를 돌리는 데 쓰입니다.
+    answer: '$w_C = 280.3$, $w_T = 677.6\ \text{kJ/kg}$, $\eta_{th} = 0.482$, 역일비 $0.414$'
+  - id: ex-10-2
+    source: 자체 예제
+    question: |
+      예제 10-1의 사이클에서 압축기의 등엔트로피 효율이 $0.80$, 터빈의 등엔트로피 효율이 $0.85$입니다. 압력 강하는 없다고 할 때 순일, 열효율, 역일비를 구하세요.
+    solution: |
+      예제 10-1의 값이 등엔트로피 일입니다($w_{C,s} = 280.3$, $w_{T,s} = 677.6\ \text{kJ/kg}$).
+
+      **실제 일**:
+
+      $$w_C = \frac{w_{C,s}}{\eta_C} = \frac{280.3}{0.80} = 350.4\ \text{kJ/kg},\qquad w_T = \eta_T\,w_{T,s} = 0.85 \times 677.6 = 575.9\ \text{kJ/kg}$$
+
+      **실제 출구 온도**:
+
+      $$T_2 = 300 + \frac{350.4}{1.004} = 649.0\ \text{K},\qquad T_4 = 1400 - \frac{575.9}{1.004} = 826.4\ \text{K}$$
+
+      **열과 효율**:
+
+      - $q_H = 1.004 \times (1400 - 649.0) = 754.0\ \text{kJ/kg}$
+      - $w_{net} = 575.9 - 350.4 = 225.5\ \text{kJ/kg}$
+      - $\eta_{th} = 225.5 / 754.0 = 0.299$, 역일비 $= 350.4 / 575.9 = 0.608$
+
+      장치 효율이 15~20 % 낮아졌을 뿐인데 순일은 $397.2$에서 $225.5\ \text{kJ/kg}$으로 43 % 줄었습니다. 순일이 큰 두 값의 차이기 때문입니다.
+    answer: '$w_{net} = 225.5\ \text{kJ/kg}$, $\eta_{th} = 0.299$, 역일비 $0.608$'
+  - id: ex-10-3
+    source: 자체 예제
+    question: |
+      예제 10-1의 이상 브레이튼 사이클에 재생기를 붙입니다. (가) 이상 재생기일 때와 (나) 재생기 효율이 $0.80$일 때의 열효율을 구하세요.
+    solution: |
+      예제 10-1에서 $T_2 = 579.2\ \text{K}$, $T_4 = 725.1\ \text{K}$이므로 $T_4 > T_2$여서 재생기를 쓸 수 있습니다. 일은 그대로 $w_{net} = 397.2\ \text{kJ/kg}$입니다.
+
+      **(가) 이상 재생기**: $T_x = T_4 = 725.1\ \text{K}$
+
+      $$q_H = C_{p0}(T_3 - T_x) = 1.004 \times (1400 - 725.1) = 677.6\ \text{kJ/kg},\qquad \eta_{th} = \frac{397.2}{677.6} = 0.586$$
+
+      식 $1 - (T_1/T_3)\,r_p^{(k-1)/k} = 1 - (300/1400) \times 1.931 = 0.586$과 같습니다.
+
+      **(나) 재생기 효율 0.80**:
+
+      $$T_x = T_2 + \eta_{reg}(T_4 - T_2) = 579.2 + 0.80 \times (725.1 - 579.2) = 695.9\ \text{K}$$
+
+      $$q_H = 1.004 \times (1400 - 695.9) = 706.9\ \text{kJ/kg},\qquad \eta_{th} = \frac{397.2}{706.9} = 0.562$$
+
+      재생기가 없을 때의 $0.482$보다 8~10 %p 높습니다.
+    answer: '(가) $\eta_{th} = 0.586$, (나) $\eta_{th} = 0.562$'
+  - id: ex-10-4
+    source: 자체 예제
+    question: |
+      이상 공기표준 냉동 사이클에서 공기가 $100\ \text{kPa}$, $260\ \text{K}$로 압축기에 들어가 $400\ \text{kPa}$로 압축되고, $300\ \text{K}$까지 식은 뒤 팽창기로 들어갑니다. 성능계수와, 냉동 능력 $5\ \text{kW}$에 필요한 공기 유량을 구하세요. (냉공기 가정)
+    solution: |
+      $r_p = 4$, $r_p^{(k-1)/k} = 4^{0.2857} = 1.486$입니다.
+
+      **상태점**:
+
+      $$T_2 = 260 \times 1.486 = 386.4\ \text{K},\qquad T_4 = \frac{300}{1.486} = 201.9\ \text{K}$$
+
+      **일과 열**:
+
+      - 압축기: $w_C = 1.004 \times (386.4 - 260) = 126.9\ \text{kJ/kg}$
+      - 팽창기: $w_E = 1.004 \times (300 - 201.9) = 98.5\ \text{kJ/kg}$
+      - 냉동 효과: $q_L = 1.004 \times (260 - 201.9) = 58.3\ \text{kJ/kg}$
+
+      **성능계수**:
+
+      $$\beta = \frac{q_L}{w_C - w_E} = \frac{58.3}{126.9 - 98.5} = 2.06$$
+
+      식 $1/(1.486 - 1) = 2.06$과 같습니다.
+
+      **공기 유량**: $\dot m = \dot Q_L / q_L = 5 / 58.3 = 0.0857\ \text{kg/s}$
+
+      공기는 상변화가 없어 1 kg당 냉동 효과가 작으므로 유량이 많이 필요합니다.
+    answer: '$\beta = 2.06$, $\dot m = 0.0857\ \text{kg/s}$'
+  - id: ex-10-5
+    source: 자체 예제
+    question: |
+      압축비가 $9$인 공기표준 오토 사이클에서 압축을 시작할 때 공기가 $100\ \text{kPa}$, $300\ \text{K}$이고, 한 사이클에 받는 열은 $1500\ \text{kJ/kg}$입니다. 각 상태의 온도와 최고 압력, 열효율, 평균유효압력을 구하세요. (냉공기 가정: $C_{v0} = 0.717$, $R = 0.287\ \text{kJ/kg·K}$, $k = 1.4$)
+    solution: |
+      **1 → 2 등엔트로피 압축**: $r_v^{k-1} = 9^{0.4} = 2.408$, $r_v^{k} = 9^{1.4} = 21.67$
+
+      $$T_2 = 300 \times 2.408 = 722.5\ \text{K},\qquad P_2 = 100 \times 21.67 = 2167\ \text{kPa}$$
+
+      **2 → 3 정적 가열**: $q_H = C_{v0}(T_3 - T_2)$
+
+      $$T_3 = 722.5 + \frac{1500}{0.717} = 2814.5\ \text{K},\qquad P_3 = P_2\,\frac{T_3}{T_2} = 2167 \times \frac{2814.5}{722.5} = 8444\ \text{kPa}$$
+
+      **3 → 4 등엔트로피 팽창**: $T_4 = 2814.5 / 2.408 = 1168.7\ \text{K}$
+
+      **열효율과 순일**:
+
+      $$\eta_{th} = 1 - \frac{1}{r_v^{\,k-1}} = 1 - \frac{1}{2.408} = 0.585,\qquad w_{net} = 0.585 \times 1500 = 877.1\ \text{kJ/kg}$$
+
+      버린 열 $q_L = 0.717 \times (1168.7 - 300) = 622.9\ \text{kJ/kg}$으로 확인하면 $1500 - 622.9 = 877.1\ \text{kJ/kg}$입니다.
+
+      **평균유효압력**: $v_1 = RT_1/P_1 = 0.287 \times 300 / 100 = 0.861\ \text{m}^3/\text{kg}$, $v_2 = v_1/9 = 0.0957\ \text{m}^3/\text{kg}$
+
+      $$P_{meff} = \frac{w_{net}}{v_1 - v_2} = \frac{877.1}{0.861 - 0.0957} = 1146\ \text{kPa}$$
+
+      냉공기 가정이라 최고 온도가 실제보다 높게 나옵니다. 실제로는 고온에서 비열이 커지고 열손실도 있습니다.
+    answer: '$T_2 = 722.5$, $T_3 = 2814.5$, $T_4 = 1168.7\ \text{K}$, $P_3 = 8444\ \text{kPa}$, $\eta_{th} = 0.585$, $P_{meff} = 1146\ \text{kPa}$'
+  - id: ex-10-6
+    source: 자체 예제
+    question: |
+      압축비가 $18$인 공기표준 디젤 사이클에서 압축을 시작할 때 공기가 $100\ \text{kPa}$, $300\ \text{K}$이고, 한 사이클에 받는 열은 $1500\ \text{kJ/kg}$입니다. 최고 온도, 차단비, 열효율, 평균유효압력을 구하세요. (냉공기 가정)
+    solution: |
+      **1 → 2 등엔트로피 압축**: $18^{0.4} = 3.178$, $18^{1.4} = 57.20$
+
+      $$T_2 = 300 \times 3.178 = 953.3\ \text{K},\qquad P_2 = P_3 = 100 \times 57.20 = 5720\ \text{kPa}$$
+
+      **2 → 3 정압 가열**: $q_H = C_{p0}(T_3 - T_2)$
+
+      $$T_3 = 953.3 + \frac{1500}{1.004} = 2447.3\ \text{K},\qquad r_c = \frac{v_3}{v_2} = \frac{T_3}{T_2} = \frac{2447.3}{953.3} = 2.567$$
+
+      **3 → 4 등엔트로피 팽창**: $v_4 = v_1$이므로 $v_3/v_4 = r_c/r_v = 2.567/18 = 0.1426$
+
+      $$T_4 = T_3\left(\frac{v_3}{v_4}\right)^{k-1} = 2447.3 \times 0.1426^{0.4} = 1123.0\ \text{K}$$
+
+      **4 → 1 정적 방열**: $q_L = C_{v0}(T_4 - T_1) = 0.717 \times (1123.0 - 300) = 590.1\ \text{kJ/kg}$
+
+      **열효율과 순일**:
+
+      $$w_{net} = 1500 - 590.1 = 909.9\ \text{kJ/kg},\qquad \eta_{th} = \frac{909.9}{1500} = 0.607$$
+
+      **평균유효압력**: $v_1 = 0.861$, $v_2 = 0.861/18 = 0.0478\ \text{m}^3/\text{kg}$
+
+      $$P_{meff} = \frac{909.9}{0.861 - 0.0478} = 1119\ \text{kPa}$$
+
+      같은 압축비 18의 오토 사이클이라면 효율이 $1 - 1/3.178 = 0.685$로 더 높습니다. 그러나 가솔린 기관은 노킹 때문에 이런 압축비를 쓸 수 없습니다. 예제 10-5(압축비 9)의 $0.585$와 비교하면 디젤 쪽이 높고, 최고 압력($5720\ \text{kPa}$)과 최고 온도는 오히려 낮습니다.
+    answer: '$T_3 = 2447.3\ \text{K}$, $r_c = 2.567$, $\eta_{th} = 0.607$, $P_{meff} = 1119\ \text{kPa}$'
+visuals:
+  - id: gas-brayton-loop
+    kind: schematic
+    section: 브레이튼 사이클
+    title: 브레이튼 사이클의 네 장치
+    figure: cycle-loop
+    labels:
+      left: 압축기
+      top: 연소기
+      right: 터빈
+      bottom: 열교환기(대기)
+      topQ: 'q_H'
+      bottomQ: 'q_L'
+      leftW: 'w_C'
+      rightW: 'w_T'
+    caption: '실제 가스터빈은 4에서 배기를 내보내고 1에서 새 공기를 빨아들이는 개방 사이클입니다. 공기표준 가정에서는 이 배기·흡기를 정압 방열(4 → 1)로 바꿔 사이클을 닫습니다. 터빈 일 $w_T$의 일부가 같은 축의 압축기를 돌립니다.'
+  - id: gas-brayton-ts
+    kind: schematic
+    section: 브레이튼 사이클
+    title: T–s 선도 위의 브레이튼 사이클
+    figure: brayton-ts
+    labels:
+      t: T
+      s: s
+      high: 'P_2 = P_3'
+      low: 'P_1 = P_4'
+      qin: 'q_H (2 → 3)'
+      qout: 'q_L (4 → 1)'
+    caption: '두 정압선 사이를 등엔트로피 과정(수직선)이 잇습니다. 이상기체의 정압선은 온도가 높을수록 가팔라지므로 오른쪽으로 갈수록 두 선의 간격이 벌어집니다. 그래서 고온에서 팽창하는 터빈 일(3 → 4)이 저온에서 압축하는 압축기 일(1 → 2)보다 큽니다.'
+  - id: gas-work-split
+    kind: schematic
+    section: 브레이튼 사이클
+    title: 터빈 일 = 압축기 일 + 순일
+    figure: bar-split
+    labels:
+      total: '터빈 일 w_T'
+      a: '압축기 일 w_C (역일)'
+      b: '순일 w_net'
+    caption: '예제 10-1: 터빈 일 $677.6$ = 압축기 일 $280.3$ + 순일 $397.2\ \text{kJ/kg}$ (역일비 0.414). 예제 10-2처럼 장치 효율을 넣으면 $575.9 = 350.4 + 225.5$로 압축기 몫이 61 %까지 커집니다.'
+  - id: air-refrig-loop
+    kind: schematic
+    section: 공기표준 냉동 사이클
+    title: 공기표준 냉동 사이클 — 거꾸로 도는 브레이튼 사이클
+    figure: cycle-loop
+    labels:
+      mode: refrig
+      left: 압축기
+      top: 열교환기(방열)
+      right: 팽창기
+      bottom: 열교환기(흡열)
+      topQ: 'q_H'
+      bottomQ: 'q_L'
+      leftW: 'w_C'
+      rightW: 'w_E'
+    caption: '증기압축 냉동 사이클의 팽창밸브 자리에 팽창기(터빈)가 들어갑니다. 이상기체는 교축해도 온도가 내려가지 않으므로, 일을 하게 하면서 팽창시켜야 저온을 얻습니다. 회수한 일 $w_E$만큼 압축기 구동 일이 줄어듭니다.'
+  - id: air-otto-diesel-pv
+    kind: schematic
+    section: 디젤 사이클
+    title: 오토 사이클과 디젤 사이클의 P–v 선도
+    figure: air-cycles
+    labels:
+      p: P
+      v: v
+      otto: 오토 (정적 가열)
+      diesel: 디젤 (정압 가열)
+      qin: 'q_H'
+      qout: 'q_L'
+    caption: '두 사이클은 열을 받는 과정(2 → 3)만 다릅니다. 오토는 상사점에서 체적이 일정한 채 압력이 뛰고, 디젤은 피스톤이 내려가는 동안 압력이 유지됩니다. 닫힌 곡선의 넓이가 순일 $w_{net}$이고, 이를 행정 체적 $v_1 - v_2$로 나눈 값이 평균유효압력입니다.'
+  - id: air-cycle-steps
+    kind: flow
+    section: 공학적 응용
+    title: 공기표준 사이클 해석 순서
+    steps:
+      - title: 사이클 확인
+        text: 과정 넷의 종류, 정상유동인지 밀폐계인지
+      - title: 상태점
+        text: '등엔트로피 관계로 $T$, $P$ (또는 $v$)'
+      - title: 일과 열
+        text: '가스터빈 $C_{p0}\Delta T$, 왕복 기관 $C_{v0}\Delta T$'
+      - title: 검산
+        text: '$w_{net} = q_H - q_L$'
+      - title: 성능
+        text: '$\eta_{th}$, $\beta$, 역일비, $P_{meff}$'

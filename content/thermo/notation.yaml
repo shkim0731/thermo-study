@@ -3,5 +3,25 @@ symbols:
   - { sym: 'I,\ i', meaning: (비)내부에너지, unit: 'kJ, kJ/kg' }
   - { sym: 'H,\ h', meaning: (비)엔탈피, unit: 'kJ, kJ/kg' }
   - { sym: 'U', meaning: 속도, unit: 'm/s' }
+  - { sym: 'S,\ s', meaning: (비)엔트로피, unit: 'kJ/K, kJ/kg·K' }
+  - { sym: 'S_{gen},\ \dot S_{gen}', meaning: 엔트로피 생성(률), unit: 'kJ/K, kW/K' }
+  - { sym: 's_T^0', meaning: 표준 엔트로피(이상기체표), unit: 'kJ/kg·K' }
+  - { sym: 'Q_H,\ Q_L', meaning: 고온·저온 열원과 주고받는 열(크기), unit: 'kJ' }
+  - { sym: 'T_H,\ T_L', meaning: 고온·저온 열원의 절대온도, unit: 'K' }
+  - { sym: 'T_0,\ P_0', meaning: 주위(사장 상태)의 온도·압력, unit: 'K, kPa' }
+  - { sym: '\eta_{th}', meaning: 열효율, unit: '–' }
+  - { sym: '\beta,\ \beta^\prime', meaning: 냉동기·열펌프의 성능계수, unit: '–' }
+  - { sym: '\eta_T,\ \eta_C,\ \eta_P,\ \eta_N', meaning: 등엔트로피 효율(터빈·압축기·펌프·노즐), unit: '–' }
+  - { sym: 'k,\ n', meaning: 비열비(정압비열 ÷ 정적비열)·폴리트로픽 지수, unit: '–' }
+  - { sym: 'X', meaning: 엑서지, unit: 'kJ' }
+  - { sym: '\phi,\ \psi', meaning: 비유동(밀폐계)·유동 비엑서지, unit: 'kJ/kg' }
+  - { sym: 'X_{dest}', meaning: 엑서지 파괴(비가역성), unit: 'kJ' }
+  - { sym: 'W_{rev}', meaning: 가역 일, unit: 'kJ' }
+  - { sym: '\eta_{II}', meaning: 제2법칙 효율, unit: '–' }
+  - { sym: 'w_P,\ w_T,\ w_C', meaning: 펌프·터빈·압축기 일(사이클 해석에서는 크기), unit: 'kJ/kg' }
+  - { sym: 'y', meaning: 추기 분율, unit: '–' }
+  - { sym: 'r_p,\ r_v,\ r_c', meaning: 압력비·압축비·차단비, unit: '–' }
+  - { sym: 'P_{meff}', meaning: 평균유효압력, unit: 'kPa' }
+  - { sym: '\eta_{reg}', meaning: 재생기 효율, unit: '–' }
 units: SI, 온도는 K와 °C 병기
 terms: { "control volume": 검사체적, "quality": 건도 }

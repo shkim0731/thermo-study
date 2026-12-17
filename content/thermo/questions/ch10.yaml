@@ -1,0 +1,257 @@
+# 열역학 10장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-10-ox-001
+  type: ox
+  chapters: [10]
+  difficulty: 1
+  keywords: [brayton-eta, brayton-rp]
+  source: 자체
+  inChapter: true
+  q: 냉공기 가정의 이상 브레이튼 사이클에서 압력비가 같다면, 터빈 입구 온도를 높여도 열효율은 변하지 않는다.
+  answer: true
+  explain: '이상 브레이튼 사이클의 열효율은 $\eta_{th} = 1 - r_p^{-(k-1)/k}$로 압력비만의 함수입니다. 터빈 입구 온도를 높이면 순일이 커지지만 받는 열도 같은 비율로 늘어납니다.'
+- id: thermo-10-ox-002
+  type: ox
+  chapters: [10]
+  difficulty: 1
+  keywords: [air-standard]
+  source: 자체
+  inChapter: true
+  q: 공기표준 가정에서는 연소 과정을 외부 열원에서 열을 받는 과정으로 바꾸어 놓는다.
+  answer: true
+  explain: 공기표준 가정은 작동유체를 일정 질량의 공기로 보고, 연소는 외부에서 받는 열로, 배기와 흡기는 주위로 열을 버리는 과정으로 바꿔 사이클을 닫습니다.
+- id: thermo-10-ox-003
+  type: ox
+  chapters: [10]
+  difficulty: 2
+  keywords: [gas-regen, brayton-rp]
+  source: 자체
+  inChapter: true
+  q: 이상 재생기를 둔 브레이튼 사이클의 열효율은 단순 브레이튼 사이클과 마찬가지로 압력비가 높을수록 커진다.
+  answer: false
+  explain: '이상 재생 사이클의 열효율은 $1 - (T_1/T_3)\,r_p^{(k-1)/k}$이므로 압력비가 높을수록 작아집니다. 압력비가 높으면 압축기 출구 온도가 오르고 터빈 배기 온도는 내려가 회수할 열이 줄어듭니다.'
+- id: thermo-10-ox-004
+  type: ox
+  chapters: [10]
+  difficulty: 2
+  keywords: [otto, diesel, diesel-cutoff]
+  source: 자체
+  inChapter: true
+  q: 압축비가 같다면 공기표준 디젤 사이클의 열효율은 오토 사이클보다 높다.
+  answer: false
+  explain: '디젤 효율식의 대괄호 항 $\dfrac{r_c^{\,k} - 1}{k(r_c - 1)}$은 항상 1보다 크므로 같은 압축비에서는 디젤이 더 낮습니다. 실제 디젤 기관의 효율이 높은 것은 노킹 걱정 없이 훨씬 높은 압축비를 쓰기 때문입니다.'
+- id: thermo-10-ox-005
+  type: ox
+  chapters: [10]
+  difficulty: 2
+  keywords: [air-refrig, throttle]
+  source: 자체
+  inChapter: false
+  q: 공기표준 냉동 사이클에서 팽창기 대신 교축 밸브를 써도 이상기체인 공기의 온도를 충분히 낮출 수 있다.
+  answer: false
+  explain: '교축에서는 엔탈피가 일정하고 이상기체의 엔탈피는 온도만의 함수이므로 온도가 변하지 않습니다. 그래서 공기 냉동 사이클은 일을 하면서 팽창하는 팽창기(터빈)를 씁니다.'
+- id: thermo-10-ox-006
+  type: ox
+  chapters: [10]
+  difficulty: 2
+  keywords: [air-stirling, carnoteff]
+  source: 자체
+  inChapter: true
+  q: 이상 재생기를 쓰는 스털링 사이클의 열효율은 같은 온도 범위에서 작동하는 카르노 사이클의 열효율과 같다.
+  answer: true
+  explain: '두 정적 과정의 열은 재생기 안에서 주고받으므로 외부와의 열 출입은 $T_H$와 $T_L$의 등온 과정에서만 일어납니다. 모든 과정이 가역이므로 $\eta_{th} = 1 - T_L/T_H$입니다.'
+
+- id: thermo-10-mc-001
+  type: mc
+  chapters: [10]
+  difficulty: 1
+  keywords: [brayton]
+  source: 자체
+  inChapter: true
+  q: 이상 브레이튼 사이클을 이루는 네 과정은?
+  options:
+    - 등엔트로피 과정 2개와 정적 과정 2개
+    - 등엔트로피 과정 2개와 정압 과정 2개
+    - 등온 과정 2개와 정압 과정 2개
+    - 등온 과정 2개와 정적 과정 2개
+  answer: 1
+  explain: 브레이튼 사이클은 등엔트로피 압축, 정압 가열, 등엔트로피 팽창, 정압 방열로 이루어집니다. 나머지는 차례로 오토, 에릭슨, 스털링 사이클입니다.
+- id: thermo-10-mc-002
+  type: mc
+  chapters: [10]
+  difficulty: 1
+  keywords: [gas-bwr, cv-revwork]
+  source: 자체
+  inChapter: true
+  q: 가스터빈 사이클의 역일비가 증기 동력(랭킨) 사이클보다 훨씬 큰 까닭은?
+  options:
+    - 기체의 비열이 액체보다 크기 때문에
+    - 가스터빈의 압력비가 더 높기 때문에
+    - 기체를 압축하므로 비체적이 커서 압축 일이 크기 때문에
+    - 연소기에서 압력 강하가 크기 때문에
+  answer: 2
+  explain: '가역 정상유동의 일은 $w = -\int v\,dP$이므로 비체적에 비례합니다. 랭킨 사이클은 액체를 펌프로 올리지만 가스터빈은 비체적이 큰 기체를 압축하므로 터빈 일의 40~80 %가 압축기에 쓰입니다.'
+- id: thermo-10-mc-003
+  type: mc
+  chapters: [10]
+  difficulty: 2
+  keywords: [gas-regen]
+  source: 자체
+  inChapter: true
+  q: 가스터빈 사이클에 재생기를 달 수 있는 조건은?
+  options:
+    - 터빈 배기 온도가 압축기 출구 온도보다 높다
+    - 터빈 배기 온도가 압축기 입구 온도보다 낮다
+    - 압축기 출구 온도가 터빈 입구 온도보다 높다
+    - 압력비가 충분히 높다
+  answer: 0
+  explain: '재생기는 터빈 배기(4)의 열로 압축 공기(2)를 데우므로 $T_4 > T_2$여야 합니다. 압력비가 높아지면 $T_2$가 오르고 $T_4$는 내려가 이 조건이 깨집니다.'
+- id: thermo-10-mc-004
+  type: mc
+  chapters: [10]
+  difficulty: 2
+  keywords: [gas-intercool, gas-regen]
+  source: 자체
+  inChapter: true
+  q: 가스터빈 사이클에 재생기 없이 중간냉각과 재열만 더했을 때 일어나는 변화로 알맞은 것은?
+  options:
+    - 순일과 열효율이 모두 늘어난다
+    - 순일은 늘지만 열효율은 대체로 낮아진다
+    - 순일은 줄지만 열효율은 높아진다
+    - 순일과 열효율이 모두 변하지 않는다
+  answer: 1
+  explain: 중간냉각은 압축 일을 줄이고 재열은 터빈 일을 늘려 순일이 커집니다. 그러나 압축기 출구 온도가 낮아져 더 많은 열을 넣어야 하고 터빈 배기 온도가 높아져 더 많은 열을 버리므로, 재생기로 배기열을 회수하지 않으면 열효율은 낮아집니다.
+- id: thermo-10-mc-005
+  type: mc
+  chapters: [10]
+  difficulty: 1
+  keywords: [otto, air-cr]
+  source: 자체
+  inChapter: true
+  q: 냉공기 가정에서 오토 사이클의 열효율을 정하는 변수는? (비열비는 정해져 있다)
+  options:
+    - 압축비
+    - 압축비와 차단비
+    - 받은 열의 크기
+    - 최고 온도와 최저 온도
+  answer: 0
+  explain: '오토 사이클의 열효율은 $\eta_{th} = 1 - r_v^{1-k}$로 압축비만의 함수입니다. 차단비가 함께 들어가는 것은 디젤 사이클입니다.'
+- id: thermo-10-mc-006
+  type: mc
+  chapters: [10]
+  difficulty: 2
+  keywords: [gas-jet, nozzle]
+  source: 자체
+  inChapter: true
+  q: 이상 터보제트 엔진에서 터빈이 내는 일은?
+  options:
+    - 사이클의 순일과 같다
+    - 압축기를 돌리는 데 필요한 일과 같다
+    - 노즐 출구의 운동에너지와 같다
+    - 연소기에서 받은 열과 같다
+  answer: 1
+  explain: '제트 엔진의 터빈은 압축기를 돌릴 만큼만 팽창합니다($w_T = w_C$). 남은 압력과 엔탈피는 노즐에서 운동에너지로 바뀌어 추력을 만듭니다.'
+- id: thermo-10-mc-007
+  type: mc
+  chapters: [10]
+  difficulty: 2
+  keywords: [air-mep, air-cr]
+  source: 자체
+  inChapter: false
+  q: 평균유효압력을 바르게 설명한 것은?
+  options:
+    - 사이클의 최고 압력과 최저 압력의 산술 평균
+    - 압축 행정 동안 실린더 압력의 시간 평균
+    - 순일을 행정 체적으로 나눈 값
+    - 받은 열을 행정 체적으로 나눈 값
+  answer: 2
+  explain: '평균유효압력은 한 행정 내내 작용해 사이클과 같은 순일을 내는 가상의 일정 압력으로, $P_{meff} = w_{net}/(v_{max} - v_{min})$입니다.'
+
+- id: thermo-10-calc-001
+  type: calc
+  chapters: [10]
+  difficulty: 1
+  keywords: [brayton-eta, brayton-rp]
+  source: 자체
+  q: '압력비가 {rp}인 이상 브레이튼 사이클의 열효율은 몇 %입니까? (냉공기 가정, $k = 1.4$)'
+  params:
+    rp: { min: 6, max: 20, step: 2 }
+  answer: (1 - rp^(-0.4 / 1.4)) * 100
+  unit: '%'
+  explain: '$\eta_{th} = 1 - r_p^{-(k-1)/k}$에 압력비를 넣습니다. 지수는 $(k-1)/k = 0.2857$입니다. 열효율 ≈ {answer} %.'
+- id: thermo-10-calc-002
+  type: calc
+  chapters: [10]
+  difficulty: 2
+  keywords: [brayton, gas-bwr, turbine, compressor]
+  source: 자체
+  q: '이상 브레이튼 사이클에서 공기가 300 K로 압축기에 들어가고 압력비는 {rp}, 터빈 입구 온도는 {T3} K입니다. 단위 질량당 순일은? ($C_{p0} = 1.004\ \text{kJ/kg·K}$, $k = 1.4$)'
+  params:
+    rp: { min: 6, max: 14, step: 2 }
+    T3: { min: 1200, max: 1600, step: 100 }
+  answer: 1.004 * (T3 * (1 - rp^(-0.4 / 1.4)) - 300 * (rp^(0.4 / 1.4) - 1))
+  unit: kJ/kg
+  explain: '$T_2 = T_1r_p^{(k-1)/k}$, $T_4 = T_3/r_p^{(k-1)/k}$로 상태점을 구한 뒤 $w_{net} = C_{p0}(T_3 - T_4) - C_{p0}(T_2 - T_1)$을 계산합니다. 순일 ≈ {answer} kJ/kg.'
+- id: thermo-10-calc-003
+  type: calc
+  chapters: [10]
+  difficulty: 2
+  keywords: [gas-jet, nozzle, cv-isentropic]
+  source: 자체
+  q: '제트 엔진의 터빈을 나온 공기가 {P} kPa, {T} K로 노즐에 들어가 100 kPa까지 등엔트로피 팽창합니다. 노즐 입구 속도를 무시할 때 출구 속도는? ($C_{p0} = 1.004\ \text{kJ/kg·K}$, $k = 1.4$)'
+  params:
+    P: { min: 200, max: 400, step: 50 }
+    T: { min: 900, max: 1100, step: 50 }
+  answer: sqrt(2 * 1004 * T * (1 - (100 / P)^(0.4 / 1.4)))
+  unit: m/s
+  explain: '출구 온도는 $T_e = T_i(P_e/P_i)^{(k-1)/k}$이고, 에너지 방정식에서 $U_e = \sqrt{2C_{p0}(T_i - T_e)}$입니다. 속도를 m/s로 얻으려면 $C_{p0}$를 1004 J/kg·K로 넣습니다. 출구 속도 ≈ {answer} m/s.'
+- id: thermo-10-calc-004
+  type: calc
+  chapters: [10]
+  difficulty: 3
+  keywords: [otto, air-mep, air-cr]
+  source: 자체
+  q: '압축비가 {r}인 공기표준 오토 사이클에서 압축을 시작할 때 공기는 100 kPa, 300 K이고, 한 사이클에 받는 열은 {q} kJ/kg입니다. 평균유효압력은? ($R = 0.287\ \text{kJ/kg·K}$, $k = 1.4$, 냉공기 가정)'
+  params:
+    r: { min: 8, max: 11, step: 1 }
+    q: { min: 1000, max: 1800, step: 200 }
+  answer: q * (1 - r^(-0.4)) / (0.861 * (1 - 1 / r))
+  unit: kPa
+  explain: '순일은 $w_{net} = q_H(1 - r_v^{1-k})$이고, $v_1 = RT_1/P_1 = 0.861\ \text{m}^3/\text{kg}$, $v_2 = v_1/r_v$입니다. $P_{meff} = w_{net}/(v_1 - v_2)$ ≈ {answer} kPa.'
+- id: thermo-10-calc-005
+  type: calc
+  chapters: [10]
+  difficulty: 2
+  keywords: [diesel, diesel-cutoff]
+  source: 자체
+  q: '압축비가 {r}, 차단비가 {rc}인 공기표준 디젤 사이클의 열효율은 몇 %입니까? (냉공기 가정, $k = 1.4$)'
+  params:
+    r: { min: 16, max: 22, step: 2 }
+    rc: { min: 1.5, max: 3, step: 0.5 }
+  answer: (1 - r^(-0.4) * (rc^1.4 - 1) / (1.4 * (rc - 1))) * 100
+  unit: '%'
+  explain: '$\eta_{th} = 1 - \dfrac{1}{r_v^{\,k-1}}\left[\dfrac{r_c^{\,k} - 1}{k(r_c - 1)}\right]$에 값을 넣습니다. 차단비가 클수록 대괄호 항이 커져 효율이 낮아집니다. 열효율 ≈ {answer} %.'
+
+- id: thermo-10-derive-001
+  type: derive
+  chapters: [10]
+  difficulty: 2
+  keywords: [brayton-eta, brayton]
+  source: 자체
+  q: '이상 브레이튼 사이클의 열효율 $\eta_{th} = 1 - r_p^{-(k-1)/k}$를 유도하는 단계를 올바른 순서로 배열하세요.'
+  derivation: brayton-efficiency
+  mode: order
+  explain: '열효율을 $1 - q_L/q_H$로 쓰고 엔탈피 차를 온도 차로 바꾼 뒤, 두 등엔트로피 과정의 압력비가 같아 $T_4/T_1 = T_3/T_2$임을 쓰면 $1 - T_1/T_2$만 남습니다.'
+- id: thermo-10-derive-002
+  type: derive
+  chapters: [10]
+  difficulty: 2
+  keywords: [otto, air-cold]
+  source: 자체
+  q: '오토 사이클의 열효율 $\eta_{th} = 1 - r_v^{1-k}$를 얻는 유도에서 가려진 가정을 고르세요.'
+  derivation: otto-efficiency
+  mode: assume
+  distractors:
+    - '가열과 방열이 정압 과정입니다: $P_3 = P_2$, $P_4 = P_1$'
+    - '압축과 팽창이 등온 과정입니다: $T_2 = T_1$, $T_4 = T_3$'
+    - '정상유동 장치이므로 열을 엔탈피 차로 계산합니다: $q_H = h_3 - h_2$'
+  explain: '오토 사이클은 밀폐계에서 등엔트로피 압축·팽창과 정적 가열·방열로 이루어지고, 비열이 일정해야 열을 $C_{v0}\Delta T$로 쓸 수 있습니다. 정압 가열·방열은 브레이튼 사이클의 조건입니다.'

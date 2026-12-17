@@ -1,0 +1,564 @@
+# 열역학 9장 — 강의노트 9장을 참조해 자체 작성 (교수님 검토 필요)
+# 상태 번호(기본 사이클): 랭킨 1 응축기 출구(포화액) → 2 펌프 출구 → 3 터빈 입구 → 4 터빈 출구.
+#                        냉동 1 압축기 입구(포화증기) → 2 압축기 출구 → 3 응축기 출구(포화액) → 4 증발기 입구.
+# 이 장에서 w_P, w_C, w_T, q_H, q_L은 모두 크기(양수)로 씁니다.
+no: 9
+title: 증기 동력·냉동 사이클
+en: Power and Refrigeration Systems — With Phase Change
+objectives:
+  - 랭킨 사이클의 네 과정을 T–s 선도에 그리고 펌프 일, 터빈 일, 열효율을 계산할 수 있다.
+  - 응축 압력, 보일러 압력, 과열이 열효율과 터빈 출구 건도에 미치는 영향을 평균 가열 온도로 설명할 수 있다.
+  - 재열 사이클과 재생 사이클(급수가열기)의 목적을 설명하고 추기 분율과 효율을 계산할 수 있다.
+  - 터빈·펌프의 등엔트로피 효율을 넣어 실제 사이클을 해석할 수 있다.
+  - 증기압축 냉동 사이클의 네 과정을 설명하고 냉동기와 열펌프의 성능계수를 계산할 수 있다.
+lead: 4장에서 다룬 정상유동 장치 네 개를 고리로 이으면 사이클이 됩니다. 물이나 냉매처럼 사이클 안에서 끓고 응축하는 작동유체를 쓰는 증기 동력 사이클(랭킨 사이클)과 증기압축 냉동 사이클을, 5~7장의 제2법칙·엔트로피·등엔트로피 효율로 해석합니다.
+summary:
+  - '랭킨 사이클은 펌프(등엔트로피 압축) → 보일러(정압 가열) → 터빈(등엔트로피 팽창) → 응축기(정압 방열)로 이루어진 증기 동력 사이클의 이상 모델입니다.'
+  - '펌프는 비체적이 작은 액체를 압축하므로 $w_P = v(P_2 - P_1)$이 터빈 일의 1 % 안팎에 지나지 않습니다. 열효율은 $\eta_{th} = (w_T - w_P)/q_H$입니다.'
+  - '열효율을 높이려면 열을 받는 평균 온도를 높이거나 열을 버리는 온도를 낮춥니다. 응축 압력을 낮추고, 보일러 압력을 높이고, 과열하면 효율이 오릅니다.'
+  - '응축 압력을 낮추거나 보일러 압력을 높이면 터빈 출구의 건도가 떨어집니다. 재열 사이클은 고압의 이점을 살리면서 출구 건도를 지키는 방법입니다.'
+  - '재생 사이클은 터빈에서 뽑아낸 증기로 급수를 미리 데워 평균 가열 온도를 높입니다. 추기 분율은 급수가열기의 에너지 수지에서 구합니다.'
+  - '실제 사이클은 터빈·펌프의 비가역성, 배관의 압력 강하와 열손실 때문에 이상 사이클보다 효율이 낮습니다. 열병합은 버리던 열을 공정이나 난방에 써서 연료 이용률을 높입니다.'
+  - '증기압축 냉동 사이클은 압축기 → 응축기 → 팽창밸브 → 증발기로 이루어지며 성능계수는 $\beta = q_L/w_C$입니다. 같은 사이클을 난방에 쓰면 열펌프이고 $\beta^\prime = q_H/w_C = \beta + 1$입니다.'
+keywords:
+  - id: vapor-power
+    term: 증기 동력 사이클
+    sections: [동력 시스템과 사이클]
+    en: Vapor power cycle
+    kind: concept
+    desc:
+      - '작동유체가 사이클 안에서 증발·응축하는 동력 사이클'
+      - '정상유동 장치 네 개를 고리로 연결: 축일은 $w = -\int v\,dP$'
+      - '액체로 압축(일 작음) → 증기로 팽창(일 큼) → 순일 큼'
+  - id: rankine
+    term: 랭킨 사이클
+    sections: [랭킨 사이클]
+    en: Rankine cycle
+    kind: concept
+    desc:
+      - '증기 발전소의 이상 사이클: 펌프 → 보일러 → 터빈 → 응축기'
+      - '등엔트로피 과정 둘(펌프·터빈) + 정압 과정 둘(보일러·응축기)'
+      - '상태 1 = 응축기 출구 포화액, 상태 3 = 터빈 입구 증기'
+  - id: rankine-eta
+    term: 랭킨 사이클의 열효율
+    sections: [랭킨 사이클]
+    en: Thermal efficiency of the Rankine cycle
+    kind: equation
+    desc:
+      - '순일 ÷ 보일러에서 받은 열'
+      - '$w_T = h_3 - h_4$, $w_P = v(P_2 - P_1)$, $q_H = h_3 - h_2$'
+      - '같은 최고·최저 온도의 카르노 효율보다 낮음'
+    eq: '\eta_{th} = \frac{w_T - w_P}{q_H} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2}'
+  - id: rankine-tavg
+    term: 평균 가열 온도
+    sections: [압력과 온도가 랭킨 사이클에 미치는 영향]
+    en: Mean temperature of heat addition
+    kind: concept
+    desc:
+      - '보일러에서 열을 받는 동안의 엔트로피 평균 온도: $\bar T_H = q_H/(s_3 - s_2)$'
+      - '이상 사이클: $\eta_{th} = 1 - T_L/\bar T_H$'
+      - '$\bar T_H$ ↑ 또는 $T_L$ ↓ → 효율 ↑'
+    eq: '\bar T_H = \frac{q_H}{s_3 - s_2}'
+  - id: rankine-pressure
+    term: 압력·온도의 영향
+    sections: [압력과 온도가 랭킨 사이클에 미치는 영향]
+    en: Effect of pressure and temperature
+    kind: concept
+    desc:
+      - '응축 압력 ↓: $T_L$ ↓ → 효율 ↑, 출구 건도 ↓'
+      - '보일러 압력 ↑: $\bar T_H$ ↑ → 효율 ↑, 출구 건도 ↓'
+      - '과열(터빈 입구 온도 ↑): $\bar T_H$ ↑ → 효율 ↑, 출구 건도 ↑'
+  - id: rankine-exit-quality
+    term: 터빈 출구 건도
+    sections: [압력과 온도가 랭킨 사이클에 미치는 영향, 재열 사이클]
+    en: Turbine exit quality
+    kind: condition
+    desc:
+      - '등엔트로피 팽창: $x_4 = (s_3 - s_f)/s_{fg}$ (응축 압력의 값)'
+      - '건도가 낮으면 물방울이 날개를 침식, 터빈 효율 ↓'
+      - '보통 0.9 안팎 이상으로 유지'
+    eq: 'x_4 = \frac{s_3 - s_f}{s_{fg}}'
+  - id: reheat
+    term: 재열 사이클
+    sections: [재열 사이클]
+    en: Reheat cycle
+    kind: application
+    desc:
+      - '고압 터빈에서 중간 압력까지 팽창 → 보일러에서 다시 가열 → 저압 터빈'
+      - '목적: 높은 보일러 압력을 쓰면서 출구 건도 확보'
+      - '$q_H$와 $w_T$ 모두 두 구간의 합, 효율 이득은 작음'
+  - id: regen-cycle
+    term: 재생 사이클
+    sections: [재생 사이클과 급수가열기]
+    en: Regenerative cycle
+    kind: application
+    desc:
+      - '터빈 중간에서 뽑은 증기(추기)로 보일러 급수를 예열'
+      - '보일러가 낮은 온도의 물을 데우는 구간이 줄어듦 → $\bar T_H$ ↑'
+      - '터빈 일은 조금 줄지만 $q_H$가 더 많이 줄어 효율 ↑'
+  - id: fwh-open
+    term: 개방형 급수가열기
+    sections: [재생 사이클과 급수가열기]
+    en: Open feedwater heater
+    kind: application
+    desc:
+      - '추기 증기와 급수를 직접 섞는 혼합실'
+      - '세 흐름의 압력이 같아야 함, 출구는 보통 포화액'
+      - '가열기마다 펌프 하나 추가, 탈기기 역할 겸함'
+  - id: fwh-closed
+    term: 밀폐형 급수가열기
+    sections: [재생 사이클과 급수가열기]
+    en: Closed feedwater heater
+    kind: application
+    desc:
+      - '추기 증기와 급수가 섞이지 않는 열교환기 (관 안 급수, 관 밖 증기)'
+      - '두 흐름의 압력이 달라도 됨 → 펌프 추가 불필요'
+      - '응축된 추기(드레인): 트랩으로 저압 쪽에 보내거나 펌프로 급수 관에 합류'
+  - id: regen-extraction
+    term: 추기 분율
+    sections: [재생 사이클과 급수가열기]
+    en: Extraction fraction
+    kind: equation
+    desc:
+      - '터빈 입구 유량 가운데 급수가열기로 뽑아내는 몫 $y = \dot m_6/\dot m_5$'
+      - '급수가열기의 에너지 수지(단열, 일 없음)로 결정'
+      - '개방형: $y\,h_6 + (1 - y)\,h_2 = h_3$'
+    eq: 'y = \frac{h_3 - h_2}{h_6 - h_2}'
+  - id: rankine-actual
+    term: 실제 사이클의 손실
+    sections: [실제 사이클과 열병합]
+    en: Deviation of actual cycles
+    kind: concept
+    desc:
+      - '터빈: $w_T = \eta_T(h_3 - h_{4s})$, 펌프: $w_P = v(P_2 - P_1)/\eta_P$'
+      - '배관: 마찰에 따른 압력 강하, 주위로 열손실'
+      - '응축기: 포화 온도 아래로 과냉 → 다시 데울 열이 늘어남'
+  - id: cogen
+    term: 열병합
+    sections: [실제 사이클과 열병합]
+    en: Cogeneration
+    kind: application
+    desc:
+      - '한 사이클에서 전력과 공정·난방용 열을 함께 생산'
+      - '터빈 추기 또는 배기 증기를 열 수요처에 공급'
+      - '열효율이 아니라 (일 + 이용한 열) ÷ 공급 열로 평가'
+  - id: vcr-cycle
+    term: 증기압축 냉동 사이클
+    sections: [증기압축 냉동 사이클]
+    en: Vapor-compression refrigeration cycle
+    kind: concept
+    desc:
+      - '압축기(등엔트로피) → 응축기(정압 방열) → 팽창밸브(교축) → 증발기(정압 흡열)'
+      - '상태 1 = 압축기 입구 포화증기, 상태 3 = 응축기 출구 포화액'
+      - '저온에서 증발하며 열을 흡수, 고온에서 응축하며 열을 방출'
+  - id: vcr-cop
+    term: 냉동 사이클의 성능계수
+    sections: [증기압축 냉동 사이클]
+    en: COP of the refrigeration cycle
+    kind: equation
+    desc:
+      - '냉동기: 증발기에서 흡수한 열 ÷ 압축기 일'
+      - '열펌프: 응축기에서 내보낸 열 ÷ 압축기 일, $\beta^\prime = \beta + 1$'
+      - '증발 온도 ↑, 응축 온도 ↓ → 성능계수 ↑'
+    eq: '\beta = \frac{q_L}{w_C} = \frac{h_1 - h_4}{h_2 - h_1}'
+  - id: vcr-throttle
+    term: 팽창밸브
+    sections: [증기압축 냉동 사이클]
+    en: Expansion (throttle) valve
+    kind: concept
+    desc:
+      - '응축기 출구의 액체를 증발 압력까지 교축: $h_4 = h_3$'
+      - '압력 ↓ → 일부가 증발하며 온도 ↓ (습증기)'
+      - '터빈 대신 쓰는 이유: 액체의 팽창 일이 작고 2상 터빈은 어렵고 비쌈'
+      - '사이클에서 유일한 비가역 과정(이상 사이클 기준)'
+    eq: 'h_4 = h_3'
+  - id: vcr-refrigerant
+    term: 냉매
+    sections: [냉매와 실제 냉동 사이클]
+    en: Refrigerant
+    kind: concept
+    desc:
+      - '냉동 사이클의 작동유체: R-134a, R-410A, R-32, R-1234yf, 암모니아, CO₂ 등'
+      - '열역학 조건: 증발 압력 > 대기압, 응축 압력이 지나치게 높지 않음, 증발 잠열 큼'
+      - '환경 조건: 오존 파괴 지수(ODP) 0, 지구온난화 지수(GWP) 낮음'
+  - id: vcr-actual
+    term: 실제 냉동 사이클
+    sections: [냉매와 실제 냉동 사이클]
+    en: Actual refrigeration cycle
+    kind: concept
+    desc:
+      - '압축기: 비가역 → $w_C = (h_{2s} - h_1)/\eta_C$'
+      - '압축기 입구 과열(액체 유입 방지), 응축기 출구 과냉'
+      - '증발기·응축기·배관의 압력 강하와 열 출입'
+map:
+  nodes:
+    - {k: vapor-power, row: 0, col: 2, note: 상변화하는 작동유체}
+    - {k: rankine, row: 1, col: 1, note: 펌프·보일러·터빈·응축기}
+    - {k: vcr-cycle, row: 1, col: 3, note: 압축·응축·교축·증발}
+    - {k: vcr-refrigerant, row: 1, col: 4, note: 'R-134a, 암모니아 …'}
+    - {k: rankine-eta, row: 2, col: 0, note: '$(w_T - w_P)/q_H$'}
+    - {k: rankine-tavg, row: 2, col: 1, note: '$\eta = 1 - T_L/\bar T_H$'}
+    - {k: cogen, row: 2, col: 2, note: 전력 + 공정 열}
+    - {k: vcr-cop, row: 2, col: 3, note: '$\beta = q_L/w_C$'}
+    - {k: vcr-throttle, row: 2, col: 4, note: '$h_4 = h_3$'}
+    - {k: rankine-actual, row: 3, col: 0, note: '$\eta_T,\ \eta_P$, 압력 강하'}
+    - {k: rankine-pressure, row: 3, col: 1, note: '응축압 ↓ 보일러압 ↑ 과열'}
+    - {k: regen-cycle, row: 3, col: 2, note: 추기로 급수 예열}
+    - {k: vcr-actual, row: 3, col: 3, note: '$\eta_C$, 과열·과냉'}
+    - {k: rankine-exit-quality, row: 4, col: 0, note: '$x_4 = (s_3 - s_f)/s_{fg}$'}
+    - {k: reheat, row: 4, col: 1, note: 중간 압력에서 재가열}
+    - {k: fwh-open, row: 4, col: 2, note: 직접 혼합}
+    - {k: fwh-closed, row: 4, col: 3, note: 섞지 않는 열교환}
+    - {k: regen-extraction, row: 5, col: 2.5, note: '$y = \dfrac{h_3 - h_2}{h_6 - h_2}$'}
+  edges:
+    - [vapor-power, rankine, 일을 얻음]
+    - [vapor-power, vcr-cycle, 열을 옮김]
+    - [vcr-cycle, vcr-refrigerant, 작동유체]
+    - [rankine, rankine-eta, 성능]
+    - [rankine, rankine-tavg, 효율의 원리]
+    - [rankine, cogen, 배열 이용]
+    - [vcr-cycle, vcr-cop, 성능]
+    - [vcr-cycle, vcr-throttle, 팽창 과정]
+    - [rankine-eta, rankine-actual, 비가역성]
+    - [rankine-tavg, rankine-pressure, 운전 조건]
+    - [rankine-tavg, regen-cycle, '$\bar T_H$ 높임']
+    - [vcr-cop, vcr-actual, 비가역성]
+    - [rankine-pressure, rankine-exit-quality, 건도 저하, condition]
+    - [rankine-pressure, reheat, 고압 활용]
+    - [rankine-exit-quality, reheat, 건도 확보]
+    - [regen-cycle, fwh-open, '']
+    - [regen-cycle, fwh-closed, '']
+    - [fwh-open, regen-extraction, 에너지 수지]
+    - [fwh-closed, regen-extraction, 에너지 수지]
+
+formulas:
+  - name: 펌프 일 (크기)
+    tex: 'w_P = h_2 - h_1 = v_1\,(P_2 - P_1)'
+    when: 등엔트로피 펌프, 액체를 비압축성으로 봄. $v_1$은 응축 압력의 포화액 비체적(물은 약 $0.001\ \text{m}^3/\text{kg}$)
+  - name: 랭킨 사이클의 열과 일
+    tex: 'q_H = h_3 - h_2,\qquad w_T = h_3 - h_4,\qquad q_L = h_4 - h_1'
+    when: 보일러·응축기는 정압이고 일이 없음, 터빈은 단열. 운동·위치에너지 변화 무시
+  - name: 랭킨 사이클의 열효율
+    tex: '\eta_{th} = \frac{w_{net}}{q_H} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2} = 1 - \frac{q_L}{q_H}'
+    when: 단순 랭킨 사이클. 이상·실제 모두 실제 상태의 엔탈피를 넣으면 성립
+  - name: 터빈 출구 건도와 엔탈피
+    tex: 'x_4 = \frac{s_3 - s_f}{s_{fg}},\qquad h_4 = h_f + x_4\,h_{fg}'
+    when: 등엔트로피 팽창($s_4 = s_3$)으로 습증기가 되는 경우. $s_f, s_{fg}, h_f, h_{fg}$는 응축 압력의 값
+  - name: 평균 가열 온도와 열효율
+    tex: '\bar T_H = \frac{q_H}{s_3 - s_2},\qquad \eta_{th} = 1 - \frac{T_L}{\bar T_H}'
+    when: 내부 가역인 이상 랭킨 사이클. $T_L$은 응축 온도(K)
+  - name: 재열 사이클
+    tex: '\begin{gathered} q_H = (h_3 - h_2) + (h_5 - h_4) \\ w_T = (h_3 - h_4) + (h_5 - h_6) \end{gathered}'
+    when: 3 → 4 고압 터빈, 4 → 5 재열, 5 → 6 저압 터빈
+  - name: 추기 분율 (개방형 급수가열기)
+    tex: 'y = \frac{h_3 - h_2}{h_6 - h_2}'
+    when: 추기 $h_6$, 저압 펌프 출구 급수 $h_2$, 가열기 출구 포화액 $h_3$. 터빈 입구 유량 1 kg 기준
+  - name: 실제 터빈·펌프
+    tex: 'w_T = \eta_T\,(h_3 - h_{4s}),\qquad w_P = \frac{v_1\,(P_2 - P_1)}{\eta_P}'
+    when: 등엔트로피 효율이 주어진 단열 터빈·펌프. 실제 출구 엔탈피는 에너지 식으로 다시 구함
+  - name: 냉동기·열펌프의 성능계수
+    tex: '\beta = \frac{q_L}{w_C} = \frac{h_1 - h_4}{h_2 - h_1},\qquad \beta^\prime = \frac{q_H}{w_C} = \frac{h_2 - h_3}{h_2 - h_1}'
+    when: 증기압축 사이클. 팽창밸브에서 $h_4 = h_3$이므로 $\beta^\prime = \beta + 1$
+derivations:
+  - id: rankine-efficiency
+    title: 랭킨 사이클의 열효율
+    steps:
+      - label: 가정
+        text: 네 장치 모두 정상상태이고 운동·위치에너지 변화를 무시합니다. 펌프와 터빈은 가역 단열(등엔트로피), 보일러와 응축기는 정압이고 일이 없습니다.
+        tex: 's_2 = s_1,\qquad s_4 = s_3,\qquad P_3 = P_2,\qquad P_4 = P_1'
+      - label: 출발식
+        text: 각 장치에 쓰는 단위 질량당 정상유동 에너지 방정식
+        tex: 'q + h_i = h_e + w'
+      - label: 펌프
+        text: 단열이고, 가역 축일 식에서 액체의 비체적을 일정하게 봅니다.
+        tex: 'w_P = h_2 - h_1 = \int_1^2 v\,dP \approx v_1\,(P_2 - P_1)'
+      - label: 보일러
+        text: 일이 없으므로 받은 열은 엔탈피 증가와 같습니다.
+        tex: 'q_H = h_3 - h_2'
+      - label: 터빈
+        text: 단열이므로 일은 엔탈피 감소와 같습니다.
+        tex: 'w_T = h_3 - h_4'
+      - label: 결과식
+        text: 순일을 보일러에서 받은 열로 나눕니다.
+        tex: '\eta_{th} = \frac{w_T - w_P}{q_H} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2}'
+  - id: regen-fraction
+    title: 개방형 급수가열기의 추기 분율 y
+    steps:
+      - label: 가정
+        text: 급수가열기는 정상상태이고 주위와 단열이며 일이 없습니다. 세 흐름의 압력이 같고 운동·위치에너지 변화를 무시합니다.
+        tex: '\dot Q = 0,\qquad \dot W = 0,\qquad P_2 = P_6 = P_3'
+      - label: 질량 보존
+        text: 터빈 입구 유량을 1로 놓으면 추기는 $y$, 응축기를 거쳐 온 급수는 $1 - y$입니다.
+        tex: '\dot m_6 + \dot m_2 = \dot m_3 \quad\Rightarrow\quad y + (1 - y) = 1'
+      - label: 에너지 방정식
+        text: 들어오는 엔탈피의 합이 나가는 엔탈피와 같습니다.
+        tex: 'y\,h_6 + (1 - y)\,h_2 = h_3'
+      - label: 결과식
+        text: $y$에 대해 풉니다. $h_3$은 보통 가열기 압력의 포화액 엔탈피입니다.
+        tex: 'y = \frac{h_3 - h_2}{h_6 - h_2}'
+  - id: vcr-cop-derive
+    title: 증기압축 냉동 사이클의 성능계수
+    steps:
+      - label: 가정
+        text: 네 장치 모두 정상상태이고 운동·위치에너지 변화를 무시합니다. 압축기는 가역 단열, 응축기와 증발기는 정압, 팽창밸브는 단열이고 일이 없습니다.
+        tex: 's_2 = s_1,\qquad P_3 = P_2,\qquad P_4 = P_1'
+      - label: 압축기
+        text: 단열이므로 넣는 일은 엔탈피 증가와 같습니다.
+        tex: 'w_C = h_2 - h_1'
+      - label: 팽창밸브
+        text: 열과 일이 모두 없는 교축 과정입니다.
+        tex: 'h_4 = h_3'
+      - label: 증발기
+        text: 일이 없으므로 냉동 공간에서 흡수한 열은 엔탈피 증가와 같습니다.
+        tex: 'q_L = h_1 - h_4 = h_1 - h_3'
+      - label: 결과식
+        text: 흡수한 열을 압축기 일로 나눕니다.
+        tex: '\beta = \frac{q_L}{w_C} = \frac{h_1 - h_4}{h_2 - h_1}'
+examples:
+  - id: ex-9-1
+    source: 자체 예제
+    question: |
+      증기를 작동유체로 하는 이상 랭킨 사이클에서 보일러 압력은 $2\ \text{MPa}$, 응축기 압력은 $10\ \text{kPa}$이고 증기는 포화증기로 보일러를 나옵니다. 열효율과 터빈 출구 건도를 구하세요.
+
+      증기표: $10\ \text{kPa}$에서 $T_{sat} = 45.81\ {}^\circ\text{C}$, $v_f = 0.00101\ \text{m}^3/\text{kg}$, $h_f = 191.8$, $h_{fg} = 2392.8\ \text{kJ/kg}$, $s_f = 0.6492$, $s_{fg} = 7.5010\ \text{kJ/kg·K}$. $2\ \text{MPa}$ 포화증기는 $T_{sat} = 212.42\ {}^\circ\text{C}$, $h_g = 2799.5\ \text{kJ/kg}$, $s_g = 6.3408\ \text{kJ/kg·K}$.
+    solution: |
+      **펌프**(1 → 2, 등엔트로피): 상태 1은 $10\ \text{kPa}$의 포화액이므로 $h_1 = 191.8\ \text{kJ/kg}$입니다.
+
+      $$w_P = v_1(P_2 - P_1) = 0.00101 \times (2000 - 10) = 2.0\ \text{kJ/kg},\qquad h_2 = h_1 + w_P = 193.8\ \text{kJ/kg}$$
+
+      **보일러**(2 → 3, 정압): $h_3 = 2799.5\ \text{kJ/kg}$이므로
+
+      $$q_H = h_3 - h_2 = 2799.5 - 193.8 = 2605.7\ \text{kJ/kg}$$
+
+      **터빈**(3 → 4, 등엔트로피): $s_4 = s_3 = 6.3408\ \text{kJ/kg·K}$이고 $10\ \text{kPa}$에서 습증기입니다.
+
+      $$x_4 = \frac{6.3408 - 0.6492}{7.5010} = 0.7588,\qquad h_4 = 191.8 + 0.7588 \times 2392.8 = 2007.5\ \text{kJ/kg}$$
+
+      $$w_T = h_3 - h_4 = 2799.5 - 2007.5 = 792.0\ \text{kJ/kg}$$
+
+      **열효율**:
+
+      $$\eta_{th} = \frac{w_T - w_P}{q_H} = \frac{792.0 - 2.0}{2605.7} = 0.303$$
+
+      응축기에서 버리는 열 $q_L = h_4 - h_1 = 1815.7\ \text{kJ/kg}$으로 확인하면 $1 - 1815.7/2605.7 = 0.303$으로 같습니다. 펌프 일은 터빈 일의 0.25 %뿐입니다. 같은 최고·최저 온도($485.57\ \text{K}$, $318.96\ \text{K}$)의 카르노 효율 $0.343$보다 낮은 것은, 급수를 $45.8\ {}^\circ\text{C}$부터 데우는 구간에서 낮은 온도로 열을 받기 때문입니다. 평균 가열 온도는 $\bar T_H = 2605.7/(6.3408 - 0.6492) = 457.8\ \text{K}$이고 $1 - 318.96/457.8 = 0.303$입니다.
+    answer: '$\eta_{th} \approx 30.3\ \%$, $x_4 \approx 0.759$'
+  - id: ex-9-2
+    source: 자체 예제
+    question: |
+      예제 9-1의 사이클에서 응축기 압력은 $10\ \text{kPa}$로 두고, 터빈 입구를 $4\ \text{MPa}$, $400\ {}^\circ\text{C}$의 과열증기로 바꿉니다. 열효율과 터빈 출구 건도를 구해 예제 9-1과 비교하세요.
+
+      증기표: $4\ \text{MPa}$, $400\ {}^\circ\text{C}$에서 $h = 3213.5\ \text{kJ/kg}$, $s = 6.7689\ \text{kJ/kg·K}$. $10\ \text{kPa}$의 값은 예제 9-1과 같습니다.
+    solution: |
+      **펌프**: $w_P = 0.00101 \times (4000 - 10) = 4.0\ \text{kJ/kg}$, $h_2 = 191.8 + 4.0 = 195.8\ \text{kJ/kg}$
+
+      **보일러**: $q_H = h_3 - h_2 = 3213.5 - 195.8 = 3017.7\ \text{kJ/kg}$
+
+      **터빈**: $s_4 = s_3 = 6.7689\ \text{kJ/kg·K}$
+
+      $$x_4 = \frac{6.7689 - 0.6492}{7.5010} = 0.8159,\qquad h_4 = 191.8 + 0.8159 \times 2392.8 = 2144.1\ \text{kJ/kg}$$
+
+      $$w_T = 3213.5 - 2144.1 = 1069.4\ \text{kJ/kg}$$
+
+      **열효율**:
+
+      $$\eta_{th} = \frac{1069.4 - 4.0}{3017.7} = 0.353$$
+
+      보일러 압력을 높이고 과열한 결과 평균 가열 온도가 $457.8\ \text{K}$에서 $3017.7/(6.7689 - 0.6492) = 493.1\ \text{K}$로 올라 효율이 $30.3\ \%$에서 $35.3\ \%$로 높아졌습니다. 과열 덕분에 출구 건도도 $0.759$에서 $0.816$으로 나아졌지만 아직 0.9에 못 미칩니다.
+    answer: '$\eta_{th} \approx 35.3\ \%$, $x_4 \approx 0.816$'
+  - id: ex-9-3
+    source: 자체 예제
+    question: |
+      예제 9-2의 사이클에 재열을 더합니다. $4\ \text{MPa}$, $400\ {}^\circ\text{C}$의 증기가 고압 터빈에서 $400\ \text{kPa}$까지 팽창한 뒤 $400\ {}^\circ\text{C}$로 재열되어 저압 터빈에서 $10\ \text{kPa}$까지 팽창합니다. 열효율과 저압 터빈 출구 건도를 구하세요.
+
+      증기표: $400\ \text{kPa}$에서 $h_f = 604.7$, $h_{fg} = 2133.8\ \text{kJ/kg}$, $s_f = 1.7766$, $s_{fg} = 5.1193\ \text{kJ/kg·K}$. $400\ \text{kPa}$, $400\ {}^\circ\text{C}$에서 $h = 3273.4\ \text{kJ/kg}$, $s = 7.8984\ \text{kJ/kg·K}$. 나머지는 예제 9-1, 9-2와 같습니다.
+    solution: |
+      상태 번호는 1 응축기 출구, 2 펌프 출구, 3 고압 터빈 입구, 4 고압 터빈 출구, 5 저압 터빈 입구(재열 뒤), 6 저압 터빈 출구입니다. 예제 9-2에서 $h_2 = 195.8$, $h_3 = 3213.5\ \text{kJ/kg}$, $w_P = 4.0\ \text{kJ/kg}$입니다.
+
+      **고압 터빈**(3 → 4): $s_4 = s_3 = 6.7689$이고 $400\ \text{kPa}$에서 습증기입니다.
+
+      $$x_4 = \frac{6.7689 - 1.7766}{5.1193} = 0.9752,\qquad h_4 = 604.7 + 0.9752 \times 2133.8 = 2685.6\ \text{kJ/kg}$$
+
+      **저압 터빈**(5 → 6): $h_5 = 3273.4$, $s_6 = s_5 = 7.8984$
+
+      $$x_6 = \frac{7.8984 - 0.6492}{7.5010} = 0.9664,\qquad h_6 = 191.8 + 0.9664 \times 2392.8 = 2504.2\ \text{kJ/kg}$$
+
+      **터빈 일과 받은 열**(두 구간의 합):
+
+      $$w_T = (h_3 - h_4) + (h_5 - h_6) = 527.9 + 769.2 = 1297.1\ \text{kJ/kg}$$
+
+      $$q_H = (h_3 - h_2) + (h_5 - h_4) = 3017.7 + 587.8 = 3605.5\ \text{kJ/kg}$$
+
+      **열효율**:
+
+      $$\eta_{th} = \frac{1297.1 - 4.0}{3605.5} = 0.359$$
+
+      효율은 $35.3\ \%$에서 $35.9\ \%$로 조금 오르는 데 그치지만, 터빈 출구 건도가 $0.816$에서 $0.966$으로 크게 좋아졌습니다. 재열의 주된 목적은 건도 확보입니다.
+    answer: '$\eta_{th} \approx 35.9\ \%$, $x_6 \approx 0.966$'
+  - id: ex-9-4
+    source: 자체 예제
+    question: |
+      예제 9-2의 사이클에 개방형 급수가열기 하나를 더합니다. $4\ \text{MPa}$, $400\ {}^\circ\text{C}$의 증기가 터빈에서 팽창하다가 $400\ \text{kPa}$에서 일부가 추기되어 급수가열기로 가고, 나머지는 $10\ \text{kPa}$까지 팽창합니다. 급수가열기 출구는 $400\ \text{kPa}$의 포화액입니다. 추기 분율과 열효율을 구하세요.
+
+      증기표: $400\ \text{kPa}$ 포화액 $v_f = 0.001084\ \text{m}^3/\text{kg}$, $h_f = 604.7\ \text{kJ/kg}$. 예제 9-2, 9-3에서 $400\ \text{kPa}$까지 등엔트로피 팽창한 증기의 엔탈피는 $2685.6\ \text{kJ/kg}$, $10\ \text{kPa}$까지 팽창한 증기의 엔탈피는 $2144.1\ \text{kJ/kg}$입니다.
+    solution: |
+      상태 번호는 1 응축기 출구(포화액, $10\ \text{kPa}$), 2 저압 펌프 출구($400\ \text{kPa}$), 3 급수가열기 출구(포화액), 4 고압 펌프 출구($4\ \text{MPa}$), 5 터빈 입구, 6 추기($400\ \text{kPa}$), 7 터빈 출구($10\ \text{kPa}$)입니다. 터빈 입구 유량 1 kg을 기준으로 합니다.
+
+      **저압 펌프**: $w_{P1} = 0.00101 \times (400 - 10) = 0.4\ \text{kJ/kg}$, $h_2 = 191.8 + 0.4 = 192.2\ \text{kJ/kg}$
+
+      **급수가열기**(에너지 수지): $y\,h_6 + (1 - y)\,h_2 = h_3$
+
+      $$y = \frac{h_3 - h_2}{h_6 - h_2} = \frac{604.7 - 192.2}{2685.6 - 192.2} = 0.1654$$
+
+      **고압 펌프**: $w_{P2} = 0.001084 \times (4000 - 400) = 3.9\ \text{kJ/kg}$, $h_4 = 604.7 + 3.9 = 608.6\ \text{kJ/kg}$
+
+      **터빈**: 추기 전에는 전체 유량이, 추기 뒤에는 $1 - y$만 일을 합니다.
+
+      $$w_T = (h_5 - h_6) + (1 - y)(h_6 - h_7) = 527.9 + 0.8346 \times 541.5 = 979.8\ \text{kJ/kg}$$
+
+      **펌프 일의 합**: $w_P = (1 - y)\,w_{P1} + w_{P2} = 0.8346 \times 0.4 + 3.9 = 4.2\ \text{kJ/kg}$
+
+      **보일러**: $q_H = h_5 - h_4 = 3213.5 - 608.6 = 2604.9\ \text{kJ/kg}$
+
+      **열효율**:
+
+      $$\eta_{th} = \frac{979.8 - 4.2}{2604.9} = 0.375$$
+
+      터빈 일은 $1069.4$에서 $979.8\ \text{kJ/kg}$으로 줄었지만, 보일러가 $195.8$이 아니라 $608.6\ \text{kJ/kg}$의 급수부터 데우므로 받는 열이 더 크게 줄어 효율이 $35.3\ \%$에서 $37.5\ \%$로 올랐습니다.
+    answer: '$y \approx 0.165$, $\eta_{th} \approx 37.5\ \%$'
+  - id: ex-9-5
+    source: 자체 예제
+    question: |
+      예제 9-2의 사이클에서 터빈의 등엔트로피 효율이 $0.85$, 펌프의 등엔트로피 효율이 $0.80$입니다. 배관과 열교환기의 압력 강하는 무시할 때 열효율과 실제 터빈 출구 건도를 구하세요.
+    solution: |
+      예제 9-2의 등엔트로피 값 $w_{Ts} = 1069.4\ \text{kJ/kg}$, $w_{Ps} = 4.0\ \text{kJ/kg}$에서 출발합니다.
+
+      **실제 터빈**(일을 얻는 장치이므로 효율을 곱함):
+
+      $$w_T = \eta_T\,w_{Ts} = 0.85 \times 1069.4 = 909.0\ \text{kJ/kg}$$
+
+      $$h_4 = h_3 - w_T = 3213.5 - 909.0 = 2304.5\ \text{kJ/kg},\qquad x_4 = \frac{2304.5 - 191.8}{2392.8} = 0.883$$
+
+      **실제 펌프**(일을 넣는 장치이므로 효율로 나눔):
+
+      $$w_P = \frac{w_{Ps}}{\eta_P} = \frac{4.0}{0.80} = 5.0\ \text{kJ/kg},\qquad h_2 = 191.8 + 5.0 = 196.8\ \text{kJ/kg}$$
+
+      **보일러**: $q_H = 3213.5 - 196.8 = 3016.7\ \text{kJ/kg}$
+
+      **열효율**:
+
+      $$\eta_{th} = \frac{909.0 - 5.0}{3016.7} = 0.300$$
+
+      효율이 $35.3\ \%$에서 $30.0\ \%$로 떨어졌고, 그 대부분은 터빈 손실 때문입니다. 펌프 효율은 일이 워낙 작아 영향이 거의 없습니다. 터빈의 비가역성으로 출구 엔탈피가 높아져 건도는 오히려 $0.816$에서 $0.883$으로 커집니다.
+    answer: '$\eta_{th} \approx 30.0\ \%$, $x_4 \approx 0.883$'
+  - id: ex-9-6
+    source: 자체 예제
+    question: |
+      R-134a를 쓰는 이상 증기압축 냉동 사이클에서 증발 온도는 $-20\ {}^\circ\text{C}$, 응축 온도는 $40\ {}^\circ\text{C}$입니다. (가) 냉동기의 성능계수, (나) 같은 사이클을 열펌프로 쓸 때의 성능계수, (다) 압축기의 등엔트로피 효율이 $0.80$일 때 냉동기의 성능계수를 구하세요.
+
+      냉매표: $-20\ {}^\circ\text{C}$ 포화증기 $h_1 = 386.1\ \text{kJ/kg}$. 이 증기를 응축 압력($40\ {}^\circ\text{C}$의 포화 압력, 약 $1017\ \text{kPa}$)까지 등엔트로피 압축하면 $h_{2s} = 428.4\ \text{kJ/kg}$. $40\ {}^\circ\text{C}$ 포화액 $h_3 = 256.5\ \text{kJ/kg}$.
+    solution: |
+      **(가) 냉동기**: 팽창밸브는 교축이므로 $h_4 = h_3 = 256.5\ \text{kJ/kg}$입니다.
+
+      $$w_C = h_{2s} - h_1 = 428.4 - 386.1 = 42.3\ \text{kJ/kg},\qquad q_L = h_1 - h_4 = 386.1 - 256.5 = 129.6\ \text{kJ/kg}$$
+
+      $$\beta = \frac{q_L}{w_C} = \frac{129.6}{42.3} = 3.06$$
+
+      **(나) 열펌프**: 원하는 것이 응축기에서 내보내는 열입니다.
+
+      $$q_H = h_{2s} - h_3 = 428.4 - 256.5 = 171.9\ \text{kJ/kg},\qquad \beta^\prime = \frac{171.9}{42.3} = 4.06 = \beta + 1$$
+
+      **(다) 실제 압축기**: 압축기는 일을 넣는 장치이므로 효율로 나눕니다.
+
+      $$w_C = \frac{42.3}{0.80} = 52.9\ \text{kJ/kg},\qquad h_2 = 386.1 + 52.9 = 439.0\ \text{kJ/kg}$$
+
+      증발기에서 흡수하는 열은 그대로 $129.6\ \text{kJ/kg}$이므로
+
+      $$\beta = \frac{129.6}{52.9} = 2.45$$
+
+      같은 온도($253.15\ \text{K}$, $313.15\ \text{K}$) 사이의 카르노 냉동기는 $\beta = 253.15/60 = 4.22$입니다. 이상 사이클이 이보다 낮은 것은 교축의 비가역성과, 압축기 출구가 응축 온도보다 뜨거운 과열증기라는 점 때문입니다.
+    answer: '(가) $\beta \approx 3.06$ (나) $\beta^\prime \approx 4.06$ (다) $\beta \approx 2.45$'
+visuals:
+  - id: rankine-loop
+    kind: schematic
+    section: 랭킨 사이클
+    title: 랭킨 사이클의 네 장치
+    figure: cycle-loop
+    labels:
+      left: 펌프
+      top: 보일러
+      right: 터빈
+      bottom: 응축기
+      topQ: 'q_H = h_3 − h_2'
+      bottomQ: 'q_L = h_4 − h_1'
+      leftW: 'w_P = v(P_2 − P_1)'
+      rightW: 'w_T = h_3 − h_4'
+    caption: '물은 1(포화액) → 2(압축액) → 3(증기) → 4(습증기)를 거쳐 다시 1로 돌아옵니다. 압력은 펌프에서 오르고 터빈에서 내려가며, 보일러와 응축기에서는 일정합니다.'
+  - id: rankine-ts-diagram
+    kind: schematic
+    section: 랭킨 사이클
+    title: T–s 선도 위의 랭킨 사이클
+    figure: rankine-ts
+    labels:
+      t: T
+      s: s
+      high: '보일러 압력 P_2 = P_3'
+      low: '응축 압력 P_4 = P_1'
+      qin: 'q_H'
+      qout: 'q_L'
+    caption: '이상 사이클에서는 2–3 곡선 아래 면적이 받은 열 $q_H$, 4–1 선 아래 면적이 버린 열 $q_L$이고, 사이클이 둘러싼 면적이 순일입니다. 1 → 2는 펌프 일이 작아 선도에서 거의 한 점으로 보입니다.'
+  - id: rankine-improve-steps
+    kind: flow
+    section: 압력과 온도가 랭킨 사이클에 미치는 영향
+    title: 랭킨 사이클의 효율을 높이는 길
+    steps:
+      - title: 응축 압력 ↓
+        text: '$T_L$ ↓, 건도 ↓'
+      - title: 보일러 압력 ↑
+        text: '$\bar T_H$ ↑, 건도 ↓'
+      - title: 과열
+        text: '$\bar T_H$ ↑, 건도 ↑'
+      - title: 재열
+        text: '고압 + 건도 확보'
+      - title: 재생
+        text: '급수 예열, $\bar T_H$ ↑'
+  - id: rankine-turbine-hs
+    kind: schematic
+    section: 실제 사이클과 열병합
+    title: 실제 터빈의 팽창
+    figure: isentropic-eff
+    labels:
+      h: h
+      s: s
+      p1: 'P_3 (터빈 입구)'
+      p2: 'P_4 (응축 압력)'
+      ideal: '등엔트로피 h_3 − h_4s'
+      actual: '실제 w_T = h_3 − h_4'
+    caption: '그림의 상태 1, 2는 랭킨 사이클의 터빈 입구 3과 출구 4에 해당합니다. 실제 터빈은 엔트로피가 늘어 출구 엔탈피가 높고, 그만큼 일이 줄어듭니다. 예제 9-5에서는 $1069.4 \to 909.0\ \text{kJ/kg}$입니다.'
+  - id: vcr-loop
+    kind: schematic
+    section: 증기압축 냉동 사이클
+    title: 증기압축 냉동 사이클의 네 장치
+    figure: cycle-loop
+    labels:
+      mode: refrig
+      left: 압축기
+      top: 응축기
+      right: 팽창밸브
+      bottom: 증발기
+      topQ: 'q_H = h_2 − h_3'
+      bottomQ: 'q_L = h_1 − h_4'
+      leftW: 'w_C = h_2 − h_1'
+    caption: '냉매는 1(포화증기) → 2(과열증기) → 3(포화액) → 4(습증기)를 거칩니다. 랭킨 사이클과 흐름의 방향이 반대이고, 터빈 자리에 일을 얻지 않는 팽창밸브가 들어갑니다.'
+  - id: vcr-ts-diagram
+    kind: schematic
+    section: 증기압축 냉동 사이클
+    title: T–s 선도 위의 증기압축 냉동 사이클
+    figure: refrig-ts
+    labels:
+      t: T
+      s: s
+      high: '응축 압력 P_2 = P_3'
+      low: '증발 압력 P_4 = P_1'
+      qin: 'q_L'
+      qout: 'q_H'
+    caption: '4–1 선 아래 면적이 증발기에서 흡수한 열 $q_L$입니다. 3 → 4 교축은 비가역 과정이라 엔트로피가 늘어나며, 선도에는 경로가 아니라 처음과 끝을 잇는 점선으로 나타냅니다.'

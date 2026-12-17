@@ -1,0 +1,263 @@
+# 열역학 6장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-06-ox-001
+  type: ox
+  chapters: [6]
+  difficulty: 1
+  keywords: [entropy, statefn]
+  source: 자체
+  inChapter: true
+  q: 엔트로피는 성질이므로, 같은 두 상태 사이의 엔트로피 변화는 과정이 가역이든 비가역이든 같다.
+  answer: true
+  explain: '엔트로피는 상태함수라 처음과 끝 상태만으로 변화량이 정해집니다. 과정에 따라 달라지는 것은 전달 항 $\int\delta Q/T$와 생성 항 $S_{gen}$의 몫입니다.'
+- id: thermo-06-ox-002
+  type: ox
+  chapters: [6]
+  difficulty: 1
+  keywords: [entbalance, entgen]
+  source: 자체
+  inChapter: true
+  q: 밀폐계의 엔트로피는 어떤 과정에서도 줄어들 수 없다.
+  answer: false
+  explain: '계가 열을 내보내면 전달 항 $\int\delta Q/T$가 음수가 되어 계의 엔트로피는 줄 수 있습니다. 줄어들 수 없는 것은 엔트로피 생성 $S_{gen}$과, 계와 주위를 합한 엔트로피입니다.'
+- id: thermo-06-ox-003
+  type: ox
+  chapters: [6]
+  difficulty: 1
+  keywords: [isentropic, adiabatic]
+  source: 자체
+  inChapter: true
+  q: 가역 단열 과정에서는 엔트로피가 변하지 않는다.
+  answer: true
+  explain: '$dS = \delta Q/T + \delta S_{gen}$에서 단열이면 $\delta Q = 0$, 가역이면 $\delta S_{gen} = 0$이므로 $dS = 0$, 곧 등엔트로피 과정입니다.'
+- id: thermo-06-ox-004
+  type: ox
+  chapters: [6]
+  difficulty: 2
+  keywords: [tsdiagram, revheat]
+  source: 자체
+  inChapter: true
+  q: T–s 선도에서 가역 과정 곡선 아래의 면적은 그 과정에서 계가 한 일을 나타낸다.
+  answer: false
+  explain: '$\delta q_{rev} = T\,ds$이므로 T–s 선도의 면적은 열입니다. 일은 P–v 선도의 면적입니다. 다만 사이클에서는 둘러싼 면적이 순 열이자 순 일입니다.'
+- id: thermo-06-ox-005
+  type: ox
+  chapters: [6]
+  difficulty: 2
+  keywords: [entideal, ideal]
+  source: 자체
+  inChapter: true
+  q: 이상기체의 내부에너지가 온도만의 함수이듯, 이상기체의 엔트로피도 온도만의 함수이다.
+  answer: false
+  explain: '$s_2 - s_1 = C_{p0}\ln(T_2/T_1) - R\ln(P_2/P_1)$에서 보듯 엔트로피는 온도와 압력(또는 비체적)에 함께 의존합니다. 등온 팽창을 하면 온도는 같아도 엔트로피가 늘어납니다.'
+- id: thermo-06-ox-006
+  type: ox
+  chapters: [6]
+  difficulty: 3
+  keywords: [isentropic, entgen]
+  source: 자체
+  inChapter: false
+  q: 밀폐계에서 엔트로피가 변하지 않는 과정은 반드시 가역 단열 과정이다.
+  answer: false
+  explain: '가역 단열이면 등엔트로피이지만 역은 성립하지 않습니다. 비가역 과정에서 생성된 엔트로피만큼을 열과 함께 내보내면($\int\delta Q/T = -S_{gen}$) 계의 엔트로피는 그대로일 수 있습니다.'
+
+- id: thermo-06-mc-001
+  type: mc
+  chapters: [6]
+  difficulty: 1
+  keywords: [clausiusineq]
+  source: 자체
+  inChapter: true
+  q: '클라우지우스 부등식 $\oint\delta Q/T \le 0$에서 등호가 성립하는 경우는?'
+  options:
+    - 모든 단열 사이클
+    - 가역 사이클
+    - 비가역 사이클
+    - 순 일이 0인 사이클
+  answer: 1
+  explain: '가역 사이클에서 $\oint\delta Q/T = 0$이고 비가역 사이클에서는 음수입니다. 양수가 되는 사이클은 제2법칙에 어긋나 존재할 수 없습니다.'
+- id: thermo-06-mc-002
+  type: mc
+  chapters: [6]
+  difficulty: 1
+  keywords: [tds, enthalpy]
+  source: 자체
+  inChapter: true
+  q: 다음 중 깁스 관계식으로 옳은 것은?
+  options:
+    - '$T\,ds = di - P\,dv$'
+    - '$T\,ds = dh + v\,dP$'
+    - '$T\,ds = dh - v\,dP$'
+    - '$T\,ds = di + v\,dP$'
+  answer: 2
+  explain: '$T\,ds = di + P\,dv$이고, $dh = di + P\,dv + v\,dP$를 넣으면 $T\,ds = dh - v\,dP$입니다.'
+- id: thermo-06-mc-003
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [isenrel]
+  source: 자체
+  inChapter: true
+  q: '비열이 일정한 이상기체가 등엔트로피 과정을 할 때 온도와 압력의 관계는? ($k = C_{p0}/C_{v0}$)'
+  options:
+    - '$T_2/T_1 = (P_2/P_1)^{(k-1)/k}$'
+    - '$T_2/T_1 = (P_2/P_1)^{k-1}$'
+    - '$T_2/T_1 = (P_2/P_1)^{k/(k-1)}$'
+    - '$T_2/T_1 = P_2/P_1$'
+  answer: 0
+  explain: '$\Delta s = C_{p0}\ln(T_2/T_1) - R\ln(P_2/P_1) = 0$에서 지수는 $R/C_{p0} = (k-1)/k$입니다. 지수 $k-1$은 비체적과의 관계 $T_2/T_1 = (v_1/v_2)^{k-1}$에 나옵니다.'
+- id: thermo-06-mc-004
+  type: mc
+  chapters: [6]
+  difficulty: 1
+  keywords: [revpoly, poly, isentropic]
+  source: 자체
+  inChapter: true
+  q: '이상기체의 가역 폴리트로픽 과정 $Pv^n$ = 일정에서 $n = k$인 과정은?'
+  options:
+    - 정압 과정
+    - 등온 과정
+    - 등엔트로피 과정
+    - 정적 과정
+  answer: 2
+  explain: '$n = 0$ 정압, $n = 1$ 등온, $n = k$ 등엔트로피(가역 단열), $n \to \infty$ 정적 과정입니다.'
+- id: thermo-06-mc-005
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [entgen, entbalance]
+  source: 자체
+  inChapter: true
+  q: 단열된 밀폐계 안에서 비가역 과정이 일어났다. 계의 엔트로피는?
+  options:
+    - 감소한다
+    - 변하지 않는다
+    - 증가한다
+    - 계가 한 일의 부호에 따라 다르다
+  answer: 2
+  explain: '단열이면 전달 항이 없어 $S_2 - S_1 = S_{gen}$이고, 비가역 과정에서는 $S_{gen} > 0$입니다. 일은 엔트로피를 전달하지 않으므로 일의 부호와는 무관합니다.'
+- id: thermo-06-mc-006
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [entpure, sat]
+  source: 자체
+  inChapter: false
+  q: '압력이 일정한 상태에서 포화액이 모두 포화증기로 증발할 때 단위 질량당 엔트로피 증가 $s_{fg}$는? ($T_{sat}$은 절대온도)'
+  options:
+    - '$h_{fg}\,T_{sat}$'
+    - '$h_{fg}/T_{sat}$'
+    - '$i_{fg}/T_{sat}$'
+    - '$0$ (온도가 일정하므로)'
+  answer: 1
+  explain: '정압 증발은 온도가 일정한 가역 과정이므로 $q = T_{sat}\,s_{fg}$이고, 정압 과정의 열은 $q = h_{fg}$입니다. 따라서 $s_{fg} = h_{fg}/T_{sat}$입니다.'
+- id: thermo-06-mc-007
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [increase]
+  source: 자체
+  inChapter: true
+  q: '어떤 과정에서 계의 엔트로피 변화가 $-2\ \text{kJ/K}$, 주위의 엔트로피 변화가 $+1.5\ \text{kJ/K}$로 계산되었다. 이 과정은?'
+  options:
+    - 가역 과정이다
+    - 실제로 일어나는 비가역 과정이다
+    - 일어날 수 없는 과정이다
+    - 단열 과정이다
+  answer: 2
+  explain: '$\Delta S_{net} = -2 + 1.5 = -0.5\ \text{kJ/K} < 0$이므로 엔트로피 증가의 원리에 어긋납니다. 계의 엔트로피가 줄어드는 것 자체는 가능하지만, 주위의 증가가 그보다 크거나 같아야 합니다.'
+
+- id: thermo-06-calc-001
+  type: calc
+  chapters: [6]
+  difficulty: 1
+  keywords: [entsolid]
+  source: 자체
+  q: '물 {m} kg을 {T1} °C에서 {T2} °C로 가열합니다. 물의 엔트로피 변화는? (물은 비압축성, $C = 4.18\ \text{kJ/kg·K}$)'
+  params:
+    m: { min: 1, max: 5, step: 1 }
+    T1: { min: 10, max: 30, step: 5 }
+    T2: { min: 60, max: 90, step: 10 }
+  answer: m * 4.18 * log((T2 + 273.15) / (T1 + 273.15))
+  unit: kJ/K
+  explain: '$S_2 - S_1 = mC\ln(T_2/T_1)$이고 온도는 절대온도(K)로 바꿔 넣습니다. $\Delta S$ ≈ {answer} kJ/K.'
+- id: thermo-06-calc-002
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [entideal]
+  source: 자체
+  q: '공기가 300 K, 100 kPa에서 {T2} K, {P2} kPa로 변합니다. 단위 질량당 엔트로피 변화는? ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$, 비열 일정)'
+  params:
+    T2: { min: 500, max: 800, step: 100 }
+    P2: { min: 200, max: 400, step: 100 }
+  answer: 1.004 * log(T2 / 300) - 0.287 * log(P2 / 100)
+  unit: kJ/kg·K
+  explain: '$s_2 - s_1 = C_{p0}\ln(T_2/T_1) - R\ln(P_2/P_1)$에 두 상태를 넣습니다. 과정이 가역인지와는 무관합니다. $s_2 - s_1$ ≈ {answer} kJ/kg·K.'
+- id: thermo-06-calc-003
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [isenrel, isentropic]
+  source: 자체
+  q: '피스톤-실린더 안의 공기를 {T1} K, 100 kPa에서 {P2} kPa까지 가역 단열 압축합니다. 최종 온도는? ($k = 1.4$)'
+  params:
+    T1: { min: 280, max: 320, step: 10 }
+    P2: { min: 400, max: 1200, step: 200 }
+  answer: T1 * (P2 / 100)^(0.4 / 1.4)
+  unit: K
+  explain: '가역 단열 과정은 등엔트로피 과정이므로 $T_2 = T_1(P_2/P_1)^{(k-1)/k}$입니다. $T_2$ ≈ {answer} K.'
+- id: thermo-06-calc-004
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [entgen, increase]
+  source: 자체
+  q: '{TH} K의 고온 열원에서 {TL} K의 저온 열원으로 {Q} kJ의 열이 직접 흘렀습니다. 이 과정에서 생성된 엔트로피는?'
+  params:
+    TH: { min: 500, max: 800, step: 100 }
+    TL: { min: 280, max: 320, step: 20 }
+    Q: { min: 500, max: 2000, step: 500 }
+  answer: Q * (1 / TL - 1 / TH)
+  unit: kJ/K
+  explain: '고온 열원은 $Q/T_H$만큼 엔트로피를 잃고 저온 열원은 $Q/T_L$만큼 얻습니다. $S_{gen} = Q(1/T_L - 1/T_H)$ ≈ {answer} kJ/K로 항상 양수입니다.'
+- id: thermo-06-calc-005
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [revheat, entideal]
+  source: 자체
+  q: '공기 {m} kg이 {T} K로 온도를 유지하며 가역적으로 팽창해 체적이 {r}배가 되었습니다. 공기가 받은 열은? ($R = 0.287\ \text{kJ/kg·K}$)'
+  params:
+    m: { min: 1, max: 3, step: 1 }
+    T: { min: 300, max: 500, step: 100 }
+    r: { min: 2, max: 5, step: 1 }
+  answer: m * 0.287 * T * log(r)
+  unit: kJ
+  explain: '등온이므로 $s_2 - s_1 = R\ln(v_2/v_1)$이고, 가역 등온 과정의 열은 $Q = mT(s_2 - s_1) = mRT\ln(V_2/V_1)$입니다. $Q$ ≈ {answer} kJ. 이상기체의 등온 과정은 $\Delta I = 0$이라 이 값이 한 일과도 같습니다.'
+
+- id: thermo-06-derive-001
+  type: derive
+  chapters: [6]
+  difficulty: 2
+  keywords: [tds, entideal]
+  source: 자체
+  q: 깁스 관계식에서 이상기체의 엔트로피 변화 식을 얻는 유도에서 가려진 가정을 고르세요.
+  derivation: ent-ideal-gas
+  mode: assume
+  distractors:
+    - '가역 단열 과정이므로 엔트로피가 변하지 않습니다: $ds = 0$'
+    - '비압축성 물질이므로 비체적이 변하지 않습니다: $dv = 0$'
+  explain: '이상기체는 엔탈피가 온도만의 함수($dh = C_{p0}\,dT$)이고 $Pv = RT$를 따릅니다. 이 둘을 $ds = dh/T - (v/T)\,dP$에 넣습니다. 엔트로피는 성질이므로 과정이 가역 단열일 필요는 없습니다.'
+- id: thermo-06-derive-002
+  type: derive
+  chapters: [6]
+  difficulty: 2
+  keywords: [isenrel, isentropic]
+  source: 자체
+  q: 이상기체의 등엔트로피 관계식 유도에서 가려진 결과식을 고르세요.
+  derivation: ent-isentropic
+  mode: fill
+  distractors:
+    - '\frac{T_2}{T_1}=\left(\frac{P_2}{P_1}\right)^{k-1}'
+    - '\frac{T_2}{T_1}=\left(\frac{P_2}{P_1}\right)^{k/(k-1)}'
+  explain: '$\ln(T_2/T_1) = (R/C_{p0})\ln(P_2/P_1)$이고 $R/C_{p0} = (k-1)/k$이므로 $T_2/T_1 = (P_2/P_1)^{(k-1)/k}$입니다.'

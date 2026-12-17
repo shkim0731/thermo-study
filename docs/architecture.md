@@ -19,7 +19,7 @@
 
 | 모듈 | id | 교재 | 1차 범위 | 추후 |
 | --- | --- | --- | --- | --- |
-| 열역학 | thermo | Borgnakke·Sonntag 10판 | 1\~10장, 12장 (14장 상평형 일부) | 11, 13, 15장 |
+| 열역학 | thermo | Borgnakke·Sonntag 10판 | 1\~10장 | 11장 이후 |
 | 유체역학 | fluid | Munson 9판 | 1\~9장 | 10\~12장 |
 | 열전달 | heat | Incropera 8판 | 1\~12장 (5장은 집중용량법만) | 13, 14장 |
 
@@ -117,7 +117,7 @@ title: 열역학
 en: Thermodynamics
 textbook: Borgnakke & Sonntag, Fundamentals of Thermodynamics 10판
 order: 1                      # 홈 화면 순서
-chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14]   # 공개 챕터, 교재 장 번호
+chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]         # 공개 챕터, 교재 장 번호
 overview: overview.md         # 모듈 전체 요약 본문
 map:                          # 모듈 키워드 맵 (20~40 노드), 챕터 키워드를 id로 참조
   nodes: [{ k: first-law, x: 0.5, y: 0.2 }, ...]
@@ -344,7 +344,7 @@ thermo-study/
 2. **학습 페이지**: 시제품 content.js(열역학 1\~3장)를 새 스키마로 변환해 넣고, KeywordMap·유도 단계·공식 카드 컴포넌트를 완성합니다.
 3. **테스트**: ox·mc·blank 먼저, 이어서 calc·derive·case. 랜덤형·선택형·복합형 화면.
 4. **배포**: GitHub 저장소 + Vercel 연결.
-5. **콘텐츠 확장**: 열역학 4\~10·12장 → 유체역학 1\~9장 → 열전달 1\~12장. 코드 변경 없이 파일만 추가합니다.
+5. **콘텐츠 확장**: 열역학 4\~10장 → 유체역학 1\~9장 → 열전달 1\~12장. 코드 변경 없이 파일만 추가합니다.
 6. **추후**: 학번 로그인(Supabase), 영어판, 물성 계산기, 선도 인터랙티브.
 
 **Claude Code에 주는 첫 지시 (복사해서 사용)**

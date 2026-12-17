@@ -1,122 +1,61 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import type { KeywordMap as MapData } from "@/lib/content/schema";
-import { MAP_H, MAP_PX, MAP_PY, MAP_W, mapLayout, nodeWidth } from "@/lib/mapLayout";
-import { hint, KIND_LABEL, KIND_STYLE, kindBadge } from "@/lib/ui";
-import type { KeywordView } from "@/lib/view";
-
-const W = MAP_W;
-const H = MAP_H;
-const PX = MAP_PX;
-const PY = MAP_PY;
-const layout = mapLayout;
+import { useState } from "react";
+import { hint, KIND_LABEL, KIND_STYLE, kindBadge, mapCard } from "@/lib/ui";
+import type { KeywordView, MapView } from "@/lib/view";
+import MapDiagram from "./MapDiagram";
 
 const chip =
   "min-h-10 rounded-full border border-line bg-page px-3.5 py-2 text-sm text-ink aria-pressed:border-hot aria-pressed:bg-hot aria-pressed:text-white";
 
 /**
- * 키워드 맵: 노드나 버튼을 누르면 정의·대표 수식·연결 관계·관련 섹션·관련 문제를 보여 줍니다.
+ * 키워드 맵(계층형 마인드맵): 위에서 아래로 상위 개념 → 하위 개념·응용 순으로 놓습니다.
+ * 상자나 버튼을 누르면 요점·대표 수식·위아래 연결·관련 섹션·관련 문제를 보여 줍니다.
  * scope="module"이면 모듈 맵으로 보고 키워드가 나온 챕터 링크를 함께 보여 줍니다.
  */
-export default function KeywordMap({ keywords, map, scope = "chapter" }: { keywords: KeywordView[]; map: MapData; scope?: "chapter" | "module" }) {
+export default function KeywordMap({ keywords, map, scope = "chapter" }: { keywords: KeywordView[]; map: MapView; scope?: "chapter" | "module" }) {
   const [sel, setSel] = useState(map.nodes[0].k);
   const kw = (id: string) => keywords.find((k) => k.id === id)!;
-  const { pos, missing } = useMemo(() => layout(map), [map]);
+  const notes = Object.fromEntries(map.nodes.map((n) => [n.k, n.note]));
 
-  useEffect(() => {
-    if (missing.length)
-      console.info(
-        "[키워드 맵] 좌표가 없어 자동 배치한 노드:\n" +
-          missing
-            .map((n) => {
-              const [x, y] = pos[n.k];
-              return `- { k: ${n.k}, x: ${((x - PX) / (W - 2 * PX)).toFixed(2)}, y: ${((y - PY) / (H - 2 * PY)).toFixed(2)} }`;
-            })
-            .join("\n"),
-      );
-  }, [missing, pos]);
-
-  const near = new Set<string>();
-  for (const [a, b] of map.edges) if (a === sel || b === sel) near.add(a).add(b);
-
-  const links = map.edges
-    .filter(([a, b]) => a === sel || b === sel)
-    .map(([a, b, l, c]) => `${kw(a === sel ? b : a).term}${l ? ` (${l}${c ? ", 조건" : ""})` : ""}`);
+  const link = (id: string, l: string, cond: boolean) => `${kw(id).term}${l ? ` (${l}${cond ? ", 조건" : ""})` : ""}`;
+  const parents = map.edges.filter((e) => e[1] === sel).map(([a, , l, c]) => link(a, l, !!c));
+  const children = map.edges.filter((e) => e[0] === sel).map(([, b, l, c]) => link(b, l, !!c));
 
   const k = kw(sel);
   const kinds = [...new Set(map.nodes.map((n) => kw(n.k).kind))];
 
   return (
     <div className="grid gap-4">
-      <div className="overflow-x-auto rounded-2xl bg-soft p-2">
-        <svg viewBox={`0 0 ${W} ${H}`} aria-label="키워드 맵" className="block w-full min-w-[560px]">
-          {map.edges.map(([a, b, l, cond]) => {
-            const [x1, y1] = pos[a];
-            const [x2, y2] = pos[b];
-            const on = a === sel || b === sel;
-            return (
-              <g key={`${a}-${b}`}>
-                <line
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  className={`${on ? "stroke-hot stroke-[2.2]" : "stroke-mute/45 stroke-[1.5]"} ${cond ? "[stroke-dasharray:6_5]" : ""}`}
-                />
-                {l && (
-                  <text
-                    x={(x1 + x2) / 2}
-                    y={(y1 + y2) / 2 - 6}
-                    textAnchor="middle"
-                    className={`text-[13px] ${on ? "fill-hot font-bold" : "fill-mute"}`}
-                  >
-                    {l}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-          {map.nodes.map((n) => {
-            const kd = kw(n.k);
-            const [x, y] = pos[n.k];
-            const w = nodeWidth(kd.term);
-            const on = n.k === sel;
-            const ks = KIND_STYLE[kd.kind];
-            const rect = on
-              ? "fill-hot stroke-hot stroke-2"
-              : `fill-page ${ks.stroke} ${near.has(n.k) ? "stroke-3" : "stroke-2"} ${ks.dashed ? "[stroke-dasharray:4_3]" : ""}`;
-            return (
-              <g
-                key={n.k}
-                className="group cursor-pointer focus:outline-none"
-                tabIndex={0}
-                role="button"
-                aria-label={`${kd.term} (${KIND_LABEL[kd.kind]})`}
-                aria-pressed={on}
-                onClick={() => setSel(n.k)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSel(n.k);
-                  }
-                }}
-              >
-                <rect x={x - w / 2} y={y - 18} width={w} height={36} rx={18} className={`${rect} group-focus-visible:stroke-hot group-focus-visible:stroke-3`} />
-                <text x={x} y={y + 6} textAnchor="middle" className={`text-base font-medium ${on ? "fill-white" : "fill-ink"}`}>
-                  {kd.term}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
+      <MapDiagram
+        nodes={map.nodes}
+        edges={map.edges}
+        sel={sel}
+        label="키워드 맵"
+        card={(id) => {
+          const kd = kw(id);
+          const ks = KIND_STYLE[kd.kind];
+          return (
+            <button
+              type="button"
+              aria-pressed={id === sel}
+              aria-label={`${kd.term} (${KIND_LABEL[kd.kind]})`}
+              onClick={() => setSel(id)}
+              className={`${mapCard} cursor-pointer ${ks.border} ${ks.dashed ? "border-dashed" : ""} aria-pressed:border-solid aria-pressed:border-hot aria-pressed:bg-hot/10 aria-pressed:shadow-[0_0_0_2px_var(--color-hot)]`}
+            >
+              <span className="block text-[15px] leading-tight font-bold text-ink">{kd.term}</span>
+              {notes[id] && <span className="mt-0.5 block text-[12.5px] leading-snug text-mute" dangerouslySetInnerHTML={{ __html: notes[id]! }} />}
+            </button>
+          );
+        }}
+      />
 
       <ul className="-mt-1 m-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-[13px] text-mute" aria-label="노드 종류">
+        <li>위 → 아래: 상위 개념에서 하위 개념·응용으로</li>
         {kinds.map((kd) => (
           <li key={kd} className="flex items-center gap-1.5">
             <span
-              className={`inline-block h-2.5 w-3.5 rounded-[5px] border-2 border-current ${KIND_STYLE[kd].text} ${KIND_STYLE[kd].dashed ? "border-dashed" : ""}`}
+              className={`inline-block h-2.5 w-3.5 rounded-[4px] border-2 border-current ${KIND_STYLE[kd].text} ${KIND_STYLE[kd].dashed ? "border-dashed" : ""}`}
             />
             {KIND_LABEL[kd]}
           </li>
@@ -135,14 +74,19 @@ export default function KeywordMap({ keywords, map, scope = "chapter" }: { keywo
           <h4 className="m-0 text-[22px]">{k.term}</h4>
           <p className="mb-2.5 text-sm text-mute">{k.en}</p>
           {k.eq && <p className="mt-1 mb-2" dangerouslySetInnerHTML={{ __html: k.eq }} />}
-          <p className="m-0" dangerouslySetInnerHTML={{ __html: k.desc }} />
+          <ul className="m-0 grid list-disc gap-1 pl-5">
+            {k.desc.map((d, i) => (
+              <li key={i} dangerouslySetInnerHTML={{ __html: d }} />
+            ))}
+          </ul>
           {k.image && (
             // 정적 export에서도 그대로 쓰도록 next/image 대신 img를 씁니다.
             // eslint-disable-next-line @next/next/no-img-element
             <img src={k.image} alt={`${k.term} 도식`} className="mt-3 max-h-56 w-full rounded-xl bg-white object-contain p-2" />
           )}
           <dl className="mt-3 grid gap-1.5 text-sm">
-            {links.length > 0 && <Row label="연결">{links.join(" · ")}</Row>}
+            {parents.length > 0 && <Row label="상위">{parents.join(" · ")}</Row>}
+            {children.length > 0 && <Row label="하위">{children.join(" · ")}</Row>}
             {scope === "module" && (
               <Row label="챕터">
                 <a href={k.chapter.href}>{k.chapter.label}</a>
@@ -168,7 +112,7 @@ export default function KeywordMap({ keywords, map, scope = "chapter" }: { keywo
               </button>
             ))}
           </div>
-          <p className={`${hint} mt-2.5`}>맵의 키워드나 버튼을 누르면 정의와 연결된 개념이 표시됩니다.</p>
+          <p className={`${hint} mt-2.5`}>맵의 상자나 버튼을 누르면 요점과 위아래로 연결된 개념이 표시됩니다.</p>
         </div>
       </div>
     </div>

@@ -10,7 +10,8 @@ export type KeywordView = {
   term: string;
   en: string;
   kind: KeywordKind;
-  desc: string;
+  /** 요점(개괄식), 줄마다 HTML */
+  desc: string[];
   eq?: string;
   /** 응용 노드 도식 URL */
   image?: string;
@@ -55,7 +56,7 @@ export function keywordView(m: Module, c: Chapter, k: Keyword): KeywordView {
     term: k.term,
     en: k.en,
     kind: k.kind,
-    desc: mdInline(k.desc),
+    desc: k.desc.map(mdInline),
     eq: k.eq ? tex(k.eq) : undefined,
     image: k.image ? `/img/${m.id}/${c.slug}/${k.image}` : undefined,
     chapter: { no: c.no, href: base, label: `${c.no}장 ${c.title}` },
@@ -63,6 +64,13 @@ export function keywordView(m: Module, c: Chapter, k: Keyword): KeywordView {
     questions: shown.flatMap((q, i) => (q.keywords.includes(k.id) ? [{ href: `${base}#${questionAnchor(q.id)}`, label: `Q${i + 1}` }] : [])),
   };
 }
+
+/** 맵 화면용: 상자에 적는 한 줄(note)을 HTML로 바꿉니다 */
+export const mapView = (map: KeywordMap) => ({
+  nodes: map.nodes.map((n) => ({ k: n.k, row: n.row, col: n.col, note: n.note ? mdInline(n.note) : undefined })),
+  edges: map.edges,
+});
+export type MapView = ReturnType<typeof mapView>;
 
 /** 모듈의 모든 키워드 화면용 (모듈 맵·용어집) */
 export const moduleKeywordViews = (m: Module) => m.chapterData.flatMap((c) => c.keywords.map((k) => keywordView(m, c, k)));
@@ -84,7 +92,7 @@ export function chapterView(m: Module, c: Chapter) {
     lead: mdInline(c.lead),
     summary: c.summary.map(mdInline),
     keywords: c.keywords.map((k) => keywordView(m, c, k)),
-    map: c.map as KeywordMap | undefined,
+    map: c.map ? mapView(c.map) : undefined,
     sections: c.sections.map((s) => ({ id: s.id, h: s.h, body: md(s.body) })),
     formulas: c.formulas.map((f) => ({ name: f.name, tex: tex(f.tex, true), when: mdInline(f.when) })),
     derivations: c.derivations.map((d) => ({

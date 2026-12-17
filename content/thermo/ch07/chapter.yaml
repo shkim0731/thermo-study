@@ -1,0 +1,530 @@
+# 열역학 7장 — 강의노트 7장을 참조해 자체 작성 (교수님 검토 필요)
+no: 7
+title: 검사체적의 제2법칙 해석
+en: Second-law analysis for a control volume
+objectives:
+  - 검사체적에 엔트로피 방정식을 세우고 정상상태·과도 과정에 맞게 줄여 쓸 수 있다.
+  - '가역 정상유동의 축일 $w = -\int v\,dP$를 유도하고 비압축성 액체(베르누이 식·펌프)와 이상기체(폴리트로픽·등온)에 적용할 수 있다.'
+  - 검사체적과 주위를 합친 엔트로피 변화로 엔트로피 증가의 원리를 설명할 수 있다.
+  - 터빈·압축기·펌프·노즐의 등엔트로피 효율로 실제 출구 상태와 일을 구할 수 있다.
+  - 질량·에너지·엔트로피 식을 함께 써서 검사체적 문제를 순서대로 풀 수 있다.
+lead: 4장의 검사체적 에너지 해석에 6장의 엔트로피를 더합니다. 흐르는 유체가 엔트로피도 실어 나르므로, 장치가 이상적으로 낼 수 있는 일과 실제 장치가 그에 얼마나 가까운지를 엔트로피 방정식으로 따집니다.
+summary:
+  - '검사체적의 엔트로피는 질량이 실어 나르는 양 $\dot m s$, 열에 따른 전달 $\dot Q/T$, 내부 비가역성에 의한 생성 $\dot S_{gen} \ge 0$으로 변합니다. 일은 엔트로피를 실어 나르지 않습니다.'
+  - '정상상태에서 입구·출구가 하나씩이면 $s_e = s_i + \sum q/T + s_{gen}$이고, 단열이면 $s_e \ge s_i$, 가역 단열이면 $s_e = s_i$(등엔트로피)입니다.'
+  - '가역 정상유동의 축일은 $w = -\int v\,dP + \tfrac12(U_i^2 - U_e^2) + g(z_i - z_e)$입니다. 비체적이 작은 액체는 같은 압력 상승에 드는 일이 기체보다 훨씬 작습니다.'
+  - '비압축성 유체가 축일 없이 가역으로 흐르면 $vP + \tfrac12U^2 + gz$가 일정합니다(베르누이 식).'
+  - '이상기체의 가역 폴리트로픽 축일은 $w = -\dfrac{nR}{n-1}(T_e - T_i)$, 등온이면 $w = -RT\ln(P_e/P_i)$이며, 압축 일은 등온일 때 가장 작습니다.'
+  - 검사체적의 엔트로피는 줄어들 수 있지만, 검사체적과 주위를 합친 엔트로피는 줄어들지 않습니다(엔트로피 증가의 원리).
+  - '등엔트로피 효율은 실제 장치를 같은 입구 상태·같은 출구 압력의 등엔트로피 장치와 비교합니다. 터빈은 $w/w_s$, 압축기·펌프는 $w_s/w$입니다.'
+keywords:
+  - id: cv-entropy
+    term: 검사체적의 엔트로피 방정식
+    en: Entropy equation for a control volume
+    kind: law
+    sections: [검사체적의 엔트로피 방정식]
+    desc:
+      - '검사체적 안 엔트로피 변화율 = 유입 − 유출 + 열에 따른 전달 + 생성'
+      - '6장 밀폐계 식에 질량 유동 항 $\dot m s$를 더한 것'
+      - '질량·에너지 식과 함께 쓰는 세 번째 수지식'
+    eq: '\frac{dS_{cv}}{dt}=\sum\dot m_is_i-\sum\dot m_es_e+\sum\frac{\dot Q_{cv}}{T}+\dot S_{gen}'
+  - id: cv-stransport
+    term: 엔트로피 수송
+    en: Entropy transport
+    kind: concept
+    sections: [검사체적의 엔트로피 방정식]
+    desc:
+      - '질량 유동: 유체 1 kg이 $s$를 실어 나름 → $\dot m s$'
+      - '열전달: 경계 온도 $T$에서 $\dot Q/T$ (들어오면 +)'
+      - '일: 엔트로피를 실어 나르지 않음'
+  - id: cv-sgen
+    term: 엔트로피 생성률
+    en: Rate of entropy generation
+    kind: concept
+    sections: [검사체적의 엔트로피 방정식, 엔트로피 증가의 원리]
+    desc:
+      - '검사체적 내부의 비가역성(마찰·교축·혼합·유한 온도차 열전달)으로 생김'
+      - '$\dot S_{gen}\ge 0$: 가역이면 0, 비가역이면 양수, 음수는 불가능'
+      - '단위: kW/K, 단위 질량당 $s_{gen}=\dot S_{gen}/\dot m$ [kJ/kg·K]'
+  - id: cv-steady
+    term: 정상상태 엔트로피 식
+    en: Steady-state entropy equation
+    kind: equation
+    sections: [정상상태 과정]
+    desc:
+      - '$dS_{cv}/dt=0$ → 나가는 엔트로피 = 들어온 것 + 열에 따른 전달 + 생성'
+      - '입구·출구 하나씩: $\dot m$으로 나눈 단위 질량당 식'
+      - '단열이면 $s_e\ge s_i$'
+    eq: 's_e=s_i+\sum\frac{q}{T}+s_{gen}'
+  - id: cv-isentropic
+    term: 가역 단열 유동
+    en: Reversible adiabatic (isentropic) flow
+    kind: condition
+    sections: [정상상태 과정, 등엔트로피 효율]
+    desc:
+      - '단열($q=0$) + 가역($s_{gen}=0$) → $s_e=s_i$'
+      - '터빈·압축기·노즐의 이상 과정 = 등엔트로피 과정'
+      - '이상기체: 6장의 $T_e/T_i=(P_e/P_i)^{(k-1)/k}$로 출구 온도 결정'
+  - id: cv-transient
+    term: 과도 과정의 엔트로피 식
+    en: Entropy equation for a transient process
+    kind: equation
+    sections: [과도 과정]
+    desc:
+      - '엔트로피 방정식을 시간에 대해 적분 (4장 과도 과정과 같은 가정)'
+      - '탱크 채우기·비우기의 엔트로피 생성 계산에 사용'
+      - '경계 온도가 일정하면 열 항은 $Q_{1-2}/T$'
+    eq: 'm_2s_2-m_1s_1=\sum m_is_i-\sum m_es_e+\int\frac{\delta Q}{T}+S_{gen}'
+  - id: cv-revwork
+    term: 가역 정상유동의 축일
+    en: Reversible steady-flow shaft work
+    kind: equation
+    sections: [가역 정상유동의 축일]
+    desc:
+      - '정상상태·단일 유동·가역 과정의 단위 질량당 축일'
+      - '$-\int v\,dP$: P–v 선도에서 곡선 왼쪽(P축 쪽) 면적'
+      - '밀폐계 경계 일 $\int P\,dv$와 구별'
+      - '$v$가 작을수록 같은 압력 변화에 드는 일이 작음'
+    eq: 'w=-\int_i^e v\,dP+\tfrac12\left(U_i^2-U_e^2\right)+g\,(z_i-z_e)'
+  - id: cv-pump
+    term: 비압축성 유체의 축일
+    en: Shaft work for an incompressible fluid
+    kind: application
+    sections: [베르누이 식과 펌프 일]
+    desc:
+      - '$v$ 일정 → $\int v\,dP=v(P_e-P_i)$'
+      - '펌프(운동·위치에너지 무시): $w=-v(P_e-P_i)$'
+      - '물 $v\approx0.001\ \text{m}^3/\text{kg}$ → 1 MPa 올리는 데 약 1 kJ/kg'
+    eq: 'w=-v\,(P_e-P_i)+\tfrac12\left(U_i^2-U_e^2\right)+g\,(z_i-z_e)'
+  - id: cv-bernoulli
+    term: 베르누이 식
+    en: Bernoulli equation
+    kind: equation
+    sections: [베르누이 식과 펌프 일]
+    desc:
+      - '가정: 정상상태, 가역(마찰 없음), 비압축성, 축일 없음'
+      - '압력·운동·위치에너지의 합이 흐름을 따라 일정'
+      - '$v=1/\rho$ → $P/\rho+\tfrac12U^2+gz$ 일정 (유체역학에서 다시 다룸)'
+    eq: 'vP_i+\tfrac12U_i^2+gz_i=vP_e+\tfrac12U_e^2+gz_e'
+  - id: cv-polywork
+    term: 폴리트로픽 축일
+    en: Polytropic shaft work
+    kind: equation
+    sections: [이상기체의 폴리트로픽·등온 축일]
+    desc:
+      - '가역 폴리트로픽 $Pv^n=$ 일정, 운동·위치에너지 무시 ($n\ne1$)'
+      - '밀폐계 경계 일(3장)의 $n$배'
+      - '$n=k$: 등엔트로피 → $w=-C_{p0}(T_e-T_i)$'
+    eq: 'w=-\frac{n}{n-1}\left(P_ev_e-P_iv_i\right)=-\frac{nR}{n-1}\left(T_e-T_i\right)'
+  - id: cv-isothermal
+    term: 등온 축일
+    en: Isothermal shaft work
+    kind: equation
+    sections: [이상기체의 폴리트로픽·등온 축일]
+    desc:
+      - '이상기체 가역 등온($n=1$), $Pv=RT$ 일정'
+      - '같은 압력비에서 압축 일이 가장 작은 가역 과정'
+      - '일만큼 열을 내보내야 함: $q=w$ → 냉각이 압축 일을 줄임'
+    eq: 'w=-P_iv_i\ln\frac{P_e}{P_i}=-RT\ln\frac{P_e}{P_i}'
+  - id: cv-increase
+    term: 엔트로피 증가의 원리
+    en: Principle of the increase of entropy
+    kind: law
+    sections: [엔트로피 증가의 원리]
+    desc:
+      - '검사체적 + 주위의 엔트로피 합은 줄어들지 않음'
+      - '검사체적만 보면 감소 가능(열 방출·유출) ↔ 합은 $\ge0$'
+      - '합 = 안팎의 엔트로피 생성 전체'
+    eq: '\frac{dS_{net}}{dt}=\frac{dS_{cv}}{dt}+\frac{dS_{surr}}{dt}=\sum\dot S_{gen}\ge0'
+  - id: cv-eta-turbine
+    term: 터빈의 등엔트로피 효율
+    en: Turbine isentropic efficiency
+    kind: application
+    sections: [등엔트로피 효율]
+    desc:
+      - '실제 일 ÷ 등엔트로피 일 (같은 입구 상태, 같은 출구 압력)'
+      - '실제 출구: $h_e>h_{es}$, $s_e>s_i$ → 일이 줄어듦'
+      - '보통 0.70~0.90'
+    eq: '\eta_T=\frac{w}{w_s}=\frac{h_i-h_e}{h_i-h_{es}}'
+  - id: cv-eta-comp
+    term: 압축기·펌프의 등엔트로피 효율
+    en: Compressor and pump isentropic efficiency
+    kind: application
+    sections: [등엔트로피 효율]
+    desc:
+      - '등엔트로피 일 ÷ 실제 일 (터빈과 분자·분모가 반대)'
+      - '실제 출구: $h_e>h_{es}$ → 일이 더 듦'
+      - '펌프: $w_s=-v(P_e-P_i)$'
+    eq: '\eta_C=\frac{w_s}{w}=\frac{h_{es}-h_i}{h_e-h_i}'
+  - id: cv-eta-nozzle
+    term: 노즐 효율
+    en: Nozzle efficiency
+    kind: application
+    sections: [등엔트로피 효율]
+    desc:
+      - '실제 출구 운동에너지 ÷ 등엔트로피 출구 운동에너지'
+      - '마찰 → 출구 속도 ↓, 출구 엔탈피(온도) ↑'
+      - '보통 0.90 이상'
+    eq: '\eta_N=\frac{\tfrac12U_e^2}{\tfrac12U_{es}^2}'
+  - id: cv-procedure
+    term: 검사체적 해석 절차
+    en: Control-volume analysis procedure
+    kind: application
+    sections: [검사체적 해석 절차]
+    desc:
+      - '경계·가정 → 질량 → 에너지 → 엔트로피 식 순서'
+      - '이상 과정: $s_{gen}=0$으로 출구 상태 결정 → 에너지 식으로 일'
+      - '실제 과정: 효율로 일·출구 상태 → 엔트로피 식으로 $s_{gen}$ 확인'
+map:
+  nodes:
+    - {k: cv-entropy, row: 0, col: 2, note: '$dS_{cv}/dt$ 수지'}
+    - {k: cv-stransport, row: 1, col: 0.5, note: '$\dot m s$, $\dot Q/T$'}
+    - {k: cv-sgen, row: 1, col: 2, note: '$\dot S_{gen} \ge 0$'}
+    - {k: cv-increase, row: 1, col: 3.5, note: 검사체적 + 주위 ≥ 0}
+    - {k: cv-steady, row: 2, col: 1, note: '$s_e = s_i + \sum q/T + s_{gen}$'}
+    - {k: cv-transient, row: 2, col: 3, note: '$m_2s_2 - m_1s_1$'}
+    - {k: cv-isentropic, row: 3, col: 0.5, note: '$s_e = s_i$'}
+    - {k: cv-revwork, row: 3, col: 3, note: '$w = -\int v\,dP$'}
+    - {k: cv-eta-turbine, row: 4, col: 0, note: '$\eta_T = w/w_s$'}
+    - {k: cv-eta-comp, row: 4, col: 1, note: '$\eta_C = w_s/w$'}
+    - {k: cv-eta-nozzle, row: 4, col: 2, note: '$\eta_N = U_e^2/U_{es}^2$'}
+    - {k: cv-pump, row: 4, col: 3, note: '$w = -v\,\Delta P$'}
+    - {k: cv-polywork, row: 4, col: 4, note: '$Pv^n$ 일정'}
+    - {k: cv-procedure, row: 5, col: 1, note: 질량 → 에너지 → 엔트로피}
+    - {k: cv-bernoulli, row: 5, col: 3, note: '$vP + \tfrac12U^2 + gz$ 일정'}
+    - {k: cv-isothermal, row: 5, col: 4, note: '$w = -RT\ln(P_e/P_i)$'}
+  edges:
+    - [cv-entropy, cv-stransport, 드나드는 양]
+    - [cv-entropy, cv-sgen, 안에서 생김]
+    - [cv-sgen, cv-increase, 주위와 합침]
+    - [cv-stransport, cv-steady, '']
+    - [cv-sgen, cv-steady, 정상상태, condition]
+    - [cv-sgen, cv-transient, 시간 적분]
+    - [cv-steady, cv-isentropic, 가역·단열, condition]
+    - [cv-steady, cv-revwork, 가역 유동]
+    - [cv-isentropic, cv-eta-turbine, 이상 터빈]
+    - [cv-isentropic, cv-eta-comp, 이상 압축기]
+    - [cv-isentropic, cv-eta-nozzle, 이상 노즐]
+    - [cv-revwork, cv-pump, v 일정, condition]
+    - [cv-revwork, cv-polywork, 이상기체]
+    - [cv-pump, cv-bernoulli, w = 0, condition]
+    - [cv-polywork, cv-isothermal, n = 1, condition]
+    - [cv-eta-turbine, cv-procedure, '']
+    - [cv-eta-comp, cv-procedure, 실제 장치]
+
+formulas:
+  - name: 검사체적의 엔트로피 방정식
+    tex: '\frac{dS_{cv}}{dt} = \sum \dot m_i s_i - \sum \dot m_e s_e + \sum \frac{\dot Q_{cv}}{T} + \dot S_{gen},\qquad \dot S_{gen} \ge 0'
+    when: 모든 검사체적. $T$는 열이 넘는 경계의 절대온도, 일은 엔트로피를 실어 나르지 않음
+  - name: 정상상태 엔트로피 식 (단위 질량당)
+    tex: 's_e = s_i + \sum \frac{q}{T} + s_{gen}'
+    when: 정상상태, 입구·출구 하나씩. 단열이면 $s_e \ge s_i$, 가역 단열이면 $s_e = s_i$
+  - name: 과도 과정의 엔트로피 식
+    tex: 'm_2 s_2 - m_1 s_1 = \sum m_i s_i - \sum m_e s_e + \int_0^t \frac{\dot Q_{cv}}{T}\,dt + S_{gen}'
+    when: 입구·출구 상태가 일정하고 검사체적 안 상태가 균일(4장 과도 과정과 같은 가정)
+  - name: 가역 정상유동의 축일
+    tex: 'w = -\int_i^e v\,dP + \tfrac12\left(U_i^2 - U_e^2\right) + g\,(z_i - z_e)'
+    when: 정상상태, 단일 유동, 가역 과정(단열이 아니어도 성립)
+  - name: 비압축성 유체의 축일 (펌프)
+    tex: 'w = -v\,(P_e - P_i) + \tfrac12\left(U_i^2 - U_e^2\right) + g\,(z_i - z_e)'
+    when: 가역, 비체적 일정(액체). 운동·위치에너지 변화를 무시하면 $w = -v(P_e - P_i)$
+  - name: 베르누이 식
+    tex: 'vP_i + \tfrac12U_i^2 + gz_i = vP_e + \tfrac12U_e^2 + gz_e'
+    when: 정상상태, 가역(마찰 없음), 비압축성, 축일 없음. $P$는 Pa로 넣어야 각 항이 J/kg
+  - name: 폴리트로픽 축일 (이상기체)
+    tex: 'w = -\frac{n}{n-1}\left(P_e v_e - P_i v_i\right) = -\frac{nR}{n-1}\left(T_e - T_i\right)'
+    when: 가역 폴리트로픽 $Pv^n$ = 일정($n \ne 1$), 운동·위치에너지 변화 무시
+  - name: 등온 축일 (이상기체)
+    tex: 'w = -P_i v_i \ln\frac{P_e}{P_i} = -RT\ln\frac{P_e}{P_i}'
+    when: 가역 등온($n = 1$), 운동·위치에너지 변화 무시. 이때 $q = w$
+  - name: 엔트로피 증가의 원리
+    tex: '\frac{dS_{net}}{dt} = \frac{dS_{cv}}{dt} + \frac{dS_{surr}}{dt} = \sum \dot S_{gen} \ge 0'
+    when: 검사체적과 주위를 합친 전체. 등호는 모든 과정이 가역일 때
+  - name: 등엔트로피 효율
+    tex: '\begin{gathered} \eta_T = \frac{w}{w_s} = \frac{h_i - h_e}{h_i - h_{es}},\qquad \eta_C = \frac{w_s}{w} = \frac{h_{es} - h_i}{h_e - h_i} \\ \eta_N = \frac{\tfrac12U_e^2}{\tfrac12U_{es}^2} \end{gathered}'
+    when: '단열 장치. 아래첨자 $s$는 같은 입구 상태에서 같은 출구 압력까지의 등엔트로피 과정'
+derivations:
+  - id: cv-rev-shaft-work
+    title: 가역 정상유동의 축일 w = −∫v dP
+    steps:
+      - label: 출발식
+        text: 단위 질량당 정상유동 에너지 방정식(4장)
+        tex: 'q + h_i + \tfrac12U_i^2 + gz_i = h_e + \tfrac12U_e^2 + gz_e + w'
+      - label: 가정
+        text: 과정이 가역이면 $s_{gen} = 0$이므로 정상상태 엔트로피 식에서 열은 $T\,ds$를 적분한 값입니다.
+        tex: '\delta q = T\,ds \quad\Rightarrow\quad q = \int_i^e T\,ds'
+      - label: 관계식
+        text: 6장의 $T\,ds$ 관계식 $T\,ds = dh - v\,dP$를 적분합니다.
+        tex: 'q = \int_i^e T\,ds = h_e - h_i - \int_i^e v\,dP'
+      - label: 대입
+        text: 이 $q$를 에너지 방정식에 넣으면 엔탈피가 양변에서 지워집니다.
+        tex: '-\int_i^e v\,dP + \tfrac12U_i^2 + gz_i = \tfrac12U_e^2 + gz_e + w'
+      - label: 결과식
+        tex: 'w = -\int_i^e v\,dP + \tfrac12\left(U_i^2 - U_e^2\right) + g\,(z_i - z_e)'
+  - id: cv-bernoulli-eq
+    title: 베르누이 식
+    steps:
+      - label: 출발식
+        text: 가역 정상유동의 축일
+        tex: 'w = -\int_i^e v\,dP + \tfrac12\left(U_i^2 - U_e^2\right) + g\,(z_i - z_e)'
+      - label: 가정
+        text: 유체가 비압축성이라 비체적이 일정하고, 펌프나 터빈이 없어 축일이 없습니다.
+        tex: 'v = \text{일정},\qquad w = 0'
+      - label: 정리
+        text: $v$가 일정하므로 적분 밖으로 나옵니다.
+        tex: '0 = -v\,(P_e - P_i) + \tfrac12\left(U_i^2 - U_e^2\right) + g\,(z_i - z_e)'
+      - label: 결과식
+        text: 입구 항과 출구 항을 양변으로 나눕니다.
+        tex: 'vP_i + \tfrac12U_i^2 + gz_i = vP_e + \tfrac12U_e^2 + gz_e'
+  - id: cv-poly-shaft-work
+    title: 이상기체의 폴리트로픽 축일
+    steps:
+      - label: 출발식
+        text: 가역 정상유동의 축일(운동·위치에너지 변화 무시)
+        tex: 'w = -\int_i^e v\,dP'
+      - label: 가정
+        text: 가역 폴리트로픽 과정이므로 $Pv^n$이 일정합니다($n \ne 1$).
+        tex: 'Pv^n = C \quad\Rightarrow\quad v = C^{1/n}P^{-1/n}'
+      - label: 적분
+        text: $P^{-1/n}$을 적분하고 $C^{1/n}P^{(n-1)/n} = Pv$로 되돌립니다.
+        tex: 'w = -C^{1/n}\int_i^e P^{-1/n}\,dP = -\frac{n}{n-1}\left(P_e v_e - P_i v_i\right)'
+      - label: 결과식
+        text: 이상기체는 $Pv = RT$입니다.
+        tex: 'w = -\frac{nR}{n-1}\left(T_e - T_i\right)'
+examples:
+  - id: ex-7-1
+    source: 자체 예제
+    question: |
+      공기가 단열 터빈에 $1000\ \text{kPa}$, $1200\ \text{K}$로 들어가 $100\ \text{kPa}$로 나갑니다. 터빈의 등엔트로피 효율이 $0.85$일 때 단위 질량당 실제 일, 실제 출구 온도, 엔트로피 생성을 구하세요. ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$, $k = 1.4$, 운동·위치에너지 무시)
+    solution: |
+      **이상 과정**: 가역 단열이면 $s_{es} = s_i$이므로 6장의 등엔트로피 관계를 씁니다.
+
+      $$T_{es} = T_i\left(\frac{P_e}{P_i}\right)^{(k-1)/k} = 1200 \times 0.1^{0.2857} \approx 621.5\ \text{K}$$
+
+      $$w_s = C_{p0}(T_i - T_{es}) = 1.004 \times (1200 - 621.5) \approx 580.8\ \text{kJ/kg}$$
+
+      **실제 과정**: $w = \eta_T w_s = 0.85 \times 580.8 \approx 493.7\ \text{kJ/kg}$이고, 에너지 식 $w = C_{p0}(T_i - T_e)$에서
+
+      $$T_e = 1200 - \frac{493.7}{1.004} \approx 708.3\ \text{K}$$
+
+      **엔트로피 식**: 단열이므로 $s_{gen} = s_e - s_i$입니다.
+
+      $$s_{gen} = C_{p0}\ln\frac{T_e}{T_i} - R\ln\frac{P_e}{P_i} = 1.004\ln\frac{708.3}{1200} - 0.287\ln 0.1 \approx 0.132\ \text{kJ/kg·K}$$
+
+      실제 출구는 등엔트로피 출구보다 뜨겁고, 엔트로피 생성이 양수이므로 가능한 과정입니다.
+    answer: '$w \approx 493.7\ \text{kJ/kg}$, $T_e \approx 708\ \text{K}$, $s_{gen} \approx 0.132\ \text{kJ/kg·K}$'
+  - id: ex-7-2
+    source: 자체 예제
+    question: |
+      단열 압축기가 공기를 $100\ \text{kPa}$, $300\ \text{K}$에서 $800\ \text{kPa}$로 압축합니다. 등엔트로피 효율이 $0.80$일 때 단위 질량당 필요한 일과 실제 출구 온도를 구하세요. ($C_{p0} = 1.004\ \text{kJ/kg·K}$, $k = 1.4$)
+    solution: |
+      **이상 과정**($s_{es} = s_i$):
+
+      $$T_{es} = 300 \times 8^{0.2857} \approx 543.4\ \text{K},\qquad -w_s = C_{p0}(T_{es} - T_i) = 1.004 \times 243.4 \approx 244.4\ \text{kJ/kg}$$
+
+      **실제 과정**: 압축기 효율은 $\eta_C = w_s/w$이므로 실제 일이 더 큽니다.
+
+      $$-w = \frac{-w_s}{\eta_C} = \frac{244.4}{0.80} \approx 305.5\ \text{kJ/kg}$$
+
+      $$T_e = T_i + \frac{-w}{C_{p0}} = 300 + \frac{305.5}{1.004} \approx 604.3\ \text{K}$$
+
+      더 들어간 일 $61.1\ \text{kJ/kg}$은 모두 출구 공기의 엔탈피(온도)를 높이는 데 쓰였습니다.
+    answer: '필요한 일 $\approx 305.5\ \text{kJ/kg}$, $T_e \approx 604\ \text{K}$'
+  - id: ex-7-3
+    source: 자체 예제
+    question: |
+      펌프가 물 $5\ \text{kg/s}$를 $100\ \text{kPa}$에서 $5\ \text{MPa}$로 올립니다. 물의 비체적은 $0.001\ \text{m}^3/\text{kg}$로 일정하고 운동·위치에너지 변화는 무시합니다. (a) 가역 펌프의 동력, (b) 펌프 효율이 $0.80$일 때의 동력을 구하세요.
+    solution: |
+      (a) 비압축성 유체의 가역 축일은 $w_s = -v(P_e - P_i)$입니다.
+
+      $$-w_s = 0.001 \times (5000 - 100) = 4.9\ \text{kJ/kg},\qquad -\dot W_s = 5 \times 4.9 = 24.5\ \text{kW}$$
+
+      (b) $\eta_P = w_s/w$이므로
+
+      $$-\dot W = \frac{24.5}{0.80} \approx 30.6\ \text{kW}$$
+
+      같은 공기를 $100\ \text{kPa}$에서 $800\ \text{kPa}$로만 올려도 $244\ \text{kJ/kg}$이 듭니다(예제 7-2). 액체는 비체적이 작아 $\int v\,dP$가 매우 작습니다.
+    answer: '(a) $24.5\ \text{kW}$, (b) $\approx 30.6\ \text{kW}$'
+  - id: ex-7-4
+    source: 자체 예제
+    question: |
+      물이 노즐에 $400\ \text{kPa}$, $2\ \text{m/s}$로 들어가 $100\ \text{kPa}$의 대기로 분출됩니다. 마찰이 없고 높이 변화가 없다고 볼 때 출구 속도를 구하세요. (물의 비체적 $0.001\ \text{m}^3/\text{kg}$)
+    solution: |
+      정상상태·가역·비압축성이고 축일이 없으므로 베르누이 식을 씁니다. 높이가 같으므로
+
+      $$vP_i + \tfrac12U_i^2 = vP_e + \tfrac12U_e^2$$
+
+      압력을 Pa로 넣어 각 항을 J/kg로 맞춥니다.
+
+      $$U_e = \sqrt{U_i^2 + 2v(P_i - P_e)} = \sqrt{2^2 + 2 \times 0.001 \times 300\,000} = \sqrt{604} \approx 24.6\ \text{m/s}$$
+    answer: '$U_e \approx 24.6\ \text{m/s}$'
+  - id: ex-7-5
+    source: 자체 예제
+    question: |
+      공기를 $100\ \text{kPa}$, $300\ \text{K}$에서 $800\ \text{kPa}$로 가역 압축합니다. (a) 등온, (b) $n = 1.3$ 폴리트로픽, (c) 등엔트로피($n = k = 1.4$) 과정에 필요한 단위 질량당 일을 비교하세요. ($R = 0.287$, $C_{p0} = 1.004\ \text{kJ/kg·K}$)
+    solution: |
+      (a) 등온: $-w = RT\ln(P_e/P_i) = 0.287 \times 300 \times \ln 8 \approx 179.0\ \text{kJ/kg}$
+
+      (b) 폴리트로픽: $T_e = 300 \times 8^{0.3/1.3} \approx 484.8\ \text{K}$
+
+      $$-w = \frac{nR}{n-1}(T_e - T_i) = \frac{1.3 \times 0.287}{0.3} \times (484.8 - 300) \approx 229.8\ \text{kJ/kg}$$
+
+      (c) 등엔트로피: $T_e = 300 \times 8^{0.2857} \approx 543.4\ \text{K}$, $-w = C_{p0}(T_e - T_i) \approx 244.4\ \text{kJ/kg}$
+
+      압축하는 동안 열을 많이 빼낼수록($n$이 1에 가까울수록) 기체의 비체적이 작게 유지되어 $\int v\,dP$가 줄어듭니다. 등온 압축은 등엔트로피 압축보다 약 27 % 적은 일이 듭니다.
+    answer: '(a) $179.0$, (b) $229.8$, (c) $244.4\ \text{kJ/kg}$ — 등온이 가장 작음'
+  - id: ex-7-6
+    source: 자체 예제
+    question: |
+      공기 압축기가 $0.5\ \text{kg/s}$의 공기를 $100\ \text{kPa}$, $300\ \text{K}$에서 $500\ \text{kPa}$, $500\ \text{K}$로 압축하며, 케이싱을 통해 $300\ \text{K}$의 주위로 $10\ \text{kW}$의 열을 잃습니다. 검사체적과 주위를 합친 엔트로피 생성률을 구하세요. ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$)
+    solution: |
+      **경계**: 열이 주위 온도 $T_0 = 300\ \text{K}$에서 넘어가도록 검사체적을 케이싱 바깥 공기층까지 넓혀 잡습니다. 그러면 생성 항에 케이싱 안팎의 비가역성이 모두 들어갑니다.
+
+      정상상태 엔트로피 식 $0 = \dot m(s_i - s_e) + \dot Q_{cv}/T_0 + \dot S_{gen}$에서 $\dot Q_{cv} = -10\ \text{kW}$이므로
+
+      $$\dot S_{gen} = \dot m(s_e - s_i) + \frac{10}{T_0}$$
+
+      $$s_e - s_i = C_{p0}\ln\frac{T_e}{T_i} - R\ln\frac{P_e}{P_i} = 1.004\ln\frac{500}{300} - 0.287\ln 5 \approx 0.0510\ \text{kJ/kg·K}$$
+
+      $$\dot S_{gen} = 0.5 \times 0.0510 + \frac{10}{300} \approx 0.0255 + 0.0333 = 0.0588\ \text{kW/K}$$
+
+      첫 항은 흐르는 공기의 엔트로피 증가, 둘째 항은 열을 받은 주위의 엔트로피 증가입니다. 합이 양수이므로 엔트로피 증가의 원리를 만족합니다.
+    answer: '$\dot S_{gen} \approx 0.0588\ \text{kW/K}$'
+visuals:
+  - id: cv7-entropy-balance
+    kind: schematic
+    section: 검사체적의 엔트로피 방정식
+    title: 열에 따른 엔트로피 전달과 내부 생성
+    figure: entropy-gen
+    labels:
+      system: 검사체적
+      change: 'dS_cv/dt'
+      gen: 'Ṡ_gen ≥ 0 (내부 비가역성)'
+      transfer: '엔트로피 전달 Q̇/T'
+      q: '열 Q̇ (경계 온도 T)'
+      balance: 'dS_cv/dt = Σṁ_i s_i − Σṁ_e s_e + ΣQ̇/T + Ṡ_gen'
+    caption: '열이 경계를 넘으면 $\dot Q/T$만큼 엔트로피가 함께 넘어가고, 검사체적 안의 비가역성은 엔트로피를 새로 만듭니다. 질량이 드나들면 여기에 $\dot m s$ 항이 더해집니다.'
+  - id: cv7-steady-cv
+    kind: schematic
+    section: 정상상태 과정
+    title: 정상상태 검사체적을 드나드는 엔트로피
+    figure: sfee-cv
+    labels:
+      cv: 검사체적 (검사면은 점선)
+      inside: '정상상태: S_cv 일정, Ṡ_gen ≥ 0'
+      inlet: '입구 ṁ s_i'
+      exit: '출구 ṁ s_e'
+      q: '열 Q̇ → Q̇/T'
+      w: '축일 Ẇ (엔트로피 없음)'
+    caption: '에너지 수지(4장)와 같은 그림에 엔트로피를 적은 것입니다. 축일은 엔트로피를 실어 나르지 않으므로 엔트로피 식에 나타나지 않습니다.'
+  - id: cv7-ts-heat
+    kind: schematic
+    section: 가역 정상유동의 축일
+    title: '가역 과정의 열: T–s 선도의 면적'
+    figure: ts-area
+    labels:
+      t: T
+      s: s
+      path: '가역 과정 i → e'
+      area: 'q = ∫T ds'
+    caption: '가역 정상유동에서는 $s_{gen} = 0$이므로 $\delta q = T\,ds$입니다. 이 $q$를 에너지 방정식에 넣는 것이 축일 식 유도의 출발점입니다.'
+  - id: cv7-isentropic-eff
+    kind: schematic
+    section: 등엔트로피 효율
+    title: 터빈의 이상 과정과 실제 과정 (h–s 선도)
+    figure: isentropic-eff
+    labels:
+      h: h
+      s: s
+      p1: 'P_i'
+      p2: 'P_e'
+      ideal: 'i → es: 등엔트로피 (w_s)'
+      actual: 'i → e: 실제 (w < w_s)'
+    caption: '두 과정은 같은 입구 상태에서 출발해 같은 출구 압력선에서 끝납니다. 실제 과정은 엔트로피가 늘어 오른쪽으로 치우치고, 출구 엔탈피가 높아 일이 줄어듭니다.'
+  - id: cv7-procedure
+    kind: flow
+    section: 검사체적 해석 절차
+    title: 검사체적 문제를 푸는 순서
+    steps:
+      - title: 경계와 가정
+        text: 검사체적을 그리고 정상상태·단열·가역 여부, 무시할 항을 적음
+      - title: 질량 보존
+        text: '$\sum\dot m_i = \sum\dot m_e$ (정상상태)'
+      - title: 에너지 식
+        text: '$q + h_i + \tfrac12U_i^2 = h_e + \tfrac12U_e^2 + w$'
+      - title: 엔트로피 식
+        text: '$s_e = s_i + \sum q/T + s_{gen}$'
+      - title: 상태 결정
+        text: '이상: $s_{es} = s_i$와 $P_e$ → 실제: 효율로 $h_e$'
+      - title: 확인
+        text: '$s_{gen} \ge 0$인지 점검'
+  - id: cv7-ideal-actual
+    kind: steady-flow
+    section: 등엔트로피 효율
+    title: 이상 장치와 실제 장치의 에너지 수지 비교 (단위 질량당)
+    devices:
+      - name: 터빈 (등엔트로피)
+        shape: turbine
+        assume: '단열, 가역 → $s_{es} = s_i$'
+        eq: 'w_s = h_i - h_{es}'
+        note: 공기 1200 K, 1000 kPa → 100 kPa (예제 7-1). 출구 621.5 K, 낼 수 있는 가장 큰 일입니다.
+        q: 0
+        w: 580.8
+        dh: -580.8
+        dke: 0
+      - name: '터빈 (실제, η = 0.85)'
+        shape: turbine
+        assume: '단열, 비가역 → $s_e > s_i$'
+        eq: 'w = \eta_T\,w_s = h_i - h_e'
+        note: 같은 입구·같은 출구 압력. 출구가 708.3 K로 더 뜨겁고 일은 493.7 kJ/kg으로 줄어듭니다.
+        q: 0
+        w: 493.7
+        dh: -493.7
+        dke: 0
+      - name: 압축기 (등엔트로피)
+        shape: compressor
+        assume: '단열, 가역 → $s_{es} = s_i$'
+        eq: '-w_s = h_{es} - h_i'
+        note: 공기 300 K, 100 kPa → 800 kPa (예제 7-2). 출구 543.4 K, 필요한 가장 작은 단열 압축 일입니다.
+        q: 0
+        w: -244.4
+        dh: 244.4
+        dke: 0
+      - name: '압축기 (실제, η = 0.80)'
+        shape: compressor
+        assume: '단열, 비가역 → $s_e > s_i$'
+        eq: '-w = \frac{-w_s}{\eta_C} = h_e - h_i'
+        note: 일이 305.5 kJ/kg으로 늘고, 늘어난 만큼 출구 온도가 604.3 K로 올라갑니다.
+        q: 0
+        w: -305.5
+        dh: 305.5
+        dke: 0
+      - name: 노즐 (등엔트로피)
+        shape: nozzle
+        assume: '단열, 가역, 일 없음'
+        eq: '\tfrac12U_{es}^2 = h_i - h_{es}'
+        note: 공기 500 K, 300 kPa → 100 kPa, 입구 속도 무시. 출구 365.3 K, 약 520 m/s입니다.
+        q: 0
+        w: 0
+        dh: -135.2
+        dke: 135.2
+      - name: '노즐 (실제, η = 0.92)'
+        shape: nozzle
+        assume: '단열, 비가역, 일 없음'
+        eq: '\tfrac12U_e^2 = \eta_N\,\tfrac12U_{es}^2'
+        note: 출구 운동에너지가 124.4 kJ/kg(약 499 m/s)로 줄고 출구 온도는 376.1 K로 높아집니다.
+        q: 0
+        w: 0
+        dh: -124.4
+        dke: 124.4
+      - name: 펌프 (가역)
+        shape: pump
+        assume: '단열, 가역, 비체적 일정'
+        eq: '-w_s = v\,(P_e - P_i)'
+        note: 물 0.001 m³/kg을 100 kPa → 5 MPa (예제 7-3). 압력비가 50인데도 4.9 kJ/kg밖에 들지 않습니다.
+        q: 0
+        w: -4.9
+        dh: 4.9
+        dke: 0
+    caption: |
+      같은 입구 상태와 같은 출구 압력에서 이상(등엔트로피) 장치와 실제 장치를 번갈아 골라 보세요. 실제 터빈은 일 막대가 짧아지고, 실제 압축기는 일 막대가 길어집니다. 그 차이는 모두 출구 엔탈피에 남습니다.

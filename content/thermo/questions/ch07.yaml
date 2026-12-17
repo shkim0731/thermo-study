@@ -1,0 +1,274 @@
+# 열역학 7장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-07-ox-001
+  type: ox
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-steady, cv-sgen]
+  source: 자체
+  inChapter: true
+  q: 정상상태로 운전되는 검사체적에서는 안의 엔트로피가 시간에 따라 변하지 않으므로 엔트로피 생성률도 0이다.
+  answer: false
+  explain: '정상상태에서 0인 것은 $dS_{cv}/dt$입니다. 내부에 비가역성이 있으면 $\dot S_{gen} > 0$이고, 생긴 엔트로피는 유출이나 열과 함께 밖으로 나갑니다.'
+- id: thermo-07-ox-002
+  type: ox
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-steady, cv-isentropic]
+  source: 자체
+  inChapter: true
+  q: 입구·출구가 하나씩인 단열 정상유동 장치에서 출구의 비엔트로피는 입구보다 작을 수 없다.
+  answer: true
+  explain: '$s_e = s_i + \sum q/T + s_{gen}$에서 $q = 0$이면 $s_e = s_i + s_{gen} \ge s_i$입니다. 등호는 가역일 때입니다.'
+- id: thermo-07-ox-003
+  type: ox
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-stransport, cv-entropy]
+  source: 자체
+  inChapter: true
+  q: 검사체적의 엔트로피 방정식에는 축일에 의한 엔트로피 전달 항이 없다.
+  answer: true
+  explain: '엔트로피는 질량 유동($\dot m s$)과 열전달($\dot Q/T$)로만 경계를 넘습니다. 일은 엔트로피를 실어 나르지 않습니다.'
+- id: thermo-07-ox-004
+  type: ox
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-bernoulli]
+  source: 자체
+  inChapter: true
+  q: 베르누이 식은 밀도가 크게 변하는 고속 기체 유동에도 그대로 쓸 수 있다.
+  answer: false
+  explain: '베르누이 식은 가역 축일 식에서 $v$가 일정하다고 보고 $\int v\,dP = v(P_e - P_i)$로 적분한 결과입니다. 밀도가 변하면 이 적분이 성립하지 않습니다.'
+- id: thermo-07-ox-005
+  type: ox
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-eta-turbine]
+  source: 자체
+  inChapter: true
+  q: 같은 입구 상태와 같은 출구 압력에서, 실제 단열 터빈의 출구 엔탈피는 등엔트로피 터빈의 출구 엔탈피보다 높다.
+  answer: true
+  explain: '비가역성 때문에 실제 일은 등엔트로피 일보다 작습니다. $w = h_i - h_e$이므로 일이 작은 만큼 $h_e > h_{es}$입니다.'
+- id: thermo-07-ox-006
+  type: ox
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-increase]
+  source: 자체
+  inChapter: false
+  q: 어떤 과정에서도 검사체적 안의 엔트로피는 줄어들 수 없다.
+  answer: false
+  explain: 열을 내보내거나 엔트로피가 큰 유체가 빠져나가면 검사체적의 엔트로피는 줄어들 수 있습니다. 줄어들 수 없는 것은 검사체적과 주위를 합친 엔트로피입니다.
+
+- id: thermo-07-mc-001
+  type: mc
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-revwork]
+  source: 자체
+  inChapter: true
+  q: 정상상태·단일 유동의 가역 과정에서 운동·위치에너지 변화를 무시할 때 단위 질량당 축일은?
+  options:
+    - '$\int P\,dv$'
+    - '$-\int v\,dP$'
+    - '$\int T\,ds$'
+    - '$-\int P\,dv$'
+  answer: 1
+  explain: '에너지 식에 $\delta q = T\,ds = dh - v\,dP$를 넣으면 $w = -\int v\,dP$입니다. $\int P\,dv$는 밀폐계의 경계 이동 일입니다.'
+- id: thermo-07-mc-002
+  type: mc
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-pump, cv-revwork, compressor]
+  source: 자체
+  inChapter: true
+  q: 같은 압력 상승에서 액체를 올리는 펌프의 일이 기체 압축기의 일보다 훨씬 작은 까닭은?
+  options:
+    - 액체의 비열이 크기 때문에
+    - 액체의 비체적이 훨씬 작기 때문에
+    - 펌프의 등엔트로피 효율이 더 높기 때문에
+    - 액체는 엔트로피가 변하지 않기 때문에
+  answer: 1
+  explain: '가역 축일은 $w = -\int v\,dP$이므로 같은 $dP$에서 일의 크기는 $v$에 비례합니다. 액체의 비체적은 기체의 수백분의 일 수준입니다.'
+- id: thermo-07-mc-003
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-isothermal, cv-polywork]
+  source: 자체
+  inChapter: true
+  q: 이상기체를 같은 입구 상태에서 같은 출구 압력까지 가역 압축할 때 필요한 일이 가장 작은 과정은?
+  options:
+    - '등엔트로피 과정 ($n = k$)'
+    - '폴리트로픽 과정 ($n = 1.2$)'
+    - '등온 과정 ($n = 1$)'
+    - 세 과정 모두 같다
+  answer: 2
+  explain: '압축하는 동안 열을 빼내 온도를 낮게 유지하면 비체적이 작아져 $\int v\,dP$가 줄어듭니다. 따라서 등온 < 폴리트로픽 < 등엔트로피 순서입니다.'
+- id: thermo-07-mc-004
+  type: mc
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-eta-turbine]
+  source: 자체
+  inChapter: true
+  q: 단열 터빈의 등엔트로피 효율을 바르게 나타낸 것은? ($es$는 등엔트로피 과정의 출구)
+  options:
+    - '$\dfrac{h_i - h_e}{h_i - h_{es}}$'
+    - '$\dfrac{h_i - h_{es}}{h_i - h_e}$'
+    - '$\dfrac{h_e - h_{es}}{h_i - h_{es}}$'
+    - '$\dfrac{h_{es}}{h_e}$'
+  answer: 0
+  explain: '터빈은 일을 얻는 장치이므로 실제 일 $h_i - h_e$를 등엔트로피 일 $h_i - h_{es}$로 나눕니다.'
+- id: thermo-07-mc-005
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-eta-comp]
+  source: 자체
+  inChapter: true
+  q: 단열 압축기의 등엔트로피 일(크기)이 240 kJ/kg이고 등엔트로피 효율이 0.80이다. 실제로 필요한 일은?
+  options:
+    - 192 kJ/kg
+    - 240 kJ/kg
+    - 288 kJ/kg
+    - 300 kJ/kg
+  answer: 3
+  explain: '압축기 효율은 $\eta_C = w_s/w$이므로 $w = w_s/\eta_C = 240/0.80 = 300\ \text{kJ/kg}$입니다. 효율을 곱한 192 kJ/kg은 터빈의 계산법입니다.'
+- id: thermo-07-mc-006
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-sgen, cv-increase]
+  source: 자체
+  inChapter: false
+  q: 어떤 단열 정상유동 장치에 대해 입·출구 상태로 계산한 $s_e - s_i$가 음수로 나왔다. 가장 알맞은 판단은?
+  options:
+    - 가역 과정이다
+    - 비가역 과정이다
+    - 제2법칙에 어긋나 불가능한 과정이다
+    - 에너지 보존에 어긋난 과정이다
+  answer: 2
+  explain: '단열이면 $s_{gen} = s_e - s_i$입니다. 엔트로피 생성은 음수가 될 수 없으므로 이런 출구 상태는 만들 수 없습니다.'
+- id: thermo-07-mc-007
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-procedure, cv-isentropic]
+  source: 자체
+  inChapter: true
+  q: 입구 상태와 출구 압력이 주어진 가역 단열 터빈에서 출구 상태를 정하는 데 쓰는 식은?
+  options:
+    - '$h_e = h_i$'
+    - '$s_e = s_i$'
+    - '$T_e = T_i$'
+    - '$v_e = v_i$'
+  answer: 1
+  explain: '가역 단열이면 엔트로피 식에서 $s_e = s_i$입니다. 출구 압력과 이 엔트로피로 출구 상태를 정한 뒤 에너지 식 $w = h_i - h_e$로 일을 구합니다.'
+
+- id: thermo-07-calc-001
+  type: calc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-eta-turbine, cv-isentropic, turbine]
+  source: 자체
+  q: '공기가 단열 터빈에 {P1} kPa, {T1} K로 들어가 100 kPa로 나갑니다. 등엔트로피 효율이 {eta}일 때 단위 질량당 실제 일은? ($C_{p0} = 1.004\ \text{kJ/kg·K}$, $k = 1.4$)'
+  params:
+    P1: { min: 600, max: 1200, step: 200 }
+    T1: { min: 1000, max: 1400, step: 100 }
+    eta: { min: 0.8, max: 0.9, step: 0.05 }
+  answer: eta * 1.004 * T1 * (1 - (100 / P1)^(0.4 / 1.4))
+  unit: kJ/kg
+  explain: '등엔트로피 출구 온도 $T_{es} = T_i(P_e/P_i)^{(k-1)/k}$로 $w_s = C_{p0}(T_i - T_{es})$를 구하고 효율을 곱합니다. $w = \eta_T w_s$ ≈ {answer} kJ/kg.'
+- id: thermo-07-calc-002
+  type: calc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-eta-comp, cv-isentropic, compressor]
+  source: 자체
+  q: '단열 압축기가 공기를 100 kPa, 300 K에서 {P2} kPa로 압축합니다. 등엔트로피 효율이 {eta}일 때 단위 질량당 필요한 일(크기)은? ($C_{p0} = 1.004\ \text{kJ/kg·K}$, $k = 1.4$)'
+  params:
+    P2: { min: 400, max: 1000, step: 200 }
+    eta: { min: 0.75, max: 0.9, step: 0.05 }
+  answer: 1.004 * 300 * ((P2 / 100)^(0.4 / 1.4) - 1) / eta
+  unit: kJ/kg
+  explain: '$T_{es} = T_i(P_e/P_i)^{(k-1)/k}$, $|w_s| = C_{p0}(T_{es} - T_i)$이고 압축기는 $\eta_C = w_s/w$이므로 효율로 나눕니다. $|w|$ ≈ {answer} kJ/kg.'
+- id: thermo-07-calc-003
+  type: calc
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-pump, cv-eta-comp]
+  source: 자체
+  q: '펌프가 물 {m} kg/s를 100 kPa에서 {P2} kPa로 올립니다. 펌프의 등엔트로피 효율이 {eta}일 때 필요한 동력은? (물의 비체적 $0.001\ \text{m}^3/\text{kg}$, 운동·위치에너지 무시)'
+  params:
+    m: { min: 2, max: 10, step: 2 }
+    P2: { min: 2000, max: 6000, step: 1000 }
+    eta: { min: 0.7, max: 0.9, step: 0.1 }
+  answer: m * 0.001 * (P2 - 100) / eta
+  unit: kW
+  explain: '가역 펌프 일은 $|w_s| = v(P_e - P_i)$이고 실제 일은 효율로 나눈 값입니다. 필요한 동력은 $\dot m\,v\,(P_e - P_i)/\eta_P$ ≈ {answer} kW.'
+- id: thermo-07-calc-004
+  type: calc
+  chapters: [7]
+  difficulty: 1
+  keywords: [cv-bernoulli, nozzle]
+  source: 자체
+  q: '물이 노즐에 {P1} kPa, {U1} m/s로 들어가 100 kPa의 대기로 분출됩니다. 마찰과 높이 변화가 없을 때 출구 속도는? (물의 비체적 $0.001\ \text{m}^3/\text{kg}$)'
+  params:
+    P1: { min: 200, max: 600, step: 100 }
+    U1: { min: 1, max: 4, step: 1 }
+  answer: sqrt(U1^2 + 2 * 0.001 * (P1 - 100) * 1000)
+  unit: m/s
+  explain: '베르누이 식 $vP_i + \tfrac12U_i^2 = vP_e + \tfrac12U_e^2$에서 $U_e = \sqrt{U_i^2 + 2v(P_i - P_e)}$입니다. 압력은 Pa로 넣습니다. $U_e$ ≈ {answer} m/s.'
+- id: thermo-07-calc-005
+  type: calc
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-isothermal]
+  source: 자체
+  q: '공기를 100 kPa, {T} K에서 {P2} kPa로 가역 등온 압축합니다. 단위 질량당 필요한 일(크기)은? ($R = 0.287\ \text{kJ/kg·K}$, 운동·위치에너지 무시)'
+  params:
+    T: { min: 290, max: 320, step: 10 }
+    P2: { min: 400, max: 1000, step: 200 }
+  answer: 0.287 * T * log(P2 / 100)
+  unit: kJ/kg
+  explain: '가역 등온 축일은 $w = -RT\ln(P_e/P_i)$입니다. 크기는 ≈ {answer} kJ/kg이고, 같은 양의 열을 내보내야 온도가 유지됩니다.'
+- id: thermo-07-calc-006
+  type: calc
+  chapters: [7]
+  difficulty: 3
+  keywords: [cv-sgen, cv-steady]
+  source: 자체
+  q: '공기가 단열 터빈에 {P1} kPa, {T1} K로 들어가 100 kPa, {T2} K로 나갑니다. 단위 질량당 엔트로피 생성은? ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$)'
+  params:
+    P1: { min: 600, max: 1000, step: 200 }
+    T1: { min: 1000, max: 1200, step: 100 }
+    T2: { min: 750, max: 850, step: 50 }
+  answer: 1.004 * log(T2 / T1) + 0.287 * log(P1 / 100)
+  unit: kJ/kg·K
+  explain: '단열 정상유동이므로 $s_{gen} = s_e - s_i$이고, 이상기체의 엔트로피 변화(6장) $C_{p0}\ln(T_e/T_i) - R\ln(P_e/P_i)$를 씁니다. $s_{gen}$ ≈ {answer} kJ/kg·K로 양수입니다.'
+
+- id: thermo-07-derive-001
+  type: derive
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-revwork]
+  source: 자체
+  q: '가역 정상유동의 축일 $w = -\int v\,dP + \Delta$(운동·위치에너지 항)를 유도하는 단계를 올바른 순서로 배열하세요.'
+  derivation: cv-rev-shaft-work
+  mode: order
+  explain: '에너지 방정식에서 출발해, 가역이라 $\delta q = T\,ds$임을 쓰고, $T\,ds = dh - v\,dP$로 $q$를 바꿔 넣으면 엔탈피가 지워져 압력 적분만 남습니다.'
+- id: thermo-07-derive-002
+  type: derive
+  chapters: [7]
+  difficulty: 2
+  keywords: [cv-bernoulli]
+  source: 자체
+  q: 가역 축일 식에서 베르누이 식을 얻는 유도에서 가려진 가정을 고르세요.
+  derivation: cv-bernoulli-eq
+  mode: assume
+  distractors:
+    - '유체가 이상기체이고 등온입니다: $Pv = RT = \text{일정}$'
+    - '속도 변화가 없습니다: $U_i = U_e$'
+    - '압력이 일정합니다: $P_i = P_e$'
+  explain: '비체적이 일정해야 $\int v\,dP = v(P_e - P_i)$가 되고, 축일이 없어야 세 에너지의 합이 보존됩니다. 속도와 압력은 오히려 서로 바뀌는 양입니다.'

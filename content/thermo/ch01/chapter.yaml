@@ -24,124 +24,177 @@ keywords:
     term: 계
     en: System
     kind: concept
-    desc: 분석 대상으로 경계를 정한 부분. 고립계(질량·에너지 출입 없음), 밀폐계(질량 출입 없음, 열·일 출입 있음), 개방계(질량·열·일 모두 출입).
+    desc:
+      - '분석 대상으로 경계를 정한 부분 (바깥 = 주위)'
+      - '고립계: 질량·열·일 출입 없음'
+      - '밀폐계: 질량 출입 없음, 열·일 출입 있음'
+      - '개방계: 질량·열·일 모두 출입'
   - id: state
     term: 상태
     en: State
     kind: concept
-    desc: 압력·온도 조건에 대해 열역학적 평형에 있는 계의 조건. 성질의 값으로 표현됩니다.
+    desc:
+      - '열역학적 평형에 있는 계의 조건'
+      - '성질(압력·온도 등)의 값으로 표현'
+      - '평형: 내부에 온도·압력 차이 없음 → 그대로 두어도 불변'
   - id: process
     term: 과정
     en: Process
     kind: concept
-    desc: 계가 한 상태에서 다른 상태로 변하는 것. 열 또는 일의 전달이 함께 일어납니다.
+    desc:
+      - '계가 한 상태 → 다른 상태로 변하는 것'
+      - '열 또는 일의 전달이 함께 일어남'
+      - '경로 = 과정 동안 지나는 상태들의 연결'
+      - '일정한 성질로 이름 붙임: 등온·정압·정적·단열'
   - id: cycle
     term: 사이클
     en: Cycle
     kind: concept
-    desc: 여러 과정을 거친 뒤 계가 처음 상태로 돌아오는 것. 한 사이클 동안 계의 에너지 변화는 0입니다.
+    desc:
+      - '여러 과정을 거쳐 계가 처음 상태로 돌아오는 것'
+      - '모든 성질이 처음 값으로 복귀'
+      - '한 사이클 동안 계의 에너지 변화 = 0'
   - id: pressure
     term: 압력
     en: Pressure
     kind: concept
-    desc: 단위 면적당 작용하는 수직 방향 힘. 절대압력 $P_{abs}=P_{gauge}+P_{atm}$.
+    desc:
+      - '단위 면적당 작용하는 수직 방향 힘 $P=F_n/A$'
+      - '절대압력 $P_{abs}=P_{gauge}+P_{atm}$'
+      - '정지 유체의 압력차 $\Delta P=\rho gH$'
+      - '열역학 식에는 항상 절대압력'
   - id: temp
     term: 온도
     en: Temperature
     kind: concept
-    desc: 뜨겁고 차가운 정도. 미시적으로는 분자의 병진 운동에너지의 척도. $K = {}^\circ\text{C} + 273.15$.
+    desc:
+      - '뜨겁고 차가운 정도를 나타내는 성질'
+      - '미시적: 분자의 병진 운동에너지의 척도'
+      - '$K = {}^\circ\text{C} + 273.15$'
   - id: zeroth
     term: 열역학 제0법칙
     en: Zeroth law
     kind: law
-    desc: A와 B, B와 C가 각각 열평형이면 A와 C도 열평형이다. 온도 측정의 근거가 됩니다.
+    desc:
+      - 'A와 B, B와 C가 각각 열평형 → A와 C도 열평형'
+      - '온도계(제3의 물체)로 온도를 비교하는 근거'
   - id: intensive
     term: 강성적 성질
     en: Intensive property
     kind: concept
-    desc: '계의 크기(질량)와 무관한 성질. 예: 압력, 온도, 비체적, 밀도.'
+    desc:
+      - '계의 크기(질량)와 무관한 성질'
+      - '예: 압력, 온도, 비체적, 밀도'
+      - '계를 반으로 나눠도 값이 그대로'
   - id: extensive
     term: 종량적 성질
     en: Extensive property
     kind: concept
-    desc: '계의 질량에 비례하는 성질. 예: 체적, 내부에너지, 엔탈피. 질량으로 나누면 비(比)성질(강성적)이 됩니다.'
+    desc:
+      - '계의 질량에 비례하는 성질'
+      - '예: 체적, 내부에너지, 엔탈피'
+      - '÷ 질량 → 비(比)성질 = 강성적 ($v=V/m$, $i=I/m$)'
   - id: statefn
     term: 상태함수
     en: Point function
     kind: concept
-    desc: 처음과 끝 상태만으로 값이 정해지는 양. 온도, 에너지, 엔탈피, 엔트로피 등 모든 성질.
+    desc:
+      - '처음과 끝 상태만으로 값이 정해지는 양 (점함수)'
+      - '모든 성질: 온도, 에너지, 엔탈피, 엔트로피 등'
+      - '변화량은 경로와 무관: $\int_1^2 dV=V_2-V_1$'
   - id: pathfn
     term: 경로함수
     en: Path function
     kind: concept
-    desc: 과정의 경로에 따라 값이 달라지는 양. 일과 열. 미소량은 $\delta W,\ \delta Q$로 씁니다.
+    desc:
+      - '과정의 경로에 따라 값이 달라지는 양 = 일과 열'
+      - '미소량 $\delta W,\ \delta Q$, 적분 결과 $W_{1-2}$'
+      - '경계를 지나는 동안에만 존재하는 에너지의 이동'
   - id: macro
     term: 거시적 관점
     en: Macroscopic viewpoint
     kind: concept
-    desc: 수많은 분자의 평균 효과를 압력·온도 같은 측정 가능한 성질로 다루는 관점. 물질을 연속체로 봅니다.
+    desc:
+      - '수많은 분자의 평균 효과를 다루는 관점'
+      - '압력·온도 같은 측정 가능한 성질 사용'
+      - '물질을 연속체로 봄'
   - id: postulate
     term: 상태 원리
     en: State postulate
     kind: law
-    desc: 단순 압축성 물질의 상태는 독립적인 강성적 성질 두 개로 정해진다. 포화 상태에서는 압력과 온도가 독립이 아닙니다.
+    desc:
+      - '단순 압축성 물질의 상태 = 독립적인 강성적 성질 2개로 결정'
+      - '포화 상태: 압력과 온도가 독립이 아님'
+      - '→ 비체적이나 건도가 하나 더 필요'
   - id: quasi
     term: 준평형 과정
     en: Quasi-equilibrium process
     kind: condition
-    desc: 매 순간을 평형 상태로 볼 수 있을 만큼 천천히 진행하는 과정. 경로를 선도에 그리고 $\int P\,dV$로 일을 계산하는 전제.
+    desc:
+      - '매 순간을 평형 상태로 볼 수 있을 만큼 천천히 진행하는 과정'
+      - '경로를 선도 위의 선으로 그릴 수 있음'
+      - '$\int P\,dV$로 일을 계산하는 전제'
   - id: specvol
     term: 비체적
     en: Specific volume
     kind: concept
-    desc: '단위 질량당 체적 $v = V/m = 1/\rho$. 물(액체) 약 0.001, 상온 공기 약 0.84 m³/kg.'
+    desc:
+      - '단위 질량당 체적 $v=V/m=1/\rho$'
+      - '물(액체) 약 0.001 m³/kg'
+      - '상온 공기 약 0.83 m³/kg'
   - id: eforms
     term: 에너지의 형태
     en: Forms of energy
     kind: concept
-    desc: '계의 에너지 $E = I + \tfrac12 mU^2 + mgz$. 내부에너지는 분자의 병진·회전·진동·결합 에너지의 합입니다.'
+    desc:
+      - '계의 에너지 $E=I+\tfrac12 mU^2+mgz$'
+      - '내부에너지: 분자의 병진·회전·진동·결합 에너지의 합 (미시적)'
+      - '운동·위치에너지: 계 전체의 속도·높이로 정해짐 (거시적)'
   - id: abstemp
     term: 절대온도
     en: Absolute temperature
     kind: concept
-    desc: '물질과 무관한 켈빈 눈금. $T[\text{K}] = T[{}^\circ\text{C}] + 273.15$. 온도 값이 들어가는 식에는 반드시 K를 씁니다.'
+    desc:
+      - '물질과 무관한 켈빈 눈금'
+      - '$T[\text{K}] = T[{}^\circ\text{C}] + 273.15$'
+      - '온도 값이 들어가는 식에는 반드시 K'
 map:
-  center: 계와 상태
   nodes:
-    - {k: sys, x: 0.5, y: 0.04}
-    - {k: macro, x: 0.16, y: 0.04}
-    - {k: state, x: 0.5, y: 0.4}
-    - {k: postulate, x: 0.24, y: 0.4}
-    - {k: process, x: 0.78, y: 0.3}
-    - {k: quasi, x: 0.86, y: 0.52}
-    - {k: cycle, x: 0.92, y: 0.08}
-    - {k: pressure, x: 0.1, y: 0.62}
-    - {k: temp, x: 0.3, y: 0.66}
-    - {k: zeroth, x: 0.1, y: 0.9}
-    - {k: abstemp, x: 0.32, y: 0.92}
-    - {k: intensive, x: 0.52, y: 0.72}
-    - {k: specvol, x: 0.52, y: 0.98}
-    - {k: extensive, x: 0.74, y: 0.98}
-    - {k: statefn, x: 0.7, y: 0.6}
-    - {k: pathfn, x: 0.92, y: 0.8}
-    - {k: eforms, x: 0.78, y: 0.14}
+    - {k: macro, row: 0, col: 2, note: 연속체로 보는 관점}
+    - {k: sys, row: 1, col: 2, note: 경계로 나눈 해석 대상}
+    - {k: eforms, row: 1, col: 3.5, note: '$E = I + KE + PE$'}
+    - {k: state, row: 2, col: 2, note: 성질로 정해지는 조건}
+    - {k: extensive, row: 3, col: 0, note: '$m, V, E$ — 크기에 비례'}
+    - {k: intensive, row: 3, col: 1, note: '$T, P, \rho$ — 크기와 무관'}
+    - {k: postulate, row: 3, col: 2, note: 독립 성질 2개 → 상태}
+    - {k: process, row: 3, col: 3, note: 상태의 변화}
+    - {k: statefn, row: 3, col: 4, note: '경로와 무관: $\oint dX = 0$'}
+    - {k: specvol, row: 4, col: 0, note: '$v = V/m = 1/\rho$'}
+    - {k: pressure, row: 4, col: 1, note: '$P = F/A$'}
+    - {k: temp, row: 4, col: 2, note: 열평형의 척도}
+    - {k: quasi, row: 4, col: 3, note: 매 순간 평형에 가까움}
+    - {k: cycle, row: 4, col: 4, note: 처음 상태로 복귀}
+    - {k: zeroth, row: 5, col: 1.5, note: 온도계의 근거}
+    - {k: abstemp, row: 5, col: 2.5, note: '$T[\mathrm{K}] = T[^\circ\mathrm{C}] + 273.15$'}
+    - {k: pathfn, row: 5, col: 3.5, note: '$W$, $Q$ — 경로에 의존'}
   edges:
-    - [macro, sys, 연속체로 보고]
-    - [sys, state, 가 가지는]
-    - [sys, eforms, 의 에너지]
-    - [state, process, 변화]
-    - [process, cycle, 모이면]
-    - [process, quasi, 천천히, condition]
-    - [postulate, state, 성질 2개로 결정]
-    - [pressure, postulate, '']
-    - [temp, postulate, '']
-    - [zeroth, temp, 측정 근거]
-    - [temp, abstemp, 켈빈 눈금]
-    - [intensive, postulate, 독립 2개]
+    - [macro, sys, '']
+    - [sys, eforms, 가진 에너지]
+    - [sys, state, 가진 상태]
+    - [state, extensive, 성질]
+    - [state, intensive, 성질]
+    - [state, postulate, 결정 조건]
+    - [state, process, 변하면]
+    - [state, statefn, 에만 의존]
+    - [intensive, postulate, '']
     - [extensive, specvol, ÷ 질량]
-    - [specvol, intensive, 의 예]
-    - [statefn, state, 에만 의존]
-    - [quasi, pathfn, '∫P dV'] 
+    - [intensive, pressure, 예]
+    - [intensive, temp, 예]
+    - [process, quasi, 천천히, condition]
+    - [process, cycle, 되돌아오면]
+    - [temp, zeroth, 근거]
+    - [temp, abstemp, 켈빈 눈금]
+    - [quasi, pathfn, 일 ∫P dV]
 
 # ── 2단계 추가: 공식·유도·예제 (자체 작성, 교수님 검토 필요) ──
 formulas:

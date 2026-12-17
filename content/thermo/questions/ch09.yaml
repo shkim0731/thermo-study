@@ -1,0 +1,257 @@
+# 열역학 9장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: thermo-09-ox-001
+  type: ox
+  chapters: [9]
+  difficulty: 1
+  keywords: [rankine, cv-pump]
+  source: 자체
+  inChapter: true
+  q: 이상 랭킨 사이클에서 펌프 일은 터빈 일에 견주어 매우 작다.
+  answer: true
+  explain: '가역 축일은 $\int v\,dP$이고 펌프는 비체적이 작은 액체를 압축합니다. 물은 1 MPa를 올리는 데 약 1 kJ/kg이면 되어 터빈 일의 1 % 안팎입니다.'
+- id: thermo-09-ox-002
+  type: ox
+  chapters: [9]
+  difficulty: 1
+  keywords: [rankine-eta, rankine-tavg, carnot]
+  source: 자체
+  inChapter: true
+  q: 이상 랭킨 사이클의 열효율은 같은 최고 온도와 최저 온도 사이에서 작동하는 카르노 사이클의 열효율과 같다.
+  answer: false
+  explain: 랭킨 사이클은 급수를 낮은 온도에서부터 데우므로 열을 받는 평균 온도가 최고 온도보다 낮습니다. 그래서 열효율이 카르노 효율보다 낮습니다.
+- id: thermo-09-ox-003
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [rankine-pressure, rankine-exit-quality]
+  source: 자체
+  inChapter: true
+  q: 터빈 입구 온도를 그대로 두고 보일러 압력만 높이면 터빈 출구의 건도가 높아진다.
+  answer: false
+  explain: '같은 온도에서 압력이 높아지면 터빈 입구의 엔트로피 $s_3$이 작아집니다. 출구 건도 $x_4 = (s_3 - s_f)/s_{fg}$도 작아지므로 수분이 늘어납니다.'
+- id: thermo-09-ox-004
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [regen-cycle, rankine-tavg]
+  source: 자체
+  inChapter: true
+  q: 재생 사이클에서는 추기 때문에 작동유체 1 kg당 터빈 일이 줄어들지만 열효율은 높아진다.
+  answer: true
+  explain: 추기한 증기는 그 뒤의 팽창에 참여하지 못해 터빈 일이 줄어듭니다. 그러나 급수가 데워져 보일러에서 받는 열이 더 크게 줄고 평균 가열 온도가 올라 열효율은 높아집니다.
+- id: thermo-09-ox-005
+  type: ox
+  chapters: [9]
+  difficulty: 1
+  keywords: [vcr-throttle, throttle]
+  source: 자체
+  inChapter: true
+  q: 이상 증기압축 냉동 사이클의 팽창밸브에서 냉매의 엔트로피는 일정하다.
+  answer: false
+  explain: '팽창밸브는 교축 과정이라 엔탈피가 일정합니다($h_4 = h_3$). 교축은 비가역 단열 과정이므로 엔트로피는 늘어납니다.'
+- id: thermo-09-ox-006
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [vcr-cop, hpump]
+  source: 자체
+  inChapter: true
+  q: 같은 증기압축 사이클을 열펌프로 쓸 때의 성능계수는 냉동기로 쓸 때의 성능계수보다 항상 1만큼 크다.
+  answer: true
+  explain: '사이클의 에너지 수지 $q_H = q_L + w_C$에서 $\beta^\prime = q_H/w_C = (q_L + w_C)/w_C = \beta + 1$입니다.'
+
+- id: thermo-09-mc-001
+  type: mc
+  chapters: [9]
+  difficulty: 1
+  keywords: [rankine]
+  source: 자체
+  inChapter: true
+  q: 이상 랭킨 사이클을 이루는 네 과정을 바르게 묶은 것은?
+  options:
+    - 등온 과정 둘과 등엔트로피 과정 둘
+    - 정압 과정 둘과 등엔트로피 과정 둘
+    - 정적 과정 둘과 등엔트로피 과정 둘
+    - 정압 과정 둘과 등온 과정 둘
+  answer: 1
+  explain: 펌프와 터빈은 등엔트로피 과정, 보일러와 응축기는 정압 과정입니다. 등온 과정 둘과 등엔트로피 과정 둘은 카르노 사이클입니다.
+- id: thermo-09-mc-002
+  type: mc
+  chapters: [9]
+  difficulty: 1
+  keywords: [rankine, sat]
+  source: 자체
+  inChapter: true
+  q: 이상 랭킨 사이클에서 펌프 입구(응축기 출구)의 상태는?
+  options:
+    - 포화증기
+    - 습증기
+    - 포화액
+    - 과열증기
+  answer: 2
+  explain: 응축기는 터빈에서 나온 습증기를 모두 응축시켜 포화액으로 내보냅니다. 액체만 압축해야 펌프 일이 작고 펌프가 손상되지 않습니다.
+- id: thermo-09-mc-003
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [rankine-pressure, rankine-exit-quality]
+  source: 자체
+  inChapter: true
+  q: 랭킨 사이클에서 열효율과 터빈 출구 건도를 함께 높이는 방법은?
+  options:
+    - 응축 압력을 낮춘다
+    - 터빈 입구 온도를 그대로 두고 보일러 압력을 높인다
+    - 보일러 압력을 그대로 두고 터빈 입구 증기를 더 과열한다
+    - 펌프의 효율을 높인다
+  answer: 2
+  explain: 과열하면 평균 가열 온도가 올라 효율이 높아지고, 터빈 입구의 엔트로피가 커져 출구 건도도 높아집니다. 응축 압력을 낮추거나 보일러 압력을 높이면 효율은 오르지만 건도가 떨어집니다.
+- id: thermo-09-mc-004
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [reheat, rankine-exit-quality]
+  source: 자체
+  inChapter: true
+  q: 재열 사이클을 쓰는 주된 목적은?
+  options:
+    - 펌프 일을 줄이기 위해
+    - 높은 보일러 압력을 쓰면서 터빈 출구의 수분을 줄이기 위해
+    - 응축기에서 버리는 열을 없애기 위해
+    - 보일러 급수의 온도를 높이기 위해
+  answer: 1
+  explain: 보일러 압력을 높이면 효율은 오르지만 터빈 출구 건도가 떨어집니다. 중간 압력에서 다시 가열하면 저압 터빈 출구의 건도를 지킬 수 있습니다. 급수 온도를 높이는 것은 재생 사이클입니다.
+- id: thermo-09-mc-005
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [fwh-open, fwh-closed]
+  source: 자체
+  inChapter: true
+  q: 개방형 급수가열기에 대한 설명으로 옳은 것은?
+  options:
+    - 추기 증기와 급수가 관을 사이에 두고 섞이지 않은 채 열을 주고받는다
+    - 추기 증기와 급수의 압력이 서로 달라도 된다
+    - 추기 증기와 급수를 같은 압력에서 직접 섞는다
+    - 응축된 추기를 트랩을 거쳐 응축기로 보낸다
+  answer: 2
+  explain: 개방형은 혼합실이므로 들어오는 흐름의 압력이 같아야 하고, 그래서 가열기 뒤에 펌프가 하나 더 필요합니다. 나머지 세 설명은 밀폐형 급수가열기에 해당합니다.
+- id: thermo-09-mc-006
+  type: mc
+  chapters: [9]
+  difficulty: 1
+  keywords: [vcr-cycle]
+  source: 자체
+  inChapter: true
+  q: 증기압축 냉동 사이클에서 냉매가 지나는 장치의 순서로 옳은 것은?
+  options:
+    - 압축기 → 증발기 → 팽창밸브 → 응축기
+    - 압축기 → 응축기 → 팽창밸브 → 증발기
+    - 압축기 → 팽창밸브 → 응축기 → 증발기
+    - 압축기 → 응축기 → 증발기 → 팽창밸브
+  answer: 1
+  explain: 압축기에서 고압·고온이 된 증기는 응축기에서 열을 내보내며 액체가 되고, 팽창밸브에서 압력과 온도가 떨어진 뒤 증발기에서 열을 흡수하며 증발합니다.
+- id: thermo-09-mc-007
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [vcr-throttle]
+  source: 자체
+  inChapter: true
+  q: 증기압축 냉동 사이클에서 팽창 과정에 터빈 대신 팽창밸브를 쓰는 까닭으로 가장 알맞은 것은?
+  options:
+    - 교축 과정이 가역 과정이기 때문에
+    - 팽창밸브를 쓰면 성능계수가 더 높아지기 때문에
+    - 액체의 팽창으로 얻을 일이 작고 2상 터빈은 만들기 어렵고 비싸기 때문에
+    - 터빈을 쓰면 냉매의 온도가 내려가지 않기 때문에
+  answer: 2
+  explain: 응축기 출구의 냉매는 비체적이 작은 액체라 팽창 일이 작고, 팽창하면서 액체와 증기가 섞이므로 터빈으로 다루기 어렵습니다. 교축은 비가역 과정이어서 성능계수는 조금 낮아지지만 장치가 간단합니다.
+
+- id: thermo-09-calc-001
+  type: calc
+  chapters: [9]
+  difficulty: 1
+  keywords: [rankine, cv-pump]
+  source: 자체
+  q: '이상 랭킨 사이클의 펌프가 10 kPa의 포화액 물을 {P2} MPa까지 올립니다. 단위 질량당 펌프 일(크기)은? (포화액의 비체적 $0.00101\ \text{m}^3/\text{kg}$)'
+  params:
+    P2: { min: 2, max: 10, step: 2 }
+  answer: 0.00101 * (P2 * 1000 - 10)
+  unit: kJ/kg
+  explain: '액체를 비압축성으로 보면 $w_P = v_1(P_2 - P_1)$입니다. 압력을 kPa로 넣으면 ≈ {answer} kJ/kg입니다.'
+- id: thermo-09-calc-002
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [rankine-eta]
+  source: 자체
+  q: '랭킨 사이클의 각 상태의 엔탈피가 $h_1 = 191.8$, $h_2 = 195.8\ \text{kJ/kg}$이고, 터빈 입구는 {h3} kJ/kg, 터빈 출구는 {h4} kJ/kg입니다. 열효율은?'
+  params:
+    h3: { min: 3000, max: 3400, step: 100 }
+    h4: { min: 2000, max: 2300, step: 100 }
+  answer: ((h3 - h4) - 4) / (h3 - 195.8) * 100
+  unit: '%'
+  explain: '터빈 일 $h_3 - h_4$에서 펌프 일 $h_2 - h_1 = 4.0\ \text{kJ/kg}$을 빼고, 보일러에서 받은 열 $h_3 - h_2$로 나눕니다. $\eta_{th}$ ≈ {answer} %.'
+- id: thermo-09-calc-003
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [rankine-exit-quality, cv-isentropic, quality]
+  source: 자체
+  q: '엔트로피가 {s3} kJ/kg·K인 증기가 터빈에서 10 kPa까지 등엔트로피 팽창합니다. 터빈 출구의 엔탈피는? (10 kPa에서 $s_f = 0.6492$, $s_{fg} = 7.5010\ \text{kJ/kg·K}$, $h_f = 191.8$, $h_{fg} = 2392.8\ \text{kJ/kg}$)'
+  params:
+    s3: { min: 6.4, max: 7.2, step: 0.2 }
+  answer: 191.8 + (s3 - 0.6492) / 7.5010 * 2392.8
+  unit: kJ/kg
+  explain: '$s_4 = s_3$에서 건도 $x_4 = (s_3 - s_f)/s_{fg}$를 구하고 $h_4 = h_f + x_4h_{fg}$에 넣습니다. $h_4$ ≈ {answer} kJ/kg.'
+- id: thermo-09-calc-004
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [regen-extraction, fwh-open]
+  source: 자체
+  q: '개방형 급수가열기에 엔탈피 {h6} kJ/kg의 추기 증기와 {h2} kJ/kg의 급수가 들어가 604.7 kJ/kg의 포화액으로 나옵니다. 터빈 입구 유량에 대한 추기 분율은?'
+  params:
+    h6: { min: 2600, max: 2900, step: 100 }
+    h2: { min: 180, max: 260, step: 20 }
+  answer: (604.7 - h2) / (h6 - h2)
+  unit: ''
+  explain: '가열기의 에너지 수지 $y\,h_6 + (1 - y)\,h_2 = h_3$을 풀면 $y = (h_3 - h_2)/(h_6 - h_2)$ ≈ {answer}입니다.'
+- id: thermo-09-calc-005
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [vcr-cop, vcr-cycle]
+  source: 자체
+  q: '증기압축 냉동 사이클에서 냉매의 엔탈피가 압축기 입구 {h1} kJ/kg, 압축기 출구 {h2} kJ/kg, 응축기 출구 {h3} kJ/kg입니다. 냉동기의 성능계수는?'
+  params:
+    h1: { min: 380, max: 400, step: 10 }
+    h2: { min: 420, max: 440, step: 10 }
+    h3: { min: 240, max: 260, step: 10 }
+  answer: (h1 - h3) / (h2 - h1)
+  unit: ''
+  explain: '팽창밸브에서 $h_4 = h_3$이므로 $q_L = h_1 - h_3$, $w_C = h_2 - h_1$입니다. $\beta = q_L/w_C$ ≈ {answer}.'
+
+- id: thermo-09-derive-001
+  type: derive
+  chapters: [9]
+  difficulty: 2
+  keywords: [rankine-eta, rankine]
+  source: 자체
+  q: 이상 랭킨 사이클의 열효율을 유도하는 단계를 올바른 순서로 배열하세요.
+  derivation: rankine-efficiency
+  mode: order
+  explain: 가정을 세운 뒤 정상유동 에너지 방정식을 사이클의 흐름 순서대로 펌프, 보일러, 터빈에 쓰고, 순일을 받은 열로 나누어 열효율을 얻습니다.
+- id: thermo-09-derive-002
+  type: derive
+  chapters: [9]
+  difficulty: 2
+  keywords: [regen-extraction, fwh-open]
+  source: 자체
+  q: 개방형 급수가열기의 추기 분율 유도에서 가려진 가정을 고르세요.
+  derivation: regen-fraction
+  mode: assume
+  distractors:
+    - '급수가열기 안에서 엔트로피가 보존됩니다: $y\,s_6 + (1 - y)\,s_2 = s_3$'
+    - '추기 증기와 급수의 유량이 같습니다: $\dot m_6 = \dot m_2$'
+    - '추기 증기와 급수가 섞이지 않고 서로 다른 압력으로 흐릅니다.'
+  explain: 개방형 급수가열기는 단열이고 일이 없는 혼합실이므로 에너지 식이 엔탈피의 수지가 됩니다. 온도가 다른 흐름이 섞이는 비가역 과정이라 엔트로피는 보존되지 않고, 두 유량은 에너지 수지를 풀어야 정해집니다.

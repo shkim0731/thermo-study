@@ -9,13 +9,16 @@ const text = z.string().min(1);
 const chapterNo = z.number().int().positive();
 
 // ── 모듈 ────────────────────────────────────────────────
+/** 맵 노드: 격자 위치(row = 위에서부터 단계, col = 왼쪽에서부터 칸. col은 1.5처럼 칸 사이도 가능)와 상자에 적을 한 줄 */
 export const mapNodeSchema = z.object({
   k: id,
-  x: z.number().min(0).max(1).optional(),
-  y: z.number().min(0).max(1).optional(),
+  row: z.number().int().min(0),
+  col: z.number().min(0),
+  /** 상자 안 용어 아래에 적는 짧은 식·말(Markdown 한 줄, $…$ 가능) */
+  note: z.string().optional(),
 });
 
-/** [출발 키워드, 도착 키워드, 관계 말] 또는 4번째 값 condition(조건 관계, 점선) */
+/** [상위 키워드, 하위 키워드, 관계 말] 또는 4번째 값 condition(조건 관계, 점선) */
 export const mapEdgeSchema = z.union([
   z.tuple([id, id, z.string()]),
   z.tuple([id, id, z.string(), z.literal("condition")]),
@@ -50,7 +53,8 @@ export const keywordSchema = z.object({
   term: text,
   en: text,
   kind: z.enum(keywordKinds),
-  desc: text,
+  /** 요점: 짧은 구절 여러 줄(개괄식). 한 줄이면 문자열로 적어도 됩니다. */
+  desc: z.union([text, z.array(text).min(1)]).transform((v) => (Array.isArray(v) ? v : [v])),
   /** 대표 수식(TeX, $ 없이) */
   eq: z.string().optional(),
   /** 응용 노드 도식 파일 이름(챕터 폴더의 img/ 안). 예: nozzle.svg */
@@ -195,6 +199,21 @@ export const SCHEMATIC_LABELS = {
   "multi-cv": ["cv", "turbine", "s1", "s2", "s3", "w"],
   "power-plant": ["boiler", "turbine", "condenser", "pump", "qh", "wt", "ql", "wp"],
   "tank-fill": ["line", "valve", "tank", "result"],
+  // 5~8장
+  "heat-engine": ["hot", "cold", "device", "qh", "ql", "w"],
+  "heat-pump": ["hot", "cold", "device", "qh", "ql", "w"],
+  "second-law": ["kp", "kpNote", "cl", "clNote", "hot", "cold", "q", "w"],
+  "carnot-cycle": ["p", "v", "t", "s", "th", "tl", "qh", "ql", "net"],
+  "ts-area": ["t", "s", "path", "area"],
+  "entropy-gen": ["system", "change", "gen", "transfer", "q", "balance"],
+  "isentropic-eff": ["h", "s", "p1", "p2", "ideal", "actual"],
+  "bar-split": ["total", "a", "b"],
+  // 9~10장
+  "cycle-loop": ["top", "right", "bottom", "left", "topQ", "bottomQ", "leftW"],
+  "rankine-ts": ["t", "s", "high", "low", "qin", "qout"],
+  "refrig-ts": ["t", "s", "high", "low", "qin", "qout"],
+  "brayton-ts": ["t", "s", "high", "low", "qin", "qout"],
+  "air-cycles": ["p", "v", "otto", "diesel", "qin", "qout"],
 } as const;
 type SchematicFigure = keyof typeof SCHEMATIC_LABELS;
 

@@ -19,7 +19,7 @@
 
 ## 챕터·표기
 - 챕터 = 교재 장 번호. 폴더·URL은 두 자리 `ch04`. 열역학은 1·2로 나누지 않는다.
-- 교재: 열역학 Borgnakke·Sonntag 10판(1~10, 12, 14장), 유체역학 Munson 9판(1~9장), 열전달 Incropera 8판(1~12장, 5장은 집중용량법만).
+- 교재: 열역학 Borgnakke·Sonntag 10판(1~10장), 유체역학 Munson 9판(1~9장), 열전달 Incropera 8판(1~12장, 5장은 집중용량법만).
 - 열역학 표기(강의노트): I·i = (비)내부에너지, H·h = (비)엔탈피, U = 속도. 모듈별 기호표는 `content/<module>/notation.yaml`.
 - 수식: 본문·YAML 모두 `$...$`(인라인), `$$...$$`(블록). YAML에서는 작은따옴표로 감싸 백슬래시를 그대로 쓴다. `eq`·`tex` 필드는 `$` 없이 TeX만.
 
@@ -43,10 +43,11 @@ scripts/validate.ts        `npm run validate`
 
 ## 스키마 요점 (`src/lib/content/schema.ts`가 기준)
 - id는 영문 소문자·숫자·하이픈. 키워드 id는 모듈 안에서 유일.
-- 키워드: `id, term, en, kind(concept|law|equation|condition|application), desc, eq?, image?`.
+- 키워드: `id, term, en, kind(concept|law|equation|condition|application), desc, eq?, image?`. `desc`는 개괄식 목록(짧은 구절 2~4줄, 문장 금지). 한 줄이면 문자열도 가능.
   - `image`: `chNN/img/` 안의 파일 이름. `npm run images`(dev·build 전에 자동)가 `public/img/<module>/chNN/`로 복사한다(`public/img`는 gitignore).
   - `sections?`: 관련 섹션(concepts.md `##` 제목). 없으면 제목→본문 순으로 용어를 찾아 자동 연결. 관련 문제는 문항 `keywords` 태그로 자동 연결.
-- 맵: `nodes[{k, x?, y?}]`(좌표 0~1, 없으면 자동 배치), `edges[[from, to, label, 'condition'?]]`.
+- 맵(계층형 마인드맵): `nodes[{k, row, col, note?}]` — `row` 0이 맨 위(상위 개념), `col`은 왼쪽부터 칸(0~4 권장, 1.5처럼 칸 사이 가능), `note`는 상자에 적는 짧은 식·말. `edges[[상위, 하위, label, 'condition'?]]`는 위 → 아래(또는 같은 row의 옆 칸) 방향. 좌표 계산은 `src/lib/mapLayout.ts`, 틀은 `MapDiagram.tsx`(학습 맵·빈칸 맵 공용).
+- 본문 문체: `concepts.md`와 키워드 `desc`는 개괄식(굵은 머리말 불릿·하위 불릿·표·블록 수식). `lead`·`summary`·예제 풀이·문항 해설은 문장.
 - 시각화 `visuals[{id, kind, title, section?, caption?, …}]`: kind = `pressure`(절대·게이지압·액주계) · `phase`(P-T 상평형도) · `piston`(피스톤-실린더 + T-v/P-v 선도, 상태점·멈춤쇠) · `pv-work`(P-V 면적=일, 경로 비교) · `steady-flow`(정상유동 장치 에너지 수지) · `compressibility`(Z–Pr 선도) · `schematic`(개념 도식: `figure` + 그림 속 글자 `labels`, 필요한 키는 schema.ts `SCHEMATIC_LABELS`) · `flow`(순서도 `steps`) · `balance`(검사체적 수지 슬라이더). schematic·flow·balance는 카드 본문 위에 놓이고 나머지는 본문 아래(카드가 전체 폭). `section`(concepts.md `##` 제목)을 주면 그 개념 카드 안에, 없으면 '그래프로 보기' 블록에 놓인다. 그리는 방법은 `src/components/visual/`, 상태값·설명은 YAML에.
   - 물성 숫자표는 `content/<module>/data/<이름>.yaml`(`title, source, columns, rows`). phase·piston이 `table`로 참조한다(예: `water-sat`: T, P, vf, vg).
   - 그래프는 강의노트 그림을 옮기지 않고 이 컴포넌트로 새로 그린다.
@@ -75,7 +76,7 @@ scripts/validate.ts        `npm run validate`
 
 ## 챕터·표기
 - 챕터 = 교재 장 번호. 폴더·URL은 두 자리 `ch04`. 열역학은 1·2로 나누지 않는다.
-- 교재: 열역학 Borgnakke·Sonntag 10판(1~10, 12, 14장), 유체역학 Munson 9판(1~9장), 열전달 Incropera 8판(1~12장, 5장은 집중용량법만).
+- 교재: 열역학 Borgnakke·Sonntag 10판(1~10장), 유체역학 Munson 9판(1~9장), 열전달 Incropera 8판(1~12장, 5장은 집중용량법만).
 - 열역학 표기(강의노트): I·i = (비)내부에너지, H·h = (비)엔탈피, U = 속도. 모듈별 기호표는 `content/<module>/notation.yaml`.
 - 수식: 본문·YAML 모두 `$...$`(인라인), `$$...$$`(블록). YAML에서는 작은따옴표로 감싸 백슬래시를 그대로 쓴다. `eq`·`tex` 필드는 `$` 없이 TeX만.
 
@@ -99,10 +100,11 @@ scripts/validate.ts        `npm run validate`
 
 ## 스키마 요점 (`src/lib/content/schema.ts`가 기준)
 - id는 영문 소문자·숫자·하이픈. 키워드 id는 모듈 안에서 유일.
-- 키워드: `id, term, en, kind(concept|law|equation|condition|application), desc, eq?, image?`.
+- 키워드: `id, term, en, kind(concept|law|equation|condition|application), desc, eq?, image?`. `desc`는 개괄식 목록(짧은 구절 2~4줄, 문장 금지). 한 줄이면 문자열도 가능.
   - `image`: `chNN/img/` 안의 파일 이름. `npm run images`(dev·build 전에 자동)가 `public/img/<module>/chNN/`로 복사한다(`public/img`는 gitignore).
   - `sections?`: 관련 섹션(concepts.md `##` 제목). 없으면 제목→본문 순으로 용어를 찾아 자동 연결. 관련 문제는 문항 `keywords` 태그로 자동 연결.
-- 맵: `nodes[{k, x?, y?}]`(좌표 0~1, 없으면 자동 배치), `edges[[from, to, label, 'condition'?]]`.
+- 맵(계층형 마인드맵): `nodes[{k, row, col, note?}]` — `row` 0이 맨 위(상위 개념), `col`은 왼쪽부터 칸(0~4 권장, 1.5처럼 칸 사이 가능), `note`는 상자에 적는 짧은 식·말. `edges[[상위, 하위, label, 'condition'?]]`는 위 → 아래(또는 같은 row의 옆 칸) 방향. 좌표 계산은 `src/lib/mapLayout.ts`, 틀은 `MapDiagram.tsx`(학습 맵·빈칸 맵 공용).
+- 본문 문체: `concepts.md`와 키워드 `desc`는 개괄식(굵은 머리말 불릿·하위 불릿·표·블록 수식). `lead`·`summary`·예제 풀이·문항 해설은 문장.
 - 챕터 선택 블록: `objectives, formulas[{name, tex, when}], derivations[{id, title, steps}], examples[{id, source, question, solution, answer}]`. 없는 블록은 화면에서 숨김.
 - 문항 공통: `id(모듈-챕터-유형-번호), type(ox|mc|derive|calc|case), chapters, difficulty(1~3), keywords, source, inChapter, q, explain`. `blank`는 저장하지 않고 맵에서 생성.
 ) 밖에만** 쓴다(검증에서 확인).

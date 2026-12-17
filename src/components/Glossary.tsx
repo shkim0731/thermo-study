@@ -34,7 +34,12 @@ export default function Glossary({ items }: { items: KeywordView[] }) {
             </dt>
             <dd className="mt-1">
               {k.eq && <span className="block" dangerouslySetInnerHTML={{ __html: k.eq }} />}
-              <span dangerouslySetInnerHTML={{ __html: k.desc }} /> <Link href={`${k.chapter.href}#map`}>{k.chapter.no}장</Link>
+              <ul className="m-0 list-disc pl-5">
+                {k.desc.map((d, i) => (
+                  <li key={i} dangerouslySetInnerHTML={{ __html: d }} />
+                ))}
+              </ul>
+              <Link href={`${k.chapter.href}#map`}>{k.chapter.no}장</Link>
             </dd>
           </div>
         ))}

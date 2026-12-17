@@ -20,105 +20,150 @@ keywords:
     term: 검사체적
     en: Control volume
     kind: concept
-    desc: 질량이 경계(검사면)를 넘나드는, 공간에 고정된 해석 영역. 개방계.
+    desc:
+      - '질량이 경계(검사면)를 넘나드는 해석 영역 = 개방계'
+      - '공간에 고정 → 지나가는 질량·에너지를 셈'
+      - '밀폐계(정해진 질량)를 넓힌 개념'
   - id: continuity
     term: 연속방정식
     en: Continuity equation
     kind: law
-    desc: 질량 보존. $dm_{cv}/dt=\sum\dot m_i-\sum\dot m_e$, $\dot m=\rho AU=AU/v$.
+    desc:
+      - '질량 보존: $dm_{cv}/dt=\sum\dot m_i-\sum\dot m_e$'
+      - '질량유량 $\dot m=\rho AU=AU/v$'
+      - '정상상태: $\sum\dot m_i=\sum\dot m_e$'
+      - '체적유량 $\dot V = AU$는 보존되지 않음'
   - id: flowwork
     term: 유동일
     en: Flow work
     kind: concept
-    desc: 유체를 검사체적 안으로 밀어 넣는 일. 단위 질량당 $Pv$이며, 내부에너지와 합쳐 엔탈피가 됩니다.
+    desc:
+      - '유체를 검사체적 안으로 밀어 넣는 일'
+      - '단위 질량당 $Pv$'
+      - '내부에너지와 합쳐 엔탈피 $h = i + Pv$'
   - id: steady
     term: 정상상태
     en: Steady state
     kind: condition
-    desc: 검사체적 안의 질량·에너지·상태가 시간에 따라 변하지 않음. $dm_{cv}/dt=0$, $dE_{cv}/dt=0$.
+    desc:
+      - '검사체적 안의 질량·에너지·상태가 시간에 따라 변하지 않음'
+      - '$dm_{cv}/dt=0$, $dE_{cv}/dt=0$'
+      - '입구·출구의 상태와 유량도 일정'
   - id: sfee
     term: 정상유동 에너지 방정식
     en: Steady-flow energy equation
     kind: equation
-    desc: 입구·출구 하나씩인 정상유동에서 단위 질량당 에너지 보존.
+    desc:
+      - '입구·출구가 하나씩인 정상유동의 에너지 보존(단위 질량당)'
+      - '$q=\dot Q/\dot m$, $w=\dot W/\dot m$'
+      - '$\tfrac12U^2$ [J/kg] → kJ/kg는 ÷1000'
     eq: 'q+h_i+\tfrac12U_i^2+gz_i=h_e+\tfrac12U_e^2+gz_e+w'
   - id: nozzle
     term: 노즐·디퓨저
     en: Nozzle and diffuser
     kind: application
-    desc: 압력을 낮춰 속도를 높이는 유로(디퓨저는 반대). 단열·일 없음 → $h_i+\tfrac12U_i^2=h_e+\tfrac12U_e^2$.
+    desc:
+      - '노즐: 압력 ↓ → 속도 ↑ (디퓨저는 반대)'
+      - '가정: 단열, 일 없음'
+      - '$h_i+\tfrac12U_i^2=h_e+\tfrac12U_e^2$'
   - id: throttle
     term: 교축
     en: Throttling
     kind: application
-    desc: 밸브·모세관으로 유로를 좁혀 압력을 떨어뜨림. 단열·일 없음·운동에너지 무시 → $h_i=h_e$.
+    desc:
+      - '밸브·모세관으로 유로를 좁혀 압력을 떨어뜨림'
+      - '가정: 단열, 일 없음, 운동에너지 변화 무시'
+      - '$h_i=h_e$ (엔탈피 일정)'
   - id: turbine
     term: 터빈
     en: Turbine
     kind: application
-    desc: 유체의 에너지로 축일을 얻는 장치. 단열이면 $w=h_i-h_e$.
+    desc:
+      - '유체의 에너지로 축일을 얻는 장치'
+      - '가정: 대개 단열, 운동·위치에너지 무시'
+      - '$w=h_i-h_e$'
   - id: compressor
     term: 압축기·펌프
     en: Compressor and pump
     kind: application
-    desc: 일을 들여 압력을 높이는 장치(기체는 압축기, 액체는 펌프). 펌프 일 $w\approx-v(P_e-P_i)$.
+    desc:
+      - '축일을 들여 압력을 높이는 장치 (기체: 압축기, 액체: 펌프)'
+      - '단열이면 $-w=h_e-h_i$'
+      - '비압축성 액체 펌프: $w\approx-v(P_e-P_i)$'
   - id: hex
     term: 열교환기
     en: Heat exchanger
     kind: application
-    desc: 두 유체 사이에서 열을 주고받는 장치(보일러, 응축기 등). 외부와 단열이면 한 유체가 잃은 엔탈피를 다른 유체가 얻습니다.
+    desc:
+      - '두 유체 사이에서 열을 주고받는 장치 (보일러·응축기 등)'
+      - '가정: 외부와 단열, 일 없음'
+      - '한 유체가 잃은 엔탈피 = 다른 유체가 얻은 엔탈피'
+      - '한 유체만 보면 $q=h_e-h_i$'
   - id: mixing
     term: 혼합실
     en: Mixing chamber
     kind: application
-    desc: 두 흐름을 섞는 장치. 단열·일 없음 → $\dot m_1h_1+\dot m_2h_2=\dot m_3h_3$.
+    desc:
+      - '두 흐름을 직접 섞는 장치'
+      - '가정: 단열, 일 없음'
+      - '질량: $\dot m_1+\dot m_2=\dot m_3$'
+      - '에너지: $\dot m_1h_1+\dot m_2h_2=\dot m_3h_3$'
   - id: plant
     term: 증기 동력 사이클
     en: Steam power plant
     kind: application
-    desc: 보일러 → 터빈 → 응축기 → 펌프. 전체에서 $\dot W_{net}=\dot Q_H-\dot Q_L$.
+    desc:
+      - '보일러 → 터빈 → 응축기 → 펌프'
+      - '장치별로 정상유동 에너지 방정식 적용'
+      - '전체: $\dot W_{net}=\dot W_T-\dot W_P=\dot Q_H-\dot Q_L$'
   - id: transient
     term: 과도 과정
     en: Transient process
     kind: condition
-    desc: 검사체적 안의 상태가 시간에 따라 변하는 과정(탱크 채우기·비우기). $m_2i_2-m_1i_1=Q-W+m_ih_i-m_eh_e$.
+    desc:
+      - '검사체적 안의 상태가 시간에 따라 변함 (탱크 채우기·비우기)'
+      - '질량: $m_2-m_1=m_i-m_e$'
+      - '에너지: $m_2i_2-m_1i_1=Q-W+m_ih_i-m_eh_e$'
+      - '진공 탱크 단열 충전: $i_2=h_i$'
   - id: multicv
     term: 다중 장치 해석
     en: Multiple flow devices
     kind: application
-    desc: 여러 장치를 하나의 검사체적으로 묶으면 경계 안쪽의 중간 상태가 식에서 사라집니다. 모르는 값이 경계 위에 오지 않게 잡습니다.
+    desc:
+      - '여러 장치를 하나의 검사체적으로 묶음'
+      - '경계 안쪽의 중간 상태가 식에서 사라짐'
+      - '원칙: 모르는 값이 경계 위에 오지 않게'
 map:
   nodes:
-    - {k: cvol, x: 0.5, y: 0}
-    - {k: continuity, x: 0.12, y: 0.18}
-    - {k: flowwork, x: 0.88, y: 0.18}
-    - {k: sfee, x: 0.5, y: 0.4}
-    - {k: steady, x: 0.1, y: 0.48}
-    - {k: transient, x: 0.9, y: 0.5}
-    - {k: nozzle, x: 0.04, y: 0.78}
-    - {k: turbine, x: 0.3, y: 0.78}
-    - {k: hex, x: 0.62, y: 0.78}
-    - {k: mixing, x: 0.92, y: 0.8}
-    - {k: throttle, x: 0.16, y: 1}
-    - {k: compressor, x: 0.44, y: 1}
-    - {k: plant, x: 0.74, y: 1}
-    - {k: multicv, x: 0.3, y: 0.6}
+    - {k: cvol, row: 0, col: 2, note: 질량이 드나드는 공간}
+    - {k: continuity, row: 1, col: 1, note: '$\dot m = \rho AU$'}
+    - {k: flowwork, row: 1, col: 3, note: '$Pv$ → $h = i + Pv$'}
+    - {k: steady, row: 2, col: 0.5, note: '$d/dt = 0$'}
+    - {k: sfee, row: 2, col: 2, note: '$q - w = \Delta h + \Delta ke + \Delta pe$'}
+    - {k: transient, row: 2, col: 4, note: 탱크 채우기 · 비우기}
+    - {k: nozzle, row: 3, col: 0, note: '$h + \tfrac12U^2$ 일정'}
+    - {k: throttle, row: 3, col: 1, note: '$h_i = h_e$'}
+    - {k: turbine, row: 3, col: 2, note: '$w = h_i - h_e > 0$'}
+    - {k: compressor, row: 3, col: 3, note: '$w = h_i - h_e < 0$'}
+    - {k: hex, row: 3, col: 4, note: '$\sum\dot m h$ 보존, $w = 0$'}
+    - {k: multicv, row: 4, col: 2, note: 경계를 넓혀 잡기}
+    - {k: mixing, row: 4, col: 4, note: '$\sum\dot m_ih_i = \dot m_eh_e$'}
+    - {k: plant, row: 5, col: 3, note: '$\dot W_{net} = \dot Q_H - \dot Q_L$'}
   edges:
     - [cvol, continuity, 질량 보존]
-    - [cvol, flowwork, 경계를 넘는 유체]
-    - [flowwork, sfee, h = i + Pv]
-    - [continuity, sfee, ṁᵢ = ṁₑ]
-    - [steady, sfee, d/dt = 0, condition]
+    - [cvol, flowwork, 에너지 보존]
     - [cvol, transient, 시간에 따라 변함]
+    - [continuity, sfee, '']
+    - [flowwork, sfee, '']
+    - [steady, sfee, 정상상태, condition]
     - [sfee, nozzle, q = w = 0]
-    - [sfee, throttle, hᵢ = hₑ]
-    - [sfee, turbine, w = hᵢ − hₑ]
+    - [sfee, throttle, Δke ≈ 0]
+    - [sfee, turbine, 일 출력]
     - [sfee, compressor, 일 입력]
     - [sfee, hex, w = 0]
-    - [sfee, mixing, 두 입구]
-    - [sfee, multicv, 경계를 넓혀]
+    - [hex, mixing, 직접 섞음]
+    - [turbine, multicv, 장치를 묶어]
     - [multicv, plant, 사이클 전체]
-    - [turbine, plant, 장치를 이어]
     - [hex, plant, 보일러·응축기]
 
 formulas:

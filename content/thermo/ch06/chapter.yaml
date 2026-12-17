@@ -1,0 +1,489 @@
+# 열역학 6장 — 강의노트 6장을 참조해 자체 작성 (교수님 검토 필요)
+no: 6
+title: 엔트로피
+en: Entropy
+objectives:
+  - 클라우지우스 부등식에서 엔트로피가 성질임을 설명하고, 가역 과정의 열을 T–s 선도의 면적으로 나타낼 수 있다.
+  - 물성표·고체와 액체·이상기체에 대해 엔트로피 변화를 계산할 수 있다.
+  - '깁스 관계식 $T\,ds = di + P\,dv = dh - v\,dP$에서 이상기체의 등엔트로피 관계식을 이끌어 내고 가역 폴리트로픽 과정에 쓸 수 있다.'
+  - 검사질량에 엔트로피 방정식을 세워 엔트로피 생성을 구하고, 엔트로피 증가의 원리로 과정의 가능 여부를 판정할 수 있다.
+lead: 5장의 제2법칙을 계산에 쓸 수 있는 성질로 바꿉니다. 클라우지우스 부등식에서 엔트로피라는 성질을 정의하고, 비가역 과정에서는 엔트로피가 생성된다는 사실로 과정의 방향과 손실을 숫자로 나타냅니다. 이 장은 밀폐계(검사질량)까지 다룹니다.
+summary:
+  - '어떤 사이클에서도 $\oint\delta Q/T \le 0$이며(클라우지우스 부등식), 등호는 가역 사이클에서만 성립합니다.'
+  - '엔트로피는 $dS = (\delta Q/T)_{rev}$로 정의되는 종량 성질입니다. 성질이므로 두 상태 사이의 변화는 과정이 가역이든 비가역이든 같습니다.'
+  - '가역 과정에서 열은 $q = \int T\,ds$로 T–s 선도의 곡선 아래 면적이며, 카르노 사이클은 T–s 선도에서 직사각형입니다.'
+  - '깁스 관계식 $T\,ds = di + P\,dv = dh - v\,dP$는 성질만으로 이루어져 모든 과정의 두 상태 사이에 성립합니다.'
+  - '고체·액체는 $s_2 - s_1 = C\ln(T_2/T_1)$, 이상기체는 $s_2 - s_1 = C_{p0}\ln(T_2/T_1) - R\ln(P_2/P_1)$로 계산합니다.'
+  - '가역 단열 과정은 등엔트로피 과정이며, 비열이 일정한 이상기체에서는 $Pv^k$가 일정합니다.'
+  - '검사질량의 엔트로피 방정식은 $S_2 - S_1 = \int\delta Q/T + S_{gen}$이고 $S_{gen} \ge 0$입니다. 계와 주위를 합한 엔트로피는 줄어들지 않습니다(엔트로피 증가의 원리).'
+keywords:
+  - id: clausiusineq
+    term: 클라우지우스 부등식
+    en: Inequality of Clausius
+    kind: law
+    desc:
+      - '모든 사이클에서 $\oint\delta Q/T\le0$'
+      - '등호: 가역 사이클 / 부등호: 비가역 사이클'
+      - '$T$ = 열이 경계를 넘는 곳의 절대온도'
+      - '제2법칙의 수식 표현 → 엔트로피 정의의 출발점'
+    eq: '\oint\frac{\delta Q}{T}\le 0'
+    sections: [클라우지우스 부등식]
+  - id: entropy
+    term: 엔트로피
+    en: Entropy
+    kind: concept
+    desc:
+      - '가역 과정의 $\delta Q/T$로 정의되는 성질(상태함수)'
+      - '종량 성질 $S$ [kJ/K], 비엔트로피 $s=S/m$ [kJ/kg·K]'
+      - '두 상태 사이의 $\Delta S$는 과정(가역·비가역)과 무관'
+    eq: 'dS\equiv\left(\frac{\delta Q}{T}\right)_{rev}'
+    sections: [엔트로피의 정의]
+  - id: entpure
+    term: 순수물질의 엔트로피
+    en: Entropy of a pure substance
+    kind: concept
+    desc:
+      - '물성표에서 $v$, $i$, $h$와 같은 방법으로 읽음'
+      - '포화 혼합물: $s=s_f+x\,s_{fg}$'
+      - '증발: $s_{fg}=h_{fg}/T_{sat}$'
+      - '압축액: $s\approx s_f(T)$'
+    eq: 's=s_f+x\,s_{fg}'
+    sections: [순수물질의 엔트로피]
+  - id: revheat
+    term: 가역 과정의 열
+    en: Heat transfer in a reversible process
+    kind: equation
+    desc:
+      - '$\delta Q_{rev}=T\,dS$ (엔트로피 정의를 뒤집은 식)'
+      - '가역 등온: $q=T\,(s_2-s_1)$'
+      - '가역 단열: $q=0$ → $s$ 일정'
+    eq: '{}_1q_2=\int_1^2T\,ds'
+    sections: [가역 과정의 열과 T–s 선도]
+  - id: tsdiagram
+    term: T–s 선도
+    en: Temperature–entropy diagram
+    kind: concept
+    desc:
+      - '세로축 $T$, 가로축 $s$'
+      - '가역 과정 곡선 아래 면적 = 열'
+      - '등온 = 수평선, 등엔트로피 = 수직선'
+      - '카르노 사이클 = 직사각형, 넓이 = 순 일'
+    sections: [가역 과정의 열과 T–s 선도]
+  - id: tds
+    term: 깁스 관계식
+    en: Gibbs relations (T ds relations)
+    kind: equation
+    desc:
+      - '제1법칙 + $\delta q_{rev}=T\,ds$ + $\delta w_{rev}=P\,dv$'
+      - '$T\,ds=di+P\,dv$, $T\,ds=dh-v\,dP$'
+      - '성질만의 관계 → 가역·비가역 모두 두 상태 사이에 성립'
+    eq: 'T\,ds=di+P\,dv=dh-v\,dP'
+    sections: [열역학적 성질 관계식]
+  - id: entsolid
+    term: 고체·액체의 엔트로피 변화
+    en: Entropy change of a solid or liquid
+    kind: equation
+    desc:
+      - '가정: 비압축성($dv\approx0$), 비열 $C$ 일정'
+      - '온도만의 함수, 압력 영향 무시'
+      - '절대온도 [K]의 비로 계산'
+    eq: 's_2-s_1=C\ln\frac{T_2}{T_1}'
+    sections: [고체·액체의 엔트로피 변화]
+  - id: entideal
+    term: 이상기체의 엔트로피 변화
+    en: Entropy change of an ideal gas
+    kind: equation
+    desc:
+      - '깁스 관계식에 $Pv=RT$, $dh=C_{p0}\,dT$ 대입'
+      - '비열 일정: $C_{p0}\ln(T_2/T_1)-R\ln(P_2/P_1)$'
+      - '또는 $C_{v0}\ln(T_2/T_1)+R\ln(v_2/v_1)$'
+      - '$s$는 온도와 압력(비체적) 둘 다의 함수'
+    eq: 's_2-s_1=C_{p0}\ln\frac{T_2}{T_1}-R\ln\frac{P_2}{P_1}'
+    sections: [이상기체의 엔트로피 변화]
+  - id: stdentropy
+    term: 표준 엔트로피
+    en: Standard entropy
+    kind: concept
+    desc:
+      - '$s_T^0=\int_{T_0}^{T}(C_{p0}/T)\,dT$: 온도만의 함수(이상기체표)'
+      - '비열의 온도 변화를 반영'
+      - '압력 항 $-R\ln(P_2/P_1)$은 따로 더함'
+    eq: 's_2-s_1=s_{T2}^0-s_{T1}^0-R\ln\frac{P_2}{P_1}'
+    sections: [이상기체의 엔트로피 변화]
+  - id: isentropic
+    term: 등엔트로피 과정
+    en: Isentropic process
+    kind: condition
+    desc:
+      - '$s_2=s_1$인 과정'
+      - '가역 + 단열 → 등엔트로피'
+      - 'T–s 선도에서 수직선'
+      - '터빈·압축기·노즐의 이상적 기준 과정'
+    sections: [등엔트로피 과정과 가역 폴리트로픽 과정]
+  - id: isenrel
+    term: 등엔트로피 관계식
+    en: Isentropic relations for an ideal gas
+    kind: equation
+    desc:
+      - '이상기체, 비열 일정, $\Delta s=0$'
+      - '$T_2/T_1=(P_2/P_1)^{(k-1)/k}=(v_1/v_2)^{k-1}$'
+      - '$Pv^k=$ 일정 ($k=C_{p0}/C_{v0}$)'
+    eq: '\frac{T_2}{T_1}=\left(\frac{P_2}{P_1}\right)^{(k-1)/k}'
+    sections: [등엔트로피 과정과 가역 폴리트로픽 과정]
+  - id: revpoly
+    term: 가역 폴리트로픽 과정
+    en: Reversible polytropic process
+    kind: application
+    desc:
+      - '$Pv^n=$ 일정: $n=0$ 정압, $1$ 등온, $k$ 등엔트로피, $\infty$ 정적'
+      - '일($n\ne1$): $w=R\,(T_2-T_1)/(1-n)$'
+      - '일($n=1$): $w=RT\ln(v_2/v_1)$'
+      - '열: $q=C_{v0}(T_2-T_1)+w$'
+    eq: 'Pv^n=\text{일정}'
+    sections: [등엔트로피 과정과 가역 폴리트로픽 과정]
+  - id: entgen
+    term: 엔트로피 생성
+    en: Entropy generation
+    kind: concept
+    desc:
+      - '비가역성(마찰, 온도차 열전달, 자유 팽창, 혼합) 때문에 생기는 엔트로피'
+      - '$S_{gen}\ge0$: 가역이면 0, 음수는 불가능'
+      - '성질이 아님 → 과정에 따라 달라짐'
+    eq: 'dS=\frac{\delta Q}{T}+\delta S_{gen},\quad \delta S_{gen}\ge0'
+    sections: [엔트로피 생성과 엔트로피 방정식]
+  - id: entbalance
+    term: 엔트로피 방정식
+    en: Entropy equation for a control mass
+    kind: equation
+    desc:
+      - '변화 = 열에 따른 전달 + 생성'
+      - '$T$ = 열이 넘는 경계의 온도'
+      - '일은 엔트로피를 전달하지 않음'
+      - '단열 과정: $S_2-S_1=S_{gen}\ge0$'
+    eq: 'S_2-S_1=\int_1^2\frac{\delta Q}{T}+{}_1S_{2,gen}'
+    sections: [엔트로피 생성과 엔트로피 방정식]
+  - id: lostwork
+    term: 손실 일
+    en: Lost work
+    kind: concept
+    desc:
+      - '비가역성 때문에 얻지 못한 일 = $T\,\delta S_{gen}$'
+      - '같은 상태 변화에서 실제 일 < 가역 일'
+      - '$S_{gen}$이 클수록 손실 ↑ (8장 엑서지로 이어짐)'
+    eq: '\delta W=P\,dV-T\,\delta S_{gen}'
+    sections: [엔트로피 생성과 엔트로피 방정식]
+  - id: entrate
+    term: 변화율 형태의 엔트로피 식
+    en: Entropy as a rate equation
+    kind: equation
+    desc:
+      - '엔트로피 방정식을 시간당으로 쓴 식'
+      - '정상상태: $dS/dt=0$ → $\dot S_{gen}=-\sum\dot Q/T$'
+      - '벽을 지나는 열: $\dot S_{gen}=\dot Q\,(1/T_L-1/T_H)$'
+    eq: '\frac{dS_{cm}}{dt}=\sum\frac{\dot Q}{T}+\dot S_{gen}'
+    sections: [엔트로피 생성과 엔트로피 방정식]
+  - id: increase
+    term: 엔트로피 증가의 원리
+    en: Principle of the increase of entropy
+    kind: law
+    desc:
+      - '계 + 주위(고립계)의 엔트로피는 줄어들지 않음'
+      - '$>0$ 실제 과정, $=0$ 가역 과정, $<0$ 불가능'
+      - '과정이 일어나는 방향을 정함'
+    eq: '\Delta S_{net}=\Delta S_{sys}+\Delta S_{surr}\ge0'
+    sections: [엔트로피 증가의 원리]
+  - id: disorder
+    term: 엔트로피와 무질서
+    en: Entropy and disorder
+    kind: concept
+    desc:
+      - '미시상태의 수를 재는 척도: $S=k_B\ln\Omega$'
+      - '고체 < 액체 < 기체 순으로 큼'
+      - '일 = 질서 있는 에너지 전달, 열 = 무질서한 에너지 전달'
+    sections: [엔트로피와 무질서]
+map:
+  nodes:
+    - {k: clausiusineq, row: 0, col: 2, note: '$\oint \delta Q/T \le 0$'}
+    - {k: entropy, row: 1, col: 2, note: '$dS = (\delta Q/T)_{rev}$'}
+    - {k: entpure, row: 2, col: 0, note: '$s = s_f + x\,s_{fg}$'}
+    - {k: tds, row: 2, col: 1, note: '$T\,ds = di + P\,dv$'}
+    - {k: revheat, row: 2, col: 2, note: '$q = \int T\,ds$'}
+    - {k: entgen, row: 2, col: 3, note: '$S_{gen} \ge 0$'}
+    - {k: disorder, row: 2, col: 4, note: '$S = k_B\ln\Omega$'}
+    - {k: entsolid, row: 3, col: 0, note: '$C\ln(T_2/T_1)$'}
+    - {k: entideal, row: 3, col: 1, note: '$s = s(T, P)$'}
+    - {k: tsdiagram, row: 3, col: 2, note: 곡선 아래 면적 = 열}
+    - {k: entbalance, row: 3, col: 3, note: 변화 = 전달 + 생성}
+    - {k: lostwork, row: 3, col: 4, note: '$T\,\delta S_{gen}$'}
+    - {k: stdentropy, row: 4, col: 0, note: '$s_T^0$ (이상기체표)'}
+    - {k: isenrel, row: 4, col: 1, note: '$Pv^k$ = 일정'}
+    - {k: isentropic, row: 4, col: 2, note: '$s_2 = s_1$'}
+    - {k: increase, row: 4, col: 3, note: '$\Delta S_{net} \ge 0$'}
+    - {k: entrate, row: 4, col: 4, note: '$dS/dt$'}
+    - {k: revpoly, row: 5, col: 1, note: '$Pv^n$ = 일정'}
+  edges:
+    - [clausiusineq, entropy, 가역 사이클]
+    - [entropy, entpure, 물성표]
+    - [entropy, tds, 제1법칙 결합]
+    - [entropy, revheat, 정의를 뒤집음]
+    - [entropy, entgen, 비가역 과정]
+    - [entropy, disorder, 미시적 해석]
+    - [tds, entsolid, dv ≈ 0]
+    - [tds, entideal, Pv = RT]
+    - [revheat, tsdiagram, 면적 = 열]
+    - [entgen, entbalance, '']
+    - [entgen, lostwork, 일 손실]
+    - [entideal, stdentropy, 비열 변화]
+    - [entideal, isenrel, Δs = 0]
+    - [tsdiagram, isentropic, 수직선]
+    - [isentropic, isenrel, 가역 단열, condition]
+    - [entbalance, increase, 계 + 주위]
+    - [entbalance, entrate, 시간당]
+    - [isenrel, revpoly, n = k]
+
+formulas:
+  - name: 클라우지우스 부등식
+    tex: '\oint\frac{\delta Q}{T}\le 0'
+    when: 모든 사이클. 등호는 가역 사이클, $T$는 열이 경계를 넘는 곳의 절대온도
+  - name: 엔트로피의 정의
+    tex: '\begin{gathered} dS\equiv\left(\frac{\delta Q}{T}\right)_{rev} \\ S_2-S_1=\int_1^2\left(\frac{\delta Q}{T}\right)_{rev} \end{gathered}'
+    when: 적분은 두 상태를 잇는 가역 경로를 따라 계산. 변화량 자체는 과정과 무관
+  - name: 포화 혼합물의 엔트로피
+    tex: 's=s_f+x\,s_{fg},\qquad s_{fg}=\frac{h_{fg}}{T_{sat}}'
+    when: 포화 혼합물(건도 $x$). $T_{sat}$은 절대온도
+  - name: 가역 과정의 열
+    tex: '{}_1q_2=\int_1^2T\,ds'
+    when: 가역 과정. 등온이면 $q = T(s_2 - s_1)$, T–s 선도의 곡선 아래 면적
+  - name: 깁스 관계식
+    tex: '\begin{gathered} T\,ds=di+P\,dv \\ T\,ds=dh-v\,dP \end{gathered}'
+    when: 단순 압축성 물질. 성질만의 관계이므로 가역·비가역 모두에 성립
+  - name: 고체·액체의 엔트로피 변화
+    tex: 's_2-s_1=C\ln\frac{T_2}{T_1}'
+    when: 비압축성, 비열 일정. 온도는 K
+  - name: 이상기체의 엔트로피 변화 (비열 일정)
+    tex: '\begin{gathered} s_2-s_1=C_{p0}\ln\frac{T_2}{T_1}-R\ln\frac{P_2}{P_1} \\ s_2-s_1=C_{v0}\ln\frac{T_2}{T_1}+R\ln\frac{v_2}{v_1} \end{gathered}'
+    when: 이상기체, 온도 범위가 좁아 비열을 일정하게 볼 수 있을 때
+  - name: 이상기체의 엔트로피 변화 (표준 엔트로피)
+    tex: 's_2-s_1=s_{T2}^0-s_{T1}^0-R\ln\frac{P_2}{P_1}'
+    when: 이상기체, 비열이 온도에 따라 변할 때. $s_T^0$는 이상기체표에서 읽음
+  - name: 이상기체의 등엔트로피 관계식
+    tex: '\begin{gathered} \frac{T_2}{T_1}=\left(\frac{P_2}{P_1}\right)^{(k-1)/k}=\left(\frac{v_1}{v_2}\right)^{k-1} \\ Pv^k=\text{일정} \end{gathered}'
+    when: 이상기체, 비열 일정, 가역 단열($s_2 = s_1$)
+  - name: 엔트로피 방정식 (검사질량)
+    tex: '\begin{gathered} S_2-S_1=\int_1^2\frac{\delta Q}{T}+{}_1S_{2,gen},\qquad {}_1S_{2,gen}\ge0 \\ \frac{dS_{cm}}{dt}=\sum\frac{\dot Q}{T}+\dot S_{gen} \end{gathered}'
+    when: 밀폐계의 모든 과정. 가역이면 $S_{gen} = 0$, 둘째 식은 변화율 형태
+derivations:
+  - id: ent-property
+    title: 클라우지우스 부등식에서 엔트로피가 성질임을 보이기
+    steps:
+      - label: 출발식
+        text: 가역 사이클에서는 클라우지우스 부등식의 등호가 성립합니다.
+        tex: '\oint\left(\frac{\delta Q}{T}\right)_{rev}=0'
+      - label: 사이클 A + B
+        text: 상태 1에서 2로 가역 경로 A를 따라가고, 가역 경로 B로 돌아옵니다.
+        tex: '\int_1^2\left(\frac{\delta Q}{T}\right)_A+\int_2^1\left(\frac{\delta Q}{T}\right)_B=0'
+      - label: 사이클 C + B
+        text: 가는 길만 다른 가역 경로 C로 바꾸고, 같은 경로 B로 돌아옵니다.
+        tex: '\int_1^2\left(\frac{\delta Q}{T}\right)_C+\int_2^1\left(\frac{\delta Q}{T}\right)_B=0'
+      - label: 두 식의 차
+        text: 두 식을 빼면 돌아오는 경로 B의 항이 사라집니다. 적분값이 경로와 무관합니다.
+        tex: '\int_1^2\left(\frac{\delta Q}{T}\right)_A=\int_1^2\left(\frac{\delta Q}{T}\right)_C'
+      - label: 결과식
+        text: 경로와 무관하고 두 끝 상태로만 정해지므로 어떤 성질의 변화량입니다. 이 성질을 엔트로피라 부릅니다.
+        tex: 'S_2-S_1=\int_1^2\left(\frac{\delta Q}{T}\right)_{rev}'
+  - id: ent-ideal-gas
+    title: 깁스 관계식에서 이상기체의 엔트로피 변화 식
+    steps:
+      - label: 출발식
+        text: 엔탈피로 쓴 깁스 관계식을 $T$로 나눕니다.
+        tex: 'ds=\frac{dh}{T}-\frac{v}{T}\,dP'
+      - label: 가정
+        text: 이상기체이므로 엔탈피는 온도만의 함수이고 상태식 $Pv = RT$를 따릅니다.
+        tex: 'dh=C_{p0}\,dT,\qquad \frac{v}{T}=\frac{R}{P}'
+      - label: 대입
+        tex: 'ds=C_{p0}\frac{dT}{T}-R\frac{dP}{P}'
+      - label: 결과식
+        text: 비열 $C_{p0}$를 일정하게 보고 상태 1에서 2까지 적분합니다.
+        tex: 's_2-s_1=C_{p0}\ln\frac{T_2}{T_1}-R\ln\frac{P_2}{P_1}'
+  - id: ent-isentropic
+    title: 이상기체의 등엔트로피 관계식
+    steps:
+      - label: 출발식
+        text: 비열이 일정한 이상기체의 엔트로피 변화
+        tex: 's_2-s_1=C_{p0}\ln\frac{T_2}{T_1}-R\ln\frac{P_2}{P_1}'
+      - label: 가정
+        text: 가역 단열 과정이므로 엔트로피가 변하지 않습니다.
+        tex: '\delta q=0,\quad s_{gen}=0\quad\Rightarrow\quad s_2=s_1'
+      - label: 정리
+        tex: '\ln\frac{T_2}{T_1}=\frac{R}{C_{p0}}\ln\frac{P_2}{P_1}'
+      - label: 비열비
+        text: '$R = C_{p0} - C_{v0}$, $k = C_{p0}/C_{v0}$를 씁니다.'
+        tex: '\frac{R}{C_{p0}}=\frac{k-1}{k}'
+      - label: 결과식
+        text: 이상기체 상태식으로 $T$를 지우면 $Pv^k$ = 일정이 됩니다.
+        tex: '\frac{T_2}{T_1}=\left(\frac{P_2}{P_1}\right)^{(k-1)/k}'
+examples:
+  - id: ex-6-1
+    source: 자체 예제
+    question: |
+      피스톤-실린더 안의 $100\ \text{kPa}$ 포화액 물 $1\ \text{kg}$을 압력을 유지하며 가역적으로 가열해 건도 $0.8$로 만듭니다. 엔트로피 변화와 받은 열을 구하세요. ($100\ \text{kPa}$: $T_{sat} = 99.62\ {}^\circ\text{C}$, $s_{fg} = 6.0568\ \text{kJ/kg·K}$, $h_{fg} = 2258.02\ \text{kJ/kg}$)
+    solution: |
+      포화 혼합물이므로 $s_2 = s_f + x\,s_{fg}$이고 처음은 포화액($s_1 = s_f$)입니다.
+
+      $$s_2 - s_1 = x\,s_{fg} = 0.8 \times 6.0568 = 4.845\ \text{kJ/kg·K}$$
+
+      정압 증발은 온도가 $T_{sat} = 372.77\ \text{K}$로 일정한 가역 과정이므로
+
+      $$q = T\,(s_2 - s_1) = 372.77 \times 4.845 \approx 1806\ \text{kJ/kg}$$
+
+      제1법칙으로 구한 $q = h_2 - h_1 = x\,h_{fg} = 0.8 \times 2258.02 = 1806\ \text{kJ/kg}$과 같습니다. T–s 선도에서는 높이 $T_{sat}$, 폭 $\Delta s$인 직사각형의 넓이입니다.
+    answer: '$\Delta S = 4.845\ \text{kJ/K}$, $Q \approx 1806\ \text{kJ}$'
+  - id: ex-6-2
+    source: 자체 예제
+    question: |
+      공기가 $300\ \text{K}$, $100\ \text{kPa}$에서 $500\ \text{K}$, $400\ \text{kPa}$로 변합니다. 단위 질량당 엔트로피 변화를 구하세요. ($C_{p0} = 1.004$, $R = 0.287\ \text{kJ/kg·K}$, 비열 일정)
+    solution: |
+      엔트로피는 성질이므로 과정을 몰라도 두 상태만으로 계산합니다.
+
+      $$s_2 - s_1 = C_{p0}\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1} = 1.004\ln\frac{500}{300} - 0.287\ln\frac{400}{100}$$
+
+      $$s_2 - s_1 = 0.5129 - 0.3979 = 0.115\ \text{kJ/kg·K}$$
+
+      온도가 오르면 엔트로피가 늘고, 압력이 오르면 줄어듭니다. 여기서는 온도의 영향이 조금 더 큽니다.
+    answer: '$s_2 - s_1 \approx 0.115\ \text{kJ/kg·K}$'
+  - id: ex-6-3
+    source: 자체 예제
+    question: |
+      피스톤-실린더 안의 공기를 $100\ \text{kPa}$, $300\ \text{K}$에서 $1000\ \text{kPa}$까지 가역 단열 압축합니다. 최종 온도와 단위 질량당 일을 구하세요. ($k = 1.4$, $C_{v0} = 0.717\ \text{kJ/kg·K}$)
+    solution: |
+      가역 단열 과정이므로 등엔트로피 과정입니다.
+
+      $$T_2 = T_1\left(\frac{P_2}{P_1}\right)^{(k-1)/k} = 300 \times 10^{0.2857} \approx 579.2\ \text{K}$$
+
+      밀폐계의 제1법칙에서 $q = 0$이므로
+
+      $${}_1w_2 = -(i_2 - i_1) = C_{v0}(T_1 - T_2) = 0.717 \times (300 - 579.2) \approx -200.2\ \text{kJ/kg}$$
+
+      일이 음수이므로 $200.2\ \text{kJ/kg}$을 넣어야 합니다. 넣은 일이 모두 내부에너지로 쌓여 온도가 크게 오릅니다.
+    answer: '$T_2 \approx 579\ \text{K}$, ${}_1w_2 \approx -200\ \text{kJ/kg}$'
+  - id: ex-6-4
+    source: 자체 예제
+    question: |
+      같은 공기를 $100\ \text{kPa}$, $300\ \text{K}$에서 $500\ \text{kPa}$까지 $Pv^{1.25}$ = 일정인 가역 폴리트로픽 과정으로 압축합니다. 단위 질량당 일, 열, 엔트로피 변화를 구하세요. ($R = 0.287$, $C_{p0} = 1.004$, $C_{v0} = 0.717\ \text{kJ/kg·K}$)
+    solution: |
+      폴리트로픽 과정의 온도: 등엔트로피 관계식에서 $k$ 대신 $n$을 씁니다.
+
+      $$T_2 = T_1\left(\frac{P_2}{P_1}\right)^{(n-1)/n} = 300 \times 5^{0.2} \approx 413.9\ \text{K}$$
+
+      $${}_1w_2 = \frac{R\,(T_2 - T_1)}{1 - n} = \frac{0.287 \times 113.9}{-0.25} \approx -130.8\ \text{kJ/kg}$$
+
+      $${}_1q_2 = C_{v0}(T_2 - T_1) + {}_1w_2 = 81.7 - 130.8 \approx -49.1\ \text{kJ/kg}$$
+
+      $$s_2 - s_1 = 1.004\ln\frac{413.9}{300} - 0.287\ln 5 \approx -0.139\ \text{kJ/kg·K}$$
+
+      $n < k$인 압축이라 열을 내보내며, 가역 과정이므로 엔트로피는 내보낸 열만큼 줄어듭니다($S_{gen} = 0$). 계의 엔트로피가 줄었다고 제2법칙에 어긋나는 것은 아닙니다.
+    answer: '${}_1w_2 \approx -130.8\ \text{kJ/kg}$, ${}_1q_2 \approx -49.1\ \text{kJ/kg}$, $s_2 - s_1 \approx -0.139\ \text{kJ/kg·K}$'
+  - id: ex-6-5
+    source: 자체 예제
+    question: |
+      $600\ \text{K}$의 철 덩어리 $2\ \text{kg}$을 단열 용기에 담긴 $290\ \text{K}$의 물 $10\ \text{kg}$에 넣습니다. 평형 온도와 이 과정의 엔트로피 생성을 구하세요. (철 $C = 0.45$, 물 $C = 4.18\ \text{kJ/kg·K}$)
+    solution: |
+      **계**: 철 + 물 전체(단열, 일 없음). 제1법칙에서 내부에너지 합이 일정합니다.
+
+      $$T_f = \frac{m_{Fe}C_{Fe}T_{Fe} + m_wC_wT_w}{m_{Fe}C_{Fe} + m_wC_w} = \frac{0.9 \times 600 + 41.8 \times 290}{0.9 + 41.8} \approx 296.5\ \text{K}$$
+
+      고체·액체의 엔트로피 변화 $mC\ln(T_2/T_1)$을 각각 계산합니다.
+
+      $$\Delta S_{Fe} = 0.9\ln\frac{296.5}{600} \approx -0.634\ \text{kJ/K},\qquad \Delta S_w = 41.8\ln\frac{296.5}{290} \approx +0.931\ \text{kJ/K}$$
+
+      단열된 계이므로 엔트로피 방정식에서 전달 항이 없습니다.
+
+      $$S_{gen} = \Delta S_{Fe} + \Delta S_w \approx 0.297\ \text{kJ/K} > 0$$
+
+      철의 엔트로피는 줄었지만 물의 증가가 더 큽니다. 유한한 온도차의 열전달은 비가역이라 엔트로피가 생성됩니다.
+    answer: '$T_f \approx 296.5\ \text{K}$, $S_{gen} \approx 0.297\ \text{kJ/K}$'
+  - id: ex-6-6
+    source: 자체 예제
+    question: |
+      겨울철 건물 외벽을 통해 $1.5\ \text{kW}$의 열이 빠져나갑니다. 벽 안쪽 면은 $20\ {}^\circ\text{C}$, 바깥쪽 면은 $-5\ {}^\circ\text{C}$로 일정합니다. 벽에서의 엔트로피 생성률을 구하세요.
+    solution: |
+      **계**: 벽(정상상태). 변화율 형태의 엔트로피 식에서 $dS/dt = 0$이고, 안쪽 면으로 열이 들어오고 바깥쪽 면으로 나갑니다.
+
+      $$0 = \frac{\dot Q}{T_{in}} - \frac{\dot Q}{T_{out}} + \dot S_{gen}$$
+
+      $$\dot S_{gen} = \dot Q\left(\frac{1}{T_{out}} - \frac{1}{T_{in}}\right) = 1.5\left(\frac{1}{268.15} - \frac{1}{293.15}\right) \approx 4.77 \times 10^{-4}\ \text{kW/K}$$
+
+      벽으로 들어온 엔트로피($5.12\ \text{W/K}$)보다 나간 엔트로피($5.59\ \text{W/K}$)가 많습니다. 그 차이가 벽 안에서 생성된 엔트로피입니다. 에너지는 그대로 통과하지만 엔트로피는 늘어납니다.
+    answer: '$\dot S_{gen} \approx 0.477\ \text{W/K}$'
+visuals:
+  - id: ts-heat-area
+    kind: schematic
+    section: 가역 과정의 열과 T–s 선도
+    title: T–s 선도의 면적 = 가역 과정의 열
+    figure: ts-area
+    labels:
+      t: T
+      s: s
+      path: 가역 과정 1 → 2
+      area: 'q = ∫T ds'
+    caption: 'P–v 선도에서 곡선 아래 면적이 경계 이동 일이듯, T–s 선도에서 가역 과정 곡선 아래 면적은 열입니다. $s$가 늘어나는 방향(오른쪽)이면 열을 받는 과정입니다.'
+  - id: carnot-ts
+    kind: schematic
+    section: 가역 과정의 열과 T–s 선도
+    title: 카르노 사이클의 P–v 선도와 T–s 선도
+    figure: carnot-cycle
+    labels:
+      p: P
+      v: v
+      t: T
+      s: s
+      th: 'T_H'
+      tl: 'T_L'
+      qh: 'q_H = T_H Δs'
+      ql: 'q_L = T_L Δs'
+      net: 'w_net = q_H − q_L'
+    caption: '등온 과정은 수평선, 가역 단열(등엔트로피) 과정은 수직선이라 카르노 사이클은 T–s 선도에서 직사각형입니다. 위쪽 변 아래 전체 넓이가 $q_H$, 아래쪽 변 아래 넓이가 $q_L$, 둘러싼 넓이가 순 일이므로 $\eta = 1 - T_L/T_H$가 바로 보입니다.'
+  - id: entropy-change-method
+    kind: flow
+    section: 이상기체의 엔트로피 변화
+    title: 물질에 따라 엔트로피 변화를 구하는 방법
+    steps:
+      - { title: 물·냉매, text: '물성표: $s_f + x\,s_{fg}$' }
+      - { title: 고체·액체, text: '$C\ln(T_2/T_1)$' }
+      - { title: '이상기체 (비열 일정)', text: '$C_{p0}\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1}$' }
+      - { title: '이상기체 (비열 변화)', text: '$s_{T2}^0 - s_{T1}^0 - R\ln\frac{P_2}{P_1}$' }
+    caption: 순서가 아니라 갈래입니다. 먼저 물질의 모델(물성표 · 비압축성 · 이상기체)을 정하고 그에 맞는 식을 고릅니다. 어느 경우든 엔트로피는 성질이므로 처음과 끝 상태만 있으면 됩니다.
+  - id: entropy-transfer-gen
+    kind: schematic
+    section: 엔트로피 생성과 엔트로피 방정식
+    title: 엔트로피를 바꾸는 두 가지 — 전달과 생성
+    figure: entropy-gen
+    labels:
+      system: 검사질량 (밀폐계)
+      change: '변화 S_2 − S_1'
+      gen: '생성 S_gen ≥ 0'
+      transfer: '전달 ∫δQ/T'
+      q: '열 Q (경계 온도 T)'
+      balance: 'S_2 − S_1 = ∫δQ/T + S_gen'
+    caption: 열이 경계를 넘을 때 엔트로피가 함께 들어오고(나가면 함께 나가고), 계 안의 비가역성이 엔트로피를 새로 만듭니다. 일은 엔트로피를 실어 나르지 않습니다.
+  - id: entropy-split
+    kind: schematic
+    section: 엔트로피 생성과 엔트로피 방정식
+    title: 엔트로피 변화 = 전달 + 생성
+    figure: bar-split
+    labels:
+      total: '엔트로피 변화 S_2 − S_1'
+      a: '열에 따른 전달 ∫δQ/T'
+      b: '생성 S_gen ≥ 0'
+    caption: '전달 항은 열의 방향에 따라 양수도 음수도 되지만 생성 항은 음수가 될 수 없습니다. 그래서 단열 과정에서는 엔트로피가 줄지 않고, 엔트로피를 줄이려면 반드시 열을 내보내야 합니다.'
+  - id: second-law-check
+    kind: flow
+    section: 엔트로피 증가의 원리
+    title: 과정의 가능 여부를 판정하는 순서
+    steps:
+      - { title: 계와 주위, text: 경계 · 주위 온도 $T_0$ }
+      - { title: 제1법칙, text: '$Q$, $W$, 끝 상태' }
+      - { title: '$\Delta S_{sys}$', text: 물성표 또는 관계식 }
+      - { title: '$\Delta S_{surr}$', text: '$-Q/T_0$' }
+      - { title: 판정, text: '$\Delta S_{net} \ge 0$?' }
+    caption: '제1법칙으로 에너지 수지를 먼저 맞춘 뒤, 계와 주위의 엔트로피 변화를 더해 부호를 봅니다. 양수면 실제로 일어나는 과정, 0이면 가역 과정, 음수면 일어날 수 없는 과정입니다.'

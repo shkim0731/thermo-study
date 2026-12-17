@@ -5,66 +5,78 @@ en: Thermodynamics
 textbook: Borgnakke & Sonntag, Fundamentals of Thermodynamics 10판
 order: 1
 # 1차 수업 범위(교재 장 번호). 폴더가 없는 장은 '준비 중'으로 표시됩니다.
-chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14]
-scopeNote: 14장은 상평형 일부만. 11·13·15장은 추후.
+chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+scopeNote: 11장 이후는 다루지 않습니다.
 overview: overview.md
 # 모듈 키워드 맵(20~40 노드): 챕터 키워드를 id로 참조합니다. 장이 늘면 노드를 더합니다.
 map:
   nodes:
-    # 1장
-    - {k: sys, x: 0.05, y: 0.02}
-    - {k: state, x: 0.05, y: 0.3}
-    - {k: process, x: 0.2, y: 0.16}
-    - {k: cycle, x: 0.3, y: 0.02}
-    - {k: pathfn, x: 0.33, y: 0.3}
-    - {k: statefn, x: 0.2, y: 0.46}
-    - {k: pressure, x: 0.0, y: 0.6}
-    - {k: temp, x: 0.14, y: 0.78}
-    - {k: zeroth, x: 0.1, y: 1.0}
-    # 2장
-    - {k: table, x: 0.43, y: 0.47}
-    - {k: ideal, x: 0.3, y: 0.64}
-    - {k: pure, x: 0.45, y: 0.66}
-    - {k: phase, x: 0.36, y: 0.84}
-    - {k: sat, x: 0.52, y: 0.84}
-    - {k: quality, x: 0.66, y: 1.0}
-    # 3장
-    - {k: first, x: 0.64, y: 0.02}
-    - {k: energy, x: 0.88, y: 0.14}
-    - {k: work, x: 0.52, y: 0.24}
-    - {k: heat, x: 0.74, y: 0.3}
-    - {k: bwork, x: 0.6, y: 0.44}
-    - {k: poly, x: 0.7, y: 0.62}
-    - {k: internal, x: 0.86, y: 0.42}
-    - {k: enthalpy, x: 0.86, y: 0.66}
-    - {k: cv, x: 1.0, y: 0.28}
-    - {k: cp, x: 0.92, y: 0.9}
-    # 4장
-    - {k: cvol, x: 0.79, y: 1.0}
+    # 1장: 계·상태·과정
+    - {k: sys, row: 0, col: 2.5, note: 경계로 나눈 해석 대상}
+    - {k: state, row: 1, col: 0.5, note: 성질로 정해지는 조건}
+    - {k: process, row: 1, col: 2.5, note: 상태의 변화}
+    - {k: cycle, row: 1, col: 4.5, note: 처음 상태로 복귀}
+    # 2장: 물질의 성질 / 3장: 제1법칙 / 5장: 제2법칙
+    - {k: pure, row: 2, col: 0, note: 상변화 · 물성표}
+    - {k: ideal, row: 2, col: 1, note: '$Pv = RT$'}
+    - {k: work, row: 2, col: 2, note: '$W = \int F\,dx$'}
+    - {k: heat, row: 2, col: 3, note: 온도 차로 전달}
+    - {k: first, row: 2, col: 4, note: '$\Delta E = Q - W$'}
+    - {k: secondlaw, row: 2, col: 5, note: 과정의 방향과 한계}
+    - {k: sat, row: 3, col: 0, note: 두 상이 공존}
+    - {k: table, row: 3, col: 1, note: 두 성질로 값 찾기}
+    - {k: bwork, row: 3, col: 2, note: '$\int P\,dV$'}
+    - {k: energy, row: 3, col: 3, note: '$E = I + KE + PE$'}
+    - {k: enthalpy, row: 3, col: 4, note: '$H = I + PV$'}
+    - {k: carnot, row: 3, col: 5, note: '$\eta = 1 - T_L/T_H$'}
+    - {k: quality, row: 4, col: 0, note: '$x = m_g/m$'}
+    - {k: poly, row: 4, col: 2, note: '$PV^n = C$'}
+    # 4장: 검사체적 / 6장: 엔트로피
+    - {k: cvol, row: 4, col: 4, note: 질량이 드나드는 공간}
+    - {k: entropy, row: 4, col: 5, note: '$dS = (\delta Q/T)_{rev}$'}
+    - {k: sfee, row: 5, col: 3, note: 정상유동 에너지 보존}
+    - {k: cv-entropy, row: 5, col: 4, note: '$dS_{cv}/dt$ 수지'}
+    - {k: entgen, row: 5, col: 5, note: '$S_{gen} \ge 0$'}
+    # 7장: 장치 효율 / 8장: 엑서지
+    - {k: turbine, row: 6, col: 3, note: '$w = h_i - h_e$'}
+    - {k: cv-eta-turbine, row: 6, col: 4, note: '$\eta_T = w/w_s$'}
+    - {k: exergy, row: 6, col: 5, note: 최대 유용 일}
+    - {k: ex-eta2, row: 7, col: 5, note: 얻은 ÷ 공급한 엑서지}
+    # 9장: 증기 사이클 / 10장: 기체 사이클
+    - {k: rankine, row: 7, col: 3, note: 펌프·보일러·터빈·응축기}
+    - {k: brayton, row: 7, col: 4, note: 등엔트로피 2 + 정압 2}
+    - {k: vcr-cycle, row: 8, col: 3, note: 압축·응축·교축·증발}
+    - {k: otto, row: 8, col: 4, note: '$\eta = 1 - r_v^{1-k}$'}
   edges:
-    - [sys, state, 가 가지는]
-    - [state, process, 변화]
-    - [process, cycle, 모이면]
-    - [cycle, first, "∮δQ = ∮δW"]
-    - [pathfn, work, 예]
-    - [pathfn, heat, 예]
-    - [statefn, state, 에만 의존]
-    - [pressure, state, 결정]
-    - [temp, state, 결정]
-    - [zeroth, temp, 측정 근거]
-    - [state, table, 두 성질로 찾기]
-    - [pressure, ideal, Pv = RT]
-    - [pure, phase, 상변화]
-    - [phase, sat, 경계선]
-    - [sat, quality, 혼합물, condition]
-    - [quality, table, "vf, vg"]
+    - [sys, state, 가진 상태]
+    - [sys, process, 겪는 변화]
+    - [process, cycle, 되돌아오면]
+    - [state, pure, 물질의 상태]
+    - [state, ideal, 기체 근사, condition]
+    - [process, work, 경계를 넘는 에너지]
+    - [process, heat, '']
+    - [cycle, first, 에너지 보존]
+    - [cycle, secondlaw, 방향·한계]
+    - [pure, sat, 상변화]
+    - [pure, table, 값 찾기]
+    - [work, bwork, 부피 변화]
     - [first, energy, ΔE]
-    - [first, work, − W]
-    - [first, heat, + Q]
-    - [energy, internal, 주된 항]
-    - [internal, enthalpy, + PV]
-    - [work, bwork, ∫P dV]
-    - [bwork, poly, PVⁿ = C]
-    - [internal, cv, ∂i/∂T]
-    - [enthalpy, cp, ∂h/∂T]
-    - [enthalpy, cvol, 흐르는 유체의 에너지]
+    - [energy, enthalpy, + PV]
+    - [secondlaw, carnot, 가역 사이클]
+    - [sat, quality, 혼합물]
+    - [bwork, poly, 경로 가정]
+    - [enthalpy, cvol, 흐르는 유체]
+    - [carnot, entropy, ∮δQ/T]
+    - [cvol, sfee, 에너지]
+    - [cvol, cv-entropy, 엔트로피]
+    - [entropy, cv-entropy, '']
+    - [entropy, entgen, 비가역]
+    - [sfee, turbine, 장치]
+    - [turbine, cv-eta-turbine, 실제 ÷ 이상]
+    - [cv-entropy, cv-eta-turbine, 등엔트로피 기준]
+    - [entgen, exergy, T₀ × 생성 = 파괴]
+    - [exergy, ex-eta2, 효율]
+    - [cv-eta-turbine, rankine, 증기 사이클]
+    - [cv-eta-turbine, brayton, 기체 사이클]
+    - [rankine, vcr-cycle, 역방향]
+    - [brayton, otto, 왕복 기관]

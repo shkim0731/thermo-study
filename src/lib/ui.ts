@@ -27,13 +27,16 @@ export const KIND_LABEL: Record<KeywordKind, string> = {
 };
 
 /** 노드 종류별 색: 맵 테두리(stroke), 글자·배지(text) */
-export const KIND_STYLE: Record<KeywordKind, { stroke: string; text: string; dashed?: boolean }> = {
-  concept: { stroke: "stroke-k-concept", text: "text-k-concept" },
-  law: { stroke: "stroke-k-law", text: "text-k-law" },
-  equation: { stroke: "stroke-k-equation", text: "text-k-equation" },
-  condition: { stroke: "stroke-k-condition", text: "text-k-condition", dashed: true },
-  application: { stroke: "stroke-k-application", text: "text-k-application" },
+export const KIND_STYLE: Record<KeywordKind, { border: string; text: string; dashed?: boolean }> = {
+  concept: { border: "border-k-concept", text: "text-k-concept" },
+  law: { border: "border-k-law", text: "text-k-law" },
+  equation: { border: "border-k-equation", text: "text-k-equation" },
+  condition: { border: "border-k-condition", text: "text-k-condition", dashed: true },
+  application: { border: "border-k-application", text: "text-k-application" },
 };
+
+/** 키워드 맵의 상자 */
+export const mapCard = "flex h-full w-full flex-col justify-center overflow-hidden rounded-xl border-2 bg-page px-2 text-center";
 
 /** 노드 종류 배지 */
 export const kindBadge = (k: KeywordKind) =>

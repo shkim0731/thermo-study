@@ -7,7 +7,7 @@ import { chapterSlug } from "@/lib/content/load";
 import { md } from "@/lib/markdown";
 import { moduleFrom, type ModuleParams } from "@/lib/routes";
 import { band, block, empty, mainPad, wrap } from "@/lib/ui";
-import { moduleKeywordViews } from "@/lib/view";
+import { mapView, moduleKeywordViews } from "@/lib/view";
 
 export async function generateMetadata({ params }: { params: ModuleParams }): Promise<Metadata> {
   const m = await moduleFrom(params);
@@ -50,7 +50,7 @@ export default async function ModuleHome({ params }: { params: ModuleParams }) {
         {m.map && (
           <section className={block}>
             <h3>모듈 키워드 맵</h3>
-            <KeywordMap keywords={keywords} map={m.map} scope="module" />
+            <KeywordMap keywords={keywords} map={mapView(m.map)} scope="module" />
           </section>
         )}
 

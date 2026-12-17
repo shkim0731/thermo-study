@@ -4,6 +4,7 @@ import { evaluate } from "mathjs";
 import type { Chapter, Module } from "../content/load";
 import type { CaseData, Question } from "../content/schema";
 import { md, mdInline, tex } from "../markdown";
+import { mapView } from "../view";
 import { rng, shuffle } from "./rng";
 import type { Bank, BankItem, BlankItem, CaseView, CaseVariant, DeriveItem, StepView, Variant } from "./types";
 import { formatNum, formatParam } from "./vars";
@@ -106,8 +107,8 @@ function blankItem(m: Module, c: Chapter): BlankItem | undefined {
     source: "키워드 맵에서 자동 생성",
     q: md("키워드 맵의 빈칸에 알맞은 용어를 단어 은행에서 고르세요."),
     explain: "",
-    map: c.map,
-    terms: Object.fromEntries(c.keywords.map((k) => [k.id, { term: k.term, kind: k.kind, desc: mdInline(k.desc) }])),
+    map: mapView(c.map),
+    terms: Object.fromEntries(c.keywords.map((k) => [k.id, { term: k.term, kind: k.kind, desc: k.desc.map(mdInline).join(" · ") }])),
     others: shuffle(rng(c.slug), others).slice(0, 6),
   };
 }

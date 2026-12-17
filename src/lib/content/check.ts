@@ -108,9 +108,11 @@ function checkMap(map: KeywordMap, keywords: Set<string>, where: string): string
   for (const n of map.nodes) {
     if (!keywords.has(n.k)) out.push(`${where}.nodes: '${n.k}'는 키워드에 없습니다`);
     if (nodes.has(n.k)) out.push(`${where}.nodes: '${n.k}'가 중복됩니다`);
-    if ((n.x === undefined) !== (n.y === undefined)) out.push(`${where}.nodes: '${n.k}'는 x와 y를 함께 적어야 합니다`);
     nodes.add(n.k);
   }
+  for (const n of map.nodes)
+    for (const m of map.nodes)
+      if (n.k < m.k && n.row === m.row && Math.abs(n.col - m.col) < 0.9) out.push(`${where}.nodes: '${n.k}'와 '${m.k}'가 같은 자리(row ${n.row})에서 겹칩니다`);
   for (const [a, b] of map.edges)
     for (const k of [a, b]) if (!nodes.has(k)) out.push(`${where}.edges: '${k}'는 맵 노드에 없습니다 (${a} → ${b})`);
   return out;
