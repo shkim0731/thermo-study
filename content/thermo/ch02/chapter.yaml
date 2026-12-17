@@ -1,0 +1,92 @@
+# 열역학 2장 — 시제품 content.js에서 변환 (kind는 검토 필요)
+no: 2
+title: 순수물질의 성질
+en: Properties of a pure substance
+lead: 물처럼 화학 조성이 균일한 순수물질은 압력과 온도에 따라 액체, 증기, 또는 둘이 섞인 포화 혼합물로 존재합니다. 상태를 정하고 물성표에서 값을 읽는 방법이 이후 모든 계산의 바탕이 됩니다.
+summary:
+  - 순수물질은 화학 조성이 균일하고 변하지 않는 물질입니다. 상이 섞여 있어도 순수물질이며, 공기도 화학 변화가 없으면 순수물질로 봅니다.
+  - P–T 상선도에는 삼중점과 임계점이 있고, T–v 선도에서 상태는 압축액, 포화 혼합물, 과열증기로 나뉩니다.
+  - 포화 혼합물에서 건도 x는 전체 질량 중 증기의 질량 비율이며, 비체적 등은 v = v_f + x v_fg로 계산합니다.
+  - 포화 증기선에서 멀리 떨어진 기체는 이상기체 Pv = RT로 근사할 수 있습니다.
+  - 상태는 먼저 포화표(B.1.1, B.1.2)와 비교해 상을 판정한 뒤, 해당 표(B.1.3 과열증기, B.1.4 압축액)에서 값을 읽고 필요하면 선형 보간합니다.
+keywords:
+  - id: pure
+    term: 순수물질
+    en: Pure substance
+    kind: concept
+    desc: 화학 조성이 균일하고 변하지 않는 물질. 물의 모든 상(액체, 증기, 혼합물)이 해당합니다.
+  - id: phase
+    term: 상선도
+    en: Phase diagram
+    kind: concept
+    desc: P–T 평면에 고체·액체·증기 영역과 경계(포화선)를 나타낸 그림. 온도를 올리거나 압력을 낮추면 증발합니다.
+  - id: triple
+    term: 삼중점
+    en: Triple point
+    kind: concept
+    desc: 고체·액체·증기가 공존하는 상태. 물은 약 0.01 ℃, 0.6113 kPa.
+  - id: critical
+    term: 임계점
+    en: Critical point
+    kind: concept
+    desc: 포화 액체선과 포화 증기선이 만나는 점. 이보다 높으면 액체와 증기의 구분이 사라집니다. 물은 약 374 ℃, 22.1 MPa.
+  - id: sat
+    term: 포화 상태
+    en: Saturated state
+    kind: concept
+    desc: 주어진 압력에서 상변화가 일어나는 상태. 포화온도 T_sat와 포화압력 P_sat는 일대일로 대응합니다.
+  - id: compressed
+    term: 압축액
+    en: Compressed (subcooled) liquid
+    kind: concept
+    desc: 주어진 압력에서 포화온도보다 낮은 액체(v < v_f). 표 B.1.4.
+  - id: superheated
+    term: 과열증기
+    en: Superheated vapor
+    kind: concept
+    desc: 주어진 압력에서 포화온도보다 높은 증기(v > v_g). 표 B.1.3.
+  - id: quality
+    term: 건도
+    en: Quality, x
+    kind: concept
+    desc: 포화 혼합물에서 증기 질량의 비율. $x=m_{vap}/m$, 포화액 x = 0, 포화증기 x = 1.
+  - id: ideal
+    term: 이상기체
+    en: Ideal gas
+    kind: equation
+    desc: 분자 간 힘을 무시할 수 있는 기체. $Pv=RT$, $R=\bar R/M$, $\bar R=8.3145\ \text{kJ/kmol}\cdot\text{K}$.
+  - id: table
+    term: 물성표
+    en: Property table
+    kind: application
+    desc: '부록 B.1(물): B.1.1 포화(온도 기준), B.1.2 포화(압력 기준), B.1.3 과열증기, B.1.4 압축액, B.1.5 포화 고체-증기.'
+  - id: interp
+    term: 선형 보간
+    en: Interpolation
+    kind: equation
+    desc: 표의 두 값 사이를 직선으로 추정. $y_3=y_1+(x_3-x_1)\dfrac{y_2-y_1}{x_2-x_1}$.
+map:
+  nodes:
+    - {k: pure, x: 0.5, y: 0.1}
+    - {k: phase, x: 0.22, y: 0.3}
+    - {k: triple, x: 0.1, y: 0.58}
+    - {k: critical, x: 0.3, y: 0.62}
+    - {k: sat, x: 0.56, y: 0.44}
+    - {k: compressed, x: 0.36, y: 0.88}
+    - {k: superheated, x: 0.86, y: 0.5}
+    - {k: quality, x: 0.62, y: 0.76}
+    - {k: ideal, x: 0.88, y: 0.18}
+    - {k: table, x: 0.86, y: 0.86}
+    - {k: interp, x: 0.62, y: 0.98}
+  edges:
+    - [pure, phase, 상 구분]
+    - [phase, triple, '']
+    - [phase, critical, '']
+    - [phase, sat, 경계선]
+    - [sat, compressed, T < T_sat]
+    - [sat, superheated, T > T_sat]
+    - [sat, quality, 혼합 비율]
+    - [superheated, ideal, P↓ T↑ 근사]
+    - [quality, table, 'v_f, v_g']
+    - [superheated, table, B.1.3]
+    - [table, interp, 표 사이 값]

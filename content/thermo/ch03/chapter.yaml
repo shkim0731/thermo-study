@@ -1,0 +1,92 @@
+# 열역학 3장 — 시제품 content.js에서 변환 (kind는 검토 필요)
+no: 3
+title: 열역학 제1법칙과 에너지
+en: First law and energy
+lead: 제1법칙은 에너지 보존입니다. 계의 에너지 변화는 들어온 열에서 계가 한 일을 뺀 값과 같습니다. 일과 열을 계산하는 방법, 그리고 엔탈피와 비열이라는 편리한 성질을 함께 배웁니다.
+summary:
+  - '계의 총에너지는 내부에너지, 운동에너지, 위치에너지의 합이며, 변화량은 열 전달에서 일을 뺀 값입니다: E₂ − E₁ = Q₁₋₂ − W₁₋₂.'
+  - 사이클에서는 에너지 변화가 0이므로 순 열전달과 순 일이 같습니다.
+  - 경계 이동 일은 W = ∫P dV이며, 폴리트로픽 과정 PVⁿ = C에서 n에 따라 정압·등온·정적 과정이 됩니다.
+  - 열은 온도 차로 전달되는 에너지이며 전도, 대류, 복사의 세 방식이 있습니다. Q = 0이면 단열 과정입니다.
+  - 엔탈피 H ≡ I + PV를 쓰면 정압 과정의 열전달이 Q₁₋₂ = H₂ − H₁로 간단해집니다.
+  - 정적비열 C_v와 정압비열 C_p는 온도 변화에 따른 내부에너지·엔탈피 변화를 나타내며, 이상기체에서는 C_p0 = C_v0 + R입니다.
+keywords:
+  - id: first
+    term: 열역학 제1법칙
+    en: First law
+    kind: law
+    desc: 에너지 보존. $E_2-E_1=Q_{1-2}-W_{1-2}$, 사이클에서는 $\oint\delta Q=\oint\delta W$.
+  - id: energy
+    term: 총에너지
+    en: Total energy
+    kind: concept
+    desc: $E=m(i+ke+pe)=mi+\tfrac12 mU^2+mgz$. 내부·운동·위치에너지의 합(U는 속도).
+  - id: work
+    term: 일
+    en: Work
+    kind: concept
+    desc: 힘이 변위를 따라 전달하는 에너지. $\delta W=F\,dx$. 계가 외부에 일을 하면 양수.
+  - id: bwork
+    term: 경계 이동 일
+    en: Boundary work
+    kind: equation
+    desc: 준평형 과정에서 경계가 움직일 때의 일. $W_{1-2}=\int_1^2 P\,dV$, P–V 선도 아래 면적.
+  - id: poly
+    term: 폴리트로픽 과정
+    en: Polytropic process
+    kind: equation
+    desc: $PV^n=C$. n = 0 정압, n = 1 등온(이상기체), n = ∞ 정적.
+  - id: heat
+    term: 열
+    en: Heat
+    kind: concept
+    desc: 온도 차에 의해 경계를 넘어 전달되는 에너지. Q = 0이면 단열 과정.
+  - id: mech
+    term: 열전달 방식
+    en: Heat transfer modes
+    kind: concept
+    desc: 전도 $\dot Q=-kA\,dT/dx$, 대류 $\dot Q=hA\Delta T$, 복사 $\dot Q=\varepsilon\sigma A(T_H^4-T_L^4)$.
+  - id: internal
+    term: 내부에너지
+    en: Internal energy
+    kind: concept
+    desc: 물질 내부 분자의 에너지. 총량 I, 비내부에너지 i (교재 표기 U, u).
+  - id: enthalpy
+    term: 엔탈피
+    en: Enthalpy
+    kind: concept
+    desc: $H\equiv I+PV$, $h\equiv i+Pv$. 정압 과정에서 $Q_{1-2}=H_2-H_1$.
+  - id: cv
+    term: 정적비열
+    en: Cv
+    kind: concept
+    desc: $C_v=(\partial i/\partial T)_v$. 체적 일정 시 단위 질량을 1도 올리는 데 필요한 열.
+  - id: cp
+    term: 정압비열
+    en: Cp
+    kind: concept
+    desc: $C_p=(\partial h/\partial T)_p$. 이상기체에서 $C_{p0}=C_{v0}+R$.
+map:
+  nodes:
+    - {k: first, x: 0.5, y: 0.12}
+    - {k: energy, x: 0.18, y: 0.26}
+    - {k: internal, x: 0.14, y: 0.58}
+    - {k: enthalpy, x: 0.34, y: 0.8}
+    - {k: work, x: 0.56, y: 0.44}
+    - {k: bwork, x: 0.6, y: 0.74}
+    - {k: poly, x: 0.66, y: 0.98}
+    - {k: heat, x: 0.86, y: 0.3}
+    - {k: mech, x: 0.88, y: 0.62}
+    - {k: cv, x: 0.1, y: 0.92}
+    - {k: cp, x: 0.36, y: 1}
+  edges:
+    - [first, energy, ΔE]
+    - [first, work, − W]
+    - [first, heat, + Q]
+    - [energy, internal, 주된 항]
+    - [internal, enthalpy, + PV]
+    - [work, bwork, ∫P dV]
+    - [bwork, poly, PVⁿ = C]
+    - [heat, mech, 전도·대류·복사]
+    - [internal, cv, ∂i/∂T]
+    - [enthalpy, cp, ∂h/∂T]

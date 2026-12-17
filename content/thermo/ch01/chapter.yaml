@@ -1,0 +1,93 @@
+# 열역학 1장 — 시제품 content.js에서 변환 (kind는 검토 필요)
+no: 1
+title: 서론과 기본 개념
+en: Introduction
+lead: 열역학은 열과 일의 형태로 에너지가 전달될 때 물질의 상태가 어떻게 변하는지를 다룹니다. 분석의 출발점은 경계를 정한 계와, 그 계의 상태를 나타내는 압력·온도 같은 성질입니다.
+summary:
+  - 계(system)는 질량·에너지 출입에 따라 고립계, 밀폐계, 개방계로 나뉩니다.
+  - 상태는 압력·온도 등에 대해 평형인 계의 조건이고, 과정은 상태 사이의 변화이며, 사이클은 처음 상태로 되돌아오는 과정의 합입니다.
+  - 절대압력은 게이지압력과 대기압의 합이고, 대기압은 기압계의 액주 높이로 잽니다.
+  - 두 물체가 각각 제3의 물체와 열평형이면 서로도 열평형이다(열역학 제0법칙).
+  - 단순 압축성 계의 상태는 두 개의 독립적인 강성적 성질로 완전히 결정됩니다.
+  - 성질(온도, 에너지, 엔탈피 등)은 상태함수이고, 일과 열은 경로에 따라 달라지는 경로함수입니다.
+keywords:
+  - id: sys
+    term: 계
+    en: System
+    kind: concept
+    desc: 분석 대상으로 경계를 정한 부분. 고립계(질량·에너지 출입 없음), 밀폐계(질량 출입 없음, 열·일 출입 있음), 개방계(질량·열·일 모두 출입).
+  - id: state
+    term: 상태
+    en: State
+    kind: concept
+    desc: 압력·온도 조건에 대해 열역학적 평형에 있는 계의 조건. 성질의 값으로 표현됩니다.
+  - id: process
+    term: 과정
+    en: Process
+    kind: concept
+    desc: 계가 한 상태에서 다른 상태로 변하는 것. 열 또는 일의 전달이 함께 일어납니다.
+  - id: cycle
+    term: 사이클
+    en: Cycle
+    kind: concept
+    desc: 여러 과정을 거친 뒤 계가 처음 상태로 돌아오는 것. 한 사이클 동안 계의 에너지 변화는 0입니다.
+  - id: pressure
+    term: 압력
+    en: Pressure
+    kind: concept
+    desc: 단위 면적당 작용하는 수직 방향 힘. 절대압력 $P_{abs}=P_{gauge}+P_{atm}$.
+  - id: temp
+    term: 온도
+    en: Temperature
+    kind: concept
+    desc: 뜨겁고 차가운 정도. 미시적으로는 분자의 병진 운동에너지의 척도. $K = {}^\circ\text{C} + 273.15$.
+  - id: zeroth
+    term: 열역학 제0법칙
+    en: Zeroth law
+    kind: law
+    desc: A와 B, B와 C가 각각 열평형이면 A와 C도 열평형이다. 온도 측정의 근거가 됩니다.
+  - id: intensive
+    term: 강성적 성질
+    en: Intensive property
+    kind: concept
+    desc: '계의 크기(질량)와 무관한 성질. 예: 압력, 온도, 비체적, 밀도.'
+  - id: extensive
+    term: 종량적 성질
+    en: Extensive property
+    kind: concept
+    desc: '계의 질량에 비례하는 성질. 예: 체적, 내부에너지, 엔탈피. 질량으로 나누면 비(比)성질(강성적)이 됩니다.'
+  - id: statefn
+    term: 상태함수
+    en: Point function
+    kind: concept
+    desc: 처음과 끝 상태만으로 값이 정해지는 양. 온도, 에너지, 엔탈피, 엔트로피 등 모든 성질.
+  - id: pathfn
+    term: 경로함수
+    en: Path function
+    kind: concept
+    desc: 과정의 경로에 따라 값이 달라지는 양. 일과 열. 미소량은 $\delta W,\ \delta Q$로 씁니다.
+map:
+  center: 계와 상태
+  nodes:
+    - {k: sys, x: 0.5, y: 0.14}
+    - {k: state, x: 0.5, y: 0.5}
+    - {k: process, x: 0.8, y: 0.36}
+    - {k: cycle, x: 0.86, y: 0.7}
+    - {k: pressure, x: 0.18, y: 0.3}
+    - {k: temp, x: 0.16, y: 0.62}
+    - {k: zeroth, x: 0.16, y: 0.9}
+    - {k: intensive, x: 0.42, y: 0.84}
+    - {k: extensive, x: 0.42, y: 0.98}
+    - {k: statefn, x: 0.7, y: 0.88}
+    - {k: pathfn, x: 0.92, y: 0.1}
+  edges:
+    - [sys, state, 가 가지는]
+    - [state, process, 변화]
+    - [process, cycle, 모이면]
+    - [pressure, state, 결정]
+    - [temp, state, 결정]
+    - [zeroth, temp, 측정 근거]
+    - [intensive, state, 2개로 결정]
+    - [extensive, intensive, ÷ 질량]
+    - [statefn, state, 에만 의존]
+    - [process, pathfn, 일·열]

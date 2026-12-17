@@ -1,0 +1,11 @@
+# 열역학 모듈 (설계서 1·6절)
+id: thermo
+title: 열역학
+en: Thermodynamics
+textbook: Borgnakke & Sonntag, Fundamentals of Thermodynamics 10판
+order: 1
+# 1차 수업 범위(교재 장 번호). 폴더가 없는 장은 '준비 중'으로 표시됩니다.
+chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14]
+scopeNote: 14장은 상평형 일부만. 11·13·15장은 추후.
+overview: overview.md
+# map: 모듈 키워드 맵(20~40 노드)은 2단계에서 작성

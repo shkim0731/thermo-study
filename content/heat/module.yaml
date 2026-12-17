@@ -1,0 +1,8 @@
+# 열전달 모듈 — 챕터 콘텐츠와 기호표(notation.yaml)는 강의노트 확인 후 추가
+id: heat
+title: 열전달
+en: Heat Transfer
+textbook: Incropera 8판
+order: 3
+chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+scopeNote: 5장은 집중용량법만. 13·14장은 추후.

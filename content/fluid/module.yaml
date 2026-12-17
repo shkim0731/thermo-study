@@ -1,0 +1,8 @@
+# 유체역학 모듈 — 챕터 콘텐츠와 기호표(notation.yaml)는 강의노트 확인 후 추가
+id: fluid
+title: 유체역학
+en: Fluid Mechanics
+textbook: Munson 9판
+order: 2
+chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+scopeNote: 10~12장은 추후.

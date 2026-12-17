@@ -1,0 +1,86 @@
+# 열역학 1장 문항 — 시제품에서 변환 (difficulty·keywords는 검토 필요)
+- id: thermo-01-ox-001
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [sys]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 밀폐계(closed system)는 경계를 통해 질량은 출입하지 않지만 열과 일은 출입할 수 있다.
+  answer: true
+  explain: 밀폐계는 질량 출입만 없고 열·일 전달은 가능합니다. 셋 다 없는 것은 고립계입니다.
+- id: thermo-01-mc-001
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [pressure]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 대기압이 101 kPa인 곳에서 게이지압력이 250 kPa인 타이어 내부의 절대압력은?
+  options:
+    - 149 kPa
+    - 250 kPa
+    - 351 kPa
+    - 101 kPa
+  answer: 2
+  explain: $P_{abs}=P_{gauge}+P_{atm}=250+101=351\,\text{kPa}$.
+- id: thermo-01-ox-002
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [pathfn]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 일(work)은 처음과 끝 상태만 같으면 경로와 관계없이 같은 값을 갖는다.
+  answer: false
+  explain: 일은 경로함수입니다. $W=\int P\,dV$는 P–V 선도에서 경로 아래 면적이므로 경로마다 다릅니다.
+- id: thermo-01-mc-002
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [intensive, extensive]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 다음 중 강성적 성질(intensive property)이 아닌 것은?
+  options:
+    - 압력
+    - 온도
+    - 비체적
+    - 체적
+  answer: 3
+  explain: 체적은 질량에 비례하는 종량적 성질입니다. 질량으로 나눈 비체적은 강성적 성질입니다.
+- id: thermo-01-ox-003
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [zeroth, temp]
+  source: 자체 (시제품)
+  inChapter: true
+  q: A가 B와 열평형이고 B가 C와 열평형이면, A와 C를 접촉시켜도 순 열전달은 없다.
+  answer: true
+  explain: 열역학 제0법칙의 내용입니다. 온도계(B)로 온도를 비교할 수 있는 근거가 됩니다.
+- id: thermo-01-mc-003
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [state, intensive]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 단순 압축성 계의 상태를 완전히 결정하는 데 필요한 독립적인 강성적 성질의 수는?
+  options:
+    - 1개
+    - 2개
+    - 3개
+    - 4개
+  answer: 1
+  explain: '단순 압축성 계는 두 개의 독립적인 강성적 성질(예: P와 T, P와 v)로 상태가 정해집니다.'
+- id: thermo-01-ox-004
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [cycle, statefn]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 한 사이클을 마친 계의 에너지 변화량은 0이다.
+  answer: true
+  explain: '사이클은 처음 상태로 돌아오므로 상태함수인 에너지의 변화는 0입니다: $\oint dE = 0$.'

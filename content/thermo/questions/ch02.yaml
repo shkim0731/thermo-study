@@ -1,0 +1,91 @@
+# 열역학 2장 문항 — 시제품에서 변환 (difficulty·keywords는 검토 필요)
+- id: thermo-02-ox-001
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [pure]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 물-증기 혼합물은 두 상이 섞여 있으므로 순수물질이 아니다.
+  answer: false
+  explain: 화학 조성이 균일하면 상이 섞여 있어도 순수물질입니다. 반면 물-공기 혼합물은 순수물질이 아닙니다.
+- id: thermo-02-mc-001
+  type: mc
+  chapters: [2]
+  difficulty: 1
+  keywords: [quality]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 포화 혼합물에서 건도 x의 정의는?
+  options:
+    - 액체 질량 / 증기 질량
+    - 증기 질량 / 전체 질량
+    - 증기 체적 / 전체 체적
+    - 액체 질량 / 전체 질량
+  answer: 1
+  explain: $x=m_{vap}/m$입니다. 체적비가 아니라 질량비라는 점에 유의합니다.
+- id: thermo-02-mc-002
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [sat, superheated]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 1 MPa(포화온도 179.91 ℃)에서 190 ℃인 물의 상태는?
+  options:
+    - 압축액
+    - 포화 혼합물
+    - 과열증기
+    - 고체
+  answer: 2
+  explain: 주어진 압력에서 포화온도보다 높으므로 과열증기이며, 표 B.1.3에서 값을 읽습니다.
+- id: thermo-02-mc-003
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [compressed, table]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 10 MPa에서 v_f = 0.001452 m³/kg일 때, v = 0.00104 m³/kg인 물의 상태는?
+  options:
+    - 압축액
+    - 포화액
+    - 포화 혼합물
+    - 과열증기
+  answer: 0
+  explain: $v< v_f$이므로 압축액입니다. 표 B.1.4에서 보간하면 약 101 ℃입니다.
+- id: thermo-02-ox-002
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [critical]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 임계점보다 높은 압력에서는 액체와 증기를 구분하는 뚜렷한 상변화가 없다.
+  answer: true
+  explain: 임계점에서 포화 액체선과 포화 증기선이 만나고, 그 위에서는 액체-증기 구분이 사라집니다.
+- id: thermo-02-mc-004
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [quality]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 어떤 압력에서 v_f = 0.001, v_g = 0.201 m³/kg이다. 건도 0.5인 혼합물의 비체적은?
+  options:
+    - 0.100 m³/kg
+    - 0.101 m³/kg
+    - 0.201 m³/kg
+    - 0.050 m³/kg
+  answer: 1
+  explain: $v=v_f+x(v_g-v_f)=0.001+0.5\times0.200=0.101\ \text{m}^3/\text{kg}$.
+- id: thermo-02-ox-003
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [ideal]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 이상기체 식 Pv = RT는 포화 증기선 가까이의 증기에서 가장 정확하다.
+  answer: false
+  explain: 이상기체 근사는 포화 증기선에서 멀리 떨어진 저압·고온 영역에서 잘 맞고, 포화선 근처에서는 오차가 큽니다.

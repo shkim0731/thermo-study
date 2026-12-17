@@ -1,0 +1,106 @@
+# 열역학 3장 문항 — 시제품에서 변환 (difficulty·keywords는 검토 필요)
+- id: thermo-03-ox-001
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [first]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 사이클 과정에서는 계가 받은 순 열량과 계가 한 순 일이 같다.
+  answer: true
+  explain: 사이클에서 $\oint dE=0$이므로 $\oint\delta Q=\oint\delta W$입니다.
+- id: thermo-03-mc-001
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [poly]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 폴리트로픽 과정 PVⁿ = C에서 n = 1이고 작동유체가 이상기체이면 어떤 과정인가?
+  options:
+    - 정압 과정
+    - 등온 과정
+    - 정적 과정
+    - 단열 과정
+  answer: 1
+  explain: PV = mRT = 일정이므로 온도가 일정한 등온 과정입니다. n = 0은 정압, n = ∞는 정적입니다.
+- id: thermo-03-mc-002
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [bwork]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 강체 용기(체적 일정) 안의 기체를 가열할 때 경계 이동 일은?
+  options:
+    - P·V
+    - '0'
+    - Q와 같다
+    - mRT
+  answer: 1
+  explain: $dV=0$이므로 $W=\int P\,dV=0$이고, 가한 열은 모두 내부에너지 증가로 갑니다.
+- id: thermo-03-ox-002
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [enthalpy]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 정압 과정에서 밀폐계가 받은 열은 엔탈피 변화와 같다.
+  answer: true
+  explain: $Q_{1-2}=I_2-I_1+P(V_2-V_1)=H_2-H_1$ (운동·위치에너지 무시).
+- id: thermo-03-mc-003
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [mech]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 매질 없이 전자기파로 전달되는 열전달 방식은?
+  options:
+    - 전도
+    - 대류
+    - 복사
+    - 증발
+  answer: 2
+  explain: 복사는 매질이 필요 없으며 $\dot Q=\varepsilon\sigma A(T_H^4-T_L^4)$로 나타냅니다.
+- id: thermo-03-mc-004
+  type: mc
+  chapters: [3]
+  difficulty: 2
+  keywords: [cp, cv]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 공기를 이상기체로 볼 때 R = 0.287, C_v0 = 0.717 kJ/kg·K이다. C_p0는?
+  options:
+    - 0.430 kJ/kg·K
+    - 0.717 kJ/kg·K
+    - 1.004 kJ/kg·K
+    - 1.400 kJ/kg·K
+  answer: 2
+  explain: $C_{p0}=C_{v0}+R=0.717+0.287=1.004\ \text{kJ/kg}\cdot\text{K}$.
+- id: thermo-03-mc-005
+  type: mc
+  chapters: [3]
+  difficulty: 2
+  keywords: [poly]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 7 MPa의 공기가 n = 1.5인 폴리트로픽 과정으로 체적이 8배가 될 때 최종 압력은 약?
+  options:
+    - 875 kPa
+    - 309 kPa
+    - 2475 kPa
+    - 110 kPa
+  answer: 1
+  explain: $P_2=P_1(V_1/V_2)^{n}=7000\times(1/8)^{1.5}\approx309\ \text{kPa}$.
+- id: thermo-03-ox-003
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [cv, cp]
+  source: 자체 (시제품)
+  inChapter: true
+  q: 비압축성에 가까운 액체에서는 정적비열과 정압비열이 거의 같다.
+  answer: true
+  explain: $dh=di+d(Pv)\approx di$이므로 $C_v\approx C_p\approx C$입니다.

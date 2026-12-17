@@ -1,0 +1,7 @@
+# 열역학 기호표 — 강의노트 표기 기준 (설계서 8절)
+symbols:
+  - { sym: 'I,\ i', meaning: (비)내부에너지, unit: 'kJ, kJ/kg' }
+  - { sym: 'H,\ h', meaning: (비)엔탈피, unit: 'kJ, kJ/kg' }
+  - { sym: 'U', meaning: 속도, unit: 'm/s' }
+units: SI, 온도는 K와 °C 병기
+terms: { "control volume": 검사체적, "quality": 건도 }
