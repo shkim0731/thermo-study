@@ -1,0 +1,302 @@
+# 유체역학 1장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-01-ox-001
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [fluid-definition, shear-stress]
+  source: 자체
+  inChapter: true
+  q: 유체는 전단응력이 어떤 한계값을 넘어야 비로소 변형하기 시작하는 물질이다.
+  answer: false
+  explain: 유체는 아무리 작은 전단응력에도 연속적으로 변형하는 물질입니다. 한계값(항복응력)을 넘어야 흐르는 빙엄 소성체는 비뉴턴 유체로 따로 구분합니다.
+- id: fluid-01-ox-002
+  type: ox
+  chapters: [1]
+  difficulty: 1
+  keywords: [viscosity, newton-viscosity-law]
+  source: 자체
+  inChapter: true
+  q: 정지해 있는 유체 안에서는 점성계수가 0이 아니더라도 점성에 의한 전단응력이 0이다.
+  answer: true
+  explain: '전단응력은 $\tau = \mu\,du/dy$이므로 속도 기울기가 없으면 0입니다. 점성은 유체가 움직일 때만 드러나며, 그래서 2장 정역학에서는 $F_\mu = 0$으로 둡니다.'
+- id: fluid-01-ox-003
+  type: ox
+  chapters: [1]
+  difficulty: 2
+  keywords: [newton-fluid-balance]
+  source: 자체
+  inChapter: true
+  q: 일정한 속도와 고도로 나는 비행기에서는 양력이 무게보다 커야 한다.
+  answer: false
+  explain: '속도와 고도가 일정하면 $a = 0$이므로 $\sum F = 0$입니다. 수직 방향으로는 양력과 무게가 같고, 수평 방향으로는 추력과 항력이 같습니다.'
+- id: fluid-01-ox-004
+  type: ox
+  chapters: [1]
+  difficulty: 2
+  keywords: [droplet-pressure, surface-tension]
+  source: 자체
+  inChapter: true
+  q: 같은 액체로 된 두 방울 가운데 반지름이 작은 방울의 안쪽 압력이 더 높다(바깥 압력은 같다).
+  answer: true
+  explain: '방울 안팎의 압력차는 $\Delta P = 2\sigma/R$이므로 반지름에 반비례합니다. 반지름이 절반이면 압력차는 2배입니다.'
+- id: fluid-01-ox-005
+  type: ox
+  chapters: [1]
+  difficulty: 2
+  keywords: [kinematic-viscosity, viscosity]
+  source: 자체
+  inChapter: true
+  q: 20 °C에서 물은 공기보다 점성계수도 크고 동점성계수도 크다.
+  answer: false
+  explain: '점성계수는 물($1.0\times10^{-3}$ Pa·s)이 공기($1.8\times10^{-5}$ Pa·s)보다 크지만, 밀도로 나눈 동점성계수는 공기($1.5\times10^{-5}\ \text{m}^2/\text{s}$)가 물($1.0\times10^{-6}\ \text{m}^2/\text{s}$)보다 큽니다. 공기의 밀도가 훨씬 작기 때문입니다.'
+- id: fluid-01-ox-006
+  type: ox
+  chapters: [1]
+  difficulty: 2
+  keywords: [length-scale-effect, surface-tension]
+  source: 자체
+  inChapter: true
+  q: 유동의 크기가 커질수록 중력에 비해 표면장력의 영향이 커진다.
+  answer: false
+  explain: '중력은 $l^3$에, 표면장력에 의한 힘은 $l$에 비례하므로 비는 $1/l^2$에 비례합니다. 크기가 커질수록 표면장력은 무시할 수 있게 되고, 물에서는 수 mm보다 작은 유동에서 표면장력이 우세합니다.'
+- id: fluid-01-ox-007
+  type: ox
+  chapters: [1]
+  difficulty: 3
+  keywords: [bulk-modulus, density]
+  source: 자체
+  inChapter: false
+  q: 체적탄성계수가 큰 유체일수록 같은 압력 증가에 대해 밀도가 더 많이 변한다.
+  answer: false
+  explain: '$E_v = dP/(d\rho/\rho)$이므로 밀도 변화율은 $d\rho/\rho = dP/E_v$입니다. $E_v$가 클수록 밀도가 덜 변하며, 그래서 $E_v$가 매우 큰 액체는 밀도를 일정하게 둡니다.'
+
+- id: fluid-01-mc-001
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [newton-fluid-balance]
+  source: 자체
+  inChapter: true
+  q: '유체의 운동 방정식 $ma = F_P + F_\mu + F_g$에서 정지한 유체(2장)를 다룰 때 남는 식은?'
+  options:
+    - '$ma = F_P + F_g$'
+    - '$0 = F_P + F_g$'
+    - '$0 = F_P + F_\mu$'
+    - '$ma = F_\mu + F_g$'
+  answer: 1
+  explain: '정지해 있으면 $a = 0$이고, 속도 기울기가 없어 점성의 힘도 0입니다. 압력의 힘과 중력만 남아 서로 평형을 이룹니다. $ma = F_P + F_g$는 점성만 무시한 3장의 식입니다.'
+- id: fluid-01-mc-002
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [fluid-definition]
+  source: 자체
+  inChapter: true
+  q: 같은 전단응력을 계속 걸어 둘 때 고체와 유체의 반응을 바르게 비교한 것은?
+  options:
+    - 고체와 유체 모두 일정한 변형에서 멈춘다
+    - 고체는 계속 변형하고 유체는 일정한 변형에서 멈춘다
+    - 고체는 일정한 변형에서 멈추고 유체는 계속 변형한다
+    - 고체와 유체 모두 계속 변형한다
+  answer: 2
+  explain: 고체에서는 전단응력이 변형의 크기를 정하므로 일정한 각에서 멈춥니다. 유체에서는 전단응력이 변형의 속도를 정하므로 응력이 있는 동안 계속 변형합니다.
+- id: fluid-01-mc-003
+  type: mc
+  chapters: [1]
+  difficulty: 2
+  keywords: [newton-viscosity-law, no-slip-condition]
+  source: 자체
+  inChapter: true
+  q: '평행한 두 판 사이에 뉴턴 유체가 있고 위 판을 일정한 속도로 끌고 있다. 다른 조건은 그대로 두고 판 사이 간격만 3배로 넓히면 판을 끄는 힘은?'
+  options:
+    - 3배가 된다
+    - 변하지 않는다
+    - 1/3이 된다
+    - 1/9이 된다
+  answer: 2
+  explain: '점착 조건에서 속도 분포는 직선이고 속도 기울기는 $U/b$입니다. 간격이 3배가 되면 기울기와 전단응력 $\tau = \mu U/b$가 1/3이 되므로 힘 $F = \tau A$도 1/3입니다.'
+- id: fluid-01-mc-004
+  type: mc
+  chapters: [1]
+  difficulty: 2
+  keywords: [non-newtonian-fluid, newton-viscosity-law]
+  source: 자체
+  inChapter: true
+  q: '어떤 유체의 전단응력을 속도 기울기에 대해 그렸더니 원점을 지나고 기울기가 점점 완만해지는 곡선이 되었다. 이 유체는?'
+  options:
+    - 뉴턴 유체
+    - 전단박화 유체
+    - 전단농화 유체
+    - 빙엄 소성체
+  answer: 1
+  explain: '원점과 곡선 위의 점을 이은 직선의 기울기가 겉보기 점성계수입니다. 곡선이 완만해지면 빨리 변형할수록 겉보기 점성계수가 작아지므로 전단박화 유체입니다. 빙엄 소성체는 원점이 아니라 항복응력에서 출발합니다.'
+- id: fluid-01-mc-005
+  type: mc
+  chapters: [1]
+  difficulty: 2
+  keywords: [capillary-rise, surface-tension]
+  source: 자체
+  inChapter: true
+  q: '깨끗한 유리관을 수은에 세웠더니 관 안의 액면이 바깥보다 내려갔다. 그 까닭으로 알맞은 것은?'
+  options:
+    - 수은의 표면장력이 물보다 작기 때문에
+    - 수은의 밀도가 커서 표면장력이 작용하지 않기 때문에
+    - '수은 분자끼리의 응집력이 유리와의 부착력보다 커서 접촉각이 $90^\circ$보다 크기 때문에'
+    - 유리관 안의 공기 압력이 바깥보다 높기 때문에
+  answer: 2
+  explain: '수은은 유리를 적시지 않아 접촉각이 약 $130^\circ$입니다. $h = 4\sigma\cos\theta/(\rho gD)$에서 $\cos\theta < 0$이므로 $h < 0$, 곧 액면이 내려갑니다. 수은의 표면장력은 오히려 물보다 큽니다.'
+- id: fluid-01-mc-006
+  type: mc
+  chapters: [1]
+  difficulty: 1
+  keywords: [mlt-dimension, viscosity]
+  source: 자체
+  inChapter: true
+  q: '점성계수 $\mu$의 차원은?'
+  options:
+    - '$ML^{-1}T^{-2}$'
+    - '$ML^{-1}T^{-1}$'
+    - '$L^2T^{-1}$'
+    - '$MLT^{-2}$'
+  answer: 1
+  explain: '$\mu = \tau/(du/dy)$이므로 압력의 차원 $ML^{-1}T^{-2}$를 속도 기울기의 차원 $T^{-1}$로 나누면 $ML^{-1}T^{-1}$입니다. $L^2T^{-1}$은 동점성계수의 차원입니다.'
+- id: fluid-01-mc-007
+  type: mc
+  chapters: [1]
+  difficulty: 3
+  keywords: [length-scale-effect, newton-fluid-balance]
+  source: 자체
+  inChapter: false
+  q: '어떤 유동을 모양은 그대로 두고 크기만 1/100로 줄였다. 중력에 대한 표면장력의 상대적 크기 $F_\sigma/F_g$는 어떻게 되는가? (같은 유체)'
+  options:
+    - 1/100이 된다
+    - 변하지 않는다
+    - 100배가 된다
+    - 10 000배가 된다
+  answer: 3
+  explain: '$F_\sigma/F_g \approx \sigma/(\rho g\,l^2)$이므로 크기가 1/100이면 비는 $100^2 = 10\,000$배가 됩니다. 미세 유로나 작은 방울에서 중력을 버리고 표면장력을 살리는 까닭입니다.'
+
+- id: fluid-01-calc-001
+  type: calc
+  chapters: [1]
+  difficulty: 1
+  keywords: [specific-gravity, specific-weight, density]
+  source: 자체
+  inChapter: true
+  q: '비중이 {sg}인 액체의 비중량은? (물의 밀도 $1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    sg: { min: 0.7, max: 1.5, step: 0.1 }
+  answer: sg * 1000 * 9.81
+  unit: N/m³
+  explain: '밀도는 $\rho = SG \times 1000\ \text{kg/m}^3$이고 비중량은 $\gamma = \rho g$입니다. $\gamma$ ≈ {answer} N/m³.'
+- id: fluid-01-calc-002
+  type: calc
+  chapters: [1]
+  difficulty: 1
+  keywords: [density]
+  source: 자체
+  inChapter: true
+  q: '절대압력 {P} kPa, 온도 {T} °C인 공기의 밀도는? (공기 $R = 287\ \text{J/kg·K}$, 이상기체)'
+  params:
+    P: { min: 100, max: 500, step: 100 }
+    T: { min: 0, max: 60, step: 20 }
+  answer: P * 1000 / (287 * (T + 273.15))
+  unit: kg/m³
+  explain: '$\rho = P/RT$에 압력은 Pa, 온도는 K로 넣습니다. $\rho$ ≈ {answer} kg/m³.'
+- id: fluid-01-calc-003
+  type: calc
+  chapters: [1]
+  difficulty: 2
+  keywords: [newton-viscosity-law, shear-stress, no-slip-condition]
+  source: 자체
+  inChapter: true
+  q: '고정된 바닥과 넓이 $0.5\ \text{m}^2$인 판 사이에 두께 {b} mm의 기름막(점성계수 {mu} Pa·s)이 있습니다. 판을 {U} m/s의 일정한 속도로 끄는 데 필요한 힘은? (속도 분포는 직선)'
+  params:
+    b: { min: 0.5, max: 2, step: 0.5 }
+    mu: { min: 0.1, max: 0.4, step: 0.1 }
+    U: { min: 0.5, max: 2, step: 0.5 }
+  answer: mu * U / (b / 1000) * 0.5
+  unit: N
+  explain: '점착 조건에서 속도 기울기는 $U/b$이고 전단응력은 $\tau = \mu U/b$입니다. 여기에 판의 넓이를 곱하면 $F = \tau A$ ≈ {answer} N입니다. 두께는 m로 바꿔 넣습니다.'
+- id: fluid-01-calc-004
+  type: calc
+  chapters: [1]
+  difficulty: 2
+  keywords: [droplet-pressure, surface-tension]
+  source: 자체
+  inChapter: true
+  q: '반지름 {R} mm인 물방울의 안쪽 압력은 바깥보다 얼마나 높습니까? (물의 표면장력 $0.073\ \text{N/m}$)'
+  params:
+    R: { min: 0.2, max: 2, step: 0.2 }
+  answer: 2 * 0.073 / (R / 1000)
+  unit: Pa
+  explain: '반으로 자른 방울의 힘 평형 $\Delta P\,\pi R^2 = 2\pi R\sigma$에서 $\Delta P = 2\sigma/R$ ≈ {answer} Pa입니다.'
+- id: fluid-01-calc-005
+  type: calc
+  chapters: [1]
+  difficulty: 2
+  keywords: [capillary-rise, surface-tension]
+  source: 자체
+  inChapter: true
+  q: '안지름 {D} mm인 유리관을 물에 세웠습니다. 접촉각이 {th}°일 때 관 안의 물이 올라가는 높이는? (물의 표면장력 $0.073\ \text{N/m}$, 밀도 $1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    D: { min: 0.5, max: 2, step: 0.5 }
+    th: { min: 0, max: 60, step: 20 }
+  answer: 4 * 0.073 * cos(th * pi / 180) / (1000 * 9.81 * D / 1000) * 1000
+  unit: mm
+  explain: '관 둘레를 당기는 표면장력의 수직 성분이 올라간 액주의 무게와 같으므로 $h = 4\sigma\cos\theta/(\rho gD)$입니다. 지름을 m로 넣어 계산하면 $h$ ≈ {answer} mm입니다.'
+- id: fluid-01-calc-006
+  type: calc
+  chapters: [1]
+  difficulty: 3
+  keywords: [bulk-modulus]
+  source: 자체
+  inChapter: false
+  q: '체적탄성계수가 $2.2\ \text{GPa}$인 물의 체적을 {p} % 줄이려면 압력을 얼마나 높여야 합니까?'
+  params:
+    p: { min: 0.5, max: 2, step: 0.5 }
+  answer: 2200 * p / 100
+  unit: MPa
+  explain: '$E_v = -dP/(dV/V)$에서 $\Delta P = E_v \times$ (체적 감소율)입니다. 필요한 압력 증가는 약 {answer} MPa로, 대기압(약 0.1 MPa)의 수백 배입니다.'
+
+- id: fluid-01-derive-001
+  type: derive
+  chapters: [1]
+  difficulty: 2
+  keywords: [newton-viscosity-law, no-slip-condition, shear-stress]
+  source: 자체
+  inChapter: true
+  q: '평행한 두 판 사이에서 판을 끄는 힘 $F = \mu UA/b$를 유도하는 단계를 올바른 순서로 배열하세요.'
+  derivation: plate-shear-force
+  mode: order
+  explain: '점착 조건으로 두 벽의 속도를 정하고, 그 사이의 직선 속도 분포에서 속도 기울기 $U/b$를 구한 뒤, 뉴턴의 점성 법칙으로 전단응력을, 면적을 곱해 힘을 얻습니다.'
+- id: fluid-01-derive-002
+  type: derive
+  chapters: [1]
+  difficulty: 2
+  keywords: [droplet-pressure, surface-tension]
+  source: 자체
+  inChapter: true
+  q: 반으로 자른 방울의 힘 평형에서 얻는 결과식을 고르세요.
+  derivation: drop-pressure-balance
+  mode: fill
+  distractors:
+    - '\Delta P = P_i - P_e = \frac{\sigma}{R}'
+    - '\Delta P = P_i - P_e = \frac{2\sigma}{R^2}'
+    - '\Delta P = P_i - P_e = 2\sigma R'
+  explain: '둘레를 당기는 힘 $2\pi R\sigma$와 단면을 미는 힘 $\Delta P\,\pi R^2$가 같으므로 $\Delta P = 2\sigma/R$입니다. 차원으로도 N/m를 m로 나누어야 Pa가 됩니다.'
+- id: fluid-01-derive-003
+  type: derive
+  chapters: [1]
+  difficulty: 3
+  keywords: [capillary-rise]
+  source: 자체
+  inChapter: true
+  q: '모세관 상승 높이 $h = 4\sigma\cos\theta/(\rho gD)$를 유도할 때 필요한 가정을 고르세요.'
+  derivation: capillary-rise-height
+  mode: assume
+  distractors:
+    - '액주가 일정한 가속도로 올라가고 있습니다: $a \ne 0$'
+    - '유체가 뉴턴 유체이고 속도 분포가 직선입니다.'
+    - '접촉각이 $90^\circ$라서 표면장력이 수평으로만 작용합니다.'
+  explain: '액주가 정지해 있어야 표면장력의 수직 성분과 무게가 평형을 이룹니다. 점성은 움직일 때만 드러나므로 이 평형에는 관계하지 않으며, 접촉각이 $90^\circ$이면 수직 성분이 없어 액면이 오르내리지 않습니다.'

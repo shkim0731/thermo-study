@@ -1,0 +1,308 @@
+# 유체역학 4장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-04-ox-001
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [steady-unsteady, convective-acceleration]
+  source: 자체
+  inChapter: true
+  q: 정상 유동에서는 어느 고정점에서도 속도가 시간에 따라 변하지 않으므로 유체 입자의 가속도는 항상 0이다.
+  answer: false
+  explain: '정상 유동에서 0이 되는 것은 국소 가속도 $\partial\vec U/\partial t$뿐입니다. 입자가 속도가 다른 곳으로 옮겨 가면 대류 가속도 $(\vec U\cdot\nabla)\vec U$가 남습니다. 유량이 일정한 노즐 속 입자가 빨라지는 것이 그 예입니다.'
+- id: fluid-04-ox-002
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [streamline, pathline, streakline]
+  source: 자체
+  inChapter: true
+  q: 정상 유동에서는 유선, 유적선, 유맥선이 모두 일치한다.
+  answer: true
+  explain: '정상 유동에서는 유선의 모양이 시간에 따라 변하지 않으므로, 입자는 처음 놓인 유선을 따라 움직이고 같은 점을 지난 입자들도 모두 같은 유선 위에 놓입니다.'
+- id: fluid-04-ox-003
+  type: ox
+  chapters: [4]
+  difficulty: 1
+  keywords: [kinematics, acceleration-field]
+  source: 자체
+  inChapter: true
+  q: 속도장이 주어지면 유체의 밀도나 작용하는 힘을 몰라도 가속도장을 구할 수 있다.
+  answer: true
+  explain: '가속도장은 속도장을 시간과 공간으로 미분한 $\vec a = \partial\vec U/\partial t + (\vec U\cdot\nabla)\vec U$로 정해집니다. 운동학의 양이라 밀도와 힘은 식에 나오지 않으며, 이들은 $ma = \sum F$를 세울 때 비로소 필요합니다.'
+- id: fluid-04-ox-004
+  type: ox
+  chapters: [4]
+  difficulty: 2
+  keywords: [streamline, pathline, steady-unsteady]
+  source: 자체
+  inChapter: true
+  q: 비정상 유동에서도 어느 한 순간에 그린 유선은 그 순간 그 위에 있는 입자가 앞으로 지나갈 길과 같다.
+  answer: false
+  explain: '유선은 한 순간의 속도 방향만 알려 줍니다. 비정상 유동에서는 다음 순간 유선의 모양이 바뀌므로 입자는 처음 유선을 벗어납니다. 유선과 유적선이 같아지는 것은 정상 유동일 때입니다.'
+- id: fluid-04-ox-005
+  type: ox
+  chapters: [4]
+  difficulty: 2
+  keywords: [convective-acceleration, local-acceleration]
+  source: 자체
+  inChapter: true
+  q: 어느 순간에나 모든 점의 속도가 서로 같은(공간에서 균일한) 유동이라면, 그 속도가 시간에 따라 변하더라도 대류 가속도는 0이다.
+  answer: true
+  explain: '대류 가속도 $(\vec U\cdot\nabla)\vec U$는 속도의 공간 기울기에 비례하므로 속도장이 균일하면 0입니다. 이때 입자의 가속도는 국소 가속도 $\partial\vec U/\partial t$뿐입니다.'
+- id: fluid-04-ox-006
+  type: ox
+  chapters: [4]
+  difficulty: 2
+  keywords: [streamline-coordinates]
+  source: 자체
+  inChapter: true
+  q: 정상 유동에서 유체 입자가 속력을 일정하게 유지하며 굽은 유선을 따라 움직이면 그 입자의 가속도는 0이다.
+  answer: false
+  explain: '속력이 일정하면 유선 방향 성분 $a_s = U\,\partial U/\partial s$는 0이지만, 속도의 방향이 바뀌므로 곡률 중심 쪽으로 $a_n = U^2/R$이 남습니다.'
+- id: fluid-04-ox-007
+  type: ox
+  chapters: [4]
+  difficulty: 3
+  keywords: [reynolds-transport-theorem, control-volume]
+  source: 자체
+  inChapter: false
+  q: 고정된 검사체적 안의 유동이 정상이면, 그 순간 검사체적과 겹쳐 있는 계가 가진 물리량 $B$의 변화율도 반드시 0이다.
+  answer: false
+  explain: '정상이면 수송정리 우변의 첫 항(검사체적 안의 변화율)만 0이 됩니다. 검사면을 통한 순유출 $\int_{cs}\rho b\,\vec U\cdot\hat n\,dA$가 0이 아니면 계의 변화율은 남습니다. 정상 유동 노즐에서 나가는 운동량이 들어오는 운동량보다 큰 것이 그 예입니다.'
+
+- id: fluid-04-mc-001
+  type: mc
+  chapters: [4]
+  difficulty: 1
+  keywords: [eulerian-description, lagrangian-description]
+  source: 자체
+  inChapter: true
+  q: 다음 중 오일러 기술에 해당하는 측정은?
+  options:
+    - 강물에 띄운 부표의 위치를 GPS로 계속 기록한다
+    - 다리 교각에 고정한 유속계로 그 지점의 유속을 계속 기록한다
+    - 관측 풍선을 띄워 풍선이 지나가는 곳의 기온을 기록한다
+    - 물에 섞은 추적 입자 하나의 궤적을 영상으로 추적한다
+  answer: 1
+  explain: 오일러 기술은 고정된 위치에서 그곳을 지나가는 유체를 관찰합니다. 부표, 풍선, 추적 입자는 모두 유체와 함께 움직이는 대상을 따라가므로 라그랑주 기술입니다.
+- id: fluid-04-mc-002
+  type: mc
+  chapters: [4]
+  difficulty: 1
+  keywords: [streakline]
+  source: 자체
+  inChapter: true
+  q: 흐르는 물속의 가는 관 끝에서 염료를 계속 흘려보내면서 어느 순간 사진을 찍었습니다. 사진에 찍힌 염료 줄기는 무엇입니까?
+  options:
+    - 유선
+    - 유적선
+    - 유맥선
+    - 등압선
+  answer: 2
+  explain: 염료 줄기는 관 끝이라는 한 점을 차례로 지나간 입자들이 사진을 찍는 순간 놓여 있는 자리를 이은 선이므로 유맥선입니다. 유동이 정상일 때에만 유선·유적선과 같은 모양이 됩니다.
+- id: fluid-04-mc-003
+  type: mc
+  chapters: [4]
+  difficulty: 2
+  keywords: [acceleration-field, convective-acceleration]
+  source: 자체
+  inChapter: true
+  q: '정상 2차원 속도장 $\vec U = 2x\,\hat\imath - 2y\,\hat\jmath$의 가속도장은?'
+  options:
+    - '$\vec a = 0$'
+    - '$\vec a = 2\,\hat\imath - 2\,\hat\jmath$'
+    - '$\vec a = 4x\,\hat\imath - 4y\,\hat\jmath$'
+    - '$\vec a = 4x\,\hat\imath + 4y\,\hat\jmath$'
+  answer: 3
+  explain: '$a_x = u\,\partial u/\partial x + v\,\partial u/\partial y = (2x)(2) + 0 = 4x$, $a_y = u\,\partial v/\partial x + v\,\partial v/\partial y = 0 + (-2y)(-2) = 4y$입니다. 정상 유동이지만 대류 가속도가 있고, $y$ 성분의 부호는 속도와 반대입니다.'
+- id: fluid-04-mc-004
+  type: mc
+  chapters: [4]
+  difficulty: 2
+  keywords: [local-acceleration, convective-acceleration, steady-unsteady]
+  source: 자체
+  inChapter: true
+  q: 단면이 점점 좁아지는 노즐에 일정한 유량으로 물이 흐릅니다. 노즐 중심선 위를 지나는 입자의 가속도에 대해 옳은 것은?
+  options:
+    - 국소 가속도와 대류 가속도가 모두 0이다
+    - 국소 가속도는 0이고 대류 가속도는 0이 아니다
+    - 국소 가속도는 0이 아니고 대류 가속도는 0이다
+    - 국소 가속도와 대류 가속도가 모두 0이 아니다
+  answer: 1
+  explain: '유량이 일정하므로 고정점의 속도가 시간에 따라 변하지 않아 국소 가속도는 0입니다. 그러나 입자는 좁은 쪽으로 가며 빨라지므로 대류 가속도 $u\,\partial u/\partial x$는 0이 아닙니다.'
+- id: fluid-04-mc-005
+  type: mc
+  chapters: [4]
+  difficulty: 2
+  keywords: [reynolds-transport-theorem]
+  source: 자체
+  inChapter: true
+  q: '레이놀즈 수송정리 $\dfrac{DB_{sys}}{Dt} = \dfrac{\partial}{\partial t}\displaystyle\int_{cv}\rho b\,dV + \int_{cs}\rho b\,\vec U\cdot\hat n\,dA$에서 우변 둘째 항이 뜻하는 것은?'
+  options:
+    - '검사면을 통해 $B$가 빠져나가는 순유출률'
+    - '검사체적 안에 든 $B$의 시간 변화율'
+    - '계가 가진 $B$의 시간 변화율'
+    - '검사체적 안에서 $B$가 새로 생기는 비율'
+  answer: 0
+  explain: '$\hat n$이 바깥 방향이므로 $\vec U\cdot\hat n$은 유출 면에서 양수, 유입 면에서 음수입니다. 따라서 둘째 항은 (나가는 유량 − 들어오는 유량), 곧 검사면을 통한 순유출률입니다.'
+- id: fluid-04-mc-006
+  type: mc
+  chapters: [4]
+  difficulty: 2
+  keywords: [extensive-intensive-b, reynolds-transport-theorem]
+  source: 자체
+  inChapter: true
+  q: '뉴턴의 제2법칙 $\sum\vec F = D(m\vec U)_{sys}/Dt$를 검사체적에 대한 식으로 옮기려 합니다. 레이놀즈 수송정리에 넣어야 하는 단위 질량당 양 $b$는?'
+  options:
+    - '$b = 1$'
+    - '$b = \rho$'
+    - '$b = \vec U$'
+    - '$b = \tfrac12U^2$'
+  answer: 2
+  explain: '계의 운동량 $B = m\vec U$를 질량으로 나눈 $b = \vec U$를 넣습니다. $b = 1$은 질량 보존, $b = \tfrac12U^2$은 운동에너지에 해당합니다. 이렇게 얻은 식이 5장의 운동량 방정식입니다.'
+- id: fluid-04-mc-007
+  type: mc
+  chapters: [4]
+  difficulty: 3
+  keywords: [reynolds-transport-theorem, control-volume]
+  source: 자체
+  inChapter: false
+  q: '속도 $20\ \text{m/s}$인 물 분류가, 같은 방향으로 $5\ \text{m/s}$의 일정한 속도로 달아나는 수레 위의 날개에 부딪힙니다. 수레와 함께 움직이는 검사체적을 잡았을 때, 검사면으로 들어오는 유량을 계산하는 데 쓰는 속도는?'
+  options:
+    - '$5\ \text{m/s}$'
+    - '$20\ \text{m/s}$'
+    - '$25\ \text{m/s}$'
+    - '$15\ \text{m/s}$'
+  answer: 3
+  explain: '움직이는 검사체적에서는 검사체적에서 본 상대 속도 $\vec W = \vec U - \vec U_{cv}$로 검사면 유량을 셉니다. 같은 방향이므로 $W = 20 - 5 = 15\ \text{m/s}$입니다.'
+
+- id: fluid-04-calc-001
+  type: calc
+  chapters: [4]
+  difficulty: 1
+  keywords: [velocity-field]
+  source: 자체
+  inChapter: true
+  q: '2차원 속도장의 성분이 $u = ax$, $v = -ay$입니다. 상수 $a$가 {a} 1/s일 때, 점 ({x0} m, {y0} m)에서의 속력은?'
+  params:
+    a: { min: 1, max: 3, step: 1 }
+    x0: { min: 1, max: 4, step: 1 }
+    y0: { min: 1, max: 3, step: 1 }
+  answer: a * sqrt(x0^2 + y0^2)
+  unit: m/s
+  explain: '속력은 속도 벡터의 크기 $|\vec U| = \sqrt{u^2 + v^2} = a\sqrt{x^2 + y^2}$입니다. 값을 넣으면 약 {answer} m/s입니다.'
+- id: fluid-04-calc-002
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [streamline-equation, streamline]
+  source: 자체
+  inChapter: true
+  q: '정상 2차원 속도장의 성분이 $u = ay$, $v = bx$입니다. $a$가 {a} 1/s, $b$가 {b} 1/s일 때, 점 ({x0} m, {y0} m)을 지나는 유선의 그 점에서의 기울기 $dy/dx$는?'
+  params:
+    a: { min: 1, max: 3, step: 1 }
+    b: { min: 2, max: 6, step: 2 }
+    x0: { min: 1, max: 3, step: 1 }
+    y0: { min: 1, max: 2, step: 1 }
+  answer: b * x0 / (a * y0)
+  unit: ''
+  explain: '유선은 속도 벡터에 접하므로 기울기는 $dy/dx = v/u = bx/(ay)$입니다. 값을 넣으면 약 {answer}입니다.'
+- id: fluid-04-calc-003
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [convective-acceleration, acceleration-field]
+  source: 자체
+  inChapter: true
+  q: '길이 {L} m인 노즐의 중심선을 따라 물의 속도가 입구 {U1} m/s에서 출구 {U2} m/s까지 거리에 비례해 늘어납니다. 유동이 정상일 때 출구를 지나는 입자의 가속도는?'
+  params:
+    L: { min: 0.2, max: 0.5, step: 0.1 }
+    U1: { min: 1, max: 3, step: 1 }
+    U2: { min: 6, max: 10, step: 2 }
+  answer: U2 * (U2 - U1) / L
+  unit: m/s²
+  explain: '정상 1차원 유동이므로 $a_x = u\,du/dx$입니다. 속도 기울기는 (출구 속도 − 입구 속도)/길이로 일정하고, 출구에서는 여기에 출구 속도를 곱합니다. 약 {answer} m/s²입니다.'
+- id: fluid-04-calc-004
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [material-derivative, local-acceleration]
+  source: 자체
+  inChapter: true
+  q: '곧은 관 속을 물이 {U} m/s의 일정한 속도로 흐릅니다. 어느 순간 물의 온도는 흐름 방향으로 1 m마다 {g} °C씩 높아지는 분포이고, 관의 고정된 각 지점에서 잰 온도는 매초 {c} °C씩 내려가고 있습니다. 물 입자 하나를 따라가며 잰 온도의 시간 변화율은?'
+  params:
+    U: { min: 2, max: 4, step: 1 }
+    g: { min: 0.5, max: 1.5, step: 0.5 }
+    c: { min: 0.2, max: 0.6, step: 0.2 }
+  answer: U * g - c
+  unit: °C/s
+  explain: '물질도함수 $DT/Dt = \partial T/\partial t + u\,\partial T/\partial x$를 씁니다. 국소 항은 고정점에서 잰 변화율(음수)이고, 대류 항은 유속과 온도 기울기의 곱입니다. 둘을 더하면 약 {answer} °C/s입니다.'
+- id: fluid-04-calc-005
+  type: calc
+  chapters: [4]
+  difficulty: 3
+  keywords: [streamline-coordinates]
+  source: 자체
+  inChapter: true
+  q: '정상 유동에서 곡률반경이 {R} m인 유선 위의 한 점을 입자가 속력 {U} m/s로 지납니다. 이 점에서 속력은 유선을 따라 1 m마다 {k} m/s씩 늘어납니다. 입자의 가속도 크기는?'
+  params:
+    R: { min: 0.4, max: 1, step: 0.2 }
+    U: { min: 2, max: 5, step: 1 }
+    k: { min: 1, max: 3, step: 1 }
+  answer: sqrt((U * k)^2 + (U^2 / R)^2)
+  unit: m/s²
+  explain: '유선 방향 성분 $a_s = U\,\partial U/\partial s$와 수직 방향 성분 $a_n = U^2/R$은 서로 직각이므로 크기는 $\sqrt{a_s^2 + a_n^2}$입니다. 약 {answer} m/s²입니다.'
+- id: fluid-04-calc-006
+  type: calc
+  chapters: [4]
+  difficulty: 2
+  keywords: [reynolds-transport-theorem, control-volume]
+  source: 자체
+  inChapter: true
+  q: '물탱크에 물이 {Qin} L/s로 들어오고, 단면적 {A0} cm²인 출구로 {U} m/s의 균일한 속도로 나갑니다. 탱크 안을 검사체적으로 잡을 때 검사체적 안 질량의 변화율은? (물의 밀도 $1000\ \text{kg/m}^3$)'
+  params:
+    Qin: { min: 4, max: 8, step: 1 }
+    A0: { min: 5, max: 15, step: 5 }
+    U: { min: 1, max: 2, step: 0.5 }
+  answer: Qin - 0.1 * A0 * U
+  unit: kg/s
+  explain: '수송정리에 $b = 1$을 넣으면 $dm_{cv}/dt = \dot m_{in} - \dot m_{out}$입니다. 들어오는 질량유량은 밀도와 체적유량의 곱이고, 나가는 질량유량은 $\rho AU$입니다(1 cm²는 0.0001 m²). 차를 구하면 약 {answer} kg/s입니다.'
+
+- id: fluid-04-derive-001
+  type: derive
+  chapters: [4]
+  difficulty: 2
+  keywords: [reynolds-transport-theorem, fluid-system, control-volume]
+  source: 자체
+  q: 레이놀즈 수송정리를 유도하는 단계를 올바른 순서로 배열하세요.
+  derivation: rtt-derivation
+  mode: order
+  explain: '시각 $t$에 계와 검사체적을 겹쳐 놓고, $\delta t$ 뒤 계를 검사체적 − 영역 Ⅰ + 영역 Ⅱ로 적은 다음, 차를 $\delta t$로 나누어 극한을 취합니다. 영역 Ⅰ·Ⅱ의 양이 각각 유입·유출 유량이 됩니다.'
+- id: fluid-04-derive-002
+  type: derive
+  chapters: [4]
+  difficulty: 2
+  keywords: [material-derivative, acceleration-field]
+  source: 자체
+  q: 속도장에서 입자의 가속도를 구하는 유도에서 가려진 결과식을 고르세요.
+  derivation: material-acceleration
+  mode: fill
+  distractors:
+    - '\vec a = \frac{D\vec U}{Dt} = \frac{\partial \vec U}{\partial t} + (\nabla \cdot \vec U)\vec U'
+    - '\vec a = \frac{D\vec U}{Dt} = \frac{\partial \vec U}{\partial t}'
+    - '\vec a = \frac{D\vec U}{Dt} = (\vec U \cdot \nabla)\vec U - \frac{\partial \vec U}{\partial t}'
+  explain: '공간 미분 세 항 $u\,\partial/\partial x + v\,\partial/\partial y + w\,\partial/\partial z$는 $\vec U\cdot\nabla$입니다. $\nabla\cdot\vec U$(발산)와는 다른 연산이며, 국소 항과 대류 항은 더해집니다.'
+- id: fluid-04-derive-003
+  type: derive
+  chapters: [4]
+  difficulty: 3
+  keywords: [streamline-coordinates, steady-unsteady]
+  source: 자체
+  q: '유선 좌표의 가속도 $a_s = U\,\partial U/\partial s$, $a_n = U^2/R$을 얻는 유도에서 가려진 가정을 고르세요.'
+  derivation: streamline-acceleration
+  mode: assume
+  distractors:
+    - '점성이 없는 유동으로 봅니다. 마찰이 없으므로 속력이 유선을 따라 변하지 않습니다.'
+    - '속도장이 공간에서 균일하다고 봅니다. 대류 항이 없으므로 국소 항만 남습니다.'
+    - '유선이 직선이라고 봅니다. 단위 벡터 $\hat s$의 방향이 변하지 않습니다.'
+  explain: '이 결과는 운동학의 식이라 점성과는 무관합니다. 필요한 것은 정상 유동이라는 가정으로, 국소 항이 사라지고 입자가 유선을 따라 움직이므로 $D/Dt = U\,\partial/\partial s$가 됩니다.'

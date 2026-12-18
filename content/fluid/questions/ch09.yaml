@@ -1,0 +1,300 @@
+# 유체역학 9장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-09-ox-001
+  type: ox
+  chapters: [9]
+  difficulty: 1
+  keywords: [surface-stress-integral, drag-force]
+  source: 자체
+  inChapter: true
+  q: 유체가 물체 표면에 주는 힘은 표면에 수직인 압력과 표면에 나란한 전단응력으로 이루어지고, 이를 표면 전체에 적분한 합력의 흐름 방향 성분이 항력이다.
+  answer: true
+  explain: '유체가 표면에 줄 수 있는 응력은 압력과 벽면 전단응력 두 가지입니다. 두 응력을 표면 전체에 더한 합력을 흐름 방향(항력)과 그에 수직인 방향(양력)으로 나눕니다.'
+- id: fluid-09-ox-002
+  type: ox
+  chapters: [9]
+  difficulty: 1
+  keywords: [drag-coefficient, reference-area]
+  source: 자체
+  inChapter: true
+  q: 항력계수는 물체의 모양만으로 정해지는 상수이므로 레이놀즈 수가 달라져도 같은 값을 쓴다.
+  answer: false
+  explain: '항력계수는 모양뿐 아니라 $Re$, $Ma$, $Fr$, 상대 거칠기의 함수입니다. 레이놀즈 수가 바뀌면 경계층의 상태와 박리 위치가 달라져 계수도 달라집니다.'
+- id: fluid-09-ox-003
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [bl-thickness, boundary-layer]
+  source: 자체
+  inChapter: true
+  q: 평판 위의 층류 경계층은 하류로 갈수록 두꺼워지지만, 두께를 앞전에서의 거리로 나눈 비 $\delta/x$는 하류로 갈수록 작아진다.
+  answer: true
+  explain: '$\delta = 5x/\sqrt{Re_x}$이므로 $\delta \propto \sqrt{x}$로 자라지만 $\delta/x = 5/\sqrt{Re_x}$는 $Re_x$가 커질수록 줄어듭니다. 레이놀즈 수가 클수록 경계층이 "얇다"는 근사가 잘 맞습니다.'
+- id: fluid-09-ox-004
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [boundary-layer-eq, blasius-solution]
+  source: 자체
+  inChapter: true
+  q: 평판 경계층 방정식은 나비에–스토크스 방정식에서 점성 항을 모두 버리고 관성 항과 압력 항만 남긴 식이다.
+  answer: false
+  explain: '경계층은 점성력을 살려야 하는 영역입니다. 버리는 것은 흐름 방향의 점성 항 $\nu\,\partial^2u/\partial x^2$과 평판의 압력 기울기이고, $\nu\,\partial^2u/\partial y^2$는 관성 항과 같은 크기로 남습니다.'
+- id: fluid-09-ox-005
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [local-friction-coeff, friction-drag]
+  source: 자체
+  inChapter: true
+  q: 층류 경계층이 덮은 평판에서 벽면 전단응력은 판의 어디에서나 같다.
+  answer: false
+  explain: '$\tau_w = 0.332\,\mu U_\infty\sqrt{U_\infty/\nu x}$라서 $x^{-1/2}$에 비례합니다. 앞전 가까이에서는 경계층이 얇아 속도 기울기가 크고, 하류로 갈수록 경계층이 두꺼워져 전단응력이 줄어듭니다.'
+- id: fluid-09-ox-006
+  type: ox
+  chapters: [9]
+  difficulty: 2
+  keywords: [pressure-drag, flow-separation]
+  source: 자체
+  inChapter: true
+  q: 압력항력은 압력이 만드는 힘이므로 유체의 점성과는 관계가 없다.
+  answer: false
+  explain: '점성이 없으면 원기둥 표면의 압력 분포가 앞뒤 대칭이 되어 압력항력이 0입니다(6장). 점성 때문에 경계층이 생기고 뒷면에서 박리해 후류의 압력이 회복되지 못하므로 앞뒤 압력 차가 생깁니다.'
+- id: fluid-09-ox-007
+  type: ox
+  chapters: [9]
+  difficulty: 1
+  keywords: [lift-force, angle-of-attack]
+  source: 자체
+  inChapter: true
+  q: 위아래가 대칭인 물체가 받음각 0으로 흐름 속에 놓이면 양력은 0이지만 항력은 0이 아니다.
+  answer: true
+  explain: '위아래 압력·전단응력 분포가 같아 수직 방향 성분은 서로 지워집니다. 흐름 방향으로는 마찰과 앞뒤 압력 차가 남아 항력이 생깁니다.'
+- id: fluid-09-mc-001
+  type: mc
+  chapters: [9]
+  difficulty: 1
+  keywords: [drag-coefficient, drag-force]
+  source: 자체
+  inChapter: true
+  q: 물체 표면의 압력과 전단응력을 직접 적분하는 대신 항력계수를 쓰는 까닭으로 가장 알맞은 것은?
+  options:
+    - 표면 응력의 적분으로는 항력을 구할 수 없기 때문에
+    - 표면의 모든 점에서 응력을 알려면 속도장 전체가 필요해 물체마다 풀기 어렵기 때문에
+    - 항력계수는 어떤 물체에서나 같은 값이기 때문에
+    - 외부 유동에서는 점성이 중요하지 않기 때문에
+  answer: 1
+  explain: '적분 자체는 옳은 방법이지만 표면의 압력·전단응력 분포를 알려면 속도장을 다 풀어야 합니다. 그래서 결과를 무차원 계수에 담아 두고 $F_D = \tfrac12\rho U_\infty^2 A\,C_D$로 씁니다. 관 유동에서 마찰계수 $f$를 쓰는 것과 같은 방법입니다.'
+- id: fluid-09-mc-002
+  type: mc
+  chapters: [9]
+  difficulty: 1
+  keywords: [drag-force, drag-coefficient]
+  source: 자체
+  inChapter: true
+  q: '항력계수가 일정한 범위에서 물체의 속도를 3배로 올리면, 항력과 항력을 이기는 동력은 각각 몇 배가 되는가?'
+  options:
+    - 항력 3배, 동력 9배
+    - 항력 9배, 동력 9배
+    - 항력 9배, 동력 27배
+    - 항력 3배, 동력 27배
+  answer: 2
+  explain: '$F_D = \tfrac12\rho U_\infty^2 A\,C_D$이므로 항력은 속도의 제곱에 비례해 9배가 되고, 동력 $\dot W = F_D U_\infty$는 세제곱에 비례해 27배가 됩니다.'
+- id: fluid-09-mc-003
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [boundary-layer, boundary-layer-eq]
+  source: 자체
+  inChapter: true
+  q: '레이놀즈 수가 큰 외부 유동을 $ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$의 눈으로 볼 때, 경계층이라는 생각이 하는 일은?'
+  options:
+    - 유동장 전체에서 점성력을 버린다
+    - 유동장 전체에서 관성 항을 버린다
+    - 점성력을 벽 가까운 얇은 층에서만 살리고 바깥은 비점성 유동으로 다룬다
+    - 압력 힘을 벽 가까운 얇은 층에서만 살린다
+  answer: 2
+  explain: '속도 기울기가 큰 곳은 벽에 붙은 얇은 층뿐이므로 점성력은 거기서만 살립니다. 바깥은 속도 기울기가 거의 없어 6장의 비점성 유동으로 다루고, 그 압력이 경계층 속까지 그대로 전달됩니다.'
+- id: fluid-09-mc-004
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [bl-thickness, local-reynolds]
+  source: 자체
+  inChapter: true
+  q: 평판 위 층류 경계층에서 같은 위치의 경계층 두께를 더 두껍게 만드는 변화는?
+  options:
+    - 자유흐름 속도를 높인다
+    - 동점성계수가 더 큰 유체로 바꾼다
+    - 동점성계수가 더 작은 유체로 바꾼다
+    - 판의 폭을 넓힌다
+  answer: 1
+  explain: '$\delta = 5\sqrt{\nu x/U_\infty}$입니다. 동점성계수가 클수록 점성의 영향이 멀리 퍼져 두꺼워지고, 속도가 빠를수록 얇아집니다. 판의 폭은 2차원 경계층의 두께와 관계가 없습니다.'
+- id: fluid-09-mc-005
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [blasius-solution]
+  source: 자체
+  inChapter: true
+  q: '블라시우스가 상사 변수 $\eta = y\sqrt{U_\infty/\nu x}$를 도입해 얻은 것으로 옳은 것은?'
+  options:
+    - 비선형 편미분방정식이 선형 편미분방정식으로 바뀌었다
+    - 편미분방정식 두 개가 상미분방정식 하나로 바뀌었다
+    - 점성 항이 사라져 베르누이 방정식을 쓸 수 있게 되었다
+    - 난류 경계층의 속도 분포를 구할 수 있게 되었다
+  answer: 1
+  explain: '유동함수로 연속 방정식을 자동으로 만족시키고 $(x, y)$를 $\eta$ 하나로 묶으면, 운동량 방정식이 3계 비선형 상미분방정식 $f f^{\prime\prime} + 2f^{\prime\prime\prime} = 0$ 하나가 됩니다. 여전히 비선형이라 수치로 풀며, 층류에만 해당합니다.'
+- id: fluid-09-mc-006
+  type: mc
+  chapters: [9]
+  difficulty: 3
+  keywords: [flow-separation, pressure-drag, streamlined-body]
+  source: 자체
+  inChapter: true
+  q: '매끈한 원기둥의 항력계수가 $Re \approx 2\times10^5 \sim 5\times10^5$ 부근에서 급격히 떨어지는 까닭은?'
+  options:
+    - 난류 경계층의 벽면 전단응력이 층류보다 작아지기 때문에
+    - 경계층이 난류로 바뀌어 박리가 늦어지고 후류가 좁아지기 때문에
+    - 레이놀즈 수가 커져 점성의 영향이 완전히 사라지기 때문에
+    - 유체가 압축되기 시작해 앞면 압력이 낮아지기 때문에
+  answer: 1
+  explain: '난류 경계층은 섞임 덕분에 벽 근처의 운동량이 커서 역압력 기울기를 더 오래 견딥니다. 박리점이 뒤로 밀려 후류가 좁아지고 뒷면 압력이 회복되어 압력항력이 크게 줄어듭니다. 마찰항력은 오히려 늘지만 뭉툭한 물체에서는 그 몫이 작습니다.'
+- id: fluid-09-mc-007
+  type: mc
+  chapters: [9]
+  difficulty: 2
+  keywords: [pressure-drag, friction-drag, streamlined-body]
+  source: 자체
+  inChapter: true
+  q: 항력에서 마찰항력의 몫이 가장 큰 경우는?
+  options:
+    - 흐름에 수직으로 세운 평판
+    - 흐름에 수직인 원기둥
+    - 흐름과 나란히 놓인 얇은 평판
+    - 흐름을 마주 보는 원판
+  answer: 2
+  explain: '나란한 평판은 흐름 방향으로 투영한 면적이 거의 없어 압력이 항력에 기여하지 못하고 항력 전부가 전단응력에서 나옵니다. 나머지는 박리와 넓은 후류 때문에 압력항력이 대부분입니다.'
+- id: fluid-09-calc-001
+  type: calc
+  chapters: [9]
+  difficulty: 1
+  keywords: [drag-force, drag-coefficient]
+  source: 자체
+  inChapter: true
+  q: '정면 투영 면적이 2.2 m²이고 항력계수가 {Cd}인 자동차가 {U} m/s로 달릴 때 받는 공기 항력은? (공기 밀도 $1.2\ \text{kg/m}^3$)'
+  params:
+    U: { min: 20, max: 40, step: 5 }
+    Cd: { min: 0.25, max: 0.4, step: 0.05 }
+  answer: 0.5 * 1.2 * U^2 * 2.2 * Cd
+  unit: N
+  explain: '$F_D = \tfrac12\rho U_\infty^2 A\,C_D$에 값을 넣습니다. 동압에 기준 면적과 항력계수를 곱하면 약 {answer} N입니다.'
+- id: fluid-09-calc-002
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [drag-force, drag-coefficient]
+  source: 자체
+  inChapter: true
+  q: '항력계수와 정면 면적의 곱 $C_D A$가 {CdA} m²인 화물차가 {U} m/s로 달릴 때 공기 항력을 이기는 데 드는 동력은? (공기 밀도 $1.2\ \text{kg/m}^3$)'
+  params:
+    U: { min: 20, max: 35, step: 5 }
+    CdA: { min: 4, max: 6, step: 0.5 }
+  answer: 0.5 * 1.2 * U^3 * CdA / 1000
+  unit: kW
+  explain: '항력 $F_D = \tfrac12\rho U_\infty^2\,(C_D A)$에 속도를 곱하면 동력 $\dot W = \tfrac12\rho U_\infty^3\,(C_D A)$입니다. 약 {answer} kW이고, 속도의 세제곱에 비례합니다.'
+- id: fluid-09-calc-003
+  type: calc
+  chapters: [9]
+  difficulty: 1
+  keywords: [local-reynolds]
+  source: 자체
+  inChapter: true
+  q: '공기가 {U} m/s로 평판 위를 판과 나란히 흐릅니다. 경계층이 층류에서 난류로 바뀌기 시작하는 위치는 앞전에서 몇 m입니까? (공기 $\nu = 1.5\times10^{-5}\ \text{m}^2/\text{s}$, $Re_{x,cr} = 5\times10^5$)'
+  params:
+    U: { min: 10, max: 30, step: 5 }
+  answer: 500000 * 0.000015 / U
+  unit: m
+  explain: '$Re_x = U_\infty x/\nu = 5\times10^5$가 되는 거리 $x_{cr} = 5\times10^5\,\nu/U_\infty$를 구합니다. 약 {answer} m이고, 속도가 빠를수록 천이가 앞당겨집니다.'
+- id: fluid-09-calc-004
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [bl-thickness, local-reynolds]
+  source: 자체
+  inChapter: true
+  q: '공기가 {U} m/s로 평판 위를 흐를 때, 앞전에서 {x} m 떨어진 곳의 층류 경계층 두께는 몇 mm입니까? (공기 $\nu = 1.5\times10^{-5}\ \text{m}^2/\text{s}$)'
+  params:
+    U: { min: 2, max: 6, step: 1 }
+    x: { min: 0.2, max: 0.6, step: 0.1 }
+  answer: 5 * x / sqrt(U * x / 0.000015) * 1000
+  unit: mm
+  explain: '먼저 $Re_x = U_\infty x/\nu$가 $5\times10^5$보다 작아 층류임을 확인합니다. $\delta = 5x/\sqrt{Re_x}$에 넣으면 약 {answer} mm입니다.'
+- id: fluid-09-calc-005
+  type: calc
+  chapters: [9]
+  difficulty: 3
+  keywords: [friction-drag, local-friction-coeff]
+  source: 자체
+  inChapter: true
+  q: '길이 {L} m, 폭 0.5 m인 얇은 평판이 물속에서 {U} m/s로 흐르는 물과 나란히 놓여 있습니다. 경계층이 판 끝까지 층류일 때 판의 양면이 받는 마찰항력은? (물 $\rho = 1000\ \text{kg/m}^3$, $\nu = 1.0\times10^{-6}\ \text{m}^2/\text{s}$)'
+  params:
+    U: { min: 0.2, max: 0.5, step: 0.1 }
+    L: { min: 0.4, max: 0.8, step: 0.2 }
+  answer: 2 * 1.328 / sqrt(U * L / 0.000001) * 0.5 * 1000 * U^2 * 0.5 * L
+  unit: N
+  explain: '$Re_L = U_\infty L/\nu$가 $5\times10^5$보다 작으므로 $C_{D,f} = 1.328/\sqrt{Re_L}$를 씁니다. 한 면의 항력 $C_{D,f}\cdot\tfrac12\rho U_\infty^2\,bL$을 2배 하면 약 {answer} N입니다.'
+- id: fluid-09-calc-006
+  type: calc
+  chapters: [9]
+  difficulty: 2
+  keywords: [lift-force, lift-coefficient]
+  source: 자체
+  inChapter: true
+  q: '질량 {m} kg, 날개 평면 면적 16 m²인 비행기가 양력계수 {CL}로 수평 비행하려면 속도가 얼마여야 합니까? (공기 밀도 $1.2\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    m: { min: 800, max: 1400, step: 200 }
+    CL: { min: 0.4, max: 1.2, step: 0.2 }
+  answer: sqrt(2 * m * 9.81 / (1.2 * 16 * CL))
+  unit: m/s
+  explain: '수평 비행에서는 양력이 무게와 같습니다. $\tfrac12\rho U_\infty^2 A\,C_L = mg$를 속도에 대해 풀면 $U_\infty = \sqrt{2mg/(\rho A\,C_L)}$ ≈ {answer} m/s입니다.'
+- id: fluid-09-derive-001
+  type: derive
+  chapters: [9]
+  difficulty: 2
+  keywords: [boundary-layer-eq, boundary-layer]
+  source: 자체
+  inChapter: true
+  q: 나비에–스토크스 방정식에서 평판 경계층 방정식을 얻는 유도에서 가려진 가정을 고르세요.
+  derivation: bl-equation-reduction
+  mode: assume
+  distractors:
+    - '유체에 점성이 없습니다: $\mu = 0$'
+    - '유동이 비회전입니다: $\nabla\times\vec U = 0$'
+    - '가속도가 없습니다: $u\,\partial u/\partial x + v\,\partial u/\partial y = 0$'
+  explain: '경계층이 얇다는 것이 유일한 근사입니다. 벽에 수직인 속도가 작고 수직 방향의 변화가 훨씬 크다는 데서 흐름 방향 점성 항과 수직 방향 압력 변화를 버립니다. 점성이나 가속도 자체를 버리면 경계층을 기술할 수 없습니다.'
+- id: fluid-09-derive-002
+  type: derive
+  chapters: [9]
+  difficulty: 3
+  keywords: [blasius-solution, bl-thickness]
+  source: 자체
+  inChapter: true
+  q: '경계층 방정식에서 층류 경계층 두께 $\delta = 5x/\sqrt{Re_x}$에 이르는 단계를 올바른 순서로 배열하세요.'
+  derivation: blasius-thickness
+  mode: order
+  explain: '경계층 방정식에서 출발해 상사 변수와 무차원 유동함수를 도입하고, 속도 성분을 구해 대입하면 블라시우스 방정식이 됩니다. 수치해에서 $f^{\prime} = 0.99$가 되는 $\eta \approx 5$를 두께로 읽습니다.'
+- id: fluid-09-derive-003
+  type: derive
+  chapters: [9]
+  difficulty: 2
+  keywords: [friction-drag, local-friction-coeff]
+  source: 자체
+  inChapter: true
+  q: 평판의 층류 마찰항력계수 유도에서 가려진 결과식을 고르세요.
+  derivation: plate-friction-drag
+  mode: fill
+  distractors:
+    - 'C_{D,f} = \frac{0.664}{\sqrt{Re_L}}'
+    - 'C_{D,f} = \frac{0.332}{\sqrt{Re_L}}'
+    - 'C_{D,f} = \frac{1.328}{Re_L}'
+  explain: '국소 마찰계수 $0.664/\sqrt{Re_x}$를 판 길이에 대해 평균하면 $x^{-1/2}$의 적분에서 2가 나와 $1.328/\sqrt{Re_L}$가 됩니다. 판 전체의 계수는 끝점 국소값의 2배입니다.'

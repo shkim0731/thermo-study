@@ -1,0 +1,730 @@
+# 유체역학 9장 — 강의노트(손글씨 p77–p82, 슬라이드 9장)를 참조해 자체 작성 (교수님 검토 필요)
+no: 9
+title: 외부 유동
+en: External flow
+objectives:
+  - '물체 표면의 압력과 전단응력을 적분한 합력에서 항력 $F_D$와 양력 $F_L$을 정의하고, 면의 방향에 따라 두 응력의 몫이 어떻게 달라지는지 설명할 수 있다.'
+  - '항력계수·양력계수의 정의와 기준 면적을 알고 $F_D = \tfrac12\rho U_\infty^2 A\,C_D$, $F_L = \tfrac12\rho U_\infty^2 A\,C_L$로 힘과 동력을 구할 수 있다.'
+  - '평판 경계층의 두께, 국소 레이놀즈 수, 층류에서 난류로의 천이 조건을 쓰고 층류 경계층 두께 $\delta = 5x/\sqrt{Re_x}$를 계산할 수 있다.'
+  - 나비에–스토크스 방정식에서 경계층 방정식을 얻을 때 버린 항을 말하고, 상사 변수로 블라시우스 방정식에 이르는 순서를 설명할 수 있다.
+  - '블라시우스 해에서 벽면 전단응력, 국소 마찰계수, 평판의 마찰항력계수 $1.328/\sqrt{Re_L}$를 유도할 수 있다.'
+  - 마찰항력과 압력항력을 구분하고, 박리와 후류가 물체 모양·레이놀즈 수에 따라 항력계수를 어떻게 바꾸는지 설명할 수 있다.
+lead: '8장이 관 안에서 속도장의 결과를 압력손실로 읽었다면, 9장은 물체 둘레에서 그 결과를 항력과 양력으로 읽습니다. $ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$에서 점성력을 벽 가까운 얇은 경계층 안에서만 살려 속도장을 구하고, 표면의 압력과 전단응력을 적분한 값을 항력계수와 양력계수에 담습니다. 공학적 결론은 $F_D = \tfrac12\rho U_\infty^2 A\,C_D$, $F_L = \tfrac12\rho U_\infty^2 A\,C_L$ 두 식입니다.'
+summary:
+  - '흐름 속의 물체는 표면에 수직인 압력과 표면에 나란한 벽면 전단응력을 받습니다. 두 응력을 표면 전체에 적분한 합력의 흐름 방향 성분이 항력 $F_D$, 수직 성분이 양력 $F_L$입니다.'
+  - '적분을 물체마다 새로 하는 대신 결과를 무차원 계수에 담습니다. $F_D = \tfrac12\rho U_\infty^2 A\,C_D$, $F_L = \tfrac12\rho U_\infty^2 A\,C_L$이고, 계수는 모양·$Re$·$Ma$·$Fr$·상대 거칠기의 함수입니다. 기준 면적 $A$의 약속은 계수와 함께 확인해야 합니다.'
+  - '레이놀즈 수가 크면 점성의 영향은 벽에 붙은 얇은 경계층과 후류에만 남습니다. 경계층 두께 $\delta$는 속도가 $0.99U_\infty$가 되는 높이이고, 평판에서는 $Re_x \approx 5\times10^5$에서 층류가 난류로 바뀝니다.'
+  - '얇은 경계층 근사로 나비에–스토크스 방정식을 줄이고 상사 변수 $\eta = y\sqrt{U_\infty/\nu x}$를 쓰면 블라시우스 방정식 $f f'''' + 2f'''''' = 0$ 하나가 남습니다. 그 수치해에서 $\delta = 5x/\sqrt{Re_x}$를 얻습니다.'
+  - '벽의 속도 기울기 $f''''(0) = 0.332$에서 $\tau_w$, 국소 마찰계수 $C_{f,x} = 0.664/\sqrt{Re_x}$, 평판의 마찰항력계수 $C_{D,f} = 1.328/\sqrt{Re_L}$가 차례로 나옵니다. 난류 경계층은 벽의 속도 기울기가 커서 마찰이 더 큽니다.'
+  - '두께가 있는 물체에서는 뒷면의 역압력 기울기 때문에 경계층이 박리하고, 압력이 회복되지 못한 후류가 생겨 압력항력이 됩니다. 항력은 마찰항력과 압력항력의 합이며, 둘 다 뿌리는 점성입니다.'
+  - '뭉툭한 물체는 압력항력이, 유선형 물체와 흐름에 나란한 평판은 마찰항력이 주가 됩니다. 매끈한 원기둥·구는 경계층이 난류로 바뀌는 $Re$ 부근에서 박리가 늦어져 $C_D$가 급격히 떨어집니다.'
+  - '양력은 주로 위아래 압력 분포의 차이에서 생깁니다. 대칭 물체가 받음각 0으로 놓이면 양력은 0이고, 받음각이나 휜 모양이 비대칭을 만들면 양력이 생깁니다.'
+keywords:
+  - id: external-flow
+    term: 외부 유동
+    en: External flow
+    kind: concept
+    role: '속도장의 결과를 항력·양력으로 읽는 무대'
+    sections: [외부 유동과 물체가 받는 힘, 레이놀즈 수와 유동 모습]
+    desc:
+      - '유체가 물체 바깥을 둘러싸고 지나는 흐름'
+      - '멀리서는 자유흐름 속도 $U_\infty$로 균일'
+      - '관 안(8장): 압력손실 ↔ 물체 둘레(9장): 항력·양력'
+  - id: surface-stress-integral
+    term: 표면 응력의 적분
+    en: Integration of surface stresses
+    kind: concept
+    role: '속도장이 물체에 주는 힘을 셈하는 원래의 길'
+    sections: [외부 유동과 물체가 받는 힘]
+    desc:
+      - '유체가 표면에 주는 응력: 수직인 압력 $P$ + 나란한 전단응력 $\tau_w$'
+      - '표면 전체에 적분 → 합력의 두 성분이 항력·양력'
+      - '모든 점의 $P$, $\tau_w$가 필요 → 복잡 → 계수로 대신함'
+    eq: 'F_D=\int\left(P\cos\theta+\tau_w\sin\theta\right)dA,\qquad F_L=\int\left(-P\sin\theta+\tau_w\cos\theta\right)dA'
+  - id: drag-force
+    term: 항력
+    en: Drag
+    kind: concept
+    role: '물체 둘레 유동에서 공학이 구하려는 첫 번째 값'
+    sections: [외부 유동과 물체가 받는 힘, 항력계수와 양력계수, 압력항력과 박리]
+    desc:
+      - '유체가 물체에 주는 합력의 흐름 방향 성분'
+      - '마찰항력 + 압력항력: $F_D=F_{D,f}+F_{D,p}$'
+      - '이기는 데 드는 동력: $\dot W=F_D\,U_\infty$'
+    eq: 'F_D=\tfrac12\rho U_\infty^2A\,C_D'
+  - id: lift-force
+    term: 양력
+    en: Lift
+    kind: concept
+    role: '물체 둘레 유동에서 공학이 구하려는 두 번째 값'
+    sections: [외부 유동과 물체가 받는 힘, 양력과 날개]
+    desc:
+      - '합력의 흐름에 수직인 성분'
+      - '주로 위아래 압력 분포의 차이로 생김'
+      - '대칭 물체 + 받음각 0 → 0'
+    eq: 'F_L=\tfrac12\rho U_\infty^2A\,C_L'
+  - id: drag-coefficient
+    term: 항력계수
+    en: Drag coefficient
+    kind: equation
+    role: '복잡한 표면 적분의 결과를 숫자 하나에 담는 그릇'
+    sections: [항력계수와 양력계수, 물체 모양·Re와 항력계수]
+    desc:
+      - '항력 ÷ (동압 × 기준 면적), 무차원'
+      - '모양, $Re$, $Ma$, $Fr$, $\varepsilon/l$의 함수'
+      - '실험·해석으로 구해 둔 값을 읽어 씀'
+    eq: 'C_D=\frac{F_D}{\tfrac12\rho U_\infty^2A}'
+  - id: lift-coefficient
+    term: 양력계수
+    en: Lift coefficient
+    kind: equation
+    role: '양력을 속도·크기와 무관한 숫자로 옮기는 그릇'
+    sections: [항력계수와 양력계수, 양력과 날개]
+    desc:
+      - '양력 ÷ (동압 × 기준 면적), 무차원'
+      - '모양, $Re$, 받음각 $\alpha$의 함수'
+      - '날개: 평면 면적 기준'
+    eq: 'C_L=\frac{F_L}{\tfrac12\rho U_\infty^2A}'
+  - id: reference-area
+    term: 기준 면적
+    en: Reference area
+    kind: condition
+    role: '계수를 힘으로 되돌릴 때 반드시 맞춰야 하는 약속'
+    sections: [항력계수와 양력계수]
+    desc:
+      - '뭉툭한 물체: 정면 투영 면적 (원기둥 $D\,l$)'
+      - '나란한 평판: 젖은 면 $bL$ ↔ 날개: 평면 면적'
+      - '계수 자료마다 약속이 다름 → 확인 필수'
+  - id: boundary-layer
+    term: 경계층
+    en: Boundary layer
+    kind: concept
+    role: '점성력을 살려야 하는 영역을 벽 가까이로 좁히는 생각'
+    sections: [레이놀즈 수와 유동 모습, 평판 경계층]
+    desc:
+      - '벽의 $u=0$에서 $U_\infty$까지 속도가 변하는 얇은 층'
+      - '속도 기울기가 큼 → 점성력(마찰)이 중요'
+      - '바깥: 점성 무시 → 비점성 유동으로 다룸'
+  - id: bl-thickness
+    term: 경계층 두께
+    en: Boundary layer thickness
+    kind: equation
+    role: '점성이 미치는 범위가 얼마나 얇은지 재는 자'
+    sections: [평판 경계층, 블라시우스 해]
+    desc:
+      - '$u=0.99\,U_\infty$가 되는 높이 $\delta$'
+      - '층류 평판: $\delta\propto\sqrt{x}$, $\delta/x=5/\sqrt{Re_x}$'
+      - '$U_\infty$ ↑ → 얇아짐, $\nu$ ↑ → 두꺼워짐'
+    eq: '\delta=\frac{5x}{\sqrt{Re_x}}'
+  - id: local-reynolds
+    term: 국소 레이놀즈 수와 천이
+    en: Local Reynolds number and transition
+    kind: condition
+    role: '경계층이 층류인지 난류인지 가르는 기준'
+    sections: [평판 경계층]
+    desc:
+      - '앞전에서의 거리 $x$를 대표 길이로 쓴 레이놀즈 수'
+      - '평판: $Re_{x,cr}\approx5\times10^5$에서 층류 → 난류'
+      - '난류: 벽의 속도 기울기 ↑ → 마찰 ↑, 박리는 늦어짐'
+    eq: 'Re_x=\frac{U_\infty x}{\nu},\qquad Re_{x,cr}\approx5\times10^5'
+  - id: boundary-layer-eq
+    term: 경계층 방정식
+    en: Boundary layer equations
+    kind: equation
+    role: '경계층 안에서만 쓰도록 줄인 N–S 방정식'
+    sections: [블라시우스 해]
+    desc:
+      - '얇은 층 근사: $v\ll u$, $\partial/\partial x\ll\partial/\partial y$'
+      - '$\partial P/\partial y\approx0$ → 바깥 압력이 경계층 속까지 전달'
+      - '평판: 압력 기울기 0 → 관성 항 = 점성 항'
+    eq: 'u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=\nu\frac{\partial^2u}{\partial y^2}'
+  - id: blasius-solution
+    term: 블라시우스 해
+    en: Blasius solution
+    kind: law
+    role: '외부 유동에서 N–S를 풀어 얻은 대표 속도장'
+    sections: [블라시우스 해, 평판의 마찰항력]
+    desc:
+      - '상사 변수 $\eta=y\sqrt{U_\infty/\nu x}$로 편미분 → 상미분방정식'
+      - '$u/U_\infty=f^{\prime}(\eta)$: 모든 $x$에서 같은 모양'
+      - '$\eta\approx5$에서 $f^{\prime}=0.99$, $f^{\prime\prime}(0)=0.332$'
+    eq: 'f\,f^{\prime\prime}+2f^{\prime\prime\prime}=0'
+  - id: local-friction-coeff
+    term: 국소 마찰계수
+    en: Local friction coefficient
+    kind: equation
+    role: '속도장의 벽 기울기를 마찰로 바꿔 읽는 값'
+    sections: [평판의 마찰항력]
+    desc:
+      - '벽면 전단응력 ÷ 동압'
+      - '$\tau_w=\mu\,\partial u/\partial y|_{y=0}=0.332\,\mu U_\infty\sqrt{U_\infty/\nu x}$'
+      - '$x^{-1/2}$에 비례: 앞전에서 가장 큼'
+    eq: 'C_{f,x}=\frac{\tau_w}{\tfrac12\rho U_\infty^2}=\frac{0.664}{\sqrt{Re_x}}'
+  - id: friction-drag
+    term: 마찰항력
+    en: Friction drag
+    kind: equation
+    role: '전단응력이 만드는 항력의 몫'
+    sections: [평판의 마찰항력, 압력항력과 박리]
+    desc:
+      - '벽면 전단응력을 표면에 적분한 항력'
+      - '층류 평판: $C_{D,f}=1.328/\sqrt{Re_L}$ (국소값의 평균)'
+      - '난류·거친 면에서 커짐'
+    eq: 'F_{D,f}=\frac{1.328}{\sqrt{Re_L}}\cdot\tfrac12\rho U_\infty^2\,bL'
+  - id: pressure-drag
+    term: 압력항력
+    en: Pressure drag
+    kind: concept
+    role: '앞뒤 압력 차가 만드는 항력의 몫'
+    sections: [압력항력과 박리, 물체 모양·Re와 항력계수]
+    desc:
+      - '표면 압력의 흐름 방향 성분을 적분한 항력(형상항력)'
+      - '후류의 낮은 압력 때문에 앞뒤가 비대칭'
+      - '뭉툭한 물체에서 항력의 대부분'
+    eq: 'C_{D,p}=\frac1A\int C_p\cos\theta\,dA,\qquad C_p=\frac{P-P_\infty}{\tfrac12\rho U_\infty^2}'
+  - id: flow-separation
+    term: 박리와 후류
+    en: Flow separation and wake
+    kind: concept
+    role: '점성이 압력 분포까지 바꿔 항력을 키우는 경로'
+    sections: [압력항력과 박리, 물체 모양·Re와 항력계수]
+    desc:
+      - '역압력 기울기에서 벽 근처 유체가 멈춰 표면을 떠남'
+      - '박리점: 벽에서 $\partial u/\partial y=0$'
+      - '후류: 박리 뒤의 저속·저압 영역 → 압력항력'
+  - id: streamlined-body
+    term: 유선형 물체
+    en: Streamlined body
+    kind: application
+    role: '박리를 늦춰 항력을 줄이는 설계의 답'
+    sections: [물체 모양·Re와 항력계수]
+    desc:
+      - '뒷부분을 천천히 좁혀 역압력 기울기를 완만하게 만든 모양'
+      - '압력항력 ↓↓, 마찰항력 ↑ → 합이 최소'
+      - '뭉툭한 물체: 난류 경계층이 박리를 늦춰 $C_D$ 급감'
+  - id: angle-of-attack
+    term: 받음각
+    en: Angle of attack
+    kind: condition
+    role: '날개의 양력계수를 정하는 조작 변수'
+    sections: [양력과 날개]
+    desc:
+      - '자유흐름 방향과 날개 시위선 사이의 각 $\alpha$'
+      - '작은 각: $C_L$이 $\alpha$에 거의 비례'
+      - '너무 크면 윗면 박리 → $C_L$ ↓, $C_D$ ↑'
+map:
+  nodes:
+    - {k: external-flow, row: 0, col: 2, note: '물체 둘레의 속도장'}
+    - {k: boundary-layer, row: 1, col: 1, note: '점성이 사는 얇은 층'}
+    - {k: surface-stress-integral, row: 1, col: 3, note: '$\int(P,\ \tau_w)\,dA$'}
+    - {k: local-reynolds, row: 2, col: 0, note: '$Re_{x,cr}=5\times10^5$'}
+    - {k: bl-thickness, row: 2, col: 1, note: '$u(\delta)=0.99U_\infty$'}
+    - {k: boundary-layer-eq, row: 2, col: 2, note: '관성 = 점성'}
+    - {k: drag-force, row: 2, col: 3, note: '흐름 방향 성분'}
+    - {k: lift-force, row: 2, col: 4, note: '수직 방향 성분'}
+    - {k: flow-separation, row: 3, col: 0, note: '역압력 기울기'}
+    - {k: blasius-solution, row: 3, col: 2, note: '$ff^{\prime\prime}+2f^{\prime\prime\prime}=0$'}
+    - {k: drag-coefficient, row: 3, col: 3, note: '$F_D=\tfrac12\rho U_\infty^2AC_D$'}
+    - {k: lift-coefficient, row: 3, col: 4, note: '$F_L=\tfrac12\rho U_\infty^2AC_L$'}
+    - {k: pressure-drag, row: 4, col: 0.5, note: '앞뒤 압력 차'}
+    - {k: local-friction-coeff, row: 4, col: 2, note: '$0.664/\sqrt{Re_x}$'}
+    - {k: reference-area, row: 4, col: 3, note: '정면·젖은 면·평면'}
+    - {k: angle-of-attack, row: 4, col: 4, note: '$C_L(\alpha)$'}
+    - {k: streamlined-body, row: 5, col: 0.5, note: '박리를 늦춤'}
+    - {k: friction-drag, row: 5, col: 2, note: '$1.328/\sqrt{Re_L}$'}
+  edges:
+    - [external-flow, boundary-layer, 벽 가까이]
+    - [external-flow, surface-stress-integral, 표면에서]
+    - [boundary-layer, local-reynolds, 층류·난류, condition]
+    - [boundary-layer, bl-thickness, 두께]
+    - [boundary-layer, boundary-layer-eq, N–S 축소]
+    - [surface-stress-integral, drag-force, 흐름 방향]
+    - [surface-stress-integral, lift-force, 수직 방향]
+    - [local-reynolds, flow-separation, 박리 위치]
+    - [boundary-layer-eq, blasius-solution, 상사 변수]
+    - [drag-force, drag-coefficient, 무차원화]
+    - [lift-force, lift-coefficient, 무차원화]
+    - [flow-separation, pressure-drag, 후류 저압]
+    - [blasius-solution, local-friction-coeff, 벽 기울기]
+    - [drag-coefficient, reference-area, 면적 약속, condition]
+    - [lift-coefficient, angle-of-attack, 받음각, condition]
+    - [pressure-drag, streamlined-body, 줄이는 법]
+    - [local-friction-coeff, friction-drag, 평균]
+visuals:
+  - id: drag-lift-figure
+    kind: schematic
+    figure: drag-lift
+    title: 표면의 압력·전단응력과 합력의 두 성분
+    section: 외부 유동과 물체가 받는 힘
+    caption: 유체가 물체에 줄 수 있는 것은 표면에 수직인 압력과 표면에 나란한 전단응력뿐입니다. 이 둘을 표면 전체에 더한 합력을 흐름 방향(항력)과 수직 방향(양력)으로 나누어 읽습니다.
+    labels:
+      flow: 'U_∞'
+      drag: '항력 F_D'
+      lift: '양력 F_L'
+      pressure: '압력 P'
+      shear: '전단응력 τ_w'
+      chord: 시위 길이
+
+  - id: surface-share-plot
+    kind: plot
+    title: 면의 방향과 항력에 대한 몫
+    section: 외부 유동과 물체가 받는 힘
+    predict:
+      q: '흐름과 나란히 놓인 면($\theta = 90^\circ$)에서 항력을 만드는 응력은 무엇일까요?'
+      options:
+        - 압력만
+        - 전단응력만
+        - 압력과 전단응력이 반반
+      answer: 1
+      explain: '압력은 면에 수직으로만 밀기 때문에 흐름과 나란한 면에서는 흐름 방향 성분 $P\cos\theta$가 0이 됩니다. 그래프의 오른쪽 끝에서 압력의 몫은 0이고 전단응력의 몫 $\tau_w\sin\theta$만 남습니다.'
+    caption: '표면 요소 하나가 항력에 보태는 양 $P\cos\theta + \tau_w\sin\theta$를 압력 $P$를 1로 놓고 그렸습니다. 흐름을 마주 보는 면에서는 압력이, 흐름과 나란한 면에서는 전단응력이 항력을 만듭니다. 수직 평판의 항력이 거의 압력이고 나란한 평판의 항력이 모두 마찰인 까닭입니다.'
+    x: {label: '면의 각 θ (°) — 0: 흐름을 마주 봄, 90: 흐름과 나란함', min: 0, max: 90}
+    y: {label: 항력 방향 성분 (P = 1), min: 0, max: 1.2}
+    param: {name: r, label: '전단응력과 압력의 비 τ_w/P', min: 0.05, max: 0.5, step: 0.05, value: 0.2}
+    curves:
+      - {label: '압력의 몫 P cosθ', expr: 'cos(x*pi/180)'}
+      - {label: '전단응력의 몫 τ_w sinθ', expr: 'r*sin(x*pi/180)'}
+      - {label: 합, expr: 'cos(x*pi/180) + r*sin(x*pi/180)', dash: true}
+    readouts:
+      - {label: 'θ = 0°에서 합 (압력만)', expr: '1'}
+      - {label: 'θ = 90°에서 합 (전단응력만)', expr: 'r'}
+
+  - id: drag-speed-plot
+    kind: plot
+    title: 속도와 항력
+    section: 항력계수와 양력계수
+    predict:
+      q: '자동차의 속도가 15 m/s에서 30 m/s로 두 배가 되면 공기 항력은 몇 배가 될까요? ($C_D$는 일정)'
+      options:
+        - 2배
+        - 4배
+        - 8배
+      answer: 1
+      explain: '$F_D = \tfrac12\rho U_\infty^2 A\,C_D$라서 항력은 속도의 제곱에 비례해 4배가 됩니다. $C_D = 0.3$이면 89 N이 356 N으로 늘고, 항력을 이기는 동력 $F_D U_\infty$는 1.3 kW에서 10.7 kW로 8배가 됩니다.'
+    caption: '정면 면적 $A = 2.2\ \text{m}^2$인 자동차가 공기($\rho = 1.2\ \text{kg/m}^3$) 속을 달릴 때의 항력입니다. 항력계수를 바꾸면 곡선 전체가 같은 비율로 오르내립니다.'
+    x: {label: 속도 U_∞ (m/s), min: 0, max: 50}
+    y: {label: 항력 F_D (N), min: 0, max: 2000}
+    param: {name: Cd, label: 항력계수 C_D, min: 0.2, max: 0.6, step: 0.02, value: 0.3}
+    consts: {rho: 1.2, A: 2.2}
+    curves:
+      - {label: 'F_D = ½ρU_∞²A·C_D', expr: '0.5*rho*x^2*A*Cd'}
+    readouts:
+      - {label: '15 m/s일 때 F_D', expr: '0.5*rho*15^2*A*Cd', unit: N}
+      - {label: '30 m/s일 때 F_D', expr: '0.5*rho*30^2*A*Cd', unit: N}
+      - {label: '30 m/s일 때 동력 F_D·U_∞', expr: '0.5*rho*30^3*A*Cd/1000', unit: kW}
+
+  - id: viscous-region-plot
+    kind: plot
+    title: 레이놀즈 수와 점성 영역의 두께
+    section: 레이놀즈 수와 유동 모습
+    predict:
+      q: '평판의 레이놀즈 수 $Re_L$이 100배 커지면, 판 길이에 대한 경계층 두께의 비 $\delta/L$은 어떻게 될까요? (층류)'
+      options:
+        - '1/100로 줄어든다'
+        - '1/10로 줄어든다'
+        - 변하지 않는다
+      answer: 1
+      explain: '층류 평판 끝에서 $\delta/L = 5/\sqrt{Re_L}$이므로 $Re_L$이 100배가 되면 $1/10$이 됩니다. 그래프에서 $Re_L = 10^2$일 때 0.5이던 값이 $10^4$에서는 0.05입니다.'
+    caption: '흐름과 나란한 평판 끝에서 경계층 두께를 판 길이로 나눈 값입니다. $Re_L$이 작으면 점성의 영향이 판 길이만큼 멀리 퍼지고, 클수록 판에 붙은 얇은 층으로 줄어듭니다. 층류가 유지되는 $Re_L \le 5\times10^5$ 범위만 그렸습니다.'
+    x: {label: 평판의 레이놀즈 수 Re_L, min: 100, max: 500000, log: true}
+    y: {label: 상대 두께 δ/L, min: 0.005, max: 1, log: true}
+    param: {name: L, label: 판 길이 L, min: 0.1, max: 2, step: 0.1, value: 1, unit: m}
+    curves:
+      - {label: '층류 평판 δ/L = 5/√Re_L', expr: '5/sqrt(x)'}
+    readouts:
+      - {label: 'Re_L = 10²일 때 끝단 δ', expr: '5/sqrt(100)*L*1000', unit: mm}
+      - {label: 'Re_L = 10⁴일 때 끝단 δ', expr: '5/sqrt(10000)*L*1000', unit: mm}
+      - {label: 'Re_L = 5×10⁵일 때 끝단 δ', expr: '5/sqrt(500000)*L*1000', unit: mm}
+
+  - id: boundary-layer-figure
+    kind: schematic
+    figure: boundary-layer
+    title: 평판 위에서 자라는 경계층
+    section: 평판 경계층
+    caption: '앞전에서 시작한 경계층은 하류로 갈수록 두꺼워지고, $Re_x \approx 5\times10^5$ 부근에서 층류가 난류로 바뀝니다. 난류 경계층은 벽 근처의 속도 기울기가 더 크고 더 빨리 두꺼워집니다.'
+    labels:
+      laminar: 층류
+      transition: 천이
+      turbulent: 난류
+      delta: 'δ(x)'
+      u: 'U_∞'
+      x: 'x'
+
+  - id: bl-growth-plot
+    kind: plot
+    title: 층류 경계층 두께의 성장
+    section: 평판 경계층
+    predict:
+      q: '자유흐름 속도를 5 m/s에서 20 m/s로 4배 올리면, 앞전에서 0.1 m 떨어진 곳의 층류 경계층 두께는 어떻게 될까요?'
+      options:
+        - 4배로 두꺼워진다
+        - 절반으로 얇아진다
+        - '1/4로 얇아진다'
+      answer: 1
+      explain: '$\delta = 5\sqrt{\nu x/U_\infty}$라서 속도가 4배가 되면 두께는 $1/\sqrt4$, 곧 절반이 됩니다. 공기에서 $x = 0.1\ \text{m}$의 두께는 2.74 mm에서 1.37 mm로 줄어듭니다.'
+    caption: '공기($\nu = 1.5\times10^{-5}\ \text{m}^2/\text{s}$)가 평판 위를 흐를 때의 층류 경계층 두께입니다. 곡선은 $\sqrt{x}$ 꼴로 자라고, $Re_x = 5\times10^5$에 이르는 곳에서 끊깁니다(그 뒤는 난류). 속도를 올리면 경계층이 얇아지는 대신 천이가 앞당겨집니다.'
+    x: {label: 앞전에서의 거리 x (m), min: 0, max: 1}
+    y: {label: 경계층 두께 δ (mm), min: 0, max: 15}
+    param: {name: U, label: 자유흐름 속도 U_∞, min: 2, max: 40, step: 1, value: 5, unit: m/s}
+    consts: {nu: 0.000015}
+    curves:
+      - {label: '층류 δ = 5√(νx/U_∞)', expr: 'U*x/nu <= 500000 ? 5*sqrt(nu*x/U)*1000 : -1'}
+    readouts:
+      - {label: 'x = 0.1 m에서 δ', expr: '5*sqrt(nu*0.1/U)*1000', unit: mm}
+      - {label: 'x = 0.1 m에서 Re_x', expr: 'U*0.1/nu'}
+      - {label: '천이 위치 x_cr', expr: '500000*nu/U', unit: m}
+
+  - id: blasius-profile-plot
+    kind: plot
+    title: 블라시우스 속도 분포
+    section: 블라시우스 해
+    predict:
+      q: '앞전에서 0.2 m인 곳과 그보다 4배 먼 0.8 m인 곳의 속도 분포를 비교하면 어떨까요?'
+      options:
+        - 모양은 같고 높이 방향으로 2배 늘어난다
+        - 모양은 같고 높이 방향으로 4배 늘어난다
+        - 분포의 모양 자체가 달라진다
+      answer: 0
+      explain: '속도 분포는 $\eta = y\sqrt{U_\infty/\nu x}$ 하나의 함수라서 모양이 같고, 높이는 $\sqrt{x}$에 비례해 늘어납니다. 경계층 두께는 0.2 m에서 3.87 mm, 0.8 m에서 7.75 mm로 2배입니다.'
+    caption: '공기가 $U_\infty = 5\ \text{m/s}$로 흐르는 평판의 한 위치에서 벽으로부터의 높이에 따른 속도입니다. 위치를 옮기면 곡선이 가로로 늘어나기만 합니다. 점선은 벽에서의 접선으로, 그 기울기 $f''''(0) = 0.332$가 마찰을 정합니다. 곡선은 블라시우스 수치해에 맞춘 근사식으로 그렸습니다.'
+    x: {label: 벽에서의 높이 y (mm), min: 0, max: 12}
+    y: {label: 속도비 u/U_∞, min: 0, max: 1.1}
+    param: {name: xp, label: 앞전에서의 거리 x, min: 0.05, max: 0.8, step: 0.05, value: 0.2, unit: m}
+    consts: {U: 5, nu: 0.000015, a: 0.33206, b: 0.0104, c: 0.0004}
+    curves:
+      - {label: 'u/U_∞ = f′(η)', expr: '(x*0.001*sqrt(U/(nu*xp))) > 7 ? 1 : tanh(a*(x*0.001*sqrt(U/(nu*xp))) + b*(x*0.001*sqrt(U/(nu*xp)))^3 - c*(x*0.001*sqrt(U/(nu*xp)))^4)'}
+      - {label: '벽에서의 접선 0.332η', expr: 'a*(x*0.001*sqrt(U/(nu*xp)))', dash: true}
+    readouts:
+      - {label: '경계층 두께 δ (u = 0.99U_∞)', expr: '5*sqrt(nu*xp/U)*1000', unit: mm}
+      - {label: 'y = 1 mm의 η', expr: '0.001*sqrt(U/(nu*xp))'}
+      - {label: 'y = 1 mm에서 u/U_∞', expr: 'tanh(a*(0.001*sqrt(U/(nu*xp))) + b*(0.001*sqrt(U/(nu*xp)))^3 - c*(0.001*sqrt(U/(nu*xp)))^4)'}
+
+  - id: plate-friction-length-plot
+    kind: plot
+    title: 판 길이와 마찰항력
+    section: 평판의 마찰항력
+    predict:
+      q: '층류 경계층이 덮은 평판의 길이를 0.5 m에서 1 m로 두 배 늘리면 마찰항력은 몇 배가 될까요?'
+      options:
+        - 2배
+        - 약 1.4배
+        - 4배
+      answer: 1
+      explain: '$F_{D,f} \propto \sqrt{L}$이라서 $\sqrt2 \approx 1.4$배가 됩니다. 뒤쪽은 경계층이 두꺼워 벽면 전단응력이 작기 때문입니다. $U_\infty = 5\ \text{m/s}$에서 24.4 mN이 34.5 mN으로 늡니다.'
+    caption: '폭 1 m인 평판 한 면이 공기 속에서 받는 층류 마찰항력입니다. 점선은 항력이 길이에 비례한다고 가정하고 $L = 0.25\ \text{m}$의 값에서 그은 직선입니다. 실제 곡선이 그 아래로 휘는 것은 하류로 갈수록 $\tau_w$가 줄어들기 때문입니다.'
+    x: {label: 판 길이 L (m), min: 0.05, max: 1}
+    y: {label: 마찰항력 F_D,f (mN), min: 0, max: 60}
+    param: {name: U, label: 자유흐름 속도 U_∞, min: 1, max: 7, step: 0.5, value: 5, unit: m/s}
+    consts: {nu: 0.000015, rho: 1.2, b: 1}
+    curves:
+      - {label: '층류 F_D,f ∝ √L', expr: '1.328/sqrt(U*x/nu)*0.5*rho*U^2*b*x*1000'}
+      - {label: '길이에 비례한다면', expr: '1.328/sqrt(U*0.25/nu)*0.5*rho*U^2*b*x*1000', dash: true}
+    readouts:
+      - {label: 'L = 0.25 m일 때', expr: '1.328/sqrt(U*0.25/nu)*0.5*rho*U^2*b*0.25*1000', unit: mN}
+      - {label: 'L = 0.5 m일 때', expr: '1.328/sqrt(U*0.5/nu)*0.5*rho*U^2*b*0.5*1000', unit: mN}
+      - {label: 'L = 1 m일 때', expr: '1.328/sqrt(U*1/nu)*0.5*rho*U^2*b*1*1000', unit: mN}
+
+  - id: plate-cdf-plot
+    kind: plot
+    title: 평판의 마찰항력계수와 레이놀즈 수
+    section: 평판의 마찰항력
+    predict:
+      q: '$Re_L = 10^6$인 매끈한 평판에서 경계층이 처음부터 난류라면, 끝까지 층류일 때보다 마찰항력계수는 어떨까요?'
+      options:
+        - 거의 같다
+        - 3배 넘게 크다
+        - 오히려 작다
+      answer: 1
+      explain: '난류는 섞임 때문에 벽 근처의 속도 기울기가 훨씬 큽니다. $Re_L = 10^6$에서 층류 식은 0.00133, 난류 식은 0.00447로 약 3.4배입니다.'
+    caption: '두 축 모두 로그 눈금입니다. 층류 곡선은 기울기 $-1/2$의 직선이고, 난류 곡선은 그보다 위에 있으며 더 천천히 내려갑니다. 점선은 앞부분이 층류이고 $Re_x = 5\times10^5$에서 난류로 바뀌는 판의 값입니다.'
+    x: {label: 평판의 레이놀즈 수 Re_L, min: 10000, max: 1000000000, log: true}
+    y: {label: 마찰항력계수 C_D,f, min: 0.001, max: 0.02, log: true}
+    param: {name: n, label: '읽을 위치 Re_L = 10ⁿ의 n', min: 5, max: 8, step: 0.25, value: 6}
+    curves:
+      - {label: '층류 1.328/√Re_L', expr: 'x <= 1000000 ? 1.328/sqrt(x) : -1'}
+      - {label: '난류(매끈) 0.455/(log Re_L)^2.58', expr: 'x >= 100000 ? 0.455/log10(x)^2.58 : -1'}
+      - {label: '층류 → 난류', expr: 'x >= 500000 ? 0.455/log10(x)^2.58 - 1700/x : -1', dash: true}
+    readouts:
+      - {label: '층류 식의 C_D,f', expr: '1.328/sqrt(10^n)'}
+      - {label: '난류 식의 C_D,f', expr: '0.455/n^2.58'}
+      - {label: '난류 ÷ 층류', expr: '(0.455/n^2.58)/(1.328/sqrt(10^n))'}
+
+  - id: separation-figure
+    kind: schematic
+    figure: separation
+    title: 뭉툭한 물체와 유선형 물체의 후류
+    section: 압력항력과 박리
+    caption: 뭉툭한 물체는 뒷면에서 경계층이 일찍 떨어져 넓은 후류를 남기고, 유선형 물체는 뒷부분까지 흐름이 붙어 있어 후류가 좁습니다. 후류가 넓을수록 뒷면 압력이 낮아 압력항력이 큽니다.
+    labels:
+      bluff: 뭉툭한 물체
+      streamlined: 유선형 물체
+      wake: 후류
+      sep: 박리점
+
+  - id: cylinder-wake-cp-plot
+    kind: plot
+    title: 원기둥 표면 압력과 압력항력
+    section: 압력항력과 박리
+    predict:
+      q: '원기둥 뒷면의 압력이 조금 더 회복되어 후류의 압력계수가 $-1.0$에서 $-0.4$로 올라가면 압력항력은 어떻게 될까요?'
+      options:
+        - 커진다
+        - 작아진다
+        - 변하지 않는다
+      answer: 1
+      explain: '압력항력은 앞면과 뒷면의 압력 차에서 나오므로 뒷면 압력이 오르면 줄어듭니다. 이 모형에서는 $C_{D,p}$가 0.94에서 0.55로 내려갑니다. 경계층이 난류가 되어 박리가 늦어질 때 일어나는 일입니다.'
+    caption: '가로축은 앞 정체점에서 잰 각입니다. 점선은 6장의 비점성 해로, 앞뒤가 대칭이라 항력이 0입니다. 실선은 박리 뒤의 압력이 후류 값에 머문다고 본 단순 모형입니다(실제 분포는 박리 앞에서도 비점성 곡선과 조금 다릅니다). 뒷면에서 두 곡선 사이가 벌어진 만큼이 압력항력입니다.'
+    x: {label: 앞 정체점에서 잰 각 θ (°), min: 0, max: 180}
+    y: {label: 압력계수 C_p, min: -3.2, max: 1.2}
+    param: {name: cb, label: '후류의 압력계수 C_p,b', min: -1.2, max: -0.2, step: 0.1, value: -1}
+    curves:
+      - {label: '후류가 있을 때(단순 모형)', expr: 'x < 90 ? max(1 - 4*sin(x*pi/180)^2, cb) : cb'}
+      - {label: '비점성 이론 1 − 4sin²θ', expr: '1 - 4*sin(x*pi/180)^2', dash: true}
+    readouts:
+      - {label: '모형의 압력항력계수 C_D,p', expr: '(8/3)*((1 - cb)/4)^1.5'}
+      - {label: '모형의 박리각', expr: 'asin(sqrt((1 - cb)/4))*180/pi', unit: '°'}
+
+  - id: cd-reynolds-plot
+    kind: plot
+    title: 물체 모양·레이놀즈 수와 항력계수
+    section: 물체 모양·Re와 항력계수
+    predict:
+      q: '매끈한 원기둥에서 레이놀즈 수를 $10^5$에서 $10^6$으로 올리면 항력계수는 어떻게 될까요?'
+      options:
+        - 거의 그대로다
+        - '약 1/4로 떨어진다'
+        - 2배로 커진다
+      answer: 1
+      explain: '이 구간에서 경계층이 난류로 바뀌어 박리가 뒤로 밀리고 후류가 좁아집니다. 그래프의 원기둥 곡선은 $Re = 10^5$에서 약 1.2, $10^6$에서 약 0.3입니다.'
+    caption: '두 축 모두 로그 눈금입니다. 수직 평판은 박리점이 모서리에 고정되어 $C_D$가 일정하고, 나란한 평판은 마찰뿐이라 100배 넘게 작습니다. 원기둥 곡선은 실험 곡선의 대략적인 모양을 따른 근사식입니다. 기준 면적은 수직 평판·원기둥은 정면 면적, 나란한 평판은 판의 면적(양면 합산)입니다.'
+    x: {label: 레이놀즈 수 Re, min: 100, max: 10000000, log: true}
+    y: {label: 항력계수 C_D, min: 0.002, max: 5, log: true}
+    param: {name: n, label: '읽을 위치 Re = 10ⁿ의 n', min: 3, max: 6, step: 0.25, value: 5}
+    curves:
+      - {label: '흐름에 수직인 평판 ≈ 2.0', expr: 'x >= 1000 ? 2 : -1'}
+      - {label: '매끈한 원기둥(근사)', expr: '(1 + 10/x^(2/3) + 0.2/(1 + exp(-4*(log10(x) - 3.8)))) + (0.3 - (1 + 10/x^(2/3) + 0.2/(1 + exp(-4*(log10(x) - 3.8)))))/(1 + exp(-10*(log10(x) - 5.6)))'}
+      - {label: '나란한 평판(층류) 2.656/√Re', expr: 'x <= 1000000 ? 2.656/sqrt(x) : -1'}
+    readouts:
+      - {label: '원기둥의 C_D', expr: '(1 + 10/(10^n)^(2/3) + 0.2/(1 + exp(-4*(n - 3.8)))) + (0.3 - (1 + 10/(10^n)^(2/3) + 0.2/(1 + exp(-4*(n - 3.8)))))/(1 + exp(-10*(n - 5.6)))'}
+      - {label: '나란한 평판(층류)의 C_D', expr: '2.656/sqrt(10^n)'}
+
+  - id: drag-calc-steps
+    kind: flow
+    title: 항력을 구하는 순서
+    section: 물체 모양·Re와 항력계수
+    steps:
+      - title: 레이놀즈 수
+        text: '$Re = U_\infty l_c/\nu$ 계산'
+      - title: 유동 모습
+        text: 층류·난류, 박리 여부 판단
+      - title: 계수 읽기
+        text: '모양과 $Re$에 맞는 $C_D$'
+      - title: 기준 면적
+        text: '그 계수가 쓰는 $A$ 확인'
+      - title: 힘과 동력
+        text: '$F_D = \tfrac12\rho U_\infty^2 A\,C_D$, $\dot W = F_D U_\infty$'
+    caption: 속도장을 직접 풀지 않고도 계수 하나로 힘을 얻는 것이 공학의 길입니다. 계수가 어떤 레이놀즈 수 범위와 어떤 기준 면적에서 정해진 값인지가 계산의 절반입니다.
+
+  - id: lift-alpha-plot
+    kind: plot
+    title: 받음각과 양력계수
+    section: 양력과 날개
+    predict:
+      q: '위아래가 대칭인 날개와 위로 볼록하게 휜 날개를 모두 받음각 0°로 놓았습니다. 양력이 생기는 쪽은?'
+      options:
+        - 둘 다 생긴다
+        - 휜 날개만 생긴다
+        - 둘 다 생기지 않는다
+      answer: 1
+      explain: '양력은 위아래 압력 분포가 비대칭일 때 생깁니다. 대칭 날개의 점선은 원점을 지나 받음각 0°에서 $C_L = 0$이고, 휜 날개의 실선은 0°에서도 양의 값을 가집니다.'
+    caption: '날개 단면의 양력계수를 받음각에 따라 그린 대표적인 모양입니다(수치는 예시). 작은 받음각에서는 직선으로 늘다가, 윗면에서 박리가 일어나는 각을 넘으면 꺾여 내려갑니다. 슬라이더로 날개의 휜 정도를 바꾸면 직선이 위아래로 옮겨집니다.'
+    x: {label: 받음각 α (°), min: -5, max: 20}
+    y: {label: 양력계수 C_L, min: -0.6, max: 2}
+    param: {name: c0, label: '받음각 0°에서의 C_L (날개의 휜 정도)', min: 0, max: 0.5, step: 0.05, value: 0.3}
+    curves:
+      - {label: 휜 날개, expr: 'x <= 14 ? c0 + 0.1*x : c0 + 1.4 - 0.07*(x - 14)'}
+      - {label: '대칭 날개', expr: 'x <= 14 ? 0.1*x : 1.4 - 0.07*(x - 14)', dash: true}
+    readouts:
+      - {label: 'α = 0°에서 C_L', expr: 'c0'}
+      - {label: 'α = 5°에서 C_L', expr: 'c0 + 0.5'}
+      - {label: 'α = 5°로 1000 kg을 띄우는 속도 (A = 16 m²)', expr: 'sqrt(2*1000*9.81/(1.2*16*(c0 + 0.5)))', unit: m/s}
+formulas:
+  - name: 항력과 양력 (공학적 결론)
+    tex: 'F_D = \tfrac12\rho U_\infty^2 A\,C_D,\qquad F_L = \tfrac12\rho U_\infty^2 A\,C_L'
+    when: '계수를 알 때 힘을 구함. $A$는 그 계수가 쓰는 기준 면적'
+  - name: 항력계수·양력계수의 정의
+    tex: 'C_D = \frac{F_D}{\tfrac12\rho U_\infty^2 A},\qquad C_L = \frac{F_L}{\tfrac12\rho U_\infty^2 A}'
+    when: '측정하거나 계산한 힘을 무차원화할 때. 모양·$Re$·$Ma$·$Fr$·$\varepsilon/l$의 함수'
+  - name: 표면 응력의 적분
+    tex: 'F_D = \int\left(P\cos\theta + \tau_w\sin\theta\right)dA,\qquad F_L = \int\left(-P\sin\theta + \tau_w\cos\theta\right)dA'
+    when: '표면의 압력·전단응력 분포를 알 때. $\theta$는 압력이 미는 방향과 흐름 방향 사이의 각'
+  - name: 항력을 이기는 동력
+    tex: '\dot W = F_D\,U_\infty = \tfrac12\rho U_\infty^3 A\,C_D'
+    when: 일정한 속도로 움직이는 물체가 항력에 맞서 쓰는 동력
+  - name: 국소 레이놀즈 수와 천이
+    tex: 'Re_x = \frac{\rho U_\infty x}{\mu} = \frac{U_\infty x}{\nu},\qquad Re_{x,cr} \approx 5\times10^5'
+    when: '평판 경계층이 층류인지 난류인지 판단. $x$는 앞전에서 잰 거리'
+  - name: 층류 경계층 두께
+    tex: '\delta = \frac{5x}{\sqrt{Re_x}} = 5\sqrt{\frac{\nu x}{U_\infty}}'
+    when: '평판, 층류($Re_x < 5\times10^5$). $u = 0.99U_\infty$가 되는 높이'
+  - name: 경계층 방정식
+    tex: '\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0,\qquad u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \nu\frac{\partial^2 u}{\partial y^2}'
+    when: 2차원·정상·비압축성·층류, 얇은 경계층, 압력 기울기가 없는 평판
+  - name: 블라시우스 방정식
+    tex: 'f\,f^{\prime\prime} + 2f^{\prime\prime\prime} = 0,\qquad \eta = y\sqrt{\frac{U_\infty}{\nu x}},\qquad \frac{u}{U_\infty} = f^{\prime}(\eta)'
+    when: '평판 층류 경계층의 속도 분포. $f(0) = f^{\prime}(0) = 0$, $f^{\prime}(\infty) = 1$'
+  - name: 벽면 전단응력과 국소 마찰계수
+    tex: '\tau_w = 0.332\,\mu U_\infty\sqrt{\frac{U_\infty}{\nu x}},\qquad C_{f,x} = \frac{\tau_w}{\tfrac12\rho U_\infty^2} = \frac{0.664}{\sqrt{Re_x}}'
+    when: 평판 층류 경계층에서 위치 $x$의 마찰
+  - name: 평판의 마찰항력계수 (층류)
+    tex: 'C_{D,f} = \frac{F_{D,f}}{\tfrac12\rho U_\infty^2\,bL} = \frac{1.328}{\sqrt{Re_L}}'
+    when: '길이 $L$, 폭 $b$인 평판 한 면 전체가 층류일 때. 양면이면 힘은 2배'
+  - name: 평판의 마찰항력계수 (난류)
+    tex: 'C_{D,f} = \frac{0.455}{(\log_{10}Re_L)^{2.58}}\qquad\left(\text{앞부분 층류: } -\frac{1700}{Re_L}\ \text{를 더함}\right)'
+    when: '매끈한 평판의 난류 경계층. 천이를 $Re_{x,cr} = 5\times10^5$로 볼 때 보정 항을 붙임'
+  - name: 항력의 두 몫과 압력계수
+    tex: 'F_D = F_{D,f} + F_{D,p},\qquad C_p = \frac{P - P_\infty}{\tfrac12\rho U_\infty^2},\qquad C_{D,p} = \frac1A\int C_p\cos\theta\,dA'
+    when: 마찰항력과 압력항력을 나누어 볼 때. 뭉툭한 물체는 압력항력이 주됨
+  - name: 수평 비행 조건
+    tex: '\tfrac12\rho U_\infty^2 A\,C_L = mg \quad\Rightarrow\quad U_\infty = \sqrt{\frac{2mg}{\rho A\,C_L}}'
+    when: 양력이 무게와 평형일 때 필요한 속도 또는 양력계수
+derivations:
+  - id: bl-equation-reduction
+    title: 나비에–스토크스 방정식에서 경계층 방정식으로
+    steps:
+      - label: 출발식
+        text: '2차원·정상·비압축성 유동의 $x$ 방향 나비에–스토크스 방정식입니다(중력 무시).'
+        tex: 'u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = -\frac1\rho\frac{\partial P}{\partial x} + \nu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)'
+      - label: 가정
+        text: '경계층이 얇으므로 벽에 수직인 속도는 작고, 벽에 수직인 방향의 변화가 흐름 방향의 변화보다 훨씬 큽니다.'
+        tex: 'v \ll u,\qquad \frac{\partial}{\partial x} \ll \frac{\partial}{\partial y}'
+      - label: 점성 항
+        text: '흐름 방향의 2계 도함수는 수직 방향의 것에 비해 작아 버립니다.'
+        tex: '\frac{\partial^2 u}{\partial x^2} \ll \frac{\partial^2 u}{\partial y^2}'
+      - label: 압력 항
+        text: '$y$ 방향 식의 모든 항이 작아 압력은 경계층을 가로질러 변하지 않고, 평판 바깥의 속도가 일정하므로 흐름 방향으로도 변하지 않습니다.'
+        tex: '\frac{\partial P}{\partial y} \approx 0,\qquad \frac{\partial P}{\partial x} = 0'
+      - label: 결과식
+        text: '관성 항과 점성 항 하나만 남습니다. 연속 방정식과 함께 풉니다.'
+        tex: 'u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \nu\frac{\partial^2 u}{\partial y^2}'
+  - id: blasius-thickness
+    title: 블라시우스 해와 경계층 두께
+    steps:
+      - label: 출발식
+        text: '평판 층류 경계층의 운동량 방정식과 경계조건($y = 0$에서 $u = v = 0$, $y \to \infty$에서 $u = U_\infty$)입니다.'
+        tex: 'u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \nu\frac{\partial^2 u}{\partial y^2}'
+      - label: 상사 변수
+        text: '위치 $(x, y)$를 변수 하나로 묶고, 유동함수를 무차원 함수 $f$로 씁니다. 유동함수를 쓰므로 연속 방정식은 저절로 만족됩니다.'
+        tex: '\eta = y\sqrt{\frac{U_\infty}{\nu x}},\qquad \psi = U_\infty\sqrt{\frac{\nu x}{U_\infty}}\,f(\eta)'
+      - label: 속도 성분
+        text: '$u = \partial\psi/\partial y$, $v = -\partial\psi/\partial x$로 속도를 구합니다.'
+        tex: 'u = U_\infty f^{\prime},\qquad v = \frac12\sqrt{\frac{\nu U_\infty}{x}}\left(\eta f^{\prime} - f\right)'
+      - label: 대입
+        text: '운동량 방정식에 넣으면 $x$와 $y$가 사라지고 $\eta$만의 상미분방정식이 됩니다.'
+        tex: 'f\,f^{\prime\prime} + 2f^{\prime\prime\prime} = 0,\qquad f(0) = f^{\prime}(0) = 0,\quad f^{\prime}(\infty) = 1'
+      - label: 수치해
+        text: '수치로 풀면 속도가 자유흐름의 99 %가 되는 곳이 $\eta \approx 5$입니다.'
+        tex: '\frac{u}{U_\infty} = f^{\prime}(\eta) = 0.99 \quad\Leftrightarrow\quad \eta = \delta\sqrt{\frac{U_\infty}{\nu x}} \approx 5.0'
+      - label: 결과식
+        tex: '\delta = \frac{5}{\sqrt{U_\infty/\nu x}} = \frac{5x}{\sqrt{Re_x}}'
+  - id: plate-friction-drag
+    title: 평판의 층류 마찰항력계수
+    steps:
+      - label: 출발식
+        text: '벽면 전단응력은 벽에서의 속도 기울기에 점성계수를 곱한 값입니다.'
+        tex: '\tau_w = \mu\left.\frac{\partial u}{\partial y}\right|_{y=0}'
+      - label: 가정
+        text: '판 전체가 층류 경계층이라 블라시우스 해 $u = U_\infty f^{\prime}(\eta)$를 쓸 수 있고, 수치해에서 $f^{\prime\prime}(0) = 0.332$입니다.'
+        tex: '\tau_w = \mu U_\infty\sqrt{\frac{U_\infty}{\nu x}}\,f^{\prime\prime}(0) = 0.332\,\mu U_\infty\sqrt{\frac{U_\infty}{\nu x}}'
+      - label: 국소 마찰계수
+        text: '동압으로 나누어 무차원화합니다.'
+        tex: 'C_{f,x} = \frac{\tau_w}{\tfrac12\rho U_\infty^2} = 0.664\sqrt{\frac{\nu}{U_\infty x}} = \frac{0.664}{\sqrt{Re_x}}'
+      - label: 적분
+        text: '길이 $L$, 폭 $b$인 판 한 면의 항력은 전단응력을 면적에 적분한 값이므로, 항력계수는 국소 마찰계수의 평균입니다.'
+        tex: 'C_{D,f} = \frac{b\int_0^L\tau_w\,dx}{\tfrac12\rho U_\infty^2\,bL} = \frac1L\int_0^L C_{f,x}\,dx'
+      - label: 결과식
+        text: '$x^{-1/2}$을 적분하면 $2\sqrt{L}$이 나와 계수가 2배가 됩니다.'
+        tex: 'C_{D,f} = \frac{1.328}{\sqrt{Re_L}}'
+examples:
+  - id: ex-9-1
+    source: 자체 예제
+    question: |
+      항력계수 $C_D = 0.30$, 정면 투영 면적 $A = 2.2\ \text{m}^2$인 승용차가 바람 없는 날 $30\ \text{m/s}$로 달립니다. (a) 공기 항력, (b) 항력을 이기는 데 드는 동력, (c) 속도를 $40\ \text{m/s}$로 올렸을 때의 동력을 구하세요. (공기 밀도 $1.2\ \text{kg/m}^3$, $C_D$는 일정)
+    solution: |
+      (a) 계수가 주어졌으므로 표면 응력을 적분할 필요 없이 곱셈 한 번으로 끝납니다.
+
+      $$F_D = \tfrac12\rho U_\infty^2 A\,C_D = \tfrac12 \times 1.2 \times 30^2 \times 2.2 \times 0.30 \approx 356\ \text{N}$$
+
+      (b) 동력은 힘에 속도를 곱한 값입니다.
+
+      $$\dot W = F_D\,U_\infty = 356.4 \times 30 \approx 10.7\ \text{kW}$$
+
+      (c) 동력은 속도의 세제곱에 비례하므로 $(40/30)^3 \approx 2.37$배가 됩니다.
+
+      $$\dot W = 10.7 \times 2.37 \approx 25.3\ \text{kW}$$
+
+      속도를 33 % 올리는 데 공기 항력에 쓰는 동력은 2.4배가 듭니다.
+    answer: '(a) $F_D \approx 356\ \text{N}$, (b) $\approx 10.7\ \text{kW}$, (c) $\approx 25.3\ \text{kW}$'
+  - id: ex-9-2
+    source: 자체 예제
+    question: |
+      공기가 $U_\infty = 5\ \text{m/s}$로 길이 $L = 0.6\ \text{m}$, 폭 $b = 1\ \text{m}$인 얇은 평판 위를 판과 나란히 흐릅니다. (a) 판 끝까지 층류인지 확인하고, 판 끝에서 (b) 경계층 두께와 (c) 벽면 전단응력을 구한 뒤, (d) 판 한 면이 받는 마찰항력을 구하세요. (공기 $\rho = 1.2\ \text{kg/m}^3$, $\nu = 1.5\times10^{-5}\ \text{m}^2/\text{s}$)
+    solution: |
+      (a) 판 끝의 레이놀즈 수는 천이 기준 $5\times10^5$보다 작으므로 판 전체가 층류 경계층입니다.
+
+      $$Re_L = \frac{U_\infty L}{\nu} = \frac{5 \times 0.6}{1.5\times10^{-5}} = 2\times10^5$$
+
+      (b) 블라시우스 해의 두께 식을 씁니다.
+
+      $$\delta = \frac{5L}{\sqrt{Re_L}} = \frac{5 \times 0.6}{\sqrt{2\times10^5}} \approx 6.7\ \text{mm}$$
+
+      판 길이의 약 1 %로, 경계층이 얇다는 가정에 맞습니다.
+
+      (c) 국소 마찰계수에 동압 $\tfrac12\rho U_\infty^2 = 15\ \text{Pa}$를 곱합니다.
+
+      $$C_{f,x} = \frac{0.664}{\sqrt{2\times10^5}} \approx 0.00148,\qquad \tau_w = 0.00148 \times 15 \approx 0.022\ \text{Pa}$$
+
+      (d) 판 전체의 계수는 끝점 국소값의 2배입니다.
+
+      $$C_{D,f} = \frac{1.328}{\sqrt{2\times10^5}} \approx 0.00297,\qquad F_{D,f} = 0.00297 \times 15 \times (1 \times 0.6) \approx 0.027\ \text{N}$$
+
+      판 끝의 전단응력으로 어림한 값 $\tau_w\,bL \approx 0.013\ \text{N}$의 2배입니다. 앞쪽의 전단응력이 훨씬 크기 때문입니다.
+    answer: '(a) $Re_L = 2\times10^5$, 층류 (b) $\delta \approx 6.7\ \text{mm}$ (c) $\tau_w \approx 0.022\ \text{Pa}$ (d) $F_{D,f} \approx 0.027\ \text{N}$'
+  - id: ex-9-3
+    source: 자체 예제
+    question: |
+      지름 $D = 0.3\ \text{m}$, 길이 $l = 10\ \text{m}$인 매끈한 원기둥 모양 기둥에 $5\ \text{m/s}$의 바람이 기둥에 수직으로 붑니다. (a) 레이놀즈 수와 항력을 구하고, (b) 같은 정면 면적 기준으로 $C_D = 0.12$인 유선형 덮개를 씌우면 항력이 얼마가 되는지 구하세요. (공기 $\rho = 1.2\ \text{kg/m}^3$, $\nu = 1.5\times10^{-5}\ \text{m}^2/\text{s}$, 이 레이놀즈 수에서 원기둥의 $C_D \approx 1.2$)
+    solution: |
+      (a) 대표 길이는 지름입니다.
+
+      $$Re = \frac{U_\infty D}{\nu} = \frac{5 \times 0.3}{1.5\times10^{-5}} = 1\times10^5$$
+
+      경계층이 층류인 채로 박리해 넓은 후류가 생기는 범위이고, $C_D \approx 1.2$가 맞는 구간입니다. 원기둥의 기준 면적은 정면에서 본 $A = D\,l = 3\ \text{m}^2$입니다.
+
+      $$F_D = \tfrac12\rho U_\infty^2 A\,C_D = \tfrac12 \times 1.2 \times 5^2 \times 3 \times 1.2 = 54\ \text{N}$$
+
+      (b) 정면 면적이 같으므로 항력은 계수의 비만큼 줄어듭니다.
+
+      $$F_D = 54 \times \frac{0.12}{1.2} = 5.4\ \text{N}$$
+
+      젖은 면적이 늘어 마찰항력은 커지지만, 박리가 늦어져 압력항력이 훨씬 크게 줄어든 결과입니다.
+    answer: '(a) $Re = 1\times10^5$, $F_D = 54\ \text{N}$ (b) $F_D = 5.4\ \text{N}$'
+  - id: ex-9-4
+    source: 자체 예제
+    question: |
+      질량 $1000\ \text{kg}$, 날개 평면 면적 $16\ \text{m}^2$인 소형 비행기가 있습니다. (a) 이륙할 때 양력계수가 $1.2$라면 뜨는 데 필요한 최소 속도를 구하고, (b) $60\ \text{m/s}$로 수평 비행할 때 필요한 양력계수를 구하세요. (c) 이때 날개의 항력계수가 $0.03$이면 날개 항력을 이기는 동력은 얼마입니까? (공기 밀도 $1.2\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)
+    solution: |
+      (a) 양력이 무게와 같아지는 속도입니다.
+
+      $$U_\infty = \sqrt{\frac{2mg}{\rho A\,C_L}} = \sqrt{\frac{2 \times 1000 \times 9.81}{1.2 \times 16 \times 1.2}} \approx 29.2\ \text{m/s}$$
+
+      (b) 같은 식을 양력계수에 대해 풉니다.
+
+      $$C_L = \frac{mg}{\tfrac12\rho U_\infty^2 A} = \frac{9810}{\tfrac12 \times 1.2 \times 60^2 \times 16} \approx 0.28$$
+
+      속도가 약 2배가 되어 동압이 4배가 되었으므로 필요한 양력계수는 4분의 1로 줄어듭니다. 그만큼 받음각을 줄여 납니다.
+
+      (c) 항력도 같은 동압과 같은 기준 면적으로 구합니다.
+
+      $$F_D = \tfrac12 \times 1.2 \times 60^2 \times 16 \times 0.03 \approx 1037\ \text{N},\qquad \dot W = F_D\,U_\infty \approx 62\ \text{kW}$$
+    answer: '(a) $U_\infty \approx 29.2\ \text{m/s}$ (b) $C_L \approx 0.28$ (c) $\dot W \approx 62\ \text{kW}$'

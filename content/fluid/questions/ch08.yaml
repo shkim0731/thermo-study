@@ -1,0 +1,307 @@
+# 유체역학 8장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-08-ox-001
+  type: ox
+  chapters: [8]
+  difficulty: 1
+  keywords: [fully-developed-flow, pipe-force-balance]
+  source: 자체
+  inChapter: true
+  q: 수평 원관의 정상·완전 발달 유동에서는 유체 요소의 가속도가 0이므로, 요소에 작용하는 압력 힘과 점성 힘이 서로 균형을 이룬다.
+  answer: true
+  explain: '속도 분포가 시간과 흐름 방향으로 변하지 않으면 $ma = 0$입니다. 수평 관이라 중력도 빠지므로 양 끝의 압력 힘 차와 옆면의 전단력이 맞서고, 여기서 $\Delta P/L = 2\tau/r$가 나옵니다.'
+- id: fluid-08-ox-002
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [pipe-wall-shear, pipe-force-balance, turbulent-flow]
+  source: 자체
+  inChapter: true
+  q: '압력강하와 벽면 전단응력의 관계 $\Delta P = 4L\tau_w/D$는 층류에서만 성립하고 난류에서는 쓸 수 없다.'
+  answer: false
+  explain: '이 식은 완전 발달 유동의 힘의 균형만으로 얻은 것이고 점성 법칙 $\tau = -\mu\,du/dr$을 쓰기 전의 결과입니다. 따라서 시간 평균한 난류에도 그대로 성립하며, 난류에서 달라지는 것은 $\tau_w$의 크기입니다.'
+- id: fluid-08-ox-003
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [hagen-poiseuille-law, parabolic-profile]
+  source: 자체
+  inChapter: true
+  q: '하겐–푸아죄유 법칙 $\Delta P = 128\mu LQ/\pi D^4$에 밀도가 들어 있지 않은 까닭은 유체를 비압축성으로 가정했기 때문이다.'
+  answer: false
+  explain: '밀도는 $F = ma$의 관성 항 $ma$에 붙어 들어옵니다. 완전 발달 층류에서는 가속도가 0이라 관성 항이 통째로 사라지고 압력 힘과 점성 힘만 남기 때문에 밀도가 식에 나타나지 않습니다.'
+- id: fluid-08-ox-004
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [moody-chart, friction-factor]
+  source: 자체
+  inChapter: true
+  q: 벽이 완전히 매끈한 관이라면 난류로 흘러도 마찰계수는 0이 된다.
+  answer: false
+  explain: '매끈한 벽에서도 점착 조건 때문에 속도 기울기와 벽면 전단응력이 생깁니다. 무디 선도의 매끈한 관 곡선은 $f \approx 0.316/Re^{1/4}$처럼 0이 아닌 값을 주고, 조도는 여기에 손실을 더할 뿐입니다.'
+- id: fluid-08-ox-005
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [laminar-flow, friction-factor, moody-chart]
+  source: 자체
+  inChapter: true
+  q: 층류로 흐르는 원관에서는 벽의 조도가 달라져도 마찰계수가 변하지 않는다.
+  answer: true
+  explain: '층류의 마찰계수는 $f = 64/Re$로 레이놀즈 수만의 함수입니다. 조도가 손실을 키우는 것은 난류에서 점성저층이 얇아져 거칠기가 그 밖으로 드러날 때입니다.'
+- id: fluid-08-ox-006
+  type: ox
+  chapters: [8]
+  difficulty: 2
+  keywords: [entrance-length, fully-developed-flow]
+  source: 자체
+  inChapter: true
+  q: 관 입구 영역의 압력 기울기는 완전 발달 영역의 압력 기울기보다 완만하다.
+  answer: false
+  explain: 입구 영역에서는 중심부의 유체를 가속시켜야 하고 경계층이 얇아 벽면 전단응력도 큽니다. 그래서 압력이 완전 발달 영역보다 더 가파르게 떨어지고, 완전 발달 영역에 들어서야 기울기가 일정해집니다.
+- id: fluid-08-ox-007
+  type: ox
+  chapters: [8]
+  difficulty: 3
+  keywords: [turbulent-shear, turbulent-flow]
+  source: 자체
+  inChapter: true
+  q: '난류에서 요동 $u''$과 $v''$의 시간 평균이 각각 0이므로, 곱 $u''v''$의 시간 평균도 0이다.'
+  answer: false
+  explain: '두 요동은 서로 무관하지 않습니다. 벽에서 멀어지는 쪽으로 움직이는 덩어리($v'' > 0$)는 느린 곳에서 왔으므로 $u'' < 0$인 경우가 많아 $\overline{u''v''} < 0$이 됩니다. 이 값이 난류 전단응력 $-\rho\overline{u''v''} > 0$을 만듭니다.'
+
+- id: fluid-08-mc-001
+  type: mc
+  chapters: [8]
+  difficulty: 1
+  keywords: [internal-flow, pipe-force-balance, fully-developed-flow]
+  source: 자체
+  inChapter: true
+  q: '유체의 운동 방정식 $ma = F_{압력} + F_{점성} + F_{중력}$을 수평 원관의 정상·완전 발달 유동에 쓸 때, 남는 항을 바르게 고른 것은?'
+  options:
+    - '$ma = F_{압력}$ (점성과 중력을 무시)'
+    - '$0 = F_{압력} + F_{중력}$ (가속도와 점성을 무시)'
+    - '$0 = F_{압력} + F_{점성}$ (가속도가 0, 중력은 빠짐)'
+    - '$ma = F_{점성}$ (압력과 중력을 무시)'
+  answer: 2
+  explain: '완전 발달 유동은 속도 분포가 변하지 않아 가속도가 0이고, 수평 관에서는 중력이 흐름 방향 성분을 갖지 않습니다. 압력 힘과 점성 힘만 맞서며, 첫째 선지는 3장의 비점성 유동, 둘째 선지는 2장의 정지 유체에 해당합니다.'
+- id: fluid-08-mc-002
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [hagen-poiseuille-law]
+  source: 자체
+  inChapter: true
+  q: 층류로 흐르는 원관에서 유량과 길이는 그대로 두고 관 지름만 2배로 키웠습니다. 압력강하는 처음의 몇 배가 될까요?
+  options:
+    - '1/2'
+    - '1/4'
+    - '1/8'
+    - '1/16'
+  answer: 3
+  explain: '하겐–푸아죄유 법칙 $\Delta P = 128\mu LQ/\pi D^4$에서 압력강하는 지름의 네제곱에 반비례합니다. 지름이 2배이면 $1/2^4 = 1/16$입니다.'
+- id: fluid-08-mc-003
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [moody-chart, friction-factor]
+  source: 자체
+  inChapter: true
+  q: '완전 발달한 난류 관 유동의 압력강하를 차원해석하면 $\Delta P/\tfrac12\rho U^2 = (L/D)\,f$ 꼴이 됩니다. 여기서 마찰계수 $f$는 무엇의 함수일까요?'
+  options:
+    - '레이놀즈 수 $Re$만'
+    - '레이놀즈 수 $Re$와 상대 조도 $\varepsilon/D$'
+    - '길이 비 $L/D$와 상대 조도 $\varepsilon/D$'
+    - '레이놀즈 수 $Re$와 길이 비 $L/D$'
+  answer: 1
+  explain: '변수 $\Delta P, U, D, L, \mu, \rho, \varepsilon$ 7개에서 π 항 4개가 나오고, 완전 발달이면 $\Delta P \propto L$이라 $L/D$가 밖으로 빠집니다. 남는 $f = \phi(Re, \varepsilon/D)$를 실험으로 채운 것이 무디 선도입니다.'
+- id: fluid-08-mc-004
+  type: mc
+  chapters: [8]
+  difficulty: 1
+  keywords: [entrance-length]
+  source: 자체
+  inChapter: true
+  q: '지름 $20\ \text{mm}$인 관에 $Re = 1000$인 층류가 흐릅니다. 입구 길이는 얼마일까요?'
+  options:
+    - '$0.12\ \text{m}$'
+    - '$0.6\ \text{m}$'
+    - '$1.2\ \text{m}$'
+    - '$12\ \text{m}$'
+  answer: 2
+  explain: '층류의 입구 길이는 $l_e = 0.06\,Re\,D = 0.06\times1000\times0.02 = 1.2\ \text{m}$입니다. 이보다 충분히 긴 관이어야 완전 발달 식을 관 전체에 쓸 수 있습니다.'
+- id: fluid-08-mc-005
+  type: mc
+  chapters: [8]
+  difficulty: 1
+  keywords: [hydraulic-diameter]
+  source: 자체
+  inChapter: true
+  q: '단면이 $60\ \text{mm}\times20\ \text{mm}$인 직사각형 덕트를 유체가 가득 채우고 흐릅니다. 수력지름은?'
+  options:
+    - '$15\ \text{mm}$'
+    - '$30\ \text{mm}$'
+    - '$40\ \text{mm}$'
+    - '$80\ \text{mm}$'
+  answer: 1
+  explain: '$D_h = 4A/P_w = 4\times(60\times20)/[2\times(60+20)] = 30\ \text{mm}$입니다. 직사각형에서는 $2ab/(a+b)$로 바로 구할 수 있습니다.'
+- id: fluid-08-mc-006
+  type: mc
+  chapters: [8]
+  difficulty: 3
+  keywords: [turbulent-shear, power-law-profile, pipe-wall-shear]
+  source: 자체
+  inChapter: true
+  q: 같은 관에 같은 평균 속도로 흐를 때 난류의 압력강하가 층류 식으로 구한 값보다 훨씬 큰 까닭으로 가장 알맞은 것은?
+  options:
+    - 난류에서는 유체의 점성계수가 커지기 때문에
+    - 난류에서는 완전 발달 유동이 되지 못해 계속 가속되기 때문에
+    - 요동이 운동량을 섞어 벽 근처의 속도 기울기가 가팔라지고 벽면 전단응력이 커지기 때문에
+    - 난류에서는 압력 힘과 점성 힘의 균형이 깨지기 때문에
+  answer: 2
+  explain: '요동이 빠른 유체를 벽 쪽으로 실어 날라 분포가 납작해지고, 벽 바로 옆의 속도 기울기가 층류보다 훨씬 커집니다. $\Delta P = 4L\tau_w/D$는 난류에서도 성립하므로 $\tau_w$가 커진 만큼 압력강하가 커집니다. 점성계수는 유체의 성질이라 흐름에 따라 변하지 않습니다.'
+- id: fluid-08-mc-007
+  type: mc
+  chapters: [8]
+  difficulty: 2
+  keywords: [moody-chart, major-loss]
+  source: 자체
+  inChapter: true
+  q: '거친 관에서 마찰계수가 레이놀즈 수와 무관한 완전 난류 영역으로 흐르고 있습니다. 유량을 2배로 늘리면 압력강하는 몇 배가 될까요?'
+  options:
+    - '$\sqrt2$배'
+    - 2배
+    - 4배
+    - 16배
+  answer: 2
+  explain: '$\Delta P = f\,(L/D)\,\tfrac12\rho U^2$에서 $f$가 일정하면 압력강하는 속도의 제곱에 비례합니다. 유량이 2배이면 4배입니다. $f = 64/Re$라 속도에 비례하는 층류의 2배와 다릅니다.'
+
+- id: fluid-08-calc-001
+  type: calc
+  chapters: [8]
+  difficulty: 1
+  keywords: [laminar-flow, turbulent-flow]
+  source: 자체
+  inChapter: true
+  q: '물(동점성계수 $1.0\times10^{-6}\ \text{m}^2/\text{s}$)이 지름 {D} mm인 원관을 평균 속도 {U} m/s로 흐릅니다. 레이놀즈 수는?'
+  params:
+    D: { min: 20, max: 50, step: 10 }
+    U: { min: 0.5, max: 2, step: 0.5 }
+  answer: U * D / 1000 / 0.000001
+  unit: ''
+  explain: '$Re = UD/\nu$에 지름을 m로 바꿔 넣으면 약 {answer}입니다. 임계값 2300보다 훨씬 크므로 난류이고, 마찰계수는 무디 선도나 콜브룩 식에서 구해야 합니다.'
+- id: fluid-08-calc-002
+  type: calc
+  chapters: [8]
+  difficulty: 2
+  keywords: [hagen-poiseuille-law]
+  source: 자체
+  inChapter: true
+  q: '점성계수 $0.1\ \text{Pa·s}$, 밀도 $900\ \text{kg/m}^3$인 기름이 지름 {D} mm, 길이 {L} m인 수평 원관을 {Q} L/min으로 흐릅니다(층류). 압력강하는?'
+  params:
+    D: { min: 10, max: 20, step: 5 }
+    L: { min: 5, max: 20, step: 5 }
+    Q: { min: 1, max: 3, step: 1 }
+  answer: 128 * 0.1 * L * (Q / 60000) / (pi * (D / 1000)^4) / 1000
+  unit: kPa
+  explain: '하겐–푸아죄유 법칙 $\Delta P = 128\mu LQ/\pi D^4$에 유량을 $\text{m}^3/\text{s}$, 지름을 m로 넣습니다. $\Delta P$ ≈ {answer} kPa이고, 이 범위에서 레이놀즈 수는 60보다 작아 층류 가정이 맞습니다.'
+- id: fluid-08-calc-003
+  type: calc
+  chapters: [8]
+  difficulty: 2
+  keywords: [friction-factor, major-loss]
+  source: 자체
+  inChapter: true
+  q: '동점성계수 $1.0\times10^{-4}\ \text{m}^2/\text{s}$인 기름이 지름 50 mm, 길이 {L} m인 원관을 평균 속도 {U} m/s로 흐릅니다. 마찰에 의한 손실수두는? ($g = 9.81\ \text{m/s}^2$)'
+  params:
+    L: { min: 10, max: 50, step: 10 }
+    U: { min: 0.5, max: 2, step: 0.5 }
+  answer: 64 / (U * 0.05 / 0.0001) * (L / 0.05) * U^2 / (2 * 9.81)
+  unit: m
+  explain: '$Re = UD/\nu$가 250 ~ 1000이라 층류이므로 $f = 64/Re$를 씁니다. $h_L = f\,(L/D)\,U^2/2g$ ≈ {answer} m입니다.'
+- id: fluid-08-calc-004
+  type: calc
+  chapters: [8]
+  difficulty: 2
+  keywords: [major-loss, friction-factor]
+  source: 자체
+  inChapter: true
+  q: '물($\rho = 998\ \text{kg/m}^3$)이 지름 40 mm, 길이 {L} m인 수평 관을 평균 속도 {U} m/s의 난류로 흐릅니다. 무디 선도에서 읽은 마찰계수가 {f}일 때 압력강하는?'
+  params:
+    L: { min: 20, max: 80, step: 20 }
+    U: { min: 1, max: 3, step: 1 }
+    f: { min: 0.018, max: 0.03, step: 0.004 }
+  answer: f * (L / 0.04) * 0.5 * 998 * U^2 / 1000
+  unit: kPa
+  explain: '$\Delta P = f\,(L/D)\,\tfrac12\rho U^2$에 그대로 넣습니다. 동압 $\tfrac12\rho U^2$에 길이 비 $L/D$와 마찰계수를 곱하면 $\Delta P$ ≈ {answer} kPa입니다.'
+- id: fluid-08-calc-005
+  type: calc
+  chapters: [8]
+  difficulty: 3
+  keywords: [minor-loss, major-loss]
+  source: 자체
+  inChapter: true
+  q: '지름 50 mm, 길이 {L} m인 관에 물이 평균 속도 2 m/s로 흐릅니다. 마찰계수는 0.02이고 관에 달린 부속들의 손실계수 합은 {K}입니다. 전체 손실수두는? ($g = 9.81\ \text{m/s}^2$)'
+  params:
+    L: { min: 20, max: 60, step: 20 }
+    K: { min: 2, max: 12, step: 2 }
+  answer: (0.02 * L / 0.05 + K) * 2^2 / (2 * 9.81)
+  unit: m
+  explain: '주손실과 부차적 손실을 더합니다. $h_L = \left(f\,L/D + \sum K_L\right)U^2/2g$이고 속도수두는 $U^2/2g \approx 0.204\ \text{m}$이므로 $h_L$ ≈ {answer} m입니다.'
+- id: fluid-08-calc-006
+  type: calc
+  chapters: [8]
+  difficulty: 3
+  keywords: [discharge-coefficient]
+  source: 자체
+  inChapter: true
+  q: '지름 60 mm인 관에 구멍 지름 {d} mm인 오리피스를 달아 물($\rho = 998\ \text{kg/m}^3$)의 유량을 잽니다. 오리피스 앞뒤의 압력차가 {dP} kPa이고 유량계수가 0.61일 때 실제 유량은?'
+  params:
+    d: { min: 24, max: 36, step: 6 }
+    dP: { min: 10, max: 40, step: 10 }
+  answer: 0.61 * pi * (d / 1000)^2 / 4 * sqrt(2 * dP * 1000 / (998 * (1 - (d / 60)^4))) * 1000
+  unit: L/s
+  explain: '$Q = C_o A_2\sqrt{2(P_1 - P_2)/[\rho(1 - \beta^4)]}$에 $\beta = D_2/D_1$과 구멍 넓이 $A_2$를 넣습니다. 이상 유량에 0.61을 곱한 실제 유량은 약 {answer} L/s입니다.'
+
+- id: fluid-08-derive-001
+  type: derive
+  chapters: [8]
+  difficulty: 2
+  keywords: [parabolic-profile, hagen-poiseuille-law]
+  source: 자체
+  inChapter: true
+  q: 힘의 균형에서 출발해 층류의 포물선 속도 분포와 하겐–푸아죄유 법칙을 얻는 단계를 올바른 순서로 배열하세요.
+  derivation: laminar-pipe-profile
+  mode: order
+  explain: '힘의 균형 $\Delta P/L = 2\tau/r$에 뉴턴의 점성 법칙을 넣어 속도 기울기를 구하고, 적분한 뒤 벽의 점착 조건으로 상수를 정하면 포물선 분포가 됩니다. 이 분포를 고리 넓이로 적분하면 유량이 나옵니다.'
+- id: fluid-08-derive-002
+  type: derive
+  chapters: [8]
+  difficulty: 2
+  keywords: [pipe-force-balance, pipe-wall-shear]
+  source: 자체
+  inChapter: true
+  q: '원통형 유체 요소의 힘의 균형에서 $\Delta P = 4L\tau_w/D$를 얻는 유도에서 가려진 가정을 고르세요.'
+  derivation: pipe-shear-balance
+  mode: assume
+  distractors:
+    - '층류이고 뉴턴 유체입니다: $\tau = -\mu\,du/dr$'
+    - '점성을 무시할 수 있습니다: $\tau = 0$'
+    - '관 벽이 매끈합니다: $\varepsilon = 0$'
+  explain: '필요한 것은 가속도가 0이 되는 조건(정상·완전 발달)과 수평 관이라는 조건뿐입니다. 점성 법칙이나 벽의 조도는 쓰지 않았으므로 이 결과는 층류와 난류, 매끈한 관과 거친 관에 모두 성립합니다.'
+- id: fluid-08-derive-003
+  type: derive
+  chapters: [8]
+  difficulty: 2
+  keywords: [friction-factor]
+  source: 자체
+  inChapter: true
+  q: 하겐–푸아죄유 법칙을 동압으로 나누어 층류의 마찰계수를 얻는 유도에서 가려진 식을 고르세요.
+  derivation: laminar-friction-factor
+  mode: fill
+  step: 3
+  distractors:
+    - '\frac{\Delta P}{\tfrac12\rho U^2} = \frac{32}{Re}\,\frac{L}{D}'
+    - '\frac{\Delta P}{\tfrac12\rho U^2} = \frac{64}{Re}\,\frac{D}{L}'
+    - '\frac{\Delta P}{\tfrac12\rho U^2} = 64\,Re\,\frac{L}{D}'
+  explain: '$32\mu LU/D^2$를 $\tfrac12\rho U^2$로 나누면 $64\,(\mu/\rho UD)(L/D)$이고 $\mu/\rho UD = 1/Re$입니다. 분모의 $\tfrac12$ 때문에 32가 64로 바뀌는 점에 주의합니다.'

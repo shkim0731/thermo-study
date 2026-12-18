@@ -43,14 +43,14 @@ export function rich(s: string, size: number): ReactNode[] {
       dx = (w - d) / 2;
       dy = rise;
       k++;
-    } else if (c === "_" && cs[k + 1] && /[A-Za-z0-9{]/.test(cs[k + 1])) {
+    } else if (c === "_" && cs[k + 1] && /[A-Za-z0-9∞{]/.test(cs[k + 1])) {
       flush();
       let sub = "";
       if (cs[k + 1] === "{") {
         k += 2;
         while (k < cs.length && cs[k] !== "}") sub += cs[k++];
       } else {
-        while (cs[k + 1] && /[A-Za-z0-9]/.test(cs[k + 1])) sub += cs[++k];
+        while (cs[k + 1] && /[A-Za-z0-9∞]/.test(cs[k + 1])) sub += cs[++k];
       }
       push(sub, { dy: 0.28 * size, fontSize: 0.76 * size });
       dy = -0.28 * size;
@@ -62,7 +62,7 @@ export function rich(s: string, size: number): ReactNode[] {
 
 /** HTML 글자용: `_x`, `_{xy}` → 아래첨자 */
 export function sub(s: string): ReactNode[] {
-  return s.split(/(_\{[^}]*\}|_[A-Za-z0-9]+)/).map((t, i) =>
+  return s.split(/(_\{[^}]*\}|_[A-Za-z0-9∞]+)/).map((t, i) =>
     i % 2 ? <sub key={i}>{t.replace(/^_\{?|\}$/g, "")}</sub> : t,
   );
 }

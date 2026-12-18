@@ -1,0 +1,716 @@
+# 유체역학 3장 — 강의노트(손글씨 p17–p22, 슬라이드 3장)를 참조해 자체 작성 (교수님 검토 필요)
+no: 3
+title: 베르누이 방정식
+en: Bernoulli equation
+objectives:
+  - '유체 입자에 걸리는 힘 가운데 점성력을 버리고 압력 힘과 중력만 남겨 유선 방향·수직 방향의 $F = ma$를 세울 수 있다.'
+  - '유선 방향 식을 적분해 베르누이 방정식을 유도하고, 성립 조건 네 가지(비점성·정상·비압축성·같은 유선)를 말할 수 있다.'
+  - 베르누이 방정식의 각 항을 정압·동압·위치 항으로 읽고, 정체압과 피토-정압관으로 유속을 구할 수 있다.
+  - 자유 분류와 단면이 변하는 관 유동에 베르누이 방정식과 연속 방정식을 함께 써서 속도·압력·유량을 구할 수 있다.
+  - 차압 유량계의 유량식을 유도하고, 실제 유량이 이론값보다 작은 까닭을 설명할 수 있다.
+  - 에너지선과 수력구배선을 그려 관을 따라 압력이 변하는 모습을 읽을 수 있다.
+lead: '2장에서는 가속도가 없는 유체를 다뤘습니다. 3장은 $ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$에서 점성력만 버리고 가속도를 살려, 유선 위의 유체 입자에 뉴턴의 제2법칙을 그대로 씁니다. 그 결과가 압력·속도·높이를 맞바꾸는 베르누이 방정식이고, 속도장을 다 풀지 않고도 분출 속도와 유량을 구하는 첫 번째 도구가 됩니다.'
+summary:
+  - '3장은 $F = ma$에서 점성력을 버리고 압력 힘과 중력만 남깁니다. 2장과 다른 점은 가속도가 0이 아니라는 것입니다.'
+  - '정상 유동이어도 유체 입자는 가속됩니다. 유선 방향으로는 $a_s = U\,\partial U/\partial s$, 수직 방향으로는 $a_n = U^2/R$입니다.'
+  - '유선 방향의 $F = ma$를 밀도가 일정하다고 보고 적분하면 $P + \tfrac12\rho U^2 + \rho gz$가 한 유선을 따라 일정합니다(베르누이 방정식).'
+  - '유선에 수직한 방향으로는 압력 차가 구심력을 댑니다. 유선이 곧으면 흐르는 유체에서도 가로 방향 압력은 정수압 분포이고, 굽으면 바깥쪽 압력이 높습니다.'
+  - '각 항은 정압 $P$, 동압 $\tfrac12\rho U^2$, 위치 항 $\rho gz$로 읽습니다. 흐름을 세우면 동압이 압력으로 바뀌어 정체압 $P + \tfrac12\rho U^2$가 되고, 피토-정압관은 이 차이로 유속을 잽니다.'
+  - '자유 분류의 속도는 $U = \sqrt{2gh}$이고, 관 유동은 연속 방정식 $Q = A_1U_1 = A_2U_2$와 함께 풉니다. 관이 좁아지면 속도가 늘고 압력이 내려갑니다.'
+  - '차압 유량계는 $Q = A_2\sqrt{2\Delta P/[\rho(1 - r_A^2)]}$로 압력 차에서 유량을 읽습니다. 점성 때문에 실제 유량은 이 값보다 작습니다.'
+  - '수두로 쓰면 전수두 $H$를 이은 에너지선은 수평이고, 수력구배선은 그보다 속도수두만큼 낮습니다. 점성·비정상·압축성이 중요하거나 두 점이 다른 유선에 있으면 베르누이 방정식을 그대로 쓸 수 없습니다.'
+keywords:
+  - id: particle-newton-law
+    term: 유체 입자의 운동 방정식
+    en: Newton's second law for a fluid particle
+    kind: law
+    role: '유체에 쓰는 F = ma의 가장 단순한 꼴'
+    sections: [점성을 버린 F = ma]
+    desc:
+      - '유체 입자: 무한히 작은 부피 $\delta V$를 가진 가상의 덩어리'
+      - '입자 질량 × 가속도 = 압력 힘 + 점성력 + 중력'
+      - '3장: 점성력을 버리고 압력 힘·중력만 남김'
+    eq: '\delta m\,\vec a=\delta\vec F_{\text{압력}}+\delta\vec F_{\text{중력}}'
+  - id: inviscid-flow
+    term: 비점성 유동
+    en: Inviscid flow
+    kind: condition
+    role: 'F = ma에서 점성력 항을 지우는 가정'
+    sections: [점성을 버린 F = ma, 베르누이 방정식의 제약]
+    desc:
+      - '점성력(전단응력)을 무시한 유동 모델'
+      - '남는 힘: 압력 힘 + 중력'
+      - '벽에서 먼 곳·짧은 구간에서 좋은 근사, 긴 관·벽 근처에서는 어긋남'
+  - id: streamline-coords
+    term: 유선 좌표
+    en: Streamline coordinates
+    kind: concept
+    role: 'F = ma를 속력 변화와 방향 변화로 나누는 좌표'
+    sections: [점성을 버린 F = ma]
+    desc:
+      - '유선 위의 입자에 잡은 두 방향 $s$, $n$'
+      - '$s$: 유선을 따르는 방향, $n$: 유선에 수직(곡률 중심 쪽이 +)'
+      - '정상 유동에서 입자는 유선을 따라 움직임 → 속도는 $s$ 방향 성분뿐'
+  - id: streamwise-accel
+    term: 유선 방향 가속도
+    en: Streamwise acceleration
+    kind: equation
+    role: '정상 유동에서도 살아 있는 ma 항'
+    sections: [점성을 버린 F = ma, 유선 방향의 베르누이 방정식]
+    desc:
+      - '속도가 다른 곳으로 옮겨 가며 생기는 가속도'
+      - '정상 유동이어도 0이 아님'
+      - '$\tfrac12\,\partial(U^2)/\partial s$ 꼴 → 적분하면 운동에너지 항'
+    eq: 'a_s=U\frac{\partial U}{\partial s}=\frac12\frac{\partial (U^2)}{\partial s}'
+  - id: normal-accel
+    term: 법선 방향 가속도
+    en: Normal (centripetal) acceleration
+    kind: equation
+    role: '유선이 굽을 때 생기는 ma 항'
+    sections: [점성을 버린 F = ma, 유선에 수직한 방향의 식]
+    desc:
+      - '굽은 유선을 도는 입자의 구심 가속도'
+      - '곡률반경 $R$이 작을수록, 속력이 클수록 큼'
+      - '곧은 유선($R\to\infty$)에서는 0'
+    eq: 'a_n=\frac{U^2}{R}'
+  - id: bernoulli-eq
+    term: 베르누이 방정식
+    en: Bernoulli equation
+    kind: law
+    role: '점성 없는 F = ma를 유선 따라 적분한 결과'
+    sections: [유선 방향의 베르누이 방정식]
+    desc:
+      - '한 유선을 따라 압력·속도·높이의 합이 일정'
+      - '조건: 비점성, 정상, 비압축성, 같은 유선 위의 두 점'
+      - '2장의 $P+\rho gz=$ 일정에 운동의 효과 $\tfrac12\rho U^2$를 더한 식'
+    eq: 'P+\tfrac12\rho U^2+\rho gz=\text{일정}'
+  - id: bernoulli-normal
+    term: 유선에 수직한 방향의 식
+    en: Force balance normal to a streamline
+    kind: equation
+    role: '유선을 가로지르는 압력 변화를 정하는 식'
+    sections: [유선에 수직한 방향의 식]
+    desc:
+      - '압력 차(와 무게)가 구심력을 댐'
+      - '곧은 유선: 가로 방향으로 정수압 분포'
+      - '굽은 유선: 바깥쪽 압력이 높고 곡률 중심 쪽이 낮음'
+    eq: 'P+\rho\int\frac{U^2}{R}\,dn+\rho gz=\text{일정}'
+  - id: bernoulli-limits
+    term: 베르누이 방정식의 제약
+    en: Restrictions on the Bernoulli equation
+    kind: condition
+    role: '버린 항이 되살아나 식이 깨지는 경계'
+    sections: [베르누이 방정식의 제약]
+    desc:
+      - '비점성·정상·비압축성·같은 유선, 네 조건이 모두 필요'
+      - '비정상: $\rho\int(\partial U/\partial t)\,ds$ 항 추가'
+      - '압축성: 마하 수 약 0.3 이하의 기체까지만 비압축성으로 취급'
+      - '점성 손실·펌프·터빈이 있으면 에너지 방정식 사용(5·8장)'
+  - id: static-pressure
+    term: 정압
+    en: Static pressure
+    kind: concept
+    role: '흐르는 유체가 실제로 누르는 압력'
+    sections: [정압·동압·정체압]
+    desc:
+      - '유체와 함께 움직이며 느끼는 열역학적 압력 $P$'
+      - '곧은 유선이면 벽 구멍(정압 구멍)으로 측정'
+      - '베르누이 방정식의 첫째 항'
+  - id: dynamic-pressure
+    term: 동압
+    en: Dynamic pressure
+    kind: concept
+    role: '속도를 압력의 단위로 바꿔 읽은 값'
+    sections: [정압·동압·정체압]
+    desc:
+      - '단위 체적당 운동에너지, 단위는 Pa'
+      - '흐름을 세우면 이만큼 압력이 올라감'
+      - '속도의 제곱에 비례'
+    eq: '\tfrac12\rho U^2'
+  - id: stagnation-pressure
+    term: 정체압
+    en: Stagnation pressure
+    kind: concept
+    role: '속도가 모두 압력으로 바뀐 점의 압력'
+    sections: [정압·동압·정체압]
+    desc:
+      - '정체점($U=0$)의 압력 = 정압 + 동압'
+      - '흐름을 마주 보는 관으로 측정'
+      - '정압과의 차이가 곧 동압 → 유속 계산'
+    eq: 'P_{stag}=P+\tfrac12\rho U^2'
+  - id: pitot-static-tube
+    term: 피토-정압관
+    en: Pitot-static tube
+    kind: application
+    role: '속도를 압력 차로 바꿔 재는 속도계'
+    sections: [정압·동압·정체압]
+    desc:
+      - '정체압 구멍(앞)과 정압 구멍(옆)을 함께 둔 관'
+      - '두 압력의 차 = 동압'
+      - '열린 수로: 두 관의 수위 차 $H-h$로 $U=\sqrt{2g(H-h)}$'
+    eq: 'U=\sqrt{\frac{2\,(P_{stag}-P)}{\rho}}'
+  - id: total-head
+    term: 전수두
+    en: Total head
+    kind: concept
+    role: '베르누이 상수를 높이로 나타낸 값'
+    sections: [에너지선과 수력구배선]
+    desc:
+      - '베르누이 방정식을 $\rho g$로 나눈 꼴의 상수 $H$'
+      - '압력수두 + 속도수두 + 위치수두'
+      - '각 항의 단위는 m'
+    eq: '\frac{P}{\rho g}+\frac{U^2}{2g}+z=H'
+  - id: free-jet
+    term: 자유 분류
+    en: Free jet
+    kind: application
+    role: '베르누이 식만으로 속도가 정해지는 첫 응용'
+    sections: [자유 분류]
+    desc:
+      - '구멍·노즐에서 대기로 뿜어지는 액체 줄기'
+      - '수면과 출구 모두 대기압, 수면 속도 ≈ 0'
+      - '분출 속도는 깊이 $h$만으로 결정, 밀도와 무관'
+    eq: 'U=\sqrt{2gh}'
+  - id: confined-flow
+    term: 관 유동의 베르누이 해석
+    en: Confined flow (Bernoulli with continuity)
+    kind: application
+    role: '단면적이 속도와 압력을 정하는 관 속 해석'
+    sections: [연속 방정식과 관 유동]
+    desc:
+      - '미지수 둘(압력·속도) → 베르누이 + 연속 방정식'
+      - '비압축성: $Q=A_1U_1=A_2U_2$'
+      - '좁아지면 속도 ↑, 압력 ↓'
+    eq: 'P_2-P_1=\tfrac12\rho U_1^2\left[1-\left(\frac{A_1}{A_2}\right)^2\right]'
+  - id: flowmeter-dp
+    term: 차압 유량계
+    en: Differential-pressure flowmeter
+    kind: application
+    role: '압력 차를 재서 유량을 읽는 장치'
+    sections: [차압 유량계]
+    desc:
+      - '오리피스·노즐·벤투리: 관을 좁혀 압력 차를 만듦'
+      - '$Q\propto\sqrt{\Delta P}$, 면적비 $r_A=A_2/A_1$'
+      - '이상 가정: 비점성·비압축성·정상 → 실제 유량은 더 작음'
+    eq: 'Q=A_2\sqrt{\frac{2\,\Delta P}{\rho\,(1-r_A^2)}}'
+  - id: energy-line
+    term: 에너지선
+    en: Energy line (EL)
+    kind: concept
+    role: '베르누이 상수를 그림으로 그린 수평선'
+    sections: [에너지선과 수력구배선]
+    desc:
+      - '전수두 $H$를 흐름을 따라 이은 선'
+      - '정체관의 수위를 이은 선'
+      - '비점성이면 수평, 점성이 있으면 흐름을 따라 내려감'
+  - id: hydraulic-grade-line
+    term: 수력구배선
+    en: Hydraulic grade line (HGL)
+    kind: concept
+    role: '관을 따라 압력이 낮아지는 곳을 보여 주는 선'
+    sections: [에너지선과 수력구배선]
+    desc:
+      - '압력수두 + 위치수두를 이은 선 = 정압관의 수위'
+      - '에너지선보다 속도수두 $U^2/2g$만큼 아래'
+      - '관보다 아래로 내려가면 그 구간은 대기압보다 낮음'
+    eq: '\text{HGL}=\frac{P}{\rho g}+z'
+map:
+  nodes:
+    - {k: particle-newton-law, row: 0, col: 2, note: '$\delta m\,a = \delta F$'}
+    - {k: inviscid-flow, row: 1, col: 1, note: 점성력 = 0}
+    - {k: streamline-coords, row: 1, col: 3, note: '$s$, $n$ 방향'}
+    - {k: streamwise-accel, row: 2, col: 1, note: '$a_s = U\,\partial U/\partial s$'}
+    - {k: normal-accel, row: 2, col: 3, note: '$a_n = U^2/R$'}
+    - {k: bernoulli-limits, row: 3, col: 0, note: 비점성·정상·비압축}
+    - {k: bernoulli-eq, row: 3, col: 1, note: '$P + \tfrac12\rho U^2 + \rho gz$'}
+    - {k: bernoulli-normal, row: 3, col: 3, note: 굽으면 바깥이 고압}
+    - {k: static-pressure, row: 4, col: 0, note: '$P$'}
+    - {k: dynamic-pressure, row: 4, col: 1, note: '$\tfrac12\rho U^2$'}
+    - {k: total-head, row: 4, col: 2, note: '$H$ [m]'}
+    - {k: free-jet, row: 4, col: 3, note: '$U = \sqrt{2gh}$'}
+    - {k: confined-flow, row: 4, col: 4, note: '$A_1U_1 = A_2U_2$'}
+    - {k: stagnation-pressure, row: 5, col: 0, note: '$P + \tfrac12\rho U^2$'}
+    - {k: pitot-static-tube, row: 5, col: 1, note: '$U = \sqrt{2\Delta P/\rho}$'}
+    - {k: energy-line, row: 5, col: 2, note: 'EL = $H$'}
+    - {k: hydraulic-grade-line, row: 5, col: 3, note: 'EL − $U^2/2g$'}
+    - {k: flowmeter-dp, row: 5, col: 4, note: '$Q \propto \sqrt{\Delta P}$'}
+  edges:
+    - [particle-newton-law, inviscid-flow, 점성력 버림, condition]
+    - [particle-newton-law, streamline-coords, 방향 나눔]
+    - [inviscid-flow, streamwise-accel, 압력·중력만]
+    - [streamline-coords, streamwise-accel, s 방향]
+    - [streamline-coords, normal-accel, n 방향]
+    - [streamwise-accel, bernoulli-eq, 유선 따라 적분]
+    - [normal-accel, bernoulli-normal, 유선 가로질러]
+    - [bernoulli-eq, bernoulli-limits, 성립 조건, condition]
+    - [bernoulli-eq, static-pressure, 첫째 항]
+    - [bernoulli-eq, dynamic-pressure, 둘째 항]
+    - [bernoulli-eq, total-head, ρg로 나눔]
+    - [bernoulli-eq, free-jet, 수면 → 출구]
+    - [bernoulli-normal, free-jet, 출구 = 대기압]
+    - [bernoulli-eq, confined-flow, 연속과 함께]
+    - [static-pressure, stagnation-pressure, U = 0에서]
+    - [dynamic-pressure, stagnation-pressure, 더함]
+    - [stagnation-pressure, pitot-static-tube, 차이를 잼]
+    - [total-head, energy-line, 그림으로]
+    - [energy-line, hydraulic-grade-line, 속도수두 뺌]
+    - [confined-flow, flowmeter-dp, ΔP → Q]
+
+visuals:
+  - id: particle-forces-fig
+    kind: schematic
+    title: 유선 위의 유체 입자에 걸리는 힘
+    section: 점성을 버린 F = ma
+    caption: '점성력을 버리면 입자에는 면을 누르는 압력과 무게만 남습니다. 앞뒤 면의 압력 차와 무게의 $s$ 성분이 입자를 유선 방향으로 가속합니다.'
+    figure: streamline-particle
+    labels:
+      s: s (유선 방향)
+      n: n (수직 방향)
+      p1: P − δP_s
+      p2: P + δP_s
+      weight: 무게 δW = ρg δV
+      velocity: 속도 U
+  - id: nozzle-accel-plot
+    kind: plot
+    title: 정상 유동에서 입자가 받는 가속도
+    section: 점성을 버린 F = ma
+    predict:
+      q: '점점 좁아지는 노즐에 물이 정상 상태로 흐릅니다. 노즐을 지나는 유체 입자의 가속도는 어떨까요?'
+      options:
+        - '정상 유동이므로 0이다'
+        - '0이 아니고 출구로 갈수록 커진다'
+        - '0이 아니지만 어디서나 같다'
+      answer: 1
+      explain: '한 점에서 본 속도는 변하지 않지만 입자는 더 빠른 곳으로 옮겨 가므로 $a_s = U\,\partial U/\partial s$가 생깁니다. 면적비 0.5에서 무차원 가속도는 입구 0.5, 출구 4로 8배 커집니다.'
+    caption: '단면적이 길이 $L$에 걸쳐 직선으로 줄어드는 노즐입니다. 속도는 연속 방정식에서 $U/U_1 = A_1/A$로 정해지고, 가속도 $a_s = U\,\partial U/\partial s$는 좁은 쪽에서 급하게 커집니다. 면적비를 1로 두면(곧은 관) 가속도가 0이 됩니다.'
+    x: {label: 노즐 안의 위치 s/L, min: 0, max: 1}
+    y: {label: 무차원 속도 · 가속도, min: 0, max: 10}
+    param: {name: r, label: 면적비 A_2/A_1, min: 0.4, max: 1, step: 0.05, value: 0.5}
+    curves:
+      - {label: '속도 U/U_1', expr: '1/(1 - (1 - r)*x)'}
+      - {label: '가속도 a_s·L/U_1²', expr: '(1 - r)/(1 - (1 - r)*x)^3', dash: true}
+    readouts:
+      - {label: '출구 속도 U_2/U_1', expr: '1/r'}
+      - {label: '입구 가속도 a_s·L/U_1²', expr: '1 - r'}
+      - {label: '출구 가속도 a_s·L/U_1²', expr: '(1 - r)/r^3'}
+
+  - id: bernoulli-terms-fig
+    kind: schematic
+    title: 베르누이 방정식의 세 항
+    section: 유선 방향의 베르누이 방정식
+    caption: '한 유선을 따라 세 항의 합은 변하지 않고, 몫만 서로 바뀝니다. 속도가 0이면 2장의 정수압 식으로 돌아갑니다.'
+    figure: bar-split
+    labels:
+      total: 유선을 따라 일정한 합
+      a: 압력 P
+      b: 운동 ½ρU²
+      c: 높이 ρgz
+  - id: bernoulli-tradeoff-plot
+    kind: plot
+    title: 유선 위에서 압력과 속도의 맞바꿈
+    section: 유선 방향의 베르누이 방정식
+    predict:
+      q: '물이 수평한 유선을 따라 흐릅니다. 속도가 0에서 10 m/s로 늘 때 압력이 50 kPa 내려갔다면, 10에서 20 m/s로 늘 때는 얼마나 더 내려갈까요?'
+      options: [50 kPa, 100 kPa, 150 kPa]
+      answer: 2
+      explain: '압력 감소는 $\tfrac12\rho U^2$의 증가분이라 속도의 제곱을 따릅니다. $z = 0$ 곡선에서 압력은 300 → 250 → 100 kPa로, 둘째 구간에서 150 kPa 내려갑니다.'
+    caption: '세 항의 합이 300 kPa인 물($\rho = 1000\ \text{kg/m}^3$)의 유선입니다. 속도가 커질수록 압력은 포물선으로 내려가고, 높이 $z$를 올리면 곡선 전체가 $\rho gz$만큼 내려갑니다.'
+    x: {label: 속도 U (m/s), min: 0, max: 24}
+    y: {label: 압력 P (kPa), min: 0, max: 300}
+    param: {name: z, label: 높이 z, min: 0, max: 20, step: 1, value: 0, unit: m}
+    curves:
+      - {label: 'P = 300 − ½ρU² − ρgz', expr: '300 - 0.5*x^2 - 9.81*z'}
+      - {label: '속도가 0일 때의 압력(정수압 식)', expr: '300 - 9.81*z + 0*x', dash: true}
+    readouts:
+      - {label: 'U = 10 m/s일 때 P', expr: '300 - 50 - 9.81*z', unit: kPa}
+      - {label: 'U = 20 m/s일 때 P', expr: '300 - 200 - 9.81*z', unit: kPa}
+
+  - id: curved-streamline-plot
+    kind: plot
+    title: 굽은 유선을 가로지르는 압력 변화
+    section: 유선에 수직한 방향의 식
+    predict:
+      q: '물이 원을 그리며 돕니다. 같은 높이에서 회전 중심으로부터 멀어질수록 압력은 어떻게 될까요?'
+      options:
+        - '속도 분포에 따라 높아지기도 낮아지기도 한다'
+        - '낮아진다'
+        - '높아진다'
+      answer: 2
+      explain: '$\partial P/\partial r = \rho U^2/r$은 속도 분포와 관계없이 양수입니다. 자유 와류와 강체 회전 두 곡선 모두 오른쪽(바깥)으로 갈수록 올라갑니다.'
+    caption: '기준 반지름 $r_0$에서 속력이 $U_0$인 물의 두 회전 유동입니다. 속도 분포는 정반대이지만(자유 와류는 안쪽이 빠르고 강체 회전은 바깥쪽이 빠름) 압력은 둘 다 바깥으로 갈수록 높아집니다. 입자를 굽은 길로 돌리는 구심력을 압력 차가 대기 때문입니다.'
+    x: {label: 중심에서의 거리 r/r_0, min: 0.5, max: 2}
+    y: {label: 압력 차 P − P_0 (kPa), min: -20, max: 20}
+    param: {name: U0, label: 기준 속력 U_0, min: 1, max: 3.5, step: 0.25, value: 2, unit: m/s}
+    curves:
+      - {label: '자유 와류 U ∝ 1/r', expr: '0.5*U0^2*(1 - 1/x^2)'}
+      - {label: '강체 회전 U ∝ r', expr: '0.5*U0^2*(x^2 - 1)', dash: true}
+    readouts:
+      - {label: '자유 와류: r = 2r_0에서 P − P_0', expr: '0.5*U0^2*0.75', unit: kPa}
+      - {label: '강체 회전: r = 2r_0에서 P − P_0', expr: '0.5*U0^2*3', unit: kPa}
+
+  - id: pitot-fig
+    kind: schematic
+    title: 정압관과 정체관
+    section: 정압·동압·정체압
+    caption: '벽 구멍에 세운 관은 정압만, 흐름을 마주 보는 관은 정압에 동압을 더한 정체압을 받습니다. 두 관의 수위 차가 동압입니다.'
+    figure: pitot
+    labels:
+      static: 정압 P
+      stagnation: 정체압 P + ½ρU²
+      flow: 유속 U
+      dh: 수위 차 = U²/2g
+  - id: pitot-head-plot
+    kind: plot
+    title: 유속과 정체관 수위 차
+    section: 정압·동압·정체압
+    predict:
+      q: '사람이 걷는 빠르기(1 m/s)로 흐르는 물에 정체관과 정압관을 세우면 두 관의 수위 차는 얼마쯤일까요?'
+      options: [약 5 cm, 약 50 cm, 약 1 m]
+      answer: 0
+      explain: '수위 차는 $U^2/2g = 1/(2 \times 9.81) \approx 0.051\ \text{m}$로 약 5 cm입니다. 유속이 4.4 m/s쯤 되어야 수위 차가 1 m가 됩니다.'
+    caption: '수위 차는 유속의 제곱에 비례합니다. 느린 흐름에서는 차이가 아주 작아 재기 어렵고, 유속이 두 배가 되면 네 배로 벌어집니다. 슬라이더로 유속을 골라 동압과 수위 차를 읽어 보세요.'
+    x: {label: 유속 U (m/s), min: 0, max: 5}
+    y: {label: 수위 차 H − h (cm), min: 0, max: 130}
+    param: {name: Ur, label: 읽을 유속 U, min: 0.5, max: 5, step: 0.25, value: 1, unit: m/s}
+    curves:
+      - {label: 'H − h = U²/2g', expr: 'x^2/(2*9.81)*100'}
+    readouts:
+      - {label: '물의 동압 ½ρU²', expr: '0.5*Ur^2', unit: kPa}
+      - {label: '수위 차 H − h', expr: 'Ur^2/(2*9.81)*100', unit: cm}
+
+  - id: free-jet-fig
+    kind: schematic
+    title: 수조 옆 구멍의 자유 분류
+    section: 자유 분류
+    caption: '수면과 출구가 모두 대기압이고 수면은 거의 멈춰 있으므로, 수면의 높이 항 $\rho gh$가 출구에서 모두 동압으로 바뀝니다.'
+    figure: free-jet
+    labels:
+      surface: 수면 (U ≈ 0, 대기압)
+      h: 깊이 h
+      jet: 자유 분류 (대기압)
+      u: U = √(2gh)
+  - id: torricelli-plot
+    kind: plot
+    title: 구멍의 깊이와 분출 속도
+    section: 자유 분류
+    predict:
+      q: '위가 열린 수조에 물 대신 밀도가 13.6배인 수은을 채우면, 같은 깊이의 구멍에서 나오는 분출 속도는 어떻게 될까요?'
+      options:
+        - '더 빨라진다'
+        - '같다'
+        - '더 느려진다'
+      answer: 1
+      explain: '$\rho gh = \tfrac12\rho U^2$에서 밀도가 지워지므로 $U = \sqrt{2gh}$는 액체와 무관합니다. 게이지압 0에서는 두 곡선이 겹치고(깊이 2 m에서 6.26 m/s), 수면을 누르면 가벼운 물이 더 빨라집니다.'
+    caption: '수면에 게이지압을 걸어 보세요. 열린 수조(0 kPa)에서는 물과 수은의 곡선이 겹치지만, 같은 압력으로 수면을 누르면 $P_1/\rho$ 항 때문에 밀도가 작은 물이 훨씬 빨리 나옵니다.'
+    x: {label: 수면에서 구멍까지 깊이 h (m), min: 0, max: 5}
+    y: {label: 분출 속도 U (m/s), min: 0, max: 15}
+    param: {name: P, label: 수면의 게이지압 P_1, min: 0, max: 50, step: 5, value: 0, unit: kPa}
+    curves:
+      - {label: '물 (ρ = 1000 kg/m³)', expr: 'sqrt(2*(9.81*x + P*1000/1000))'}
+      - {label: '수은 (ρ = 13600 kg/m³)', expr: 'sqrt(2*(9.81*x + P*1000/13600))', dash: true}
+    readouts:
+      - {label: 'h = 2 m일 때 물의 분출 속도', expr: 'sqrt(2*(9.81*2 + P))', unit: m/s}
+      - {label: 'h = 2 m일 때 수은의 분출 속도', expr: 'sqrt(2*(9.81*2 + P/13.6))', unit: m/s}
+
+  - id: venturi-fig
+    kind: schematic
+    title: 좁아지는 관의 속도와 압력
+    section: 연속 방정식과 관 유동
+    caption: '연속 방정식이 좁은 단면의 속도를 정하고, 베르누이 방정식이 그 속도 변화에 맞는 압력 변화를 정합니다. 좁은 단면 위의 액주가 더 낮습니다.'
+    figure: venturi
+    labels:
+      a1: A_1
+      a2: A_2
+      u1: U_1
+      u2: U_2 = U_1·A_1/A_2
+      p1: P_1
+      p2: P_2 < P_1
+  - id: contraction-pressure-plot
+    kind: plot
+    title: 단면적 비와 압력 변화
+    section: 연속 방정식과 관 유동
+    predict:
+      q: '수평한 관이 점점 좁아집니다. 물이 좁은 곳에 이르면 압력은 어떻게 될까요?'
+      options:
+        - '낮아진다'
+        - '좁은 곳에 몰리므로 높아진다'
+        - '변하지 않는다'
+      answer: 0
+      explain: '좁은 곳에서 속도가 늘어난 만큼 압력이 내려갑니다. $U_1 = 2\ \text{m/s}$에서 단면적이 절반이 되면 6 kPa, 4분의 1이 되면 30 kPa 낮아집니다.'
+    caption: '물이 수평 관의 넓은 단면 1에서 좁은 단면 2로 흐를 때의 압력 변화 $P_2 - P_1$입니다. 면적비가 1에서 멀어질수록 압력이 급하게 내려가고, 입구 속도를 올리면 낙폭이 속도의 제곱으로 커집니다.'
+    x: {label: 면적비 A_2/A_1, min: 0.3, max: 1}
+    y: {label: 압력 변화 P_2 − P_1 (kPa), min: -50, max: 5}
+    param: {name: U1, label: 넓은 단면의 속도 U_1, min: 1, max: 3, step: 0.25, value: 2, unit: m/s}
+    curves:
+      - {label: 'P_2 − P_1 = ½ρU_1²[1 − (A_1/A_2)²]', expr: '0.5*U1^2*(1 - 1/x^2)'}
+    readouts:
+      - {label: 'A_2/A_1 = 0.5일 때 U_2', expr: '2*U1', unit: m/s}
+      - {label: 'A_2/A_1 = 0.5일 때 P_2 − P_1', expr: '0.5*U1^2*(1 - 4)', unit: kPa}
+
+  - id: flowmeter-plot
+    kind: plot
+    title: 압력 차와 유량
+    section: 차압 유량계
+    predict:
+      q: '차압 유량계에서 읽은 압력 차가 4배가 되었습니다. 유량은 몇 배가 되었을까요?'
+      options: [16배, 4배, 2배]
+      answer: 2
+      explain: '$Q \propto \sqrt{\Delta P}$이므로 2배입니다. 면적비 0.25에서 압력 차 25 kPa일 때 14.3 L/s, 100 kPa일 때 28.7 L/s입니다.'
+    caption: '좁은 단면의 지름이 50 mm인 유량계에 물이 흐를 때의 이론 유량입니다. 유량은 압력 차의 제곱근을 따르므로 유량이 작은 구간에서는 압력 차가 아주 작습니다. 면적비 $r_A$가 작을수록 점선(면적비를 무시한 근사)에 가까워집니다.'
+    x: {label: 압력 차 ΔP = P_1 − P_2 (kPa), min: 0, max: 100}
+    y: {label: 유량 Q (L/s), min: 0, max: 42}
+    param: {name: r, label: 면적비 r_A = A_2/A_1, min: 0.1, max: 0.7, step: 0.05, value: 0.25}
+    consts: {A2: 0.0019635}
+    curves:
+      - {label: '이론 유량 A_2√(2ΔP/ρ(1 − r_A²))', expr: '1000*A2*sqrt(2*x*1000/(1000*(1 - r^2)))'}
+      - {label: '면적비 무시 A_2√(2ΔP/ρ)', expr: '1000*A2*sqrt(2*x*1000/1000)', dash: true}
+    readouts:
+      - {label: 'ΔP = 25 kPa일 때 Q', expr: '1000*A2*sqrt(2*25*1000/(1000*(1 - r^2)))', unit: L/s}
+      - {label: 'ΔP = 100 kPa일 때 Q', expr: '1000*A2*sqrt(2*100*1000/(1000*(1 - r^2)))', unit: L/s}
+
+  - id: el-hgl-plot
+    kind: plot
+    title: 좁아지며 올라가는 관의 에너지선과 수력구배선
+    section: 에너지선과 수력구배선
+    predict:
+      q: '점성을 무시할 때, 유량을 계속 늘리면 관의 좁은 끝에서 수력구배선(HGL)은 어떻게 될까요?'
+      options:
+        - '에너지선과 함께 올라간다'
+        - '내려가지만 관 중심선보다 낮아질 수는 없다'
+        - '관 중심선 아래로 내려가고, 그곳의 압력은 대기압보다 낮아진다'
+      answer: 2
+      explain: 'HGL과 관 중심선의 간격이 압력수두입니다. 유량 10 L/s에서는 끝의 압력수두가 +0.68 m이지만, 약 12.3 L/s를 넘으면 HGL이 관 아래로 내려가 15 L/s에서는 −0.97 m(게이지압 음수)가 됩니다.'
+    caption: '전수두 4 m인 물이 길이 10 m의 관을 흐릅니다. 관은 지름이 100 mm에서 50 mm로 줄면서 2 m 올라갑니다. 에너지선은 수평이고, 수력구배선은 속도수두만큼 아래에 있습니다. 유량을 늘리며 수력구배선이 관 중심선과 만나는 곳을 찾아보세요.'
+    x: {label: 관을 따라 잰 거리 (m), min: 0, max: 10}
+    y: {label: 수두 (m), min: -2, max: 5}
+    param: {name: Q, label: 유량 Q, min: 4, max: 20, step: 1, value: 10, unit: L/s}
+    curves:
+      - {label: '에너지선 EL = H', expr: '4 + 0*x'}
+      - {label: '수력구배선 HGL = H − U²/2g', expr: '4 - ((Q/1000)/(pi/4*(0.10 - 0.005*x)^2))^2/(2*9.81)'}
+      - {label: '관 중심선 z', expr: '0.2*x', dash: true}
+    readouts:
+      - {label: '좁은 끝의 속도수두 U²/2g', expr: '((Q/1000)/(pi/4*0.05^2))^2/(2*9.81)', unit: m}
+      - {label: '좁은 끝의 압력수두 P/ρg', expr: '4 - ((Q/1000)/(pi/4*0.05^2))^2/(2*9.81) - 2', unit: m}
+
+  - id: bernoulli-check-flow
+    kind: flow
+    title: 베르누이 방정식을 쓰기 전에 확인할 것
+    section: 베르누이 방정식의 제약
+    caption: '네 물음에 모두 "예"일 때만 $P + \tfrac12\rho U^2 + \rho gz$가 일정하다고 쓸 수 있습니다. 하나라도 어긋나면 유도할 때 버린 항을 되살려야 합니다.'
+    steps:
+      - title: 점성을 무시할 수 있는가
+        text: 구간이 짧고 벽의 영향이 작은가. 아니면 손실수두를 넣은 에너지 방정식으로 갑니다.
+      - title: 정상 유동인가
+        text: 한 점의 속도가 시간에 따라 변하지 않는가. 아니면 ρ∫(∂U/∂t)ds 항을 더합니다.
+      - title: 밀도가 일정한가
+        text: 액체이거나 마하 수 0.3 이하의 기체인가. 아니면 ∫dP/ρ를 그대로 적분합니다.
+      - title: 두 점이 같은 유선 위에 있는가
+        text: 다른 유선이면 비회전 유동일 때만 같은 상수를 씁니다.
+  - id: compressibility-error-plot
+    kind: plot
+    title: 공기의 정체압 상승과 비압축성 가정의 오차
+    section: 베르누이 방정식의 제약
+    predict:
+      q: '표준 대기의 공기가 100 m/s(마하 수 약 0.3)로 흐릅니다. 정체압 상승을 비압축성 식 ½ρU²으로 계산하면 압축성을 고려한 값과 얼마나 다를까요?'
+      options:
+        - '약 2 %'
+        - '약 10 %'
+        - '약 30 %'
+      answer: 0
+      explain: '100 m/s에서 비압축성 식은 6.13 kPa, 등엔트로피 식은 6.26 kPa로 약 2 % 차이입니다. 200 m/s에서는 약 9 %, 300 m/s에서는 약 21 %로 벌어집니다.'
+    caption: '표준 대기(101.3 kPa, 밀도 1.225 kg/m³, 음속 340 m/s)의 공기를 세울 때 압력이 오르는 양입니다. 느린 흐름에서는 두 곡선이 겹치지만 속도가 음속에 가까워질수록 밀도 변화 때문에 비압축성 식이 실제보다 작게 나옵니다.'
+    x: {label: 유속 U (m/s), min: 0, max: 300}
+    y: {label: 정체압 상승 P_stag − P (kPa), min: 0, max: 70}
+    param: {name: Ur, label: 읽을 유속 U, min: 20, max: 300, step: 10, value: 100, unit: m/s}
+    consts: {k: 1.4, P0: 101.325, rho: 1.225, c: 340.3}
+    curves:
+      - {label: '압축성 고려(등엔트로피)', expr: 'P0*((1 + (k - 1)/2*(x/c)^2)^(k/(k - 1)) - 1)'}
+      - {label: '비압축성 ½ρU²', expr: '0.5*rho*x^2/1000', dash: true}
+    readouts:
+      - {label: '마하 수 U/c', expr: 'Ur/c'}
+      - {label: '비압축성 식의 정체압 상승', expr: '0.5*rho*Ur^2/1000', unit: kPa}
+      - {label: '압축성을 고려한 정체압 상승', expr: 'P0*((1 + (k - 1)/2*(Ur/c)^2)^(k/(k - 1)) - 1)', unit: kPa}
+      - {label: '두 값의 차이', expr: '(P0*((1 + (k - 1)/2*(Ur/c)^2)^(k/(k - 1)) - 1)/(0.5*rho*Ur^2/1000) - 1)*100', unit: '%'}
+
+formulas:
+  - name: 유체 입자의 운동 방정식 (비점성)
+    tex: '\delta m\,\vec a = \delta\vec F_{\text{압력}} + \delta\vec F_{\text{중력}}'
+    when: 점성력을 무시할 수 있는 유동. 3장 모든 식의 출발점
+  - name: 정상 유동의 입자 가속도
+    tex: 'a_s = U\frac{\partial U}{\partial s},\qquad a_n = \frac{U^2}{R}'
+    when: '유선 좌표 $(s, n)$, 정상 유동. $R$은 유선의 곡률반경'
+  - name: 베르누이 방정식
+    tex: 'P_1 + \tfrac12\rho U_1^2 + \rho gz_1 = P_2 + \tfrac12\rho U_2^2 + \rho gz_2'
+    when: 비점성·정상·비압축성, 같은 유선 위의 두 점
+  - name: 유선에 수직한 방향의 식
+    tex: 'P + \rho\int\frac{U^2}{R}\,dn + \rho gz = \text{일정}'
+    when: '비점성·정상·비압축성, 유선을 가로지르는 방향. 유선이 곧으면 $P + \rho gz$ = 일정'
+  - name: 정체압
+    tex: 'P_{stag} = P + \tfrac12\rho U^2'
+    when: '같은 높이에서 흐름이 멈추는 정체점($U = 0$)의 압력'
+  - name: 피토-정압관의 유속
+    tex: 'U = \sqrt{\frac{2\,(P_{stag} - P)}{\rho}} = \sqrt{2g\,(H - h)}'
+    when: '정체압과 정압의 차를 잴 때. 둘째 꼴은 흐르는 액체에 세운 정체관($H$)·정압관($h$)의 수위'
+  - name: 자유 분류의 속도
+    tex: 'U = \sqrt{2gh},\qquad U = \sqrt{2\left(gh + \frac{P_1}{\rho}\right)}'
+    when: '큰 수조의 수면에서 깊이 $h$인 출구. 둘째 꼴은 수면에 게이지압 $P_1$이 걸린 닫힌 탱크'
+  - name: 연속 방정식 (비압축성)
+    tex: 'Q = A_1U_1 = A_2U_2'
+    when: 정상·비압축성 관 유동. 베르누이 방정식과 함께 씀
+  - name: 수평 관의 압력 변화
+    tex: 'P_2 - P_1 = \tfrac12\rho U_1^2\left[1 - \left(\frac{A_1}{A_2}\right)^2\right]'
+    when: '높이가 같은 두 단면($z_1 = z_2$). 좁아지면 음수'
+  - name: 차압 유량계의 이론 유량
+    tex: 'Q = A_2\sqrt{\frac{2\,(P_1 - P_2)}{\rho\,(1 - r_A^2)}},\qquad r_A = \frac{A_2}{A_1}'
+    when: 오리피스·노즐·벤투리(수평). 비점성·비압축성·정상을 가정한 값이라 실제 유량은 더 작음
+  - name: 수문 아래의 유량 (단위 폭)
+    tex: 'q = z_2\sqrt{\frac{2g\,(z_1 - z_2)}{1 - (z_2/z_1)^2}}'
+    when: '열린 수로의 수문. $z_1$은 수문 앞, $z_2$는 수문을 지난 뒤의 수심'
+  - name: 수두 꼴과 에너지선·수력구배선
+    tex: '\frac{P}{\rho g} + \frac{U^2}{2g} + z = H\ (\text{EL}),\qquad \text{HGL} = \frac{P}{\rho g} + z'
+    when: 관을 따라 압력 변화를 그림으로 읽을 때. 비점성이면 EL은 수평
+  - name: 비정상 베르누이 방정식
+    tex: 'P_1 + \tfrac12\rho U_1^2 + \rho gz_1 = P_2 + \tfrac12\rho U_2^2 + \rho gz_2 + \rho\int_{s_1}^{s_2}\frac{\partial U}{\partial t}\,ds'
+    when: '비점성·비압축성이지만 속도가 시간에 따라 변할 때($U = U(s, t)$)'
+derivations:
+  - id: bernoulli-streamline
+    title: 유선 방향의 F = ma에서 베르누이 방정식
+    steps:
+      - label: 가정
+        text: '점성력을 무시합니다. 유선 위의 유체 입자(부피 $\delta V = \delta s\,\delta n\,\delta y$)에는 압력 힘과 중력만 걸립니다.'
+        tex: '\delta m\,a_s = \delta F_{ps} + \delta W_s'
+      - label: 가속도
+        text: '정상 유동에서 속력은 위치 $s$만의 함수이므로 연쇄 법칙을 씁니다.'
+        tex: '\delta m\,a_s = \rho\,\delta V\,U\frac{\partial U}{\partial s} = \rho\,\delta V\,\frac12\frac{\partial (U^2)}{\partial s}'
+      - label: 압력 힘
+        text: '입자 중심의 압력이 $P$일 때 앞뒤 면의 압력은 1차 근사로 $P \pm \delta P_s$, $\delta P_s \approx (\partial P/\partial s)(\delta s/2)$입니다.'
+        tex: '\delta F_{ps} = (P - \delta P_s)\,\delta n\,\delta y - (P + \delta P_s)\,\delta n\,\delta y = -\frac{\partial P}{\partial s}\,\delta V'
+      - label: 중력
+        text: '유선이 수평과 이루는 각이 $\theta$이면 $\sin\theta = \partial z/\partial s$입니다.'
+        tex: '\delta W_s = -\rho g\,\delta V\sin\theta = -\rho g\,\delta V\,\frac{\partial z}{\partial s}'
+      - label: 대입
+        text: '세 항을 넣고 $\delta V$로 나눈 뒤 $ds$를 곱합니다.'
+        tex: 'dP + \tfrac12\rho\,d(U^2) + \rho g\,dz = 0'
+      - label: 결과식
+        text: '밀도가 일정하다고 보고 유선을 따라 적분합니다.'
+        tex: 'P + \tfrac12\rho U^2 + \rho gz = \text{일정}'
+  - id: bernoulli-across
+    title: 유선에 수직한 방향의 F = ma
+    steps:
+      - label: 출발식
+        text: '비점성 유동에서 유선에 수직한 $n$ 방향(곡률 중심 쪽이 +)의 운동 방정식을 씁니다.'
+        tex: '\delta m\,a_n = \delta F_{pn} + \delta W_n'
+      - label: 가속도
+        text: '곡률반경 $R$인 유선을 속력 $U$로 도는 입자의 구심 가속도입니다.'
+        tex: '\delta m\,a_n = \rho\,\delta V\,\frac{U^2}{R}'
+      - label: 압력 힘과 중력
+        text: '유선 방향과 같은 방법으로 1차 근사를 쓰고, $n$ 방향의 높이 변화율을 $\partial z/\partial n$으로 적습니다.'
+        tex: '\delta F_{pn} = -\frac{\partial P}{\partial n}\,\delta V,\qquad \delta W_n = -\rho g\,\delta V\,\frac{\partial z}{\partial n}'
+      - label: 대입
+        text: '$\delta V$로 나눕니다. 곡률 중심 쪽으로 갈수록 압력이 낮아집니다.'
+        tex: '-\frac{\partial P}{\partial n} - \rho g\frac{\partial z}{\partial n} = \rho\frac{U^2}{R}'
+      - label: 결과식
+        text: '밀도가 일정하다고 보고 유선을 가로질러 $n$ 방향으로 적분합니다.'
+        tex: 'P + \rho\int\frac{U^2}{R}\,dn + \rho gz = \text{일정}'
+  - id: flowmeter-flowrate
+    title: 차압 유량계의 유량식
+    steps:
+      - label: 가정
+        text: '유동이 비점성·비압축성·정상이고 관이 수평이어서, 넓은 단면 1과 좁은 단면 2 사이에 베르누이 방정식을 씁니다.'
+        tex: 'P_1 + \tfrac12\rho U_1^2 = P_2 + \tfrac12\rho U_2^2'
+      - label: 연속 방정식
+        text: '체적유량이 같으므로 넓은 단면의 속도를 좁은 단면의 속도로 나타냅니다.'
+        tex: 'Q = A_1U_1 = A_2U_2 \quad\Rightarrow\quad U_1 = \frac{A_2}{A_1}U_2 = r_A\,U_2'
+      - label: 대입
+        text: '$U_1$을 지우고 압력 차 $\Delta P = P_1 - P_2$로 정리합니다.'
+        tex: '\Delta P = \tfrac12\rho U_2^2\left(1 - r_A^2\right)'
+      - label: 좁은 단면의 속도
+        tex: 'U_2 = \sqrt{\frac{2\,\Delta P}{\rho\,(1 - r_A^2)}}'
+      - label: 결과식
+        text: '좁은 단면의 면적을 곱합니다.'
+        tex: 'Q = A_2\sqrt{\frac{2\,\Delta P}{\rho\,(1 - r_A^2)}}'
+examples:
+  - id: ex-3-1
+    source: 자체 예제
+    question: |
+      풍동 안을 흐르는 공기($\rho = 1.2\ \text{kg/m}^3$)에 피토-정압관을 넣었더니 정체압 구멍과 정압 구멍의 압력 차가 $240\ \text{Pa}$로 읽혔습니다. 정압이 게이지압으로 $-150\ \text{Pa}$일 때 (a) 공기의 속도와 (b) 정체압(게이지)을 구하세요.
+    solution: |
+      피토-정압관 앞 끝은 정체점이므로 같은 유선 위에서 흐름 속의 한 점과 정체점에 베르누이 방정식을 씁니다. 높이 차는 무시합니다.
+
+      $$P + \tfrac12\rho U^2 = P_{stag}$$
+
+      (a) 두 구멍의 압력 차가 곧 동압입니다.
+
+      $$U = \sqrt{\frac{2\,(P_{stag} - P)}{\rho}} = \sqrt{\frac{2 \times 240}{1.2}} = 20\ \text{m/s}$$
+
+      (b) 정체압은 정압에 동압을 더한 값입니다.
+
+      $$P_{stag} = -150 + 240 = 90\ \text{Pa (게이지)}$$
+
+      속도가 음속(약 340 m/s)의 6 % 정도이므로 공기를 비압축성으로 본 가정은 타당합니다.
+    answer: '(a) $U = 20\ \text{m/s}$, (b) $P_{stag} = 90\ \text{Pa}$ (게이지)'
+  - id: ex-3-2
+    source: 자체 예제
+    question: |
+      닫힌 탱크에 물이 들어 있고, 수면 위의 공기 압력은 게이지압으로 $30\ \text{kPa}$입니다. 수면에서 $2\ \text{m}$ 아래의 옆면에 지름 $20\ \text{mm}$의 매끈한 노즐이 달려 물이 대기로 분출됩니다. 탱크가 충분히 크다고 볼 때 (a) 분출 속도와 (b) 유량을 구하세요. (분류의 지름은 노즐 지름과 같다고 봅니다.)
+    solution: |
+      수면(1)에서 노즐 출구(2)까지 이어지는 유선에 베르누이 방정식을 씁니다. 수면은 거의 멈춰 있고($U_1 \approx 0$), 출구의 분류는 대기압(게이지 0)입니다.
+
+      $$P_1 + \rho gh = \tfrac12\rho U_2^2$$
+
+      (a) 분출 속도는
+
+      $$U_2 = \sqrt{2\left(gh + \frac{P_1}{\rho}\right)} = \sqrt{2\left(9.81 \times 2 + \frac{30\,000}{1000}\right)} = \sqrt{99.24} \approx 9.96\ \text{m/s}$$
+
+      (b) 유량은 분류 단면적에 속도를 곱합니다.
+
+      $$Q = \frac{\pi}{4}(0.020)^2 \times 9.96 \approx 3.13 \times 10^{-3}\ \text{m}^3/\text{s} = 3.13\ \text{L/s}$$
+
+      수면이 대기에 열려 있었다면 속도는 $\sqrt{2 \times 9.81 \times 2} \approx 6.26\ \text{m/s}$입니다. 수면을 누른 압력 $30\ \text{kPa}$는 물기둥 약 $3.06\ \text{m}$를 더 쌓은 것과 같습니다.
+    answer: '(a) $U_2 \approx 9.96\ \text{m/s}$, (b) $Q \approx 3.13\ \text{L/s}$'
+  - id: ex-3-3
+    source: 자체 예제
+    question: |
+      수평으로 놓인 벤투리 유량계에 물($\rho = 1000\ \text{kg/m}^3$)이 흐릅니다. 관 지름은 $100\ \text{mm}$, 목 지름은 $50\ \text{mm}$이고, 두 단면의 압력 차가 $30\ \text{kPa}$로 측정되었습니다. 점성을 무시할 때 (a) 목의 속도, (b) 유량, (c) 관의 속도를 구하세요.
+    solution: |
+      미지수가 $U_1$, $U_2$ 둘이므로 베르누이 방정식과 연속 방정식을 함께 씁니다. 면적비는 지름비의 제곱입니다.
+
+      $$r_A = \frac{A_2}{A_1} = \left(\frac{50}{100}\right)^2 = 0.25$$
+
+      (a) 연속 방정식 $U_1 = r_A U_2$를 베르누이 방정식에 넣으면
+
+      $$U_2 = \sqrt{\frac{2\,\Delta P}{\rho\,(1 - r_A^2)}} = \sqrt{\frac{2 \times 30\,000}{1000 \times (1 - 0.0625)}} = \sqrt{64} = 8.0\ \text{m/s}$$
+
+      (b) 유량은
+
+      $$Q = A_2U_2 = \frac{\pi}{4}(0.050)^2 \times 8.0 \approx 0.0157\ \text{m}^3/\text{s} = 15.7\ \text{L/s}$$
+
+      (c) 관의 속도는 $U_1 = r_AU_2 = 0.25 \times 8.0 = 2.0\ \text{m/s}$입니다.
+
+      확인: $\tfrac12\rho(U_2^2 - U_1^2) = 500 \times (64 - 4) = 30\,000\ \text{Pa}$로 주어진 압력 차와 같습니다. 실제 유량계에서는 점성 손실 때문에 유량이 이 값보다 조금 작습니다.
+    answer: '(a) $U_2 = 8.0\ \text{m/s}$, (b) $Q \approx 15.7\ \text{L/s}$, (c) $U_1 = 2.0\ \text{m/s}$'
+  - id: ex-3-4
+    source: 자체 예제
+    question: |
+      큰 수조의 수면에서 $5\ \text{m}$ 아래에 지름 $100\ \text{mm}$의 수평 관이 연결되어 있고, 관 끝에는 출구 지름 $50\ \text{mm}$의 노즐이 달려 물이 대기로 분출됩니다. 점성을 무시하고 노즐 출구 높이를 기준면으로 잡을 때 (a) 분출 속도, (b) 관 안의 속도와 속도수두, (c) 관 안의 수력구배선 높이와 게이지압을 구하세요.
+    solution: |
+      수면에서 물은 멈춰 있고 대기압이므로 전수두는 $H = 5\ \text{m}$이고, 에너지선은 수면 높이의 수평선입니다.
+
+      (a) 출구는 대기압이고 높이가 0이므로 전수두가 모두 속도수두입니다.
+
+      $$U_2 = \sqrt{2gH} = \sqrt{2 \times 9.81 \times 5} \approx 9.90\ \text{m/s}$$
+
+      (b) 연속 방정식에서 면적비가 $(50/100)^2 = 1/4$이므로
+
+      $$U_1 = \frac{U_2}{4} \approx 2.48\ \text{m/s},\qquad \frac{U_1^2}{2g} = \frac{H}{16} \approx 0.31\ \text{m}$$
+
+      (c) 수력구배선은 에너지선보다 속도수두만큼 낮습니다.
+
+      $$\text{HGL} = 5 - 0.31 = 4.69\ \text{m}$$
+
+      관이 기준면 높이에 있으므로 이 값이 곧 압력수두이고, 게이지압은
+
+      $$P_1 = \rho g \times 4.69 = 1000 \times 9.81 \times 4.69 \approx 46.0\ \text{kPa}$$
+
+      노즐을 지나며 수력구배선은 $4.69\ \text{m}$에서 출구 높이 $0$까지 내려갑니다. 관 안의 압력이 노즐에서 속도로 바뀐 것입니다.
+    answer: '(a) $U_2 \approx 9.90\ \text{m/s}$, (b) $U_1 \approx 2.48\ \text{m/s}$, 속도수두 $\approx 0.31\ \text{m}$, (c) HGL $\approx 4.69\ \text{m}$, $P_1 \approx 46.0\ \text{kPa}$ (게이지)'

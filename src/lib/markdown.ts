@@ -13,7 +13,7 @@ const processor = unified()
   .use(remarkGfm, { singleTilde: false }) // '1~3장'의 ~가 취소선이 되지 않도록
   .use(remarkMath)
   .use(remarkRehype)
-  .use(rehypeKatex)
+  .use(rehypeKatex, { strict: "ignore" })
   .use(rehypeStringify);
 
 /**
@@ -34,4 +34,4 @@ export function mdInline(s: string): string {
 
 /** $ 없이 적은 TeX (eq, tex 필드) */
 export const tex = (s: string, display = false): string =>
-  katex.renderToString(s, { displayMode: display, throwOnError: false });
+  katex.renderToString(s, { displayMode: display, throwOnError: false, strict: "ignore" });

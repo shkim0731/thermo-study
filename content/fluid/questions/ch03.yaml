@@ -1,0 +1,314 @@
+# 유체역학 3장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-03-ox-001
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [particle-newton-law, inviscid-flow]
+  source: 자체
+  inChapter: true
+  q: '베르누이 방정식은 유체 입자의 $F = ma$에서 압력 힘과 중력을 남기고 점성력을 버려서 얻은 식이다.'
+  answer: true
+  explain: '유선 위의 입자에 걸리는 힘 가운데 점성력을 무시하고 압력 힘과 중력만으로 운동 방정식을 세운 뒤 유선을 따라 적분한 결과입니다. 가속도는 버리지 않았다는 점이 2장과 다릅니다.'
+- id: fluid-03-ox-002
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [streamwise-accel]
+  source: 자체
+  inChapter: true
+  q: 정상 유동에서는 한 점의 속도가 시간에 따라 변하지 않으므로 유체 입자의 가속도도 항상 0이다.
+  answer: false
+  explain: '입자는 속도가 다른 곳으로 옮겨 가므로 정상 유동에서도 $a_s = U\,\partial U/\partial s$가 생깁니다. 좁아지는 노즐을 지나는 입자는 정상 유동이어도 계속 가속됩니다.'
+- id: fluid-03-ox-003
+  type: ox
+  chapters: [3]
+  difficulty: 2
+  keywords: [bernoulli-normal, static-pressure]
+  source: 자체
+  inChapter: true
+  q: 유선이 곧고 서로 나란한 흐름에서는 유체가 움직이고 있어도 유선을 가로지르는 방향의 압력 변화가 정수압 분포와 같다.
+  answer: true
+  explain: '유선에 수직한 방향의 식에서 곡률반경이 무한대이면 $\rho U^2/R$ 항이 없어져 $P + \rho gz$가 일정합니다. 그래서 곧게 흐르는 관의 벽 구멍으로 흐름 속의 정압을 잴 수 있습니다.'
+- id: fluid-03-ox-004
+  type: ox
+  chapters: [3]
+  difficulty: 1
+  keywords: [free-jet]
+  source: 자체
+  inChapter: true
+  q: 위가 열린 큰 수조의 옆 구멍에서 나오는 분출 속도는, 깊이가 같다면 물보다 밀도가 큰 액체에서 더 크다.
+  answer: false
+  explain: '수면과 출구가 모두 대기압이면 $\rho gh = \tfrac12\rho U^2$에서 밀도가 지워져 $U = \sqrt{2gh}$입니다. 분출 속도는 깊이만으로 정해지고 액체의 밀도와는 무관합니다.'
+- id: fluid-03-ox-005
+  type: ox
+  chapters: [3]
+  difficulty: 2
+  keywords: [flowmeter-dp, inviscid-flow]
+  source: 자체
+  inChapter: true
+  q: 실제 차압 유량계에 흐르는 유량은 베르누이 방정식과 연속 방정식으로 구한 이론 유량보다 크다.
+  answer: false
+  explain: '이론 유량은 비점성·비압축성·정상을 가정한 값입니다. 실제로는 점성 손실과 좁은 단면 뒤의 박리·분류 수축 때문에 같은 압력 차에서 흐르는 유량이 이론값보다 작습니다.'
+- id: fluid-03-ox-006
+  type: ox
+  chapters: [3]
+  difficulty: 2
+  keywords: [hydraulic-grade-line, energy-line]
+  source: 자체
+  inChapter: true
+  q: 점성을 무시한 관 유동에서 수력구배선이 관 중심선보다 아래에 있는 구간은 게이지압이 음수이다.
+  answer: true
+  explain: '수력구배선과 관 중심선의 높이 차가 압력수두 $P/\rho g$입니다. 수력구배선이 관보다 낮으면 압력수두가 음수이므로 그 구간의 압력은 대기압보다 낮습니다.'
+- id: fluid-03-ox-007
+  type: ox
+  chapters: [3]
+  difficulty: 3
+  keywords: [bernoulli-limits, bernoulli-eq]
+  source: 자체
+  inChapter: true
+  q: 비점성·정상·비압축성 유동이기만 하면 유동장 안의 아무 두 점 사이에나 같은 베르누이 상수를 쓸 수 있다.
+  answer: false
+  explain: '베르누이 방정식은 유선 방향의 운동 방정식을 한 유선을 따라 적분한 식이므로 상수는 유선마다 다를 수 있습니다. 서로 다른 유선의 두 점에 같은 상수를 쓰려면 유동이 비회전이라는 조건이 더 필요합니다.'
+
+- id: fluid-03-mc-001
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [particle-newton-law, inviscid-flow]
+  source: 자체
+  inChapter: true
+  q: '$ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$에서 2장(유체 정역학)과 3장(베르누이 방정식)이 각각 버린 항을 바르게 짝지은 것은?'
+  options:
+    - '2장: 가속도와 점성력 / 3장: 점성력'
+    - '2장: 점성력 / 3장: 가속도와 점성력'
+    - '2장: 가속도와 중력 / 3장: 중력'
+    - '2장: 압력 힘 / 3장: 점성력과 중력'
+  answer: 0
+  explain: '멈춰 있는 유체에서는 가속도가 0이고 전단응력도 없어 압력 힘과 중력이 평형을 이룹니다. 3장은 가속도를 살리고 점성력만 버려, 압력 힘과 중력이 입자를 가속한다고 봅니다.'
+- id: fluid-03-mc-002
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [bernoulli-eq, bernoulli-limits]
+  source: 자체
+  inChapter: true
+  q: '$P + \tfrac12\rho U^2 + \rho gz$가 일정하다고 쓰기 위한 조건이 아닌 것은?'
+  options:
+    - 점성력을 무시할 수 있다
+    - 유동이 정상 상태이다
+    - 유선이 곧은 직선이다
+    - 밀도가 일정하다
+  answer: 2
+  explain: '필요한 조건은 비점성, 정상, 비압축성, 그리고 두 점이 같은 유선 위에 있다는 것입니다. 유선이 굽어 있어도 그 유선을 따라서는 베르누이 방정식이 성립합니다.'
+- id: fluid-03-mc-003
+  type: mc
+  chapters: [3]
+  difficulty: 2
+  keywords: [bernoulli-normal, normal-accel]
+  source: 자체
+  inChapter: true
+  q: 물이 수평면에서 굽은 관을 돌아 흐릅니다. 굽은 부분의 같은 단면에서 압력을 비교한 것으로 옳은 것은? (점성 무시)
+  options:
+    - 안쪽 벽과 바깥쪽 벽의 압력이 같다
+    - 바깥쪽 벽의 압력이 안쪽 벽보다 높다
+    - 안쪽 벽의 압력이 바깥쪽 벽보다 높다
+    - 속도 분포를 모르면 어느 쪽이 높은지 알 수 없다
+  answer: 1
+  explain: '입자가 굽은 길을 돌려면 곡률 중심 쪽으로 구심력이 필요하고, 수평면에서는 압력 차가 이 힘을 댑니다. $\partial P/\partial n = -\rho U^2/R$이므로 속도 분포와 관계없이 곡률 중심에서 먼 바깥쪽의 압력이 높습니다.'
+- id: fluid-03-mc-004
+  type: mc
+  chapters: [3]
+  difficulty: 1
+  keywords: [stagnation-pressure, dynamic-pressure, pitot-static-tube]
+  source: 자체
+  inChapter: true
+  q: 피토-정압관의 정체압 구멍과 정압 구멍 사이의 압력 차가 나타내는 것은?
+  options:
+    - '정압 $P$'
+    - '위치 항 $\rho gz$'
+    - '전압 $P + \tfrac12\rho U^2 + \rho gz$'
+    - '동압 $\tfrac12\rho U^2$'
+  answer: 3
+  explain: '정체압은 $P + \tfrac12\rho U^2$이고 옆 구멍은 정압 $P$를 받으므로 두 압력의 차는 동압입니다. 여기서 $U = \sqrt{2(P_{stag} - P)/\rho}$로 유속을 구합니다.'
+- id: fluid-03-mc-005
+  type: mc
+  chapters: [3]
+  difficulty: 2
+  keywords: [confined-flow]
+  source: 자체
+  inChapter: true
+  q: 물이 수평 관을 흐르다가 단면적이 절반인 구간으로 들어갑니다. 점성을 무시할 때 좁은 구간의 속도와 압력은?
+  options:
+    - 속도는 2배가 되고 압력은 높아진다
+    - 속도는 2배가 되고 압력은 낮아진다
+    - 속도는 4배가 되고 압력은 낮아진다
+    - 속도는 그대로이고 압력만 높아진다
+  answer: 1
+  explain: '연속 방정식 $A_1U_1 = A_2U_2$에서 속도는 2배가 됩니다. 베르누이 방정식에서 높이가 같으면 동압이 늘어난 만큼 정압이 줄어, $P_2 - P_1 = \tfrac12\rho U_1^2(1 - 4) < 0$입니다.'
+- id: fluid-03-mc-006
+  type: mc
+  chapters: [3]
+  difficulty: 2
+  keywords: [flowmeter-dp]
+  source: 자체
+  inChapter: true
+  q: 벤투리 유량계에 흐르는 물의 유량이 3배로 늘었습니다. 두 단면 사이의 압력 차는 몇 배가 될까요? (점성 무시)
+  options:
+    - '$\sqrt3$배'
+    - 3배
+    - 6배
+    - 9배
+  answer: 3
+  explain: '$Q = A_2\sqrt{2\Delta P/[\rho(1 - r_A^2)]}$에서 $\Delta P \propto Q^2$입니다. 유량이 3배이면 압력 차는 9배가 됩니다.'
+- id: fluid-03-mc-007
+  type: mc
+  chapters: [3]
+  difficulty: 3
+  keywords: [energy-line, hydraulic-grade-line, total-head]
+  source: 자체
+  inChapter: true
+  q: 점성을 무시할 때, 큰 수조에서 나온 물이 지름이 일정한 수평 관을 지나 끝의 노즐에서 대기로 분출됩니다. 에너지선(EL)과 수력구배선(HGL)에 대한 설명으로 옳은 것은?
+  options:
+    - EL은 흐름을 따라 내려가고 HGL은 수평이다
+    - 지름이 일정한 관에서는 EL과 HGL이 겹친다
+    - 'EL은 수면 높이의 수평선이고, HGL은 노즐에서 출구 높이까지 내려간다'
+    - HGL은 수면 높이의 수평선이고 EL은 그보다 속도수두만큼 높다
+  answer: 2
+  explain: '수면에서 물이 멈춰 있고 대기압이므로 전수두는 수면 높이이고, 점성이 없으면 EL은 그 높이의 수평선입니다. HGL은 EL보다 속도수두만큼 낮고, 노즐에서 속도가 커지면서 압력수두가 0인 출구 높이까지 내려갑니다.'
+
+- id: fluid-03-calc-001
+  type: calc
+  chapters: [3]
+  difficulty: 1
+  keywords: [pitot-static-tube, dynamic-pressure]
+  source: 자체
+  inChapter: true
+  q: '밀도 1.2 kg/m³인 공기의 흐름에 피토-정압관을 넣었더니 정체압과 정압의 차가 {dP} Pa로 읽혔습니다. 공기의 속도는?'
+  params:
+    dP: { min: 60, max: 540, step: 60 }
+  answer: sqrt(2 * dP / 1.2)
+  unit: m/s
+  explain: '두 압력의 차가 동압 $\tfrac12\rho U^2$이므로 $U = \sqrt{2(P_{stag} - P)/\rho}$입니다. $U$ ≈ {answer} m/s.'
+- id: fluid-03-calc-002
+  type: calc
+  chapters: [3]
+  difficulty: 1
+  keywords: [free-jet]
+  source: 자체
+  inChapter: true
+  q: '위가 열린 큰 수조의 수면에서 {h} m 아래 옆면에 작은 구멍이 있습니다. 점성을 무시할 때 구멍에서 나오는 물의 분출 속도는? ($g = 9.81\ \text{m/s}^2$)'
+  params:
+    h: { min: 1, max: 5, step: 0.5 }
+  answer: sqrt(2 * 9.81 * h)
+  unit: m/s
+  explain: '수면과 출구가 모두 대기압이고 수면 속도는 0으로 보므로 $\rho gh = \tfrac12\rho U^2$, 곧 $U = \sqrt{2gh}$입니다. $U$ ≈ {answer} m/s.'
+- id: fluid-03-calc-003
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [free-jet, bernoulli-eq]
+  source: 자체
+  inChapter: true
+  q: '닫힌 큰 탱크에 물(밀도 1000 kg/m³)이 들어 있고 수면 위 공기의 게이지압은 {P} kPa입니다. 수면에서 {h} m 아래의 노즐에서 대기로 나오는 분출 속도는? (점성 무시, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    P: { min: 20, max: 60, step: 10 }
+    h: { min: 1, max: 3, step: 1 }
+  answer: sqrt(2 * (9.81 * h + P * 1000 / 1000))
+  unit: m/s
+  explain: '수면(속도 0, 게이지압 $P_1$)과 출구(대기압)에 베르누이 방정식을 쓰면 $P_1 + \rho gh = \tfrac12\rho U^2$이므로 $U = \sqrt{2(gh + P_1/\rho)}$입니다. 압력은 Pa로 넣습니다. $U$ ≈ {answer} m/s.'
+- id: fluid-03-calc-004
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [confined-flow]
+  source: 자체
+  inChapter: true
+  q: '물(밀도 1000 kg/m³)이 수평 관을 {U1} m/s, 200 kPa로 흐르다가 단면적이 처음의 1/{k}인 구간으로 들어갑니다. 점성을 무시할 때 좁은 구간의 압력은?'
+  params:
+    U1: { min: 1, max: 3, step: 0.5 }
+    k: { min: 2, max: 4, step: 1 }
+  answer: 200 - 0.5 * 1000 * U1^2 * (k^2 - 1) / 1000
+  unit: kPa
+  explain: '연속 방정식에서 좁은 구간의 속도는 $U_2 = U_1A_1/A_2$이고, 높이가 같으므로 $P_2 = P_1 - \tfrac12\rho(U_2^2 - U_1^2)$입니다. $P_2$ ≈ {answer} kPa로, 속도가 늘어난 만큼 압력이 내려갑니다.'
+- id: fluid-03-calc-005
+  type: calc
+  chapters: [3]
+  difficulty: 2
+  keywords: [flowmeter-dp, confined-flow]
+  source: 자체
+  inChapter: true
+  q: '수평 벤투리 유량계(관 지름 80 mm, 목 지름 40 mm)에 물(밀도 1000 kg/m³)이 흐르고, 관과 목의 압력 차가 {dP} kPa입니다. 점성을 무시한 이론 유량은?'
+  params:
+    dP: { min: 10, max: 40, step: 5 }
+  answer: 1000 * pi / 4 * 0.04^2 * sqrt(2 * dP * 1000 / (1000 * (1 - 0.25^2)))
+  unit: L/s
+  explain: '면적비는 $r_A = (40/80)^2 = 0.25$이고, $Q = A_2\sqrt{2\Delta P/[\rho(1 - r_A^2)]}$에 목의 단면적 $A_2 = \tfrac{\pi}{4}(0.04)^2\ \text{m}^2$와 Pa 단위의 압력 차를 넣습니다. $Q$ ≈ {answer} L/s.'
+- id: fluid-03-calc-006
+  type: calc
+  chapters: [3]
+  difficulty: 1
+  keywords: [stagnation-pressure, pitot-static-tube]
+  source: 자체
+  inChapter: true
+  q: '열린 수로를 물이 {U} m/s로 흐릅니다. 흐름을 마주 보게 세운 정체관의 수위는 벽 구멍에 세운 정압관의 수위보다 얼마나 높을까요? ($g = 9.81\ \text{m/s}^2$)'
+  params:
+    U: { min: 1, max: 4, step: 0.5 }
+  answer: U^2 / (2 * 9.81) * 100
+  unit: cm
+  explain: '정체관은 정압에 동압을 더한 압력을 받으므로 두 관의 수위 차는 속도수두 $U^2/2g$입니다. 수위 차 ≈ {answer} cm.'
+- id: fluid-03-calc-007
+  type: calc
+  chapters: [3]
+  difficulty: 3
+  keywords: [hydraulic-grade-line, total-head, confined-flow]
+  source: 자체
+  inChapter: true
+  q: '큰 수조의 수면에서 {H} m 아래에 수평 관이 연결되어 있고, 관 끝의 노즐에서 물(밀도 1000 kg/m³)이 대기로 분출됩니다. 관의 단면적은 노즐 출구 단면적의 {n}배입니다. 점성을 무시할 때 관 안의 게이지압은? ($g = 9.81\ \text{m/s}^2$)'
+  params:
+    H: { min: 2, max: 6, step: 1 }
+    n: { min: 2, max: 4, step: 1 }
+  answer: 1000 * 9.81 * H * (1 - 1 / n^2) / 1000
+  unit: kPa
+  explain: '전수두는 수면 높이이므로 출구의 속도수두가 $H$입니다. 연속 방정식에서 관의 속도는 출구의 $1/n$이라 관의 속도수두는 $H/n^2$이고, 관의 압력수두는 $H(1 - 1/n^2)$입니다. 여기에 $\rho g$를 곱하면 게이지압 ≈ {answer} kPa.'
+
+- id: fluid-03-derive-001
+  type: derive
+  chapters: [3]
+  difficulty: 2
+  keywords: [bernoulli-eq, streamwise-accel]
+  source: 자체
+  inChapter: true
+  q: '유선 위의 유체 입자에 세운 $F = ma$에서 베르누이 방정식을 유도하는 단계를 올바른 순서로 배열하세요.'
+  derivation: bernoulli-streamline
+  mode: order
+  explain: '점성력을 버린 운동 방정식에서 출발해 가속도를 $\tfrac12\,\partial(U^2)/\partial s$로, 압력 힘을 1차 근사로, 중력을 $\sin\theta = \partial z/\partial s$로 적습니다. 세 항을 넣어 얻은 미분식을 밀도가 일정하다고 보고 유선을 따라 적분하면 베르누이 방정식이 됩니다.'
+- id: fluid-03-derive-002
+  type: derive
+  chapters: [3]
+  difficulty: 2
+  keywords: [bernoulli-eq, inviscid-flow, particle-newton-law]
+  source: 자체
+  inChapter: true
+  q: 베르누이 방정식의 유도에서 가려진 출발 가정을 고르세요.
+  derivation: bernoulli-streamline
+  mode: assume
+  distractors:
+    - '유체가 멈춰 있습니다. 입자의 가속도가 0이어서 압력 힘과 중력이 평형을 이룹니다. $0 = \delta F_{ps} + \delta W_s$'
+    - '중력을 무시합니다. 유선 위의 유체 입자에는 압력 힘과 점성력만 걸립니다. $\delta m\,a_s = \delta F_{ps} + \delta F_{\mu s}$'
+    - '압력이 유선을 따라 일정합니다. 유선 위의 유체 입자에는 중력만 걸립니다. $\delta m\,a_s = \delta W_s$'
+  explain: '3장은 $ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$에서 점성력만 버립니다. 가속도까지 버리면 2장의 정수압 식이 되고, 압력 힘이나 중력을 버리면 뒤 단계의 압력 항·높이 항이 나올 수 없습니다.'
+- id: fluid-03-derive-003
+  type: derive
+  chapters: [3]
+  difficulty: 3
+  keywords: [flowmeter-dp, confined-flow]
+  source: 자체
+  inChapter: true
+  q: 차압 유량계의 유량식 유도에서 가려진 결과식을 고르세요.
+  derivation: flowmeter-flowrate
+  mode: fill
+  distractors:
+    - 'Q = A_2\sqrt{\frac{2\,\Delta P}{\rho\,(1 + r_A^2)}}'
+    - 'Q = A_1\sqrt{\frac{2\,\Delta P}{\rho\,(1 - r_A^2)}}'
+    - 'Q = A_2\,\frac{2\,\Delta P}{\rho\,(1 - r_A^2)}'
+  explain: '베르누이 방정식에 $U_1 = r_AU_2$를 넣으면 $\Delta P = \tfrac12\rho U_2^2(1 - r_A^2)$이고, 여기서 구한 $U_2$에 좁은 단면의 면적 $A_2$를 곱합니다. 유량은 압력 차의 제곱근에 비례합니다.'

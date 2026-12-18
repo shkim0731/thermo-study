@@ -1,0 +1,302 @@
+# 유체역학 7장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-07-ox-001
+  type: ox
+  chapters: [7]
+  difficulty: 1
+  keywords: [buckingham-pi, pi-term]
+  source: 자체
+  inChapter: true
+  q: '버킹엄 π 정리를 쓰면 π 항의 개수뿐 아니라 π 항 사이의 함수 $\phi$의 모양까지 실험 없이 알 수 있다.'
+  answer: false
+  explain: '정리는 π 항이 $k - r$개라는 것과 그 꼴만 알려 줍니다. $\Pi_1 = \phi(\Pi_2, \dots)$에서 $\phi$가 어떤 함수인지는 실험을 하거나 지배 방정식을 풀어야 알 수 있습니다.'
+- id: fluid-07-ox-002
+  type: ox
+  chapters: [7]
+  difficulty: 2
+  keywords: [buckingham-pi, basic-dimensions]
+  source: 자체
+  inChapter: true
+  q: '관의 압력강하 $\Delta P_l = f(\rho, U, D, \mu)$에 길이 차원을 가진 벽의 거칠기 높이를 변수로 하나 더 넣으면 π 항은 3개가 된다.'
+  answer: true
+  explain: '변수가 $k = 6$개로 늘고 기본 차원은 그대로 $r = 3$개이므로 π 항은 $6 - 3 = 3$개입니다. 새로 생기는 π 항은 거칠기 높이를 지름으로 나눈 길이의 비입니다.'
+- id: fluid-07-ox-003
+  type: ox
+  chapters: [7]
+  difficulty: 1
+  keywords: [pi-term, reynolds-number]
+  source: 자체
+  inChapter: true
+  q: '관 유동의 차원해석에서 얻은 $\Pi_2 = \mu/(\rho UD)$ 대신 그 역수인 $\rho UD/\mu$를 π 항으로 써도 된다.'
+  answer: true
+  explain: '무차원 묶음은 역수를 잡거나 거듭제곱해도 여전히 무차원이고 담고 있는 정보도 같습니다. 그래서 통상적인 꼴인 레이놀즈 수 $\rho UD/\mu$로 바꿔 씁니다.'
+- id: fluid-07-ox-004
+  type: ox
+  chapters: [7]
+  difficulty: 2
+  keywords: [creeping-flow, reynolds-number]
+  source: 자체
+  inChapter: true
+  q: '레이놀즈 수가 1보다 훨씬 작은 흐름에서는 점성력이 관성력에 비해 작으므로 점성력을 무시할 수 있다.'
+  answer: false
+  explain: '레이놀즈 수는 관성력을 점성력으로 나눈 값이므로 $Re \ll 1$이면 오히려 점성력이 지배합니다. 이때 버리는 것은 관성력(가속도 항)이며, 이런 흐름을 크리핑 유동이라고 합니다.'
+- id: fluid-07-ox-005
+  type: ox
+  chapters: [7]
+  difficulty: 2
+  keywords: [dynamic-similarity, reynolds-number]
+  source: 자체
+  inChapter: true
+  q: 실물과 같은 유체를 써서 축소 모형으로 레이놀즈 수 상사를 맞추려면 모형 쪽 유속을 실물보다 느리게 해야 한다.
+  answer: false
+  explain: '$Re = Ul/\nu$가 같아야 하는데 $\nu$가 같고 $l$이 작아졌으므로 $U$를 그만큼 키워야 합니다. 축척이 $1/10$이면 속도는 10배입니다. 느리게 하는 것은 프루드 수 상사입니다.'
+- id: fluid-07-ox-006
+  type: ox
+  chapters: [7]
+  difficulty: 1
+  keywords: [mach-number]
+  source: 자체
+  inChapter: true
+  q: 공기는 기체이므로 유속이 아무리 느려도 밀도 변화를 고려한 압축성 유동으로 다뤄야 한다.
+  answer: false
+  explain: '압축성을 따지는 기준은 유체의 종류가 아니라 마하 수입니다. $Ma < 0.3$이면 흐름이 만드는 밀도 변화가 몇 % 이하라서 공기도 비압축성으로 다룹니다.'
+- id: fluid-07-ox-007
+  type: ox
+  chapters: [7]
+  difficulty: 3
+  keywords: [ns-nondimensional, similitude]
+  source: 자체
+  inChapter: true
+  q: '기하학적으로 닮은 두 흐름에서 무차원 나비에–스토크스 방정식의 계수($St$, $Eu$, $Fr$, $Re$)와 무차원 경계조건이 모두 같으면, 크기와 유체가 달라도 무차원 속도장 $u^*$, $v^*$는 같다.'
+  answer: true
+  explain: '무차원 식과 무차원 경계조건이 같으면 풀어야 할 문제가 같으므로 해도 같습니다. 이것이 모형에서 얻은 결과를 실물로 옮길 수 있는 근거입니다.'
+- id: fluid-07-mc-001
+  type: mc
+  chapters: [7]
+  difficulty: 1
+  keywords: [dimensional-analysis]
+  source: 자체
+  inChapter: true
+  q: 퍼텐셜 유동으로 곧은 관 속의 흐름을 해석하면 관 양 끝의 압력차가 0으로 나옵니다. 실제와 다른 결과가 나오는 까닭은?
+  options:
+    - 중력을 무시했기 때문에
+    - 점성력을 버렸기 때문에
+    - 유체를 비압축성으로 보았기 때문에
+    - 정상 유동으로 보았기 때문에
+  answer: 1
+  explain: '관의 압력강하는 벽의 점성 마찰을 이기는 데 쓰입니다. 퍼텐셜 유동은 $ma = \sum F$에서 점성력을 버린 흐름이라 이 손실이 나타나지 않습니다. 점성력을 살리면 일반적으로 식을 풀기 어려워 차원해석과 실험이 필요해집니다.'
+- id: fluid-07-mc-002
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [repeating-variables, basic-dimensions]
+  source: 자체
+  inChapter: true
+  q: '관 유동의 변수 $\Delta P$, $D$, $l$, $U$, $\rho$, $\mu$로 π 항을 만들 때 반복 변수로 고를 수 없는 조합은?'
+  options:
+    - '$\rho$, $U$, $D$'
+    - '$\mu$, $U$, $D$'
+    - '$\rho$, $\mu$, $D$'
+    - '$D$, $l$, $U$'
+  answer: 3
+  explain: '반복 변수는 모든 기본 차원을 포함해야 하고 자기들끼리 무차원 묶음을 만들 수 없어야 합니다. $D$, $l$, $U$에는 힘(또는 질량) 차원이 없고, $D/l$이 이미 무차원입니다.'
+- id: fluid-07-mc-003
+  type: mc
+  chapters: [7]
+  difficulty: 1
+  keywords: [pi-term, reynolds-number, froude-number, euler-number]
+  source: 자체
+  inChapter: true
+  q: 다음 묶음 가운데 무차원이 아닌 것은?
+  options:
+    - '$\dfrac{\rho UD}{\mu}$'
+    - '$\dfrac{\mu U}{\rho D}$'
+    - '$\dfrac{U}{\sqrt{gl}}$'
+    - '$\dfrac{\Delta P}{\rho U^2}$'
+  answer: 1
+  explain: '$\mu/\rho = \nu$의 차원은 $L^2T^{-1}$이므로 $\mu U/(\rho D)$의 차원은 $L^2T^{-2}$입니다. 나머지는 차례로 레이놀즈 수, 프루드 수, 오일러 수입니다.'
+- id: fluid-07-mc-004
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [froude-number, dynamic-similarity]
+  source: 자체
+  inChapter: true
+  q: 댐의 여수로를 넘어 흐르는 물을 축소 모형으로 시험하려 합니다. 모형과 실물에서 가장 먼저 맞춰야 할 무차원수는?
+  options:
+    - 프루드 수
+    - 마하 수
+    - 스트로할 수
+    - 레이놀즈 수
+  answer: 0
+  explain: '여수로의 흐름은 자유표면이 있고 물의 무게(중력)가 흐름을 끌고 갑니다. 관성력과 중력의 비인 프루드 수를 맞춰야 수면 모양과 유속 분포가 닮습니다.'
+- id: fluid-07-mc-005
+  type: mc
+  chapters: [7]
+  difficulty: 2
+  keywords: [ns-nondimensional, reynolds-number]
+  source: 자체
+  inChapter: true
+  q: '나비에–스토크스 방정식을 기준량 $U$, $l$, $P_0$, $f$로 무차원화하고 대류 가속도 항의 크기 $\rho U^2/l$로 나누었을 때, 점성 항 앞에 붙는 계수는?'
+  options:
+    - '$St$'
+    - '$Eu$'
+    - '$1/Re$'
+    - '$1/Fr^2$'
+  answer: 2
+  explain: '점성 항의 크기는 $\mu U/l^2$이고 이것을 $\rho U^2/l$로 나누면 $\mu/(\rho Ul) = 1/Re$입니다. $St$는 국소 가속도 항, $Eu$는 압력 항, $1/Fr^2$은 중력 항의 계수입니다.'
+- id: fluid-07-mc-006
+  type: mc
+  chapters: [7]
+  difficulty: 3
+  keywords: [creeping-flow, ns-nondimensional]
+  source: 자체
+  inChapter: true
+  q: '레이놀즈 수가 1보다 훨씬 작은 크리핑 유동에서 $ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$ 가운데 버리는 항과, 그 결과 남는 힘의 균형은? (중력의 영향은 없다고 봅니다)'
+  options:
+    - '점성력을 버림 → 가속도와 압력 힘이 균형'
+    - '압력 힘을 버림 → 가속도와 점성력이 균형'
+    - '점성력과 압력 힘을 모두 버림 → 등속 운동'
+    - '$ma$를 버림 → 압력 힘과 점성력이 균형'
+  answer: 3
+  explain: '$Re \ll 1$이면 관성력이 점성력에 비해 아주 작아 가속도 항을 버립니다. 그러면 압력 힘과 점성력이 서로 균형을 이루는 식이 남으며, 이것이 스토크스 유동입니다. 점성력을 버리는 것은 반대로 $Re \gg 1$일 때입니다.'
+- id: fluid-07-mc-007
+  type: mc
+  chapters: [7]
+  difficulty: 3
+  keywords: [similitude, froude-number, reynolds-number]
+  source: 자체
+  inChapter: true
+  q: '축척 $1/16$의 배 모형 시험에서 프루드 수와 레이놀즈 수를 함께 맞추려면, 수조 액체의 동점성계수는 실물이 떠 있는 물의 몇 배여야 할까요?'
+  options:
+    - '$1/4$배'
+    - '$1/16$배'
+    - '$1/64$배'
+    - '$1/256$배'
+  answer: 2
+  explain: '프루드 수 상사에서 $U_m/U_p = \sqrt{1/16} = 1/4$이고, 레이놀즈 수까지 같으려면 $\nu_m/\nu_p = (U_m/U_p)(l_m/l_p) = (1/4)(1/16) = 1/64$이어야 합니다. 그런 액체가 없으므로 실제로는 프루드 수만 맞춥니다.'
+- id: fluid-07-calc-001
+  type: calc
+  chapters: [7]
+  difficulty: 1
+  keywords: [reynolds-number, re-critical]
+  source: 자체
+  inChapter: true
+  q: '지름 {D} mm인 관 속을 물이 평균 속도 {U} m/s로 흐릅니다. 레이놀즈 수는? (물의 동점성계수 $\nu = 1.0 \times 10^{-6}\ \text{m}^2/\text{s}$)'
+  params:
+    D: { min: 10, max: 50, step: 10 }
+    U: { min: 0.05, max: 0.25, step: 0.05 }
+  answer: U * (D / 1000) / 1.0e-6
+  unit: ''
+  explain: '관에서는 대표 길이가 지름이므로 $Re = UD/\nu$입니다. 지름을 m로 바꿔 넣으면 Re ≈ {answer}이고, 이 값을 임계값 2300과 견주어 층류인지 판단합니다.'
+- id: fluid-07-calc-002
+  type: calc
+  chapters: [7]
+  difficulty: 1
+  keywords: [mach-number]
+  source: 자체
+  inChapter: true
+  q: '음속이 340 m/s인 공기 속을 열차가 시속 {U} km로 달립니다. 마하 수는?'
+  params:
+    U: { min: 200, max: 1000, step: 200 }
+  answer: U / 3.6 / 340
+  unit: ''
+  explain: '속도를 m/s로 바꾼 뒤 음속으로 나눕니다. $Ma = U/c$ ≈ {answer}이며, 이 값이 0.3보다 작으면 비압축성으로 다룰 수 있습니다.'
+- id: fluid-07-calc-003
+  type: calc
+  chapters: [7]
+  difficulty: 2
+  keywords: [froude-number, dynamic-similarity]
+  source: 자체
+  inChapter: true
+  q: '실제 속도가 {Up} m/s인 배를 축척 1/{n} 모형으로 수조에서 시험합니다. 프루드 수를 맞추려면 모형을 얼마의 속도로 끌어야 할까요?'
+  params:
+    Up: { min: 8, max: 16, step: 2 }
+    n: { min: 25, max: 100, step: 25 }
+  answer: Up / sqrt(n)
+  unit: m/s
+  explain: '$Fr = U/\sqrt{gl}$이 같아야 하므로 $U_m = U_p\sqrt{l_m/l_p}$입니다. 길이가 줄어든 비율의 제곱근만큼 느려져 모형 속도는 ≈ {answer} m/s입니다.'
+- id: fluid-07-calc-004
+  type: calc
+  chapters: [7]
+  difficulty: 2
+  keywords: [reynolds-number, dynamic-similarity]
+  source: 자체
+  inChapter: true
+  q: '공기 속을 {Up} m/s로 움직이는 물체의 항력을 축척 1/{n} 모형으로 물이 흐르는 수조에서 시험합니다. 레이놀즈 수를 맞추는 물의 속도는? (공기 $\nu = 1.5 \times 10^{-5}$, 물 $\nu = 1.0 \times 10^{-6}\ \text{m}^2/\text{s}$)'
+  params:
+    Up: { min: 10, max: 30, step: 5 }
+    n: { min: 2, max: 5, step: 1 }
+  answer: Up * n * 1.0e-6 / 1.5e-5
+  unit: m/s
+  explain: '$U_ml_m/\nu_m = U_pl_p/\nu_p$에서 $U_m = U_p(l_p/l_m)(\nu_m/\nu_p)$입니다. 길이의 비만큼 빨라지고 동점성계수의 비 $1/15$만큼 느려져 ≈ {answer} m/s입니다.'
+- id: fluid-07-calc-005
+  type: calc
+  chapters: [7]
+  difficulty: 3
+  keywords: [dynamic-similarity, froude-number, similitude]
+  source: 자체
+  inChapter: true
+  q: '축척 1/{n}인 배 모형을 프루드 수 상사 조건으로 끌었더니 파도에 의한 저항이 {Fm} N으로 측정되었습니다. 실물의 파도 저항은? (모형과 실물의 물의 밀도는 같다고 봅니다)'
+  params:
+    n: { min: 20, max: 50, step: 10 }
+    Fm: { min: 2, max: 10, step: 2 }
+  answer: Fm * n^3 / 1000
+  unit: kN
+  explain: '역학적 상사이면 $F/(\rho U^2l^2)$가 같습니다. 프루드 수 상사에서 $(U_p/U_m)^2 = l_p/l_m$이므로 힘의 비는 $(l_p/l_m)^3$이 되어 실물의 저항은 ≈ {answer} kN입니다.'
+- id: fluid-07-calc-006
+  type: calc
+  chapters: [7]
+  difficulty: 2
+  keywords: [pi-term, dimensional-analysis, euler-number]
+  source: 자체
+  inChapter: true
+  q: '매끈한 관의 모형 실험에서 레이놀즈 수가 $5 \times 10^4$일 때 $\Delta P_l D/(\rho U^2) = 0.0106$을 얻었습니다. 같은 레이놀즈 수로 운전되는 실제 관에 밀도 {rho} kg/m³인 액체가 평균 속도 {U} m/s로 흐르고 관 지름이 {D} m라면 단위 길이당 압력강하는?'
+  params:
+    rho: { min: 800, max: 1000, step: 100 }
+    U: { min: 1, max: 3, step: 1 }
+    D: { min: 0.1, max: 0.5, step: 0.1 }
+  answer: 0.0106 * rho * U^2 / D
+  unit: Pa/m
+  explain: '레이놀즈 수가 같으면 $\Pi_1 = \Delta P_l D/(\rho U^2)$도 같으므로 $\Delta P_l = 0.0106\,\rho U^2/D$입니다. 유체와 크기가 달라도 무차원 관계는 그대로 쓰여 ≈ {answer} Pa/m입니다.'
+- id: fluid-07-derive-001
+  type: derive
+  chapters: [7]
+  difficulty: 2
+  keywords: [ns-nondimensional]
+  source: 자체
+  inChapter: true
+  q: 나비에–스토크스 방정식을 무차원화해 각 항의 계수로 무차원수를 얻는 단계를 올바른 순서로 배열하세요.
+  derivation: ns-nondim-steps
+  mode: order
+  explain: '차원이 있는 식에서 출발해 기준량으로 별표 변수를 정의하고 대입하면 각 항 앞에 힘의 크기가 모입니다. 이것을 대류 가속도 항의 크기 $\rho U^2/l$로 나누면 계수가 $St$, $Eu$, $1/Fr^2$, $1/Re$가 됩니다.'
+- id: fluid-07-derive-002
+  type: derive
+  chapters: [7]
+  difficulty: 2
+  keywords: [pi-term, repeating-variables, buckingham-pi]
+  source: 자체
+  inChapter: true
+  q: '관 압력강하의 차원해석에서 가려진 첫째 π 항을 고르세요.'
+  derivation: pipe-pi-terms
+  mode: fill
+  step: 5
+  distractors:
+    - '\Pi_1 = \frac{\Delta P_l}{\rho U^2D}'
+    - '\Pi_1 = \frac{\Delta P_l\,D^2}{\rho U}'
+    - '\Pi_1 = \frac{\Delta P_l\,U^2}{\rho D}'
+  explain: '$\Delta P_l\,\rho^aU^bD^c$의 차원이 $F^0L^0T^0$이 되려면 $a = -1$, $b = -2$, $c = 1$이어야 합니다. $\Delta P_l$은 단위 길이당 압력강하라 압력보다 길이 차원이 하나 더 낮으므로 분자에 $D$가 곱해집니다.'
+- id: fluid-07-derive-003
+  type: derive
+  chapters: [7]
+  difficulty: 2
+  keywords: [reynolds-number]
+  source: 자체
+  inChapter: true
+  q: 레이놀즈 수가 관성력과 점성력의 비임을 보이는 어림에서 가려진 가정을 고르세요.
+  derivation: reynolds-force-ratio
+  mode: assume
+  distractors:
+    - '점성력이 관성력보다 훨씬 작다고 봅니다: $\mu \approx 0$'
+    - '흐름이 정지 상태에 가깝다고 봅니다: $U \approx 0$'
+    - '유체의 밀도가 압력에 비례한다고 봅니다: $\rho \propto P$'
+  explain: '힘의 정확한 값이 아니라 크기만 견주는 어림이므로, 속도는 대표 속도 $U$ 정도이고 속도가 변하는 거리는 대표 길이 $l$ 정도라고 봅니다. 그러면 가속도는 $U^2/l$, 속도 기울기는 $U/l$로 어림됩니다.'

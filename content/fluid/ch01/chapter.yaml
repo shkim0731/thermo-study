@@ -1,0 +1,680 @@
+# 유체역학 1장 — 손글씨 강의노트(p2~p5)와 슬라이드 1장을 참조해 자체 작성 (교수님 검토 필요)
+no: 1
+title: 유체의 성질
+en: Introduction and fluid properties
+objectives:
+  - '유체역학 전체를 $ma = \sum F = F_P + F_\mu + F_g$ 한 식으로 보고, 각 장이 어떤 항을 살리고 버리는지 설명할 수 있다.'
+  - 전단응력에 대한 반응으로 유체와 고체를 구분하고, 연속체 가정이 왜 필요한지 설명할 수 있다.
+  - 밀도·비중량·비중을 서로 환산하고, 이상기체의 밀도를 압력과 온도에서 구할 수 있다.
+  - '뉴턴의 점성 법칙 $\tau = \mu\,du/dy$로 평행한 두 판 사이의 전단응력과 판을 끄는 힘을 구할 수 있다.'
+  - 표면장력의 힘 평형으로 방울 안팎의 압력차와 모세관 상승 높이를 유도하고 계산할 수 있다.
+  - 물리량을 M·L·T 차원으로 나타내고 식의 차원이 맞는지 확인할 수 있다.
+lead: '유체역학은 뉴턴의 운동 법칙 $ma = \sum F$를 유체에 쓰는 과목이고, 유체에서는 힘이 압력·점성·중력 세 가지로 나뉩니다. 1장은 이 식에 들어갈 재료를 준비합니다. 유체가 고체와 무엇이 다른지 정하고, 질량 쪽의 밀도와 힘 쪽의 점성·표면장력을 정의합니다.'
+summary:
+  - '유체역학의 출발점은 $ma = \sum F = F_P + F_\mu + F_g$입니다. 이후의 장은 이 식에서 어떤 항을 살리고 버리는지로 구분되며, 최종 목표는 속도장을 구해 관 안의 압력손실과 물체 둘레의 항력·양력을 얻는 것입니다.'
+  - 유체는 아무리 작은 전단응력에도 연속적으로 변형하는 물질입니다. 고체에서는 전단응력이 변형의 크기를 정하지만 유체에서는 변형의 속도를 정합니다.
+  - 연속체로 보면 밀도·속도·압력이 위치와 시간의 연속 함수가 되어 미분방정식으로 다룰 수 있습니다.
+  - '밀도 $\rho$는 단위 체적당 질량이고, 비중량은 $\gamma = \rho g$, 비중은 4 °C 물의 밀도에 대한 비입니다. 기체의 밀도는 $\rho = P/RT$로 압력과 온도에 따라 크게 변합니다.'
+  - '점성은 유체가 움직일 때만 드러나는 성질입니다. 뉴턴 유체에서는 $\tau = \mu\,du/dy$이고, 벽에 닿은 유체는 벽과 같은 속도를 가집니다(점착 조건).'
+  - '표면장력 $\sigma$는 경계면을 당기는 단위 길이당 힘입니다. 방울 안쪽 압력은 바깥보다 $2\sigma/R$만큼 높고, 가는 관에서는 액면이 $h = 4\sigma\cos\theta/(\rho g D)$만큼 오르내립니다.'
+  - '중력은 $l^3$, 면에 작용하는 힘은 $l^2$, 표면장력은 $l$에 비례하므로 유동의 크기가 작을수록 표면장력과 점성이 중요해집니다.'
+  - '체적탄성계수 $E_v$가 매우 큰 액체는 밀도를 일정하게 둘 수 있습니다(비압축성 가정). 모든 물리량은 M·L·T 차원으로 나타낼 수 있고, 올바른 식은 모든 항의 차원이 같습니다.'
+keywords:
+  - id: newton-fluid-balance
+    term: 유체의 운동 방정식
+    en: Newton's second law for a fluid
+    kind: law
+    role: '과목 전체가 출발하는 한 줄의 식'
+    sections: [유체역학의 큰 그림]
+    desc:
+      - '뉴턴의 운동 법칙을 유체에 쓴 것: 질량 × 가속도 = 압력의 힘 + 점성의 힘 + 중력'
+      - '장마다 살리는 항이 다름: 2장 $a = 0$, 3장 $F_\mu = 0$, 6장 모든 항'
+      - '풀어서 얻는 것 = 속도장 → 압력손실, 항력·양력'
+    eq: 'ma=\sum F=F_P+F_\mu+F_g'
+  - id: fluid-definition
+    term: 유체
+    en: Fluid
+    kind: concept
+    role: 'F = ma의 m 자리에 놓이는, 흐르는 물질'
+    sections: [유체의 정의와 연속체]
+    desc:
+      - 아무리 작은 전단응력에도 연속적으로 변형하는 물질
+      - '고체: 변형의 크기가 응력에 비례 ↔ 유체: 변형의 속도가 응력에 비례'
+      - 액체와 기체를 모두 포함
+      - 정지한 유체 안에는 전단응력이 없고 압력만 있음
+  - id: continuum-hypothesis
+    term: 연속체
+    en: Continuum
+    kind: condition
+    role: '속도장을 미분할 수 있는 함수로 만들어 주는 가정'
+    sections: [유체의 정의와 연속체]
+    desc:
+      - 분자 하나하나 대신 빈틈없이 이어진 물질로 보는 가정
+      - '밀도·속도·압력 = 위치와 시간의 연속 함수'
+      - '조건: 다루는 길이 ≫ 분자 사이 거리'
+  - id: length-scale-effect
+    term: 크기 효과
+    en: Scale effect on forces
+    kind: concept
+    role: '세 힘 가운데 어느 것을 버려도 되는지 가르는 기준'
+    sections: [크기와 속도]
+    desc:
+      - '중력 ∝ $l^3$, 면에 작용하는 힘 ∝ $l^2$, 표면장력 ∝ $l$'
+      - 크기가 작을수록 표면장력·점성이, 클수록 중력이 우세
+      - '표면장력과 중력이 같아지는 길이: 물에서 약 2.7 mm'
+    eq: 'l_{cap}=\sqrt{\frac{\sigma}{\rho g}}'
+  - id: density
+    term: 밀도
+    en: Density
+    kind: concept
+    role: 'ma의 m을 단위 체적당으로 나타내는 성질'
+    sections: [밀도·비중량·비중]
+    desc:
+      - '단위 체적당 질량 [kg/m³], 역수는 비체적'
+      - '물(4 °C) 1000, 공기(20 °C, 대기압) 약 1.2 kg/m³'
+      - '액체: 거의 일정 ↔ 기체: $\rho = P/RT$로 크게 변함'
+    eq: '\rho=\frac{m}{V}'
+  - id: specific-weight
+    term: 비중량
+    en: Specific weight
+    kind: concept
+    role: '중력 항 F_g를 단위 체적당으로 쓴 값'
+    sections: [밀도·비중량·비중]
+    desc:
+      - '단위 체적당 무게 [N/m³]'
+      - '물(4 °C) 9810 N/m³'
+      - '정수압 식 $\gamma h$에 쓰임(2장)'
+    eq: '\gamma=\rho g'
+  - id: specific-gravity
+    term: 비중
+    en: Specific gravity
+    kind: concept
+    role: '유체의 무거움을 물과 견주는 단위 없는 수'
+    sections: [밀도·비중량·비중]
+    desc:
+      - '4 °C 물의 밀도(1000 kg/m³)에 대한 밀도의 비'
+      - '단위 없음: 수은 13.6, 기름 0.8~0.9'
+      - '$\rho = SG \times 1000\ \text{kg/m}^3$로 환산'
+    eq: 'SG=\frac{\rho}{\rho_{water}}'
+  - id: bulk-modulus
+    term: 체적탄성계수
+    en: Bulk modulus
+    kind: concept
+    role: '밀도를 상수로 두어도 되는지 판단하는 성질'
+    sections: [압축성]
+    desc:
+      - '체적을 일정 비율 줄이는 데 필요한 압력 증가 [Pa]'
+      - '물 약 2.15 GPa ↔ 대기압 공기(등온) 약 0.1 MPa'
+      - '$E_v$가 큰 액체 → 비압축성($\rho$ = 일정) 가정'
+    eq: 'E_v=-\frac{dP}{dV/V}=\frac{dP}{d\rho/\rho}'
+  - id: viscosity
+    term: 점성계수
+    en: Viscosity
+    kind: concept
+    role: 'F = ma에 마찰 항 F_μ를 만들어 넣는 성질'
+    sections: [점성과 전단응력, 뉴턴 유체와 비뉴턴 유체]
+    desc:
+      - '전단응력과 속도 기울기의 비 [Pa·s]'
+      - '유체가 움직여 속도 기울기가 있을 때만 드러남'
+      - '20 °C: 공기 $1.8\times10^{-5}$, 물 $1.0\times10^{-3}$ Pa·s'
+    eq: '\mu=\frac{\tau}{du/dy}'
+  - id: shear-stress
+    term: 전단응력
+    en: Shear stress
+    kind: concept
+    role: '점성의 힘 F_μ를 단위 면적당으로 나타낸 양'
+    sections: [점성과 전단응력]
+    desc:
+      - '면에 나란하게 작용하는 단위 면적당 힘 [Pa]'
+      - '유체 요소를 사각형에서 평행사변형으로 기울임'
+      - '면적을 곱하면 힘: $F = \tau A$'
+    eq: '\tau=\frac{F}{A}'
+  - id: no-slip-condition
+    term: 점착 조건
+    en: No-slip condition
+    kind: condition
+    role: '벽 근처에 속도 기울기를 만들어 마찰과 항력을 낳는 조건'
+    sections: [점성과 전단응력]
+    desc:
+      - 벽에 닿은 유체는 벽과 같은 속도를 가짐
+      - '고정된 벽: $u = 0$, 움직이는 벽: $u = U$'
+      - 속도 분포를 정하는 경계 조건으로 쓰임
+  - id: newton-viscosity-law
+    term: 뉴턴의 점성 법칙
+    en: Newton's law of viscosity
+    kind: law
+    role: '속도장에서 마찰력을 계산해 내는 관계식'
+    sections: [점성과 전단응력, 뉴턴 유체와 비뉴턴 유체]
+    desc:
+      - 전단응력은 속도 기울기(전단변형률 속도)에 비례
+      - '비례 상수 = 점성계수 $\mu$, 뉴턴 유체에서는 일정'
+      - '평행한 두 판 사이: $\tau = \mu U/b$'
+    eq: '\tau=\mu\frac{du}{dy}'
+  - id: kinematic-viscosity
+    term: 동점성계수
+    en: Kinematic viscosity
+    kind: concept
+    role: '운동 방정식을 밀도로 나눌 때 점성 항에 남는 계수'
+    sections: [뉴턴 유체와 비뉴턴 유체]
+    desc:
+      - '점성계수를 밀도로 나눈 값 [m²/s]'
+      - 질량 차원이 없는 운동학적 양
+      - '20 °C: 물 $1.0\times10^{-6}$, 공기 $1.5\times10^{-5}$ m²/s'
+    eq: '\nu=\frac{\mu}{\rho}'
+  - id: non-newtonian-fluid
+    term: 비뉴턴 유체
+    en: Non-Newtonian fluid
+    kind: concept
+    role: '점성 항을 μ 하나로 쓸 수 없는 유체'
+    sections: [뉴턴 유체와 비뉴턴 유체]
+    desc:
+      - 전단응력과 속도 기울기의 관계가 직선이 아닌 유체
+      - '전단박화(페인트·혈액), 전단농화(전분 현탁액), 빙엄 소성체(치약)'
+      - '겉보기 점성계수 $\mu_{ap} = \tau/(du/dy)$가 변형 속도에 따라 변함'
+  - id: surface-tension
+    term: 표면장력
+    en: Surface tension
+    kind: concept
+    role: '경계면이 있는 작은 유동에서 더해지는 네 번째 힘'
+    sections: [표면장력, 모세관 현상]
+    desc:
+      - '경계면 위의 선을 당기는 단위 길이당 힘 [N/m]'
+      - '원인: 경계면 분자가 받는 인력의 불균형(응집력 ↔ 부착력)'
+      - 표면적을 가장 작게 만들려 함 → 방울은 구 모양
+      - '물–공기(20 °C) 0.073 N/m'
+    eq: 'F_\sigma=\sigma\times(\text{선의 길이})'
+  - id: droplet-pressure
+    term: 방울 안팎의 압력차
+    en: Pressure difference across a curved interface
+    kind: equation
+    role: '표면장력을 압력의 힘 F_P와 잇는 식'
+    sections: [표면장력]
+    desc:
+      - '반으로 자른 방울의 힘 평형: $2\pi R\sigma = \Delta P\,\pi R^2$'
+      - 굽은 경계면의 안쪽 압력이 더 높음
+      - 반지름이 작을수록 압력차가 큼
+    eq: '\Delta P=P_i-P_e=\frac{2\sigma}{R}'
+  - id: capillary-rise
+    term: 모세관 현상
+    en: Capillary rise
+    kind: application
+    role: '표면장력과 중력이 겨루는 모습을 눈으로 보여 주는 예'
+    sections: [모세관 현상]
+    desc:
+      - 가는 관에서 액면이 올라가거나 내려가는 현상
+      - '표면장력의 수직 성분 = 올라간 액주의 무게'
+      - '$\theta < 90^\circ$ 상승, $\theta > 90^\circ$ 하강, 높이는 지름에 반비례'
+    eq: 'h=\frac{4\sigma\cos\theta}{\rho gD}'
+  - id: mlt-dimension
+    term: 차원
+    en: Dimensions (M, L, T)
+    kind: concept
+    role: 'ma = ΣF의 모든 항이 같은 종류의 양인지 확인하는 도구'
+    sections: [단위와 차원]
+    desc:
+      - '모든 물리량을 질량 M·길이 L·시간 T의 곱으로 나타낸 것'
+      - '힘 $MLT^{-2}$, 압력 $ML^{-1}T^{-2}$, 점성계수 $ML^{-1}T^{-1}$'
+      - 'M이 없으면 운동학적 양(속도, 가속도, 동점성계수)'
+      - 올바른 식은 모든 항의 차원이 같음(차원의 동차성)
+
+map:
+  nodes:
+    - {k: newton-fluid-balance, row: 0, col: 2, note: '$ma = F_P + F_\mu + F_g$'}
+    - {k: fluid-definition, row: 1, col: 1, note: 전단에 계속 변형}
+    - {k: continuum-hypothesis, row: 1, col: 2.5, note: 연속 함수로 다룸}
+    - {k: mlt-dimension, row: 1, col: 4, note: 'M · L · T'}
+    - {k: density, row: 2, col: 0, note: '$\rho = m/V$'}
+    - {k: bulk-modulus, row: 2, col: 1, note: '$E_v = -dP/(dV/V)$'}
+    - {k: viscosity, row: 2, col: 2.5, note: '$\mu$ [Pa·s]'}
+    - {k: surface-tension, row: 2, col: 4, note: '$\sigma$ [N/m]'}
+    - {k: specific-weight, row: 3, col: 0, note: '$\gamma = \rho g$'}
+    - {k: specific-gravity, row: 3, col: 1, note: '$SG = \rho/\rho_{water}$'}
+    - {k: shear-stress, row: 3, col: 2, note: '$\tau = F/A$'}
+    - {k: no-slip-condition, row: 3, col: 3, note: 벽에서 속도 같음}
+    - {k: length-scale-effect, row: 3, col: 4, note: '$F_\sigma/F_g \propto 1/l^2$'}
+    - {k: newton-viscosity-law, row: 4, col: 2.5, note: '$\tau = \mu\,du/dy$'}
+    - {k: droplet-pressure, row: 4, col: 4, note: '$\Delta P = 2\sigma/R$'}
+    - {k: kinematic-viscosity, row: 5, col: 1.5, note: '$\nu = \mu/\rho$'}
+    - {k: non-newtonian-fluid, row: 5, col: 2.8, note: '$\mu$가 일정하지 않음'}
+    - {k: capillary-rise, row: 5, col: 4, note: '$h = 4\sigma\cos\theta/\rho gD$'}
+  edges:
+    - [newton-fluid-balance, fluid-definition, m이 유체]
+    - [newton-fluid-balance, mlt-dimension, 항의 차원]
+    - [fluid-definition, continuum-hypothesis, 가정, condition]
+    - [continuum-hypothesis, density, 점마다 정의]
+    - [fluid-definition, bulk-modulus, 눌렀을 때]
+    - [fluid-definition, viscosity, 밀었을 때]
+    - [continuum-hypothesis, surface-tension, 경계면에서]
+    - [density, specific-weight, × g]
+    - [density, specific-gravity, 물과의 비]
+    - [viscosity, shear-stress, 움직일 때]
+    - [viscosity, no-slip-condition, 벽에서, condition]
+    - [surface-tension, length-scale-effect, 작을수록 큼]
+    - [shear-stress, newton-viscosity-law, 속도 기울기]
+    - [no-slip-condition, newton-viscosity-law, du/dy 생김]
+    - [length-scale-effect, droplet-pressure, 작은 방울]
+    - [newton-viscosity-law, kinematic-viscosity, ÷ ρ]
+    - [newton-viscosity-law, non-newtonian-fluid, 비례 아님, condition]
+    - [droplet-pressure, capillary-rise, 굽은 액면]
+
+formulas:
+  - name: 유체의 운동 방정식 (큰 그림)
+    tex: 'ma = \sum F = F_P + F_\mu + F_g'
+    when: 과목 전체의 출발점. 장마다 어느 항을 살리고 버리는지 확인할 때
+  - name: 밀도·비중량·비중
+    tex: '\rho = \frac{m}{V},\qquad \gamma = \rho g,\qquad SG = \frac{\rho}{\rho_{water}}'
+    when: '유체의 무거움을 나타낼 때. $\rho_{water} = 1000\ \text{kg/m}^3$(4 °C)'
+  - name: 이상기체의 밀도
+    tex: '\rho = \frac{P}{RT}'
+    when: '기체. $P$는 절대압력(Pa), $T$는 절대온도(K), 공기 $R = 287\ \text{J/kg·K}$'
+  - name: 뉴턴의 점성 법칙
+    tex: '\tau = \mu\,\frac{du}{dy}'
+    when: '뉴턴 유체($\mu$ 일정). $y$는 흐름에 수직인 방향'
+  - name: 평행한 두 판 사이의 유동
+    tex: 'u(y) = U\,\frac{y}{b},\qquad \tau = \mu\,\frac{U}{b},\qquad F = \tau A'
+    when: '좁은 간격 $b$, 아래 판 고정·위 판 속도 $U$, 정상 상태, 점착 조건'
+  - name: 동점성계수
+    tex: '\nu = \frac{\mu}{\rho}'
+    when: 점성계수를 밀도로 나누어 쓸 때(레이놀즈 수 등)
+  - name: 표면장력과 중력의 비
+    tex: '\frac{F_\sigma}{F_g} \approx \frac{\sigma}{\rho g\,l^2},\qquad l_{cap} = \sqrt{\frac{\sigma}{\rho g}}'
+    when: '크기 $l$인 유동에서 표면장력을 무시해도 되는지 어림할 때($l \gg l_{cap}$이면 무시)'
+  - name: 방울 안팎의 압력차
+    tex: '\Delta P = P_i - P_e = \frac{2\sigma}{R}'
+    when: '반지름 $R$인 구형 방울·기포(경계면 하나)'
+  - name: 모세관 상승 높이
+    tex: 'h = \frac{4\sigma\cos\theta}{\rho g D}'
+    when: '지름 $D$인 가는 원형 관, 접촉각 $\theta$. $\theta > 90^\circ$이면 $h < 0$(하강)'
+  - name: 체적탄성계수
+    tex: 'E_v = -\frac{dP}{dV/V} = \frac{dP}{d\rho/\rho}'
+    when: '압력 변화에 따른 체적·밀도 변화를 구할 때. 등온 이상기체는 $E_v = P$'
+
+derivations:
+  - id: plate-shear-force
+    title: 평행한 두 판 사이의 전단응력과 끄는 힘
+    steps:
+      - label: 상황
+        text: '간격 $b$인 두 판 사이에 유체가 있고, 아래 판은 고정되어 있으며 위 판은 속도 $U$로 움직입니다.'
+      - label: 가정
+        text: '유체는 뉴턴 유체이고 벽에서 미끄러지지 않으며(점착 조건), 간격이 좁고 정상 상태라 속도 분포가 직선입니다.'
+        tex: 'u(0) = 0,\qquad u(b) = U'
+      - label: 속도 분포
+        text: 두 경계 조건을 잇는 직선입니다.
+        tex: 'u(y) = U\,\frac{y}{b}'
+      - label: 속도 기울기
+        text: 직선이므로 기울기는 어디서나 같습니다.
+        tex: '\frac{du}{dy} = \frac{U}{b}'
+      - label: 점성 법칙
+        text: 뉴턴의 점성 법칙에 넣습니다.
+        tex: '\tau = \mu\,\frac{du}{dy} = \mu\,\frac{U}{b}'
+      - label: 결과식
+        text: '판의 면적 $A$를 곱하면 판을 끄는 힘입니다.'
+        tex: 'F = \tau A = \mu\,\frac{U}{b}\,A'
+  - id: drop-pressure-balance
+    title: 방울 안팎의 압력차 ΔP = 2σ/R
+    steps:
+      - label: 가정
+        text: '방울은 반지름 $R$인 구이고 정지해 있으며, 무게는 무시합니다.'
+      - label: 대상
+        text: '방울을 반으로 잘라 한쪽 반구에 작용하는 힘을 봅니다. 잘린 면에 수직인 방향의 힘만 남습니다.'
+      - label: 표면장력
+        text: '잘린 둘레(길이 $2\pi R$)를 따라 표면장력이 반구를 당깁니다.'
+        tex: 'F_\sigma = 2\pi R\,\sigma'
+      - label: 압력
+        text: '안팎의 압력차가 잘린 단면(넓이 $\pi R^2$)을 밀어냅니다.'
+        tex: 'F_P = (P_i - P_e)\,\pi R^2'
+      - label: 힘 평형
+        text: '정지해 있으므로 $a = 0$이고 두 힘이 같습니다.'
+        tex: '(P_i - P_e)\,\pi R^2 = 2\pi R\,\sigma'
+      - label: 결과식
+        tex: '\Delta P = P_i - P_e = \frac{2\sigma}{R}'
+  - id: capillary-rise-height
+    title: 모세관 상승 높이
+    steps:
+      - label: 대상
+        text: '지름 $D$인 관 안에서 바깥 액면보다 $h$만큼 올라간 액주를 봅니다.'
+      - label: 가정
+        text: '액주는 정지해 있고($a = 0$), 관이 가늘어 굽은 액면 부분의 무게는 무시합니다. 액면은 접촉각 $\theta$로 벽과 만납니다.'
+      - label: 표면장력
+        text: '관 둘레(길이 $\pi D$)를 따라 표면장력이 액주를 당기며, 위쪽 성분은 $\cos\theta$를 곱한 값입니다.'
+        tex: 'F_\sigma = \pi D\,\sigma\cos\theta'
+      - label: 무게
+        text: 올라간 액주의 무게입니다.
+        tex: 'F_g = \rho g\,\frac{\pi D^2}{4}\,h'
+      - label: 힘 평형
+        tex: '\rho g\,\frac{\pi D^2}{4}\,h = \pi D\,\sigma\cos\theta'
+      - label: 결과식
+        tex: 'h = \frac{4\sigma\cos\theta}{\rho g D}'
+
+examples:
+  - id: ex-1-1
+    source: 자체 예제
+    question: |
+      어떤 기름의 밀도가 $860\ \text{kg/m}^3$입니다. (a) 비체적, 비중량, 비중을 구하고, (b) 이 기름 $0.2\ \text{m}^3$의 무게를 구하세요. (c) 절대압력 $250\ \text{kPa}$, $35\ ^\circ\text{C}$인 공기의 밀도는 이 기름의 몇 분의 일입니까? (공기 $R = 287\ \text{J/kg·K}$)
+    solution: |
+      (a) 비체적은 밀도의 역수이고, 비중량은 밀도에 중력가속도를 곱한 값입니다.
+
+      $$\frac{1}{\rho} = \frac{1}{860} \approx 1.16\times10^{-3}\ \text{m}^3/\text{kg},\qquad \gamma = \rho g = 860 \times 9.81 \approx 8437\ \text{N/m}^3$$
+
+      $$SG = \frac{860}{1000} = 0.86$$
+
+      (b) 무게는 비중량에 체적을 곱합니다.
+
+      $$W = \gamma V = 8437 \times 0.2 \approx 1687\ \text{N}$$
+
+      (c) 압력은 Pa, 온도는 K로 넣습니다.
+
+      $$\rho_{air} = \frac{P}{RT} = \frac{250\,000}{287 \times 308.15} \approx 2.83\ \text{kg/m}^3$$
+
+      기름의 밀도는 공기의 $860/2.83 \approx 304$배입니다. 대기압보다 2.5배 높은 압력에서도 기체의 밀도는 액체의 수백분의 일에 그칩니다.
+    answer: '(a) $1.16\times10^{-3}\ \text{m}^3/\text{kg}$, $8437\ \text{N/m}^3$, $0.86$ (b) $\approx 1687\ \text{N}$ (c) $\approx 2.83\ \text{kg/m}^3$, 약 1/304'
+  - id: ex-1-2
+    source: 자체 예제
+    question: |
+      고정된 바닥 위에 두께 $0.5\ \text{mm}$의 기름막($\mu = 0.25\ \text{Pa·s}$)이 있고, 그 위에 가로 $0.5\ \text{m}$, 세로 $0.4\ \text{m}$인 얇은 판이 놓여 있습니다. 판을 $0.6\ \text{m/s}$의 일정한 속도로 끌 때 (a) 기름막의 전단응력, (b) 끄는 데 필요한 힘, (c) 필요한 동력을 구하세요.
+    solution: |
+      판이 일정한 속도로 움직이므로 $a = 0$이고, 끄는 힘은 기름이 판에 주는 점성의 힘과 같습니다. 기름막이 얇아 속도 분포는 직선이며, 점착 조건에서 바닥의 속도는 0, 판 아랫면의 속도는 $0.6\ \text{m/s}$입니다.
+
+      (a) 속도 기울기와 전단응력은
+
+      $$\frac{du}{dy} = \frac{U}{b} = \frac{0.6}{0.0005} = 1200\ \text{s}^{-1},\qquad \tau = \mu\,\frac{U}{b} = 0.25 \times 1200 = 300\ \text{Pa}$$
+
+      (b) 판의 면적은 $A = 0.5 \times 0.4 = 0.2\ \text{m}^2$이므로
+
+      $$F = \tau A = 300 \times 0.2 = 60\ \text{N}$$
+
+      (c) 동력은 힘에 속도를 곱한 값입니다.
+
+      $$F\,U = 60 \times 0.6 = 36\ \text{W}$$
+
+      기름막 두께를 두 배로 하면 속도 기울기가 절반이 되어 힘도 30 N으로 줄어듭니다.
+    answer: '(a) $300\ \text{Pa}$ (b) $60\ \text{N}$ (c) $36\ \text{W}$'
+  - id: ex-1-3
+    source: 자체 예제
+    question: |
+      $20\ ^\circ\text{C}$의 물($\rho = 998\ \text{kg/m}^3$, $\sigma = 0.0728\ \text{N/m}$)에 대해 (a) 반지름 $0.5\ \text{mm}$인 물방울 안쪽 압력이 바깥보다 얼마나 높은지, (b) 안지름 $0.8\ \text{mm}$인 유리관을 물에 세웠을 때 접촉각이 $20^\circ$이면 물이 얼마나 올라가는지 구하세요.
+    solution: |
+      (a) 반으로 자른 방울의 힘 평형에서
+
+      $$\Delta P = \frac{2\sigma}{R} = \frac{2 \times 0.0728}{0.0005} \approx 291\ \text{Pa}$$
+
+      (b) 관 둘레를 당기는 표면장력의 수직 성분이 올라간 액주의 무게와 같습니다.
+
+      $$h = \frac{4\sigma\cos\theta}{\rho g D} = \frac{4 \times 0.0728 \times \cos 20^\circ}{998 \times 9.81 \times 0.0008} \approx 0.0349\ \text{m} = 34.9\ \text{mm}$$
+
+      두 값 모두 길이가 mm 수준일 때 나온 결과입니다. 지름이 10 mm인 관이라면 상승 높이는 3 mm에도 못 미치므로, 크기가 커지면 표면장력을 무시할 수 있습니다.
+    answer: '(a) $\Delta P \approx 291\ \text{Pa}$ (b) $h \approx 34.9\ \text{mm}$'
+  - id: ex-1-4
+    source: 자체 예제
+    question: |
+      (a) 뉴턴의 점성 법칙에서 점성계수 $\mu$와 동점성계수 $\nu$의 차원을 구하세요. (b) 어떤 학생이 평행한 두 판 사이에서 판을 끄는 힘을 $F = \mu U A\,b$로 적었습니다. 차원을 따져 이 식이 맞는지 판단하세요.
+    solution: |
+      (a) 전단응력의 차원은 힘 ÷ 면적이므로 $MLT^{-2}/L^2 = ML^{-1}T^{-2}$이고, 속도 기울기의 차원은 $LT^{-1}/L = T^{-1}$입니다.
+
+      $$[\mu] = \frac{[\tau]}{[du/dy]} = \frac{ML^{-1}T^{-2}}{T^{-1}} = ML^{-1}T^{-1},\qquad [\nu] = \frac{[\mu]}{[\rho]} = \frac{ML^{-1}T^{-1}}{ML^{-3}} = L^2T^{-1}$$
+
+      동점성계수에는 $M$이 없으므로 운동학적 양입니다.
+
+      (b) 학생이 쓴 식의 우변 차원은
+
+      $$[\mu U A\,b] = ML^{-1}T^{-1} \cdot LT^{-1} \cdot L^2 \cdot L = ML^3T^{-2}$$
+
+      으로 힘의 차원 $MLT^{-2}$와 다릅니다. 간격 $b$로 나눈 $F = \mu U A/b$라야 $MLT^{-2}$가 되어 차원이 맞습니다. 물리적으로도 간격이 좁을수록 속도 기울기가 커져 힘이 커져야 합니다.
+    answer: '(a) $[\mu] = ML^{-1}T^{-1}$, $[\nu] = L^2T^{-1}$ (b) 차원이 맞지 않음. 올바른 식은 $F = \mu U A/b$'
+
+visuals:
+  - id: big-picture-plane
+    kind: schematic
+    section: 유체역학의 큰 그림
+    title: 흐름 속의 날개가 받는 힘
+    figure: drag-lift
+    labels:
+      flow: '다가오는 흐름 U'
+      drag: '항력 F_D'
+      lift: '양력 F_L'
+      pressure: '압력 P'
+      shear: '전단응력 τ'
+      chord: 날개 길이
+    predict:
+      q: '질량 400 t인 여객기가 일정한 속도와 고도로 날고 있습니다. 날개가 받는 양력은 무게와 비교해 어떨까요?'
+      options:
+        - '무게보다 커야 떠 있을 수 있다'
+        - '무게와 정확히 같다'
+        - '속도가 빠르면 무게보다 작아도 된다'
+      answer: 1
+      explain: '속도와 고도가 일정하면 $a = 0$이므로 $\sum F = 0$입니다. 수직 방향에서 양력은 무게 $400\,000 \times 9.81 \approx 3.9\ \text{MN}$과 같고, 수평 방향에서는 추력이 항력과 같습니다.'
+    caption: '표면에 수직으로 걸리는 압력과 표면을 따라 걸리는 전단응력을 날개 전체에서 합치면, 흐름 방향 성분이 항력이고 수직 방향 성분이 양력입니다. 압력과 전단응력의 분포는 속도장이 정하므로, 속도와 모양에서 속도장을 구하는 것이 과목의 목표입니다.'
+  - id: big-picture-forces
+    kind: schematic
+    section: 유체역학의 큰 그림
+    title: 유체에 작용하는 세 가지 힘
+    figure: bar-split
+    labels:
+      total: 'ma (질량 × 가속도)'
+      a: '압력의 힘 F_P'
+      b: '점성의 힘 F_μ'
+      c: '중력 F_g'
+    caption: '유체 한 덩어리의 가속도는 세 힘의 합이 정합니다. 2장은 가속도와 점성의 힘을 0으로 두고, 3장은 점성의 힘만 0으로 두며, 6장에서 세 힘을 모두 살립니다.'
+  - id: solid-fluid-deform-plot
+    kind: plot
+    section: 유체의 정의와 연속체
+    title: 같은 전단응력을 받는 고체와 유체의 변형
+    predict:
+      q: '유체에 거는 전단응력을 절반으로 줄이면 유체의 변형은 어떻게 될까요?'
+      options:
+        - '어느 각에서 변형이 멈춘다'
+        - '절반의 빠르기로 계속 변형한다'
+        - '변형의 빠르기는 그대로다'
+      answer: 1
+      explain: '유체에서는 전단응력이 변형의 속도를 정하므로, 응력이 작아져도 0이 아닌 한 계속 변형합니다. 그래프에서 응력을 50 Pa에서 25 Pa로 내리면 유체 직선의 기울기가 1.0에서 0.5 rad/s로 줄 뿐 직선은 계속 올라갑니다.'
+    caption: '부드러운 젤 같은 고체(전단탄성계수 500 Pa)와 걸쭉한 시럽 같은 유체(점성계수 50 Pa·s)에 같은 전단응력을 걸었다고 본 예입니다. 고체는 응력에 비례한 각에서 멈추고, 유체는 응력에 비례한 빠르기로 끝없이 변형합니다.'
+    x: {label: 시간 t (s), min: 0, max: 2}
+    y: {label: 전단 변형각 (rad), min: 0, max: 4}
+    param: {name: tau, label: 전단응력 τ, min: 10, max: 100, step: 5, value: 50, unit: Pa}
+    consts: {G: 500, mu: 50}
+    curves:
+      - {label: '유체: 계속 변형 (기울기 τ/μ)', expr: 'tau/mu*x'}
+      - {label: '고체: 일정한 각에서 멈춤 (τ/G)', expr: 'tau/G', dash: true}
+    readouts:
+      - {label: 유체의 변형 속도, expr: 'tau/mu', unit: rad/s}
+      - {label: 고체의 변형각, expr: 'tau/G', unit: rad}
+  - id: force-scale-plot
+    kind: plot
+    section: 크기와 속도
+    title: 크기에 따른 중력과 표면장력
+    predict:
+      q: '물방울의 크기를 1/10로 줄이면, 표면장력에 의한 힘과 무게의 비는 몇 배가 될까요?'
+      options:
+        - '변하지 않는다'
+        - '10배'
+        - '100배'
+      answer: 2
+      explain: '무게는 $l^3$, 표면장력에 의한 힘은 $l$에 비례하므로 비는 $1/l^2$에 비례해 100배가 됩니다. 그래프에서 물($\sigma$ = 73 mN/m)은 $l$ = 10 mm일 때 비가 약 0.075, 1 mm일 때 약 7.5입니다.'
+    caption: '두 축 모두 로그 눈금입니다. 중력(기울기 3)과 표면장력(기울기 1)의 두 직선이 만나는 길이보다 작은 유동에서는 표면장력이, 큰 유동에서는 중력이 지배합니다. 물은 그 길이가 약 2.7 mm입니다.'
+    x: {label: 크기 l (mm), min: 0.1, max: 100, log: true}
+    y: {label: 힘 (N), min: 0.000000001, max: 10, log: true}
+    param: {name: s, label: 표면장력 σ, min: 23, max: 83, step: 5, value: 73, unit: mN/m}
+    consts: {rho: 998, g: 9.81}
+    curves:
+      - {label: '중력 ρ g l³', expr: 'rho*g*(x/1000)^3'}
+      - {label: '표면장력 σ l', expr: 's/1000*(x/1000)'}
+    readouts:
+      - {label: '두 힘이 같아지는 길이 √(σ/ρg)', expr: 'sqrt(s/1000/(rho*g))*1000', unit: mm}
+      - {label: 'l = 1 mm일 때 F_σ/F_g', expr: 's/1000/(rho*g*0.001^2)'}
+  - id: gas-density-plot
+    kind: plot
+    section: 밀도·비중량·비중
+    title: 온도·압력에 따른 기체의 밀도
+    predict:
+      q: '대기압(약 100 kPa), 20 °C인 공기 1 m³의 질량은 얼마쯤일까요?'
+      options:
+        - '약 1.2 kg'
+        - '약 120 g'
+        - '약 1.2 g'
+      answer: 0
+      explain: '$\rho = P/RT = 100\,000/(287 \times 293.15) \approx 1.19\ \text{kg/m}^3$이므로 1 m³에 약 1.2 kg입니다. 물(약 1000 kg/m³)의 약 1/840이지만 0은 아니어서, 교실 하나의 공기는 수백 kg이 됩니다.'
+    caption: '이상기체의 밀도는 절대압력에 비례하고 절대온도에 반비례합니다. 압력 슬라이더를 움직이면 곡선 전체가 비례해서 오르내립니다. 기체상수가 큰 헬륨은 같은 조건에서 공기의 약 1/7입니다.'
+    x: {label: 온도 (°C), min: -20, max: 100}
+    y: {label: 밀도 ρ (kg/m³), min: 0, max: 3}
+    param: {name: P, label: 절대압력 P, min: 50, max: 200, step: 5, value: 100, unit: kPa}
+    curves:
+      - {label: '공기 (R = 287 J/kg·K)', expr: 'P*1000/(287*(x + 273.15))'}
+      - {label: '헬륨 (R = 2077 J/kg·K)', expr: 'P*1000/(2077*(x + 273.15))', dash: true}
+    readouts:
+      - {label: '20 °C 공기의 밀도', expr: 'P*1000/(287*293.15)', unit: kg/m³}
+      - {label: '20 °C 헬륨의 밀도', expr: 'P*1000/(2077*293.15)', unit: kg/m³}
+  - id: plate-shear-figure
+    kind: schematic
+    section: 점성과 전단응력
+    title: 평행한 두 판 사이의 유동
+    figure: shear-flow
+    labels:
+      top: 움직이는 판
+      bottom: 고정된 판
+      u: '속도 U'
+      gap: '간격 b'
+      tau: '전단응력 τ'
+      profile: 'u(y) = U·y/b'
+    caption: '점착 조건 때문에 아래 판에 닿은 유체는 멈춰 있고 위 판에 닿은 유체는 판과 함께 움직입니다. 그 사이에 생긴 속도 기울기 $U/b$에 점성계수를 곱한 것이 전단응력입니다.'
+  - id: plate-shear-plot
+    kind: plot
+    section: 점성과 전단응력
+    title: 판 사이 간격과 전단응력
+    predict:
+      q: '같은 속도로 판을 끌 때, 판 사이의 간격을 절반으로 줄이면 필요한 힘은 어떻게 될까요?'
+      options:
+        - '절반으로 줄어든다'
+        - '변하지 않는다'
+        - '2배로 늘어난다'
+      answer: 2
+      explain: '간격이 절반이면 속도 기울기 $U/b$가 2배가 되어 전단응력과 힘도 2배가 됩니다. 그래프에서 $U$ = 1 m/s일 때 간격 2 mm에서 50 Pa, 1 mm에서 100 Pa입니다.'
+    caption: '점성계수 0.1 Pa·s인 기름을 예로 든 $\tau = \mu U/b$입니다. 간격이 좁아질수록 전단응력이 급격히 커지고, 점성계수가 절반인 유체는 어디서나 절반의 응력이 걸립니다.'
+    x: {label: 간격 b (mm), min: 0.2, max: 5}
+    y: {label: 전단응력 τ (Pa), min: 0, max: 1000}
+    param: {name: U, label: 판의 속도 U, min: 0.2, max: 2, step: 0.1, value: 1, unit: m/s}
+    consts: {mu: 0.1}
+    curves:
+      - {label: 'μ = 0.1 Pa·s', expr: 'mu*U/(x/1000)'}
+      - {label: 'μ = 0.05 Pa·s (절반)', expr: '0.5*mu*U/(x/1000)', dash: true}
+    readouts:
+      - {label: 'b = 1 mm일 때 속도 기울기', expr: 'U/0.001', unit: 1/s}
+      - {label: 'b = 1 mm일 때 전단응력', expr: 'mu*U/0.001', unit: Pa}
+      - {label: '면적 0.2 m²인 판을 끄는 힘', expr: 'mu*U/0.001*0.2', unit: N}
+  - id: rheology-plot
+    kind: plot
+    section: 뉴턴 유체와 비뉴턴 유체
+    title: 전단응력과 속도 기울기의 관계
+    predict:
+      q: '전단박화 유체(지수 n = 0.5)를 4배 빠르게 변형시키면 겉보기 점성계수는 어떻게 될까요?'
+      options:
+        - '절반으로 줄어든다'
+        - '변하지 않는다'
+        - '2배로 커진다'
+      answer: 0
+      explain: '겉보기 점성계수는 원점과 곡선 위의 점을 이은 직선의 기울기입니다. n = 0.5인 곡선에서 속도 기울기가 25에서 100 1/s로 4배가 되면 응력은 2배만 늘어, 겉보기 점성계수가 약 0.14에서 0.07 Pa·s로 절반이 됩니다. 뉴턴 유체라면 변하지 않습니다.'
+    caption: '곡선 모양을 보이기 위해 $\tau \propto (du/dy)^n$ 꼴로 그린 예입니다. 지수 n을 1보다 작게 하면 전단박화, 1보다 크게 하면 전단농화, 1이면 뉴턴 유체의 직선과 겹칩니다. 빙엄 소성체는 항복응력(여기서는 3 Pa)을 넘어야 흐르기 시작합니다.'
+    x: {label: 속도 기울기 du/dy (1/s), min: 0, max: 100}
+    y: {label: 전단응력 τ (Pa), min: 0, max: 16}
+    param: {name: n, label: 지수 n, min: 0.4, max: 1.6, step: 0.1, value: 0.5}
+    curves:
+      - {label: 'τ ∝ (du/dy)^n', expr: '5*(x/50)^n'}
+      - {label: '뉴턴 유체 (μ = 0.1 Pa·s)', expr: '0.1*x', dash: true}
+      - {label: '빙엄 소성체 (항복응력 3 Pa)', expr: '3 + 0.06*x', dash: true}
+    readouts:
+      - {label: 'du/dy = 25 1/s일 때 겉보기 점성계수', expr: '5*(25/50)^n/25', unit: Pa·s}
+      - {label: 'du/dy = 100 1/s일 때 겉보기 점성계수', expr: '5*(100/50)^n/100', unit: Pa·s}
+  - id: droplet-pressure-plot
+    kind: plot
+    section: 표면장력
+    title: 방울의 크기와 안팎의 압력차
+    predict:
+      q: '빗방울(반지름 1 mm)과 안개 방울(반지름 0.01 mm) 가운데 안쪽 압력이 더 높은 것은?'
+      options:
+        - '빗방울'
+        - '안개 방울'
+        - '둘이 같다'
+      answer: 1
+      explain: '$\Delta P = 2\sigma/R$이므로 작은 방울일수록 안쪽 압력이 높습니다. 물($\sigma$ = 73 mN/m)에서 빗방울은 약 146 Pa, 안개 방울은 그 100배인 약 14.6 kPa입니다.'
+    caption: '두 축 모두 로그 눈금입니다. 반지름이 1/10이 될 때마다 압력차는 10배가 되어, 반지름 1 μm 근처에서는 대기압(점선)과 맞먹습니다. 표면장력 슬라이더로 다른 액체도 살펴보세요.'
+    x: {label: 반지름 R (mm), min: 0.001, max: 10, log: true}
+    y: {label: 압력차 ΔP (Pa), min: 1, max: 1000000, log: true}
+    param: {name: s, label: 표면장력 σ, min: 23, max: 83, step: 5, value: 73, unit: mN/m}
+    curves:
+      - {label: 'ΔP = 2σ/R', expr: '2*s/1000/(x/1000)'}
+      - {label: '대기압 101 kPa', expr: '101325', dash: true}
+    readouts:
+      - {label: 'R = 1 mm일 때 ΔP', expr: '2*s/1000/0.001', unit: Pa}
+      - {label: 'R = 0.01 mm일 때 ΔP', expr: '2*s/1000/0.00001/1000', unit: kPa}
+  - id: capillary-figure
+    kind: schematic
+    section: 모세관 현상
+    title: 가는 관 속의 액면 상승
+    figure: capillary
+    labels:
+      tube: '유리관 (지름 D)'
+      h: 'h'
+      theta: 'θ'
+      sigma: 'σ'
+      liquid: 물
+    caption: '관 둘레를 따라 위로 당기는 표면장력의 수직 성분 $\pi D\sigma\cos\theta$가 올라간 액주의 무게 $\rho g(\pi D^2/4)h$와 평형을 이룹니다.'
+  - id: capillary-rise-plot
+    kind: plot
+    section: 모세관 현상
+    title: 관 지름과 모세관 상승 높이
+    predict:
+      q: '물에 세운 유리관의 지름을 절반으로 줄이면 물이 올라가는 높이는 몇 배가 될까요?'
+      options:
+        - '2배'
+        - '4배'
+        - '변하지 않는다'
+      answer: 0
+      explain: '당기는 힘은 둘레($\propto D$)에, 액주의 무게는 단면적($\propto D^2$)에 비례하므로 높이는 $1/D$에 비례해 2배가 됩니다. 그래프에서 $\theta = 0^\circ$일 때 지름 2 mm에서 약 14.9 mm, 1 mm에서 약 29.7 mm입니다.'
+    caption: '20 °C 물의 상승 높이입니다. 접촉각을 90° 너머로 올리면 $\cos\theta$가 음수가 되어 액면이 내려갑니다. 점선은 유리관 속 수은(접촉각 130°)으로, 표면장력은 물보다 크지만 밀도도 커서 내려가는 폭이 작습니다.'
+    x: {label: 관 지름 D (mm), min: 0.2, max: 5}
+    y: {label: 액면 높이 h (mm), min: -120, max: 160}
+    param: {name: th, label: 접촉각 θ, min: 0, max: 140, step: 5, value: 0, unit: '°'}
+    consts: {s: 0.0728, rho: 998, g: 9.81}
+    curves:
+      - {label: '물 (σ = 0.0728 N/m)', expr: '4*s*cos(th*pi/180)/(rho*g*(x/1000))*1000'}
+      - {label: '수은 (θ = 130°)', expr: '4*0.466*cos(130*pi/180)/(13600*g*(x/1000))*1000', dash: true}
+    readouts:
+      - {label: 'D = 1 mm일 때 h', expr: '4*s*cos(th*pi/180)/(rho*g*0.001)*1000', unit: mm}
+      - {label: 'D = 2 mm일 때 h', expr: '4*s*cos(th*pi/180)/(rho*g*0.002)*1000', unit: mm}
+  - id: compressibility-plot
+    kind: plot
+    section: 압축성
+    title: 압력을 올릴 때 액체와 기체의 체적 감소
+    predict:
+      q: '물에 대기압의 약 200배인 20 MPa를 더 걸면 체적은 얼마나 줄어들까요?'
+      options:
+        - '약 10 %'
+        - '약 1 %'
+        - '약 50 %'
+      answer: 1
+      explain: '체적 감소율은 $\Delta P/E_v$이고 물의 $E_v$는 약 2.2 GPa이므로 $20/2200 \approx 0.9\ \%$입니다. 같은 압력을 대기압 공기에 등온으로 걸면 체적이 99.5 % 줄어듭니다.'
+    caption: '액체 직선은 가로축에 거의 붙어 있고, 처음 0.1 MPa인 공기(등온)는 조금만 눌러도 체적이 크게 줄어듭니다. 액체의 밀도를 상수로 두는 비압축성 가정의 근거입니다. 슬라이더로 체적탄성계수를 바꿔도 액체 직선은 거의 움직이지 않습니다.'
+    x: {label: 압력 증가 ΔP (MPa), min: 0, max: 20}
+    y: {label: 체적 감소율 (%), min: 0, max: 100}
+    param: {name: E, label: 액체의 체적탄성계수 E_v, min: 1, max: 3, step: 0.1, value: 2.2, unit: GPa}
+    curves:
+      - {label: '액체 ΔP/E_v', expr: 'x/(E*1000)*100'}
+      - {label: '공기 (등온, 처음 0.1 MPa)', expr: '(1 - 0.1/(0.1 + x))*100', dash: true}
+    readouts:
+      - {label: 'ΔP = 20 MPa일 때 액체의 체적 감소', expr: '20/(E*1000)*100', unit: '%'}
+      - {label: '체적을 1 % 줄이는 압력', expr: 'E*1000*0.01', unit: MPa}
+  - id: dimension-check-flow
+    kind: flow
+    section: 단위와 차원
+    title: 식의 차원을 확인하는 순서
+    steps:
+      - title: 양을 나열
+        text: '식에 나오는 물리량을 모두 적음 (예: $\tau = \mu\,du/dy$)'
+      - title: SI 단위로
+        text: '각 양을 kg·m·s로 풀어 씀 (Pa = kg/(m·s²))'
+      - title: 차원으로
+        text: 'kg → $M$, m → $L$, s → $T$'
+      - title: 양변 비교
+        text: '좌변과 우변, 더해지는 모든 항의 차원이 같은지 확인'
+      - title: 판단
+        text: '다르면 식이 틀린 것, 같으면 무차원 계수만 남음'
+    caption: '차원이 맞는다고 식이 반드시 옳은 것은 아니지만, 차원이 다르면 반드시 틀린 식입니다. 유도한 결과를 점검하는 가장 빠른 방법입니다.'

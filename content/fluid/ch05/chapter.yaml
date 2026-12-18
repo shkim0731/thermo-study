@@ -1,0 +1,697 @@
+# 유체역학 5장 — 손글씨 강의노트(p28~p34)와 슬라이드 5장을 참조해 자체 작성 (교수님 검토 필요)
+no: 5
+title: 유한 검사체적 해석
+en: Finite control volume analysis
+objectives:
+  - '레이놀즈 수송정리에 $b = 1$, $\vec U$, $e$를 넣어 질량·선운동량·에너지 방정식을 세울 수 있다.'
+  - 연속 방정식으로 정상·비정상 유동의 유량과 단면 평균 속도, 탱크 수위 변화를 구할 수 있다.
+  - 움직이거나 변형하는 검사체적에서 상대 속도로 질량유량과 힘을 계산할 수 있다.
+  - 선운동량 방정식을 성분별로 써서 분류가 주는 힘, 노즐·굽은 관의 고정력, 엔진의 추력을 구할 수 있다.
+  - 에너지 방정식에서 역학적 에너지 방정식을 끌어내고 손실과 손실수두의 뜻을 설명할 수 있다.
+  - 수두 꼴의 에너지 식으로 펌프·터빈의 축동력을 계산할 수 있다.
+lead: '2장과 3장에서는 $ma = \sum F$를 유체 요소 하나에 썼습니다. 이 장에서는 4장의 레이놀즈 수송정리를 써서 같은 법칙을 유한한 크기의 검사체적에 통째로 적용합니다. 점성력을 포함한 어떤 힘도 버리지 않는 대신 검사체적 안의 속도 분포는 묻지 않고, 경계를 드나드는 질량·운동량·에너지만 세어 유량과 힘, 동력과 손실을 구합니다.'
+summary:
+  - '레이놀즈 수송정리에 $b = 1$을 넣으면 연속 방정식, $b = \vec U$를 넣으면 선운동량 방정식, $b = e$를 넣으면 에너지 방정식이 됩니다. 이 가운데 운동량 식이 $F = ma$를 검사체적의 말로 옮긴 것입니다.'
+  - '검사체적 안 질량의 증가율은 들어오는 질량유량에서 나가는 질량유량을 뺀 값입니다. 정상 비압축성 유동에서는 $A_1U_1 = A_2U_2$가 됩니다.'
+  - '검사체적이 움직이거나 변형하면 검사면을 넘나드는 양은 상대 속도 $\vec W = \vec U - \vec U_{cv}$로 셉니다. 등속으로 움직이는 검사체적의 정상유동에서는 운동량 식의 속도를 모두 $\vec W$로 바꾸면 됩니다.'
+  - '정상유동의 운동량 식은 $\sum \dot m_{out}\vec U_{out} - \sum \dot m_{in}\vec U_{in} = \sum \vec F$입니다. 벡터식이므로 성분별로 쓰며, 속력이 같아도 방향이 바뀌면 힘이 필요합니다.'
+  - '우변의 힘은 단면의 압력 힘, 벽이 주는 힘, 무게입니다. 점성력은 벽이 주는 힘 안에 묶여 들어가고, 대기압은 닫힌 검사면에서 상쇄되므로 게이지압으로 계산합니다.'
+  - '분류가 굽은 날개에 주는 힘은 $\rho AU^2(1 - \cos\theta)$이고, 달아나는 날개에서는 $U$ 대신 상대 속도 $W$를 씁니다.'
+  - '에너지 방정식은 열역학의 정상유동 에너지 식과 같습니다. 역학적 에너지 항만 남기면 $P/\rho + \tfrac12U^2 + gz$는 축일만큼 늘고 손실만큼 줄어듭니다.'
+  - '손실은 역학적 에너지가 점성 때문에 내부에너지와 열로 바뀐 몫이며 항상 0 이상입니다. 높이로 나타낸 값이 손실수두 $h_L$이고, 그 크기를 구하는 방법은 8장에서 다룹니다.'
+keywords:
+  - id: finite-cv
+    term: 유한 검사체적 해석
+    en: Finite control volume analysis
+    kind: concept
+    role: 'F = ma를 장치 전체에 통째로 적용하는 방법'
+    sections: [세 가지 보존식의 출발점, 검사체적 해석 절차와 1~5장 정리]
+    desc:
+      - '유한한 크기의 검사체적에 수송정리로 보존 법칙을 적용'
+      - '$b = 1,\ \vec U,\ e$ → 질량·운동량·에너지 방정식'
+      - '경계의 값만으로 유량·힘·동력을 구함 ↔ 안의 속도 분포는 알 수 없음'
+    eq: '\frac{DB_{sys}}{Dt}=\frac{\partial}{\partial t}\int_{cv}\rho b\,dV+\int_{cs}\rho b\,\vec U\cdot\hat n\,dA'
+  - id: cv-mass-conservation
+    term: 검사체적의 질량 보존
+    en: Conservation of mass for a control volume
+    kind: law
+    role: '운동량·에너지를 실어 나르는 질량유량을 정하는 법칙'
+    sections: [질량 보존과 연속 방정식]
+    desc:
+      - '계의 질량은 변하지 않음 → 수송정리의 좌변 0'
+      - '안의 질량 증가율 = 들어오는 질량유량 − 나가는 질량유량'
+      - '언제나 성립, 다른 보존식보다 먼저 씀'
+    eq: '\frac{dM_{cv}}{dt}=\sum\dot m_{in}-\sum\dot m_{out}'
+  - id: integral-continuity
+    term: 연속 방정식(적분형)
+    en: Continuity equation (integral form)
+    kind: equation
+    role: '단면적과 속도를 이어 속도장을 묶는 첫 번째 식'
+    sections: [질량 보존과 연속 방정식]
+    desc:
+      - '수송정리에 $b = 1$을 넣은 식'
+      - '정상유동: $\sum\dot m_{in} = \sum\dot m_{out}$'
+      - '정상 비압축성, 입구·출구 하나씩: $A_1U_1 = A_2U_2$'
+    eq: '\frac{\partial}{\partial t}\int_{cv}\rho\,dV+\int_{cs}\rho\,\vec U\cdot\hat n\,dA=0'
+  - id: cv-mass-flowrate
+    term: 질량유량
+    en: Mass flow rate
+    kind: concept
+    role: '운동량과 에너지를 경계 너머로 실어 나르는 운반자'
+    sections: [질량 보존과 연속 방정식]
+    desc:
+      - '단면을 1초에 지나는 질량 [kg/s]'
+      - '$\dot m = \rho Q = \rho\,U_{ave}A$'
+      - '운동량 유량 $\dot mU$, 에너지 유량 $\dot m(h + \tfrac12U^2 + gz)$의 바탕'
+    eq: '\dot m=\int_A\rho\,\vec U\cdot\hat n\,dA=\rho Q'
+  - id: section-mean-velocity
+    term: 단면 평균 속도
+    en: Average velocity over a cross section
+    kind: concept
+    role: '고르지 않은 속도 분포를 유량이 같은 한 값으로 바꾸는 속도'
+    sections: [질량 보존과 연속 방정식]
+    desc:
+      - '같은 유량을 주는 균일한 속도'
+      - '$U_{ave} = Q/A$'
+      - '원관의 포물선 분포: 최대 속도의 절반'
+    eq: 'U_{ave}=\frac1A\int_A u\,dA'
+  - id: relative-velocity-w
+    term: 상대 속도
+    en: Relative velocity
+    kind: concept
+    role: '움직이는 검사면을 실제로 넘나드는 양을 정하는 속도'
+    sections: [움직이는·변형하는 검사체적, 움직이는 검사체적의 운동량]
+    desc:
+      - '검사면에 올라탄 관찰자가 보는 유체 속도'
+      - '$\vec U = \vec U_{cv} + \vec W$'
+      - '수송정리의 면적분에 $\vec U$ 대신 $\vec W$'
+    eq: '\vec W=\vec U-\vec U_{cv}'
+  - id: moving-cv
+    term: 움직이는 검사체적
+    en: Moving control volume
+    kind: condition
+    role: '달리는 물체의 문제를 정상유동으로 바꾸는 검사체적'
+    sections: [움직이는·변형하는 검사체적, 움직이는 검사체적의 운동량]
+    desc:
+      - '모양은 그대로, 일정한 속도 $\vec U_{cv}$로 이동'
+      - '검사체적에서 보아 정상이면 운동량 식의 $\vec U$ → $\vec W$'
+      - '예: 달아나는 날개, 비행 중인 엔진'
+    eq: '\int_{cs}\vec W\,\rho\,\vec W\cdot\hat n\,dA=\sum\vec F'
+  - id: deforming-cv
+    term: 변형하는 검사체적
+    en: Deforming control volume
+    kind: condition
+    role: '수위나 밀대처럼 경계가 움직이는 문제를 푸는 검사체적'
+    sections: [움직이는·변형하는 검사체적]
+    desc:
+      - '검사면의 일부가 움직여 체적이 변함'
+      - '체적 변화 때문에 $\partial/\partial t$ 항이 살아남음'
+      - '예: 탱크 수위 $\rho A\,dl/dt = \dot m_{in} - \dot m_{out}$, 주사기'
+  - id: linear-momentum-eq
+    term: 선운동량 방정식
+    en: Linear momentum equation
+    kind: law
+    role: 'F = ma를 검사체적의 말로 옮긴 유체역학의 본론'
+    sections: [선운동량 방정식, 검사체적 해석 절차와 1~5장 정리]
+    desc:
+      - '수송정리에 $b = \vec U$ + 뉴턴의 제2법칙'
+      - '안에 쌓이는 운동량 + 순유출 운동량 유량 = 작용하는 힘의 합'
+      - '벡터식 → 성분별로 씀'
+      - '정상·균일 단면: $\sum\dot m_{out}\vec U_{out} - \sum\dot m_{in}\vec U_{in} = \sum\vec F$'
+    eq: '\frac{\partial}{\partial t}\int_{cv}\rho\vec U\,dV+\int_{cs}\vec U\,\rho\,\vec U\cdot\hat n\,dA=\sum\vec F_{cv}'
+  - id: momentum-flux
+    term: 운동량 유량
+    en: Momentum flow rate
+    kind: concept
+    role: 'ma의 자리를 대신하는, 경계를 넘는 운동량의 흐름'
+    sections: [선운동량 방정식, 분류가 주는 힘]
+    desc:
+      - '단면을 1초에 지나는 운동량 [N]'
+      - '균일 속도: $\dot m\vec U = \rho AU\,\vec U$ → 크기 $\rho AU^2$'
+      - '속력이 같아도 방향이 바뀌면 변함'
+    eq: '\int_A\vec U\,\rho\,\vec U\cdot\hat n\,dA=\dot m\vec U'
+  - id: cv-forces
+    term: 검사체적에 작용하는 힘
+    en: Forces on the contents of a control volume
+    kind: concept
+    role: '압력·점성·중력의 세 힘을 경계에서 세는 방법'
+    sections: [선운동량 방정식, 압력 힘과 고정력·추력]
+    desc:
+      - '단면의 압력 힘 $PA$ (검사면 안쪽을 향함)'
+      - '벽이 주는 힘: 고체 표면의 압력 + 점성 전단을 합친 반력'
+      - '무게: 검사체적 안 유체와 장치'
+      - '대기압은 닫힌 검사면에서 상쇄 → 게이지압 사용'
+  - id: jet-impact-force
+    term: 분류의 충격력
+    en: Force of a jet on a surface
+    kind: application
+    role: '운동량 변화만으로 힘을 구하는 가장 쉬운 본보기'
+    sections: [분류가 주는 힘]
+    desc:
+      - '대기 중 분류가 물체에 부딪혀 방향을 바꿀 때 물체가 받는 힘'
+      - '평판에 수직: $F = \rho U^2A$'
+      - '꺾는 각 $\theta$: $F_x = \rho AU^2(1 - \cos\theta)$ → 180°면 평판의 2배'
+    eq: 'F_x=\rho AU^2(1-\cos\theta)'
+  - id: anchoring-force
+    term: 고정력
+    en: Anchoring force
+    kind: application
+    role: '유체가 장치에 주는 힘을 설계값으로 바꾼 것'
+    sections: [압력 힘과 고정력·추력]
+    desc:
+      - '노즐·굽은 관을 제자리에 붙잡는 데 필요한 힘'
+      - '운동량 변화 + 단면의 압력 힘(게이지압)으로 결정'
+      - '수평 노즐: $F_A = P_1A_1 - P_2A_2 - \dot m(U_2 - U_1)$'
+    eq: 'F_A=P_1A_1-P_2A_2-\dot m\,(U_2-U_1)'
+  - id: thrust-force
+    term: 추력
+    en: Thrust
+    kind: application
+    role: '유체를 가속해 내보낸 반작용으로 얻는 힘'
+    sections: [압력 힘과 고정력·추력]
+    desc:
+      - '엔진이 유체를 가속해 내보낼 때 받는 반작용'
+      - '흡입·배기 단면이 대기압이면 $\dot m(U_2 - U_1)$'
+      - '단면 압력이 대기압과 다르면 압력 힘 항 추가'
+    eq: 'F_{th}=\dot m\,(U_2-U_1)+P_2A_2-P_1A_1'
+  - id: energy-eq-cv
+    term: 에너지 방정식
+    en: Energy equation
+    kind: law
+    role: '동력과 손실을 세는 세 번째 보존식'
+    sections: [에너지 방정식]
+    desc:
+      - '수송정리에 $b = e = i + \tfrac12U^2 + gz$ + 열역학 제1법칙'
+      - '압력이 하는 일을 유출 항에 합침 → 엔탈피 $h = i + P/\rho$'
+      - '열역학의 정상유동 에너지 식과 같은 식 (들어오는 열·일 +)'
+    eq: '\dot m\left[h_{out}-h_{in}+\tfrac12\left(U_{out}^2-U_{in}^2\right)+g\,(z_{out}-z_{in})\right]=\dot Q_{in}+\dot W_{shaft}'
+  - id: shaft-work-rate
+    term: 축일
+    en: Shaft work
+    kind: concept
+    role: '펌프와 터빈이 유체와 주고받는 역학적 에너지'
+    sections: [에너지 방정식, 역학적 에너지와 손실]
+    desc:
+      - '회전축을 통해 검사면을 넘는 일 (들어오면 +)'
+      - '펌프 $\dot W_{shaft} > 0$, 터빈 $\dot W_{shaft} < 0$'
+      - '수두로: $h_s = w_{shaft}/g$, 동력 $\dot W_{shaft} = \rho gQ\,h_s$'
+    eq: '\dot W_{shaft}=\dot m\,w_{shaft}=\rho gQ\,h_s'
+  - id: mechanical-energy-eq
+    term: 역학적 에너지 방정식
+    en: Mechanical energy equation
+    kind: equation
+    role: '베르누이 식에 점성이 빼앗는 몫과 축일을 더한 식'
+    sections: [역학적 에너지와 손실]
+    desc:
+      - '에너지 식에서 압력·운동·위치에너지 항만 남긴 식'
+      - '축일만큼 늘고 손실만큼 줄어듦'
+      - '손실 0, 축일 0 → 베르누이 식'
+      - '$g$로 나누면 수두 꼴'
+    eq: '\frac{P_{out}}\rho+\tfrac12U_{out}^2+gz_{out}=\frac{P_{in}}\rho+\tfrac12U_{in}^2+gz_{in}+w_{shaft}-\text{loss}'
+  - id: head-loss
+    term: 손실수두
+    en: Head loss
+    kind: concept
+    role: '점성 때문에 잃은 에너지 → 관 유동의 압력손실로 이어짐'
+    sections: [역학적 에너지와 손실]
+    desc:
+      - '잃은 역학적 에너지를 높이로 나타낸 값 [m]'
+      - '$\text{loss} = i_{out} - i_{in} - q_{in} \ge 0$ (내부에너지·열로 바뀜)'
+      - '크기를 구하는 법은 8장(마찰계수)'
+    eq: 'h_L=\frac{\text{loss}}{g}=\frac{i_{out}-i_{in}-q_{in}}{g}'
+map:
+  nodes:
+    - {k: finite-cv, row: 0, col: 2, note: '수송정리에 $b$ 대입'}
+    - {k: cv-mass-conservation, row: 1, col: 0.5, note: '$b = 1$'}
+    - {k: linear-momentum-eq, row: 1, col: 2, note: '$b = \vec U$, $F = ma$'}
+    - {k: energy-eq-cv, row: 1, col: 3.5, note: '$b = e$, 제1법칙'}
+    - {k: cv-mass-flowrate, row: 2, col: 0, note: '$\dot m = \rho Q$'}
+    - {k: integral-continuity, row: 2, col: 1, note: '$A_1U_1 = A_2U_2$'}
+    - {k: momentum-flux, row: 2, col: 2, note: '$\dot m\vec U$'}
+    - {k: cv-forces, row: 2, col: 3, note: 압력·벽·무게}
+    - {k: shaft-work-rate, row: 2, col: 4, note: '펌프 +, 터빈 −'}
+    - {k: section-mean-velocity, row: 3, col: 0, note: '$U_{ave} = Q/A$'}
+    - {k: relative-velocity-w, row: 3, col: 1, note: '$\vec W = \vec U - \vec U_{cv}$'}
+    - {k: anchoring-force, row: 3, col: 2.5, note: 장치를 붙잡는 힘}
+    - {k: mechanical-energy-eq, row: 3, col: 4, note: '$+\,w_{shaft} - \text{loss}$'}
+    - {k: moving-cv, row: 4, col: 0, note: '$\vec U \to \vec W$'}
+    - {k: deforming-cv, row: 4, col: 1, note: '$\rho A\,dl/dt$'}
+    - {k: jet-impact-force, row: 4, col: 2, note: '$\rho AU^2(1-\cos\theta)$'}
+    - {k: thrust-force, row: 4, col: 3, note: '$\dot m(U_2 - U_1)$'}
+    - {k: head-loss, row: 4, col: 4, note: '$h_L \ge 0$'}
+  edges:
+    - [finite-cv, cv-mass-conservation, 질량]
+    - [finite-cv, linear-momentum-eq, 운동량]
+    - [finite-cv, energy-eq-cv, 에너지]
+    - [cv-mass-conservation, cv-mass-flowrate, 드나드는 양]
+    - [cv-mass-conservation, integral-continuity, 식으로]
+    - [linear-momentum-eq, momentum-flux, 좌변]
+    - [linear-momentum-eq, cv-forces, 우변 ΣF]
+    - [energy-eq-cv, shaft-work-rate, 일의 출입]
+    - [cv-mass-flowrate, section-mean-velocity, 균일하지 않으면, condition]
+    - [integral-continuity, relative-velocity-w, 경계가 움직이면, condition]
+    - [momentum-flux, anchoring-force, 운동량 변화]
+    - [cv-forces, anchoring-force, 미지의 힘]
+    - [shaft-work-rate, mechanical-energy-eq, 역학적 항만]
+    - [relative-velocity-w, moving-cv, 등속 이동]
+    - [relative-velocity-w, deforming-cv, 체적 변화]
+    - [anchoring-force, jet-impact-force, 압력 힘 없음, condition]
+    - [anchoring-force, thrust-force, 가속해 분출]
+    - [mechanical-energy-eq, head-loss, 손실 항]
+
+visuals:
+  - id: rtt-three-laws
+    kind: schematic
+    figure: rtt
+    title: 계와 검사체적
+    section: 세 가지 보존식의 출발점
+    labels:
+      system: '계 (같은 유체)'
+      cv: '검사체적 (고정)'
+      in: 새로 들어온 유체
+      out: 빠져나간 부분
+      t0: 시각 t
+      t1: 시각 t + δt
+    caption: '시각 $t$에 검사체적을 채우고 있던 유체(계)는 $\delta t$ 뒤에 하류로 밀려나고, 그 자리를 새 유체가 채웁니다. 법칙은 계에 대해 성립하지만 셈은 검사체적에서 하므로, 빠져나간 몫과 새로 들어온 몫을 면적분으로 더하고 뺍니다. 이 그림 하나에 질량·운동량·에너지를 차례로 대입한 것이 이 장의 세 식입니다.'
+  - id: cv-mass-balance
+    kind: balance
+    section: 질량 보존과 연속 방정식
+    title: 검사체적 안에 쌓이는 질량
+    unit: kg/s
+    max: 10
+    inLabel: ṁ_in
+    outLabel: ṁ_out
+    rateLabel: dM_cv/dt
+    storeLabel: 검사체적 안의 질량 M_cv
+    up: 들어오는 질량유량이 더 큽니다 → 안의 질량이 늘어납니다(비정상, 탱크라면 수위 상승).
+    steady: 들어오는 질량유량과 나가는 질량유량이 같습니다 → 안의 질량이 변하지 않습니다(정상유동).
+    down: 나가는 질량유량이 더 큽니다 → 안의 질량이 줄어듭니다(비정상, 탱크라면 수위 하강).
+    caption: '두 슬라이더로 들어오는 질량유량과 나가는 질량유량을 바꿔 보세요. 점선이 검사면이고, 쌓이는 율 $dM_{cv}/dt$는 두 유량의 차이로만 정해집니다.'
+    predict:
+      q: '들어오는 유량 4 kg/s, 나가는 유량 3 kg/s인 탱크에서 두 유량을 모두 두 배(8, 6 kg/s)로 올리면 안의 질량이 쌓이는 빠르기는 어떻게 될까요?'
+      options:
+        - 그대로이다
+        - 두 배가 된다
+        - 0이 된다
+      answer: 1
+      explain: '쌓이는 율은 유량의 차이입니다. $4 - 3 = 1\ \text{kg/s}$이던 것이 $8 - 6 = 2\ \text{kg/s}$로 두 배가 됩니다. 슬라이더를 8과 6에 놓으면 $dM_{cv}/dt = 2\ \text{kg/s}$로 확인됩니다.'
+  - id: continuity-diameter-plot
+    kind: plot
+    title: 관 지름과 평균 속도
+    section: 질량 보존과 연속 방정식
+    caption: '같은 유량의 물을 보낼 때 관 지름에 따른 단면 평균 속도입니다. 점선은 지름 50 mm 관에서의 속도입니다. 유량을 바꾸면 곡선 전체가 같은 비율로 오르내리지만 지름에 대한 모양($U \propto 1/D^2$)은 그대로입니다.'
+    x: {label: 관 지름 D (mm), min: 15, max: 50}
+    y: {label: 평균 속도 U_ave (m/s), min: 0, max: 10}
+    param: {name: Q, label: 유량 Q, min: 10, max: 100, step: 5, value: 60, unit: L/min}
+    curves:
+      - {label: 'U_ave = Q/A', expr: 'Q / 60000 / (pi / 4 * (x / 1000)^2)'}
+      - {label: 'D = 50 mm에서의 속도', expr: 'Q / 60000 / (pi / 4 * 0.05^2) + 0 * x', dash: true}
+    readouts:
+      - {label: 'D = 50 mm일 때 U_ave', expr: 'Q / 60000 / (pi / 4 * 0.05^2)', unit: m/s}
+      - {label: 'D = 25 mm일 때 U_ave', expr: 'Q / 60000 / (pi / 4 * 0.025^2)', unit: m/s}
+    predict:
+      q: '유량이 같을 때 관 지름이 50 mm에서 25 mm로 절반이 되면 평균 속도는 몇 배가 될까요?'
+      options:
+        - 2배
+        - 4배
+        - 8배
+      answer: 1
+      explain: '비압축성 유동에서 $A_1U_1 = A_2U_2$이고 단면적은 지름의 제곱에 비례하므로 속도는 4배가 됩니다. 유량 60 L/min에서 0.51 m/s가 2.04 m/s로 읽힙니다.'
+  - id: relative-massflow-plot
+    kind: plot
+    title: 달아나는 날개에 닿는 질량유량
+    section: 움직이는·변형하는 검사체적
+    caption: '단면적 $10\ \text{cm}^2$인 물 분류가 같은 방향으로 달아나는 날개를 쫓아갑니다. 날개에 올라탄 검사체적으로 들어오는 질량유량은 상대 속도 $W = U_1 - U_{cv}$에 비례합니다. 점선은 노즐이 내보내는 유량이고, 두 선의 차이는 노즐과 날개 사이에서 길어지는 분류에 쌓입니다.'
+    x: {label: 날개 속도 U_cv (m/s), min: 0, max: 30}
+    y: {label: 질량유량 (kg/s), min: 0, max: 32}
+    param: {name: U1, label: 분류 속도 U_1, min: 10, max: 30, step: 2, value: 20, unit: m/s}
+    consts: {rho: 1000, A: 0.001}
+    curves:
+      - {label: '날개에 닿는 유량 ρA(U_1 − U_cv)', expr: 'rho * A * max(U1 - x, 0)'}
+      - {label: '노즐이 내보내는 유량 ρAU_1', expr: 'rho * A * U1 + 0 * x', dash: true}
+    readouts:
+      - {label: '노즐 유량', expr: 'rho * A * U1', unit: kg/s}
+      - {label: 'U_cv = 10 m/s일 때 날개에 닿는 유량', expr: 'rho * A * max(U1 - 10, 0)', unit: kg/s}
+    predict:
+      q: '노즐에서 20 m/s로 20 kg/s의 물이 나옵니다. 분류와 같은 방향으로 10 m/s로 달아나는 날개에는 1초에 물이 얼마나 닿을까요?'
+      options:
+        - 20 kg
+        - 10 kg
+        - 5 kg
+      answer: 1
+      explain: '날개에서 보면 물은 $W = 20 - 10 = 10\ \text{m/s}$로 다가오므로 닿는 질량유량은 $\rho AW = 10\ \text{kg/s}$입니다. 나머지 10 kg/s는 노즐과 날개 사이에서 길어지는 분류에 쌓입니다.'
+  - id: elbow-momentum-cv
+    kind: schematic
+    figure: momentum-cv
+    title: 굽은 관의 검사체적과 힘
+    section: 선운동량 방정식
+    labels:
+      cv: 검사체적
+      in: 'ṁU_1 (유입)'
+      out: 'ṁU_2 (유출)'
+      force: 벽이 주는 힘 F
+      p1: 'P_1·A_1'
+      p2: 'P_2·A_2'
+    caption: '점선 안의 유체가 받는 힘은 두 단면의 압력 힘과 관 벽이 주는 힘(그리고 무게)입니다. 이 힘들의 합이 나가는 운동량 유량에서 들어오는 운동량 유량을 뺀 값과 같습니다. 벽 안쪽의 압력·전단응력 분포를 몰라도 그 합력은 구할 수 있습니다.'
+    predict:
+      q: '단면적이 일정한 90° 굽은 관에 물이 일정한 속력으로 흐릅니다. 들어올 때와 나갈 때 속력이 같다면 관이 유체에 힘을 주어야 할까요?'
+      options:
+        - '속력이 같으므로 운동량 변화가 없어 힘이 필요 없다'
+        - '방향이 바뀌므로 운동량이 변해 힘이 필요하다'
+      answer: 1
+      explain: '운동량은 벡터입니다. 그림에서 들어오는 운동량 유량과 나가는 운동량 유량은 크기가 같아도 방향이 90° 다르므로 그 차이가 0이 아니고, 그만큼의 힘을 압력과 벽이 주어야 합니다.'
+  - id: jet-vane-figure
+    kind: schematic
+    figure: jet-vane
+    title: 날개가 분류의 방향을 바꿀 때
+    section: 분류가 주는 힘
+    labels:
+      jet: 분류
+      vane: 굽은 날개
+      force: 날개가 받는 힘
+      u: U
+    caption: '날개는 분류의 속력은 그대로 두고 방향만 바꿉니다. 유체의 운동량을 바꾼 힘의 반작용이 날개가 받는 힘입니다.'
+  - id: vane-angle-force-plot
+    kind: plot
+    title: 꺾는 각과 날개가 받는 힘
+    section: 분류가 주는 힘
+    caption: '단면적 $10\ \text{cm}^2$인 물 분류가 고정된 날개에 주는 힘입니다. 꺾는 각이 90°이면 평판에 수직으로 부딪힐 때와 같고, 더 꺾어 되돌려 보낼수록 분류 방향의 힘이 커집니다. 분류 속도를 올리면 힘이 속도의 제곱으로 늘어나는 것도 확인해 보세요.'
+    x: {label: 꺾는 각 θ (°), min: 0, max: 180}
+    y: {label: 힘 (N), min: 0, max: 820}
+    param: {name: U, label: 분류 속도 U, min: 5, max: 20, step: 1, value: 10, unit: m/s}
+    consts: {rho: 1000, A: 0.001}
+    curves:
+      - {label: '분류 방향 F_x = ρAU²(1 − cos θ)', expr: 'rho * A * U^2 * (1 - cos(x * pi / 180))'}
+      - {label: '수직 방향 |F_y| = ρAU² sin θ', expr: 'rho * A * U^2 * sin(x * pi / 180)', dash: true}
+    readouts:
+      - {label: 'θ = 90°(평판)일 때 F_x', expr: 'rho * A * U^2', unit: N}
+      - {label: 'θ = 180°(되돌림)일 때 F_x', expr: '2 * rho * A * U^2', unit: N}
+    predict:
+      q: '같은 분류를 평판에 수직으로 부딪히게 할 때와 컵 모양 날개로 180° 되돌려 보낼 때, 되돌려 보낼 때의 힘은 평판의 몇 배일까요?'
+      options:
+        - 같다
+        - 약 1.4배
+        - 2배
+      answer: 2
+      explain: '평판에서는 분류 방향 운동량이 $\rho AU^2$에서 0이 되지만, 되돌리면 $-\rho AU^2$가 되어 변화가 두 배입니다. $U = 10\ \text{m/s}$에서 100 N과 200 N으로 읽힙니다.'
+  - id: nozzle-anchor-plot
+    kind: plot
+    title: 노즐을 붙잡는 힘
+    section: 압력 힘과 고정력·추력
+    caption: '지름 50 mm 관 끝에 달린 노즐이 물을 대기로 내뿜습니다(마찰 무시). 입구 단면의 압력 힘이 운동량 증가분보다 항상 크고, 그 차이가 노즐을 하류로 밀어내는 힘이자 이음매가 버텨야 하는 고정력입니다. 출구 지름을 줄이면 세 값이 모두 급격히 커집니다.'
+    x: {label: 유량 Q (L/s), min: 0, max: 6}
+    y: {label: 힘 (N), min: 0, max: 600}
+    param: {name: d, label: 출구 지름 D_2, min: 18, max: 36, step: 2, value: 20, unit: mm}
+    consts: {rho: 1000, A1: 0.0019635}
+    curves:
+      - {label: '압력 힘 P_1·A_1', expr: '0.5 * rho * ((x / 1000 / (pi / 4 * (d / 1000)^2))^2 - (x / 1000 / A1)^2) * A1'}
+      - {label: '운동량 증가 ṁ(U_2 − U_1)', expr: 'rho * (x / 1000) * (x / 1000 / (pi / 4 * (d / 1000)^2) - x / 1000 / A1)', dash: true}
+      - {label: '고정력 F_A', expr: '0.5 * rho * A1 * (x / 1000 / (pi / 4 * (d / 1000)^2) - x / 1000 / A1)^2'}
+    readouts:
+      - {label: 'Q = 5 L/s일 때 압력 힘', expr: '0.5 * rho * ((0.005 / (pi / 4 * (d / 1000)^2))^2 - (0.005 / A1)^2) * A1', unit: N}
+      - {label: 'Q = 5 L/s일 때 운동량 증가', expr: 'rho * 0.005 * (0.005 / (pi / 4 * (d / 1000)^2) - 0.005 / A1)', unit: N}
+      - {label: 'Q = 5 L/s일 때 고정력', expr: '0.5 * rho * A1 * (0.005 / (pi / 4 * (d / 1000)^2) - 0.005 / A1)^2', unit: N}
+    predict:
+      q: '관 끝에 볼트로 이은 노즐이 물을 앞으로 세게 내뿜습니다. 노즐과 관을 잇는 이음매의 볼트는 어떤 힘을 받을까요?'
+      options:
+        - '노즐이 관 쪽으로 밀려 눌린다(압축)'
+        - '노즐이 앞으로 밀려 당겨진다(인장)'
+        - 힘을 받지 않는다
+      answer: 1
+      explain: '노즐 안의 높은 압력이 좁아지는 벽을 하류로 밀기 때문에 노즐은 앞으로 빠져나가려 하고 볼트는 당겨집니다. 출구 지름 20 mm, 유량 5 L/s에서 압력 힘 242 N이 운동량 증가분 67 N보다 커서 고정력 175 N이 필요합니다.'
+  - id: moving-vane-force-plot
+    kind: plot
+    title: 날개 속도와 받는 힘
+    section: 움직이는 검사체적의 운동량
+    caption: '속도 20 m/s, 단면적 $10\ \text{cm}^2$인 물 분류가 같은 방향으로 달아나는 날개에 주는 분류 방향의 힘입니다. 점선은 날개가 멈춰 있을 때의 힘입니다. 날개가 빨라질수록 힘은 직선이 아니라 포물선으로 줄어들고, 분류와 같은 속도가 되면 0이 됩니다.'
+    x: {label: 날개 속도 U_cv (m/s), min: 0, max: 20}
+    y: {label: 분류 방향의 힘 F_x (N), min: 0, max: 820}
+    param: {name: th, label: 꺾는 각 θ, min: 60, max: 180, step: 10, value: 90, unit: °}
+    consts: {rho: 1000, A: 0.001, U1: 20}
+    curves:
+      - {label: '달아나는 날개 ρA(U_1 − U_cv)²(1 − cos θ)', expr: 'rho * A * (U1 - x)^2 * (1 - cos(th * pi / 180))'}
+      - {label: '고정된 날개 ρAU_1²(1 − cos θ)', expr: 'rho * A * U1^2 * (1 - cos(th * pi / 180)) + 0 * x', dash: true}
+    readouts:
+      - {label: '고정된 날개가 받는 힘', expr: 'rho * A * U1^2 * (1 - cos(th * pi / 180))', unit: N}
+      - {label: 'U_cv = 10 m/s일 때 힘', expr: 'rho * A * (U1 - 10)^2 * (1 - cos(th * pi / 180))', unit: N}
+    predict:
+      q: '고정된 날개가 분류에서 400 N을 받습니다. 이 날개가 분류 속도의 절반으로 달아나면 받는 힘은 얼마가 될까요?'
+      options:
+        - 400 N 그대로
+        - 200 N
+        - 100 N
+      answer: 2
+      explain: '상대 속도가 절반이 되면 날개에 닿는 질량유량도 절반, 유체 1 kg의 운동량 변화도 절반이라 힘은 $\tfrac14$이 됩니다. 꺾는 각 90°에서 날개 속도 10 m/s일 때 100 N으로 읽힙니다.'
+  - id: enthalpy-split
+    kind: schematic
+    figure: bar-split
+    title: 흐르는 유체 1 kg이 실어 나르는 것
+    section: 에너지 방정식
+    labels:
+      total: '엔탈피 h'
+      a: '내부에너지 i'
+      b: '압력이 하는 일 P/ρ'
+    caption: '검사면을 넘는 유체는 자기 에너지 $e = i + \tfrac12U^2 + gz$뿐 아니라 뒤에서 밀어 주는 압력이 한 일 $P/\rho$도 함께 실어 나릅니다. 내부에너지 $i$와 이 $P/\rho$를 묶어 부르는 이름이 엔탈피입니다. 유체역학에서는 둘을 다시 갈라 $P/\rho$를 운동·위치에너지와 함께 역학적 에너지로 다룹니다.'
+  - id: mech-energy-terms-plot
+    kind: plot
+    title: 압력·속도·높이를 같은 자로 재기
+    section: 에너지 방정식
+    caption: '물 1 kg의 역학적 에너지 세 가지를 J/kg으로 견준 그래프입니다. 곡선은 속도 $U$일 때의 운동에너지, 수평선은 압력 변화 $\Delta P$에 해당하는 $\Delta P/\rho$, 점선은 10 m 높이에 해당하는 $g\Delta z$입니다. 곡선과 수평선이 만나는 속도가 그 압력 변화와 맞바꿀 수 있는 속도입니다.'
+    x: {label: 속도 U (m/s), min: 0, max: 30}
+    y: {label: 단위 질량당 에너지 (J/kg), min: 0, max: 450}
+    param: {name: dP, label: 압력 변화 ΔP, min: 50, max: 400, step: 25, value: 100, unit: kPa}
+    consts: {rho: 1000, g: 9.81}
+    curves:
+      - {label: '운동에너지 U²/2', expr: 'x^2 / 2'}
+      - {label: '압력 항 ΔP/ρ', expr: 'dP * 1000 / rho + 0 * x'}
+      - {label: '위치에너지 g·Δz (Δz = 10 m)', expr: 'g * 10 + 0 * x', dash: true}
+    readouts:
+      - {label: 'ΔP/ρ', expr: 'dP * 1000 / rho', unit: J/kg}
+      - {label: '같은 에너지의 속도 √(2ΔP/ρ)', expr: 'sqrt(2 * dP * 1000 / rho)', unit: m/s}
+      - {label: '같은 에너지의 높이 ΔP/ρg', expr: 'dP * 1000 / (rho * g)', unit: m}
+    predict:
+      q: '물의 압력을 100 kPa(약 1기압) 올리는 데 드는 역학적 에너지로 같은 물을 얼마나 높이 들어 올릴 수 있을까요?'
+      options:
+        - 약 1 m
+        - 약 10 m
+        - 약 100 m
+      answer: 1
+      explain: '$\Delta P/\rho = 100\ \text{J/kg}$이고 $g\Delta z$가 이와 같으려면 $\Delta z = \Delta P/\rho g \approx 10.2\ \text{m}$입니다. 그래프에서 압력 항의 수평선이 10 m 높이의 점선과 거의 겹치고, 속도로는 약 14.1 m/s에 해당합니다.'
+  - id: energy-line-figure
+    kind: schematic
+    figure: energy-line
+    title: 에너지선으로 본 손실과 펌프
+    section: 역학적 에너지와 손실
+    labels:
+      egl: '에너지선 (전체 수두)'
+      hgl: '수력구배선 (P/γ + z)'
+      loss: '손실수두 h_L'
+      pump: '펌프 수두 h_s'
+      datum: '기준면 z = 0'
+    caption: '에너지선은 $P/\gamma + U^2/2g + z$를 높이로 그린 선입니다. 손실이 없으면 수평이지만(베르누이 식), 실제 유동에서는 흐름을 따라 $h_L$만큼 내려가고 펌프를 지날 때만 $h_s$만큼 뛰어오릅니다. 수력구배선은 에너지선에서 속도수두 $U^2/2g$를 뺀 선입니다.'
+  - id: loss-exit-velocity-plot
+    kind: plot
+    title: 손실이 있을 때의 분출 속도
+    section: 역학적 에너지와 손실
+    caption: '수면이 출구보다 $H$만큼 높은 수조에서 관을 거쳐 대기로 물이 나옵니다. 점선은 손실이 없을 때(3장의 토리첼리 속도), 실선은 손실수두 $h_L$을 뺀 실제 속도입니다. 속도수두가 $H - h_L$이므로 속도는 그 제곱근에 비례합니다.'
+    x: {label: 수면 높이 H (m), min: 0, max: 10}
+    y: {label: 출구 속도 U (m/s), min: 0, max: 15}
+    param: {name: hL, label: 손실수두 h_L, min: 0, max: 3, step: 0.25, value: 1, unit: m}
+    consts: {g: 9.81}
+    curves:
+      - {label: '실제 √(2g(H − h_L))', expr: 'sqrt(2 * g * max(x - hL, 0))'}
+      - {label: '손실 없음 √(2gH)', expr: 'sqrt(2 * g * x)', dash: true}
+    readouts:
+      - {label: 'H = 5 m일 때 실제 속도', expr: 'sqrt(2 * g * max(5 - hL, 0))', unit: m/s}
+      - {label: 'H = 5 m일 때 손실 없는 속도', expr: 'sqrt(2 * g * 5)', unit: m/s}
+      - {label: '속도비(실제/이상)', expr: 'sqrt(max(5 - hL, 0) / 5)'}
+    predict:
+      q: '수면이 출구보다 5 m 높은데 관에서 손실수두 1 m(가진 수두의 20 %)를 잃습니다. 출구 속도는 손실이 없을 때보다 얼마나 줄어들까요?'
+      options:
+        - 약 10 %
+        - 20 %
+        - 약 40 %
+      answer: 0
+      explain: '출구의 속도수두가 $5 - 1 = 4\ \text{m}$이므로 속도는 $\sqrt{4/5} \approx 0.89$배, 곧 약 11 % 줄어듭니다. 그래프에서 9.90 m/s가 8.86 m/s로 읽힙니다. 에너지는 20 % 잃어도 속도는 그 제곱근만큼만 줄어듭니다.'
+  - id: cv-analysis-steps
+    kind: flow
+    title: 검사체적 해석 절차
+    section: 검사체적 해석 절차와 1~5장 정리
+    steps:
+      - title: 검사체적 잡기
+        text: 검사면을 흐름에 수직으로, 구하려는 힘이 드러나게. 좌표와 부호를 정합니다.
+      - title: 가정 적기
+        text: 정상유동, 비압축성, 단면에서 균일, 마찰 무시 가운데 무엇을 쓰는지 밝힙니다.
+      - title: 연속 방정식
+        text: 속도와 질량유량을 구합니다. 움직이는 검사체적이면 상대 속도 W로.
+      - title: 운동량 방정식
+        text: 힘을 물으면 성분별로 씁니다. 압력은 게이지압, 연직 방향에는 무게를 더합니다.
+      - title: 에너지 방정식
+        text: 동력이나 손실을 물으면 수두 꼴로 씁니다. 손실이 없으면 베르누이 식입니다.
+    caption: '어떤 검사체적 문제든 이 순서로 풉니다. 연속 방정식은 언제나 쓰고, 묻는 것이 힘이면 운동량 식을, 동력이나 손실이면 에너지 식을 고릅니다.'
+
+formulas:
+  - name: 레이놀즈 수송정리
+    tex: '\frac{DB_{sys}}{Dt} = \frac{\partial}{\partial t}\int_{cv}\rho b\,dV + \int_{cs}\rho b\,\vec U\cdot\hat n\,dA'
+    when: '고정된 검사체적. $b = 1$(질량), $\vec U$(운동량), $e$(에너지)를 넣어 세 보존식을 얻음'
+  - name: 질량 보존(연속 방정식)
+    tex: '\frac{dM_{cv}}{dt} = \sum \dot m_{in} - \sum \dot m_{out}'
+    when: 모든 검사체적. 정상유동이면 좌변이 0
+  - name: 질량유량과 단면 평균 속도
+    tex: '\dot m = \rho Q = \rho\,U_{ave}A,\qquad U_{ave} = \frac1A\int_A u\,dA'
+    when: 단면에서 밀도가 균일할 때. 속도가 고르지 않으면 평균 속도를 씀
+  - name: 정상 비압축성 유동의 연속 방정식
+    tex: 'A_1U_1 = A_2U_2 \quad (Q_1 = Q_2)'
+    when: 정상유동, 밀도 일정, 입구·출구 하나씩
+  - name: 움직이는·변형하는 검사체적의 연속 방정식
+    tex: '\frac{\partial}{\partial t}\int_{cv}\rho\,dV + \int_{cs}\rho\,\vec W\cdot\hat n\,dA = 0,\qquad \vec W = \vec U - \vec U_{cv}'
+    when: 검사면이 움직일 때. 면적분의 속도는 검사면에 대한 상대 속도
+  - name: 선운동량 방정식
+    tex: '\frac{\partial}{\partial t}\int_{cv}\rho\vec U\,dV + \int_{cs}\vec U\,\rho\,\vec U\cdot\hat n\,dA = \sum \vec F_{cv}'
+    when: 고정되어 변형하지 않는 검사체적. 벡터식이므로 성분별로 씀
+  - name: 정상유동의 선운동량 방정식
+    tex: '\sum \dot m_{out}\vec U_{out} - \sum \dot m_{in}\vec U_{in} = \sum \vec F'
+    when: 정상유동, 각 단면에서 속도가 균일. 압력 힘은 게이지압으로 계산
+  - name: 분류가 날개에 주는 힘
+    tex: 'F_x = \rho AU^2(1 - \cos\theta),\qquad |F_y| = \rho AU^2\sin\theta'
+    when: '대기 중 분류, 고정된 날개, 무게·마찰 무시. $\theta = 90^\circ$는 수직 평판($F = \rho U^2A$)'
+  - name: 등속으로 움직이는 검사체적의 운동량 방정식
+    tex: '\int_{cs}\vec W\,\rho\,\vec W\cdot\hat n\,dA = \sum \vec F'
+    when: '$\vec U_{cv}$ 일정, 검사체적에서 보아 정상. 달아나는 날개는 $F_x = \rho A(U_1 - U_{cv})^2(1 - \cos\theta)$'
+  - name: 노즐의 고정력과 엔진의 추력
+    tex: '\begin{gathered} F_A = P_1A_1 - P_2A_2 - \dot m\,(U_2 - U_1) \\ F_{th} = \dot m\,(U_2 - U_1) + P_2A_2 - P_1A_1 \end{gathered}'
+    when: '수평 1차원 정상유동, 압력은 게이지압. $F_A$는 흐름 반대 방향, $F_{th}$는 흐름 방향으로 장치를 붙잡는 힘'
+  - name: 에너지 방정식 (정상, 입구·출구 하나씩)
+    tex: '\dot m\left[h_{out} - h_{in} + \tfrac12\left(U_{out}^2 - U_{in}^2\right) + g\,(z_{out} - z_{in})\right] = \dot Q_{in} + \dot W_{shaft}'
+    when: '정상유동. $h = i + P/\rho$, 들어오는 열과 일을 +로 둠'
+  - name: 역학적 에너지 방정식
+    tex: '\frac{P_{out}}{\rho} + \tfrac12U_{out}^2 + gz_{out} = \frac{P_{in}}{\rho} + \tfrac12U_{in}^2 + gz_{in} + w_{shaft} - \text{loss}'
+    when: '정상 비압축성 유동, 입구·출구 하나씩. $\text{loss} = i_{out} - i_{in} - q_{in} \ge 0$'
+  - name: 수두 꼴의 에너지 방정식
+    tex: '\frac{P_{out}}{\gamma} + \frac{U_{out}^2}{2g} + z_{out} = \frac{P_{in}}{\gamma} + \frac{U_{in}^2}{2g} + z_{in} + h_s - h_L'
+    when: '위 식을 $g$로 나눈 것. $h_s = w_{shaft}/g$(펌프 +, 터빈 −), $h_L = \text{loss}/g \ge 0$'
+  - name: 축동력
+    tex: '\dot W_{shaft} = \dot m\,w_{shaft} = \rho gQ\,h_s'
+    when: 펌프가 유체에 주는 동력 또는 터빈이 유체에서 받는 동력(크기)
+derivations:
+  - id: cv-continuity-derivation
+    title: 수송정리에서 연속 방정식 A₁U₁ = A₂U₂까지
+    steps:
+      - label: 출발식
+        text: '레이놀즈 수송정리에 $B = M$(질량), $b = 1$을 넣습니다.'
+        tex: '\frac{DM_{sys}}{Dt} = \frac{\partial}{\partial t}\int_{cv}\rho\,dV + \int_{cs}\rho\,\vec U\cdot\hat n\,dA'
+      - label: 질량 보존
+        text: 계는 늘 같은 유체 덩어리이므로 질량이 변하지 않아 좌변이 0입니다.
+        tex: '0 = \frac{\partial}{\partial t}\int_{cv}\rho\,dV + \int_{cs}\rho\,\vec U\cdot\hat n\,dA'
+      - label: 면적분 정리
+        text: '면적분은 나가는 곳에서 +, 들어오는 곳에서 −이므로 순유출 질량유량입니다.'
+        tex: '\frac{dM_{cv}}{dt} = \sum \dot m_{in} - \sum \dot m_{out}'
+      - label: 가정
+        text: 정상유동이고 입구와 출구가 하나씩이며, 각 단면에서 밀도와 속도가 균일합니다.
+        tex: '\frac{dM_{cv}}{dt} = 0 \quad\Rightarrow\quad \rho_1A_1U_1 = \rho_2A_2U_2'
+      - label: 결과식
+        text: 비압축성 유동이면 밀도가 지워집니다.
+        tex: 'A_1U_1 = A_2U_2'
+  - id: jet-plate-force
+    title: 평판에 수직으로 부딪히는 분류의 힘 F = ρU²A
+    steps:
+      - label: 출발식
+        text: 분류와 평판 앞면을 감싸는 고정 검사체적에 선운동량 방정식을 씁니다.
+        tex: '\frac{\partial}{\partial t}\int_{cv}\rho\vec U\,dV + \int_{cs}\vec U\,\rho\,\vec U\cdot\hat n\,dA = \sum \vec F'
+      - label: 가정
+        text: 정상유동이고, 분류 전체가 대기압이라 압력 힘이 없으며, 무게와 마찰을 무시합니다.
+        tex: '\frac{\partial}{\partial t}\int_{cv}\rho\vec U\,dV = 0,\qquad \sum F_x = -F_x'
+      - label: 들어오는 운동량
+        text: '입구에서는 $\vec U\cdot\hat n = -U$이므로 $x$ 방향 운동량 유량은 음수입니다.'
+        tex: '\int_{in} u\,\rho\,\vec U\cdot\hat n\,dA = (U)\,\rho\,(-U)\,A = -\rho U^2A'
+      - label: 나가는 운동량
+        text: '판을 따라 위아래로 나가는 유체는 $x$ 방향 속도 성분이 0입니다.'
+        tex: '\int_{out} u\,\rho\,\vec U\cdot\hat n\,dA = 0'
+      - label: 결과식
+        text: '$x$ 성분 식 $0 - \rho U^2A = -F_x$에서 판이 받는 힘을 얻습니다.'
+        tex: 'F_x = \rho U^2A'
+  - id: mech-energy-loss
+    title: 에너지 방정식에서 역학적 에너지 방정식으로
+    steps:
+      - label: 출발식
+        text: 정상유동, 입구·출구가 하나씩인 검사체적의 에너지 방정식
+        tex: '\dot m\left[i_{out} - i_{in} + \frac{P_{out}}{\rho} - \frac{P_{in}}{\rho} + \tfrac12\left(U_{out}^2 - U_{in}^2\right) + g\,(z_{out} - z_{in})\right] = \dot Q_{in} + \dot W_{shaft}'
+      - label: 단위 질량당
+        text: '양변을 $\dot m$으로 나누고 $q_{in} = \dot Q_{in}/\dot m$, $w_{shaft} = \dot W_{shaft}/\dot m$으로 씁니다.'
+        tex: 'i_{out} - i_{in} + \frac{P_{out}}{\rho} - \frac{P_{in}}{\rho} + \tfrac12\left(U_{out}^2 - U_{in}^2\right) + g\,(z_{out} - z_{in}) = q_{in} + w_{shaft}'
+      - label: 손실 묶기
+        text: 역학적 에너지가 아닌 내부에너지와 열을 한데 묶어 손실이라 부릅니다.
+        tex: '\text{loss} = i_{out} - i_{in} - q_{in}'
+      - label: 결과식
+        text: 역학적 에너지는 축일만큼 늘고 손실만큼 줄어듭니다.
+        tex: '\frac{P_{out}}{\rho} + \tfrac12U_{out}^2 + gz_{out} = \frac{P_{in}}{\rho} + \tfrac12U_{in}^2 + gz_{in} + w_{shaft} - \text{loss}'
+      - label: 가정
+        text: 마찰이 없는 비압축성 유동이고 축일이 없으면 손실이 0이어서 3장의 베르누이 식으로 돌아갑니다.
+        tex: '\text{loss} = 0,\quad w_{shaft} = 0 \quad\Rightarrow\quad \frac{P}{\rho} + \tfrac12U^2 + gz = \text{일정}'
+examples:
+  - id: ex-5-1
+    source: 자체 예제
+    question: |
+      지름 $1.2\ \text{m}$인 원통 탱크에 물이 $3.0\ \text{L/s}$로 들어오고, 바닥의 지름 $25\ \text{mm}$ 관으로 평균 속도 $2.0\ \text{m/s}$로 빠져나갑니다. 수위가 올라가는 속도와, 수위가 $0.5\ \text{m}$ 높아지는 데 걸리는 시간을 구하세요.
+    solution: |
+      **검사체적**: 탱크 안의 물 전체를 감싸고 윗면이 수면을 따라 올라가는 변형하는 검사체적을 잡습니다. 물은 비압축성이므로 질량 대신 체적으로 셉니다.
+
+      **나가는 유량**: $Q_{out} = A_{out}U_{out} = \dfrac{\pi}{4}(0.025)^2 \times 2.0 \approx 9.82\times10^{-4}\ \text{m}^3/\text{s} = 0.98\ \text{L/s}$
+
+      **연속 방정식**: 탱크 단면적은 $A = \dfrac{\pi}{4}(1.2)^2 \approx 1.131\ \text{m}^2$이고, 안에 쌓이는 체적의 증가율이 유량의 차이와 같습니다.
+
+      $$A\frac{dl}{dt} = Q_{in} - Q_{out} \quad\Rightarrow\quad \frac{dl}{dt} = \frac{(3.0 - 0.98)\times10^{-3}}{1.131} \approx 1.78\times10^{-3}\ \text{m/s}$$
+
+      **시간**: 유량이 일정하므로 $t = 0.5/(1.78\times10^{-3}) \approx 280\ \text{s}$입니다. 들어오는 유량이 나가는 유량보다 크므로 정상유동이 아니고, 그 차이가 수위 상승으로 나타납니다.
+    answer: '수위 상승 속도 약 $1.78\ \text{mm/s}$, 걸리는 시간 약 $280\ \text{s}$(4분 40초)'
+  - id: ex-5-2
+    source: 자체 예제
+    question: |
+      수평으로 놓인 지름 $80\ \text{mm}$ 관 끝에 출구 지름 $30\ \text{mm}$인 노즐이 볼트로 이어져 있고, 물이 $12\ \text{L/s}$로 대기 중에 분출됩니다. 노즐 안의 마찰을 무시할 때 노즐 입구의 게이지압과 이음매가 버텨야 하는 고정력을 구하세요. ($\rho = 1000\ \text{kg/m}^3$)
+    solution: |
+      **연속 방정식**: $A_1 = 5.027\times10^{-3}\ \text{m}^2$, $A_2 = 7.069\times10^{-4}\ \text{m}^2$이므로 $U_1 = Q/A_1 \approx 2.39\ \text{m/s}$, $U_2 = Q/A_2 \approx 16.98\ \text{m/s}$이고 $\dot m = \rho Q = 12\ \text{kg/s}$입니다.
+
+      **압력**: 마찰이 없고 수평이므로 베르누이 식을 씁니다. 출구는 대기압($P_2 = 0$, 게이지압)입니다.
+
+      $$P_1 = \tfrac12\rho\left(U_2^2 - U_1^2\right) = \tfrac12 \times 1000 \times (16.98^2 - 2.39^2) \approx 141\ \text{kPa}$$
+
+      **운동량 방정식**: 노즐과 그 안의 물을 감싸고 이음매를 자르는 검사체적을 잡습니다. 흐름 방향을 $+x$로 하고, 이음매가 노즐을 붙잡는 힘 $F_A$가 $-x$ 방향이라고 두면
+
+      $$\dot m\,(U_2 - U_1) = P_1A_1 - F_A$$
+
+      $$F_A = P_1A_1 - \dot m\,(U_2 - U_1) = 710 - 12 \times (16.98 - 2.39) \approx 710 - 175 = 535\ \text{N}$$
+
+      $F_A$가 양수이므로 처음에 둔 방향이 맞습니다. 압력 힘 $710\ \text{N}$ 가운데 $175\ \text{N}$만 물을 가속하는 데 쓰이고, 나머지가 노즐을 하류로 밀어내므로 볼트는 당겨집니다.
+    answer: '$P_1 \approx 141\ \text{kPa}$(게이지압), 고정력 약 $535\ \text{N}$(노즐을 상류 쪽으로 붙잡는 방향)'
+  - id: ex-5-3
+    source: 자체 예제
+    question: |
+      속도 $25\ \text{m/s}$, 단면적 $8\ \text{cm}^2$인 물 분류가 같은 방향으로 $10\ \text{m/s}$의 일정한 속도로 움직이는 날개에 부딪혀 $150^\circ$ 꺾입니다. 날개가 받는 분류 방향의 힘을 구하고, 날개가 멈춰 있을 때의 힘과 비교하세요. (무게·마찰 무시, $\rho = 1000\ \text{kg/m}^3$)
+    solution: |
+      **검사체적**: 날개와 함께 $U_{cv} = 10\ \text{m/s}$로 움직이는 검사체적을 잡으면 그 안의 유동은 정상입니다. 속도는 상대 속도로 씁니다.
+
+      $$W = U_1 - U_{cv} = 25 - 10 = 15\ \text{m/s}$$
+
+      **연속 방정식**: 날개에 닿는 질량유량은 $\rho AW = 1000 \times 8\times10^{-4} \times 15 = 12\ \text{kg/s}$입니다(노즐이 내보내는 $20\ \text{kg/s}$보다 작습니다). 마찰이 없으므로 날개를 떠날 때의 상대 속력도 $15\ \text{m/s}$입니다.
+
+      **운동량 방정식**($x$ 성분): 들어올 때 상대 속도의 $x$ 성분은 $W$, 나갈 때는 $W\cos150^\circ$입니다. 날개가 유체에 주는 힘을 $-F_x$라 하면
+
+      $$\rho AW\,(W\cos\theta - W) = -F_x \quad\Rightarrow\quad F_x = \rho AW^2(1 - \cos\theta) = 12 \times 15 \times (1 + 0.866) \approx 336\ \text{N}$$
+
+      **고정된 날개**: $W$ 자리에 $U_1 = 25\ \text{m/s}$를 넣으면 $F_x = 1000 \times 8\times10^{-4} \times 25^2 \times 1.866 \approx 933\ \text{N}$입니다. 상대 속도가 $0.6$배이므로 힘은 $0.6^2 = 0.36$배가 됩니다.
+    answer: '움직이는 날개 약 $336\ \text{N}$, 고정된 날개 약 $933\ \text{N}$'
+  - id: ex-5-4
+    source: 자체 예제
+    question: |
+      펌프가 아래 저수조의 물을 수면이 $15\ \text{m}$ 더 높은 위 저수조로 $20\ \text{L/s}$씩 올립니다. 두 수면은 모두 대기에 열려 있고, 관 전체의 손실수두는 $3\ \text{m}$입니다. 펌프가 물에 주어야 하는 수두와 동력을 구하세요. ($\rho = 1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)
+    solution: |
+      **검사체적**: 아래 수면(입구)에서 위 수면(출구)까지의 물 전체를 잡습니다. 두 수면은 대기압이고 넓어서 속도를 무시합니다.
+
+      **수두 꼴의 에너지 방정식**: $P_{in} = P_{out} = 0$, $U_{in} \approx U_{out} \approx 0$이므로 압력수두와 속도수두가 지워지고 높이만 남습니다.
+
+      $$z_{out} = z_{in} + h_s - h_L \quad\Rightarrow\quad h_s = (z_{out} - z_{in}) + h_L = 15 + 3 = 18\ \text{m}$$
+
+      **동력**: $\dot W_{shaft} = \rho gQ\,h_s = 1000 \times 9.81 \times 0.020 \times 18 \approx 3530\ \text{W}$
+
+      이 가운데 물을 들어 올리는 데 쓰인 것은 $\rho gQ \times 15 \approx 2940\ \text{W}$이고, 나머지 약 $590\ \text{W}$는 관에서 점성 때문에 내부에너지와 열로 바뀐 손실입니다. 손실이 없다면 $h_s = 15\ \text{m}$로 충분했을 것입니다.
+    answer: '펌프 수두 $h_s = 18\ \text{m}$, 동력 약 $3.53\ \text{kW}$(그중 손실 약 $0.59\ \text{kW}$)'

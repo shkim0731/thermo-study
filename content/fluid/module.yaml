@@ -1,8 +1,85 @@
-# 유체역학 모듈 — 챕터 콘텐츠와 기호표(notation.yaml)는 강의노트 확인 후 추가
 id: fluid
 title: 유체역학
 en: Fluid Mechanics
 textbook: Munson 9판
 order: 2
 chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
-scopeNote: 10~12장은 추후.
+scopeNote: 10장 이후는 다루지 않습니다.
+overview: overview.md
+
+# 과목의 큰 흐름. 모듈 첫 화면과 모든 장 페이지 위에 같은 그림으로 놓입니다.
+flow:
+  headline: F = ma가 유체를 만나면
+  tagline: 유체역학은 뉴턴의 운동 법칙 하나에서 출발합니다. 이 법칙을 흐르는 유체에 쓰면 나비에–스토크스 방정식이 되고, 그 해가 속도장입니다. 속도장을 알면 관 안에서는 압력손실을, 물체 둘레에서는 항력과 양력을 구할 수 있습니다.
+  chain:
+    nodes:
+      - {id: newton, label: F = ma, note: 뉴턴의 운동 법칙}
+      - {id: ns, label: N–S 방정식, note: 유체에 쓴 F = ma}
+      - {id: field, label: 속도장, note: 방정식의 해}
+    ends:
+      - {id: internal, label: 압력손실, note: 관 안의 유동}
+      - {id: external, label: 항력 · 양력, note: 물체 둘레의 유동}
+  stages:
+    - id: what
+      title: 무엇에
+      question: 힘을 받는 유체는 어떤 물질이고, 멈춰 있을 때 힘은 어떻게 걸리는가?
+      on: [newton]
+      chapters: [1, 2]
+    - id: build
+      title: 어떻게 세우나
+      question: F = ma를 흐르는 유체에 쓰면 어떤 식이 되는가?
+      on: [ns, newton]
+      chapters: [3, 4, 5, 6]
+    - id: reduce
+      title: 어떻게 줄이나
+      question: 풀기 어려운 식을 무차원수와 상사로 어떻게 다루는가?
+      on: [field, ns]
+      chapters: [7]
+    - id: get
+      title: 무엇을 얻나
+      question: 속도장에서 공학이 원하는 값을 어떻게 구하는가?
+      on: [internal, external, field]
+      chapters: [8, 9]
+  roles:
+    - chapter: 1
+      question: 유체는 고체와 무엇이 다르고, 어떤 성질로 나타내는가?
+      takes: 과목의 큰 그림(F = ma → 속도장)
+      gives: 밀도·점성·표면장력이라는 유체의 성질
+    - chapter: 2
+      question: 멈춰 있는 유체 안에서 압력은 어떻게 변하고 벽에 어떤 힘을 주는가?
+      takes: 유체의 성질(1장)
+      gives: 정수압 분포와 면에 작용하는 힘
+    - chapter: 3
+      question: 점성을 무시하면 유선을 따라 F = ma는 어떤 식이 되는가?
+      takes: 압력과 중력이 만드는 힘(2장)
+      gives: 베르누이 방정식(압력·속도·높이의 맞바꿈)
+    - chapter: 4
+      question: 유체의 움직임을 어떻게 기술하고, 가속도는 어떻게 구하는가?
+      takes: 유선 위의 운동(3장)
+      gives: 속도장·물질도함수·레이놀즈 수송정리
+    - chapter: 5
+      question: 검사체적에 드나드는 질량·운동량·에너지는 어떻게 세는가?
+      takes: 레이놀즈 수송정리(4장)
+      gives: 적분형 보존식과 유체가 주는 힘
+    - chapter: 6
+      question: 유동장의 모든 점에서 성립하는 F = ma는 어떤 미분방정식인가?
+      takes: 가속도와 보존 법칙(4·5장)
+      gives: 연속 방정식과 나비에–스토크스 방정식
+    - chapter: 7
+      question: 실험과 해석의 변수를 어떻게 줄이고, 모형 실험을 실물에 어떻게 옮기는가?
+      takes: 지배 방정식(6장)
+      gives: 레이놀즈 수 같은 무차원수와 상사 법칙
+    - chapter: 8
+      question: 관 안을 흐르는 유체는 압력을 얼마나 잃는가?
+      takes: 속도 분포와 레이놀즈 수(6·7장)
+      gives: 마찰계수와 손실수두, 필요한 펌프 동력
+    - chapter: 9
+      question: 흐름 속의 물체는 어떤 힘을 받는가?
+      takes: 속도 분포와 레이놀즈 수(6·7장)
+      gives: 경계층과 항력·양력 계수
+  legend:
+    - {mark: velocity, label: 속도 · 유체의 흐름, note: 파랑 화살표}
+    - {mark: force, label: 힘, note: 보라 화살표}
+    - {mark: pressure, label: 압력, note: 주황 화살표}
+    - {mark: wall, label: 고체 벽, note: 빗금 친 실선}
+    - {mark: boundary, label: 검사체적의 경계, note: 점선}

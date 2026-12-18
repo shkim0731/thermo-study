@@ -1,0 +1,707 @@
+# 유체역학 2장 — 손글씨 강의노트(p6, p8~p17)와 슬라이드 2장을 참조해 자체 작성 (교수님 검토 필요)
+no: 2
+title: 유체 정역학
+en: Fluid statics
+objectives:
+  - '정지한 유체에서는 $ma = \sum F$의 가속도 항과 점성력이 사라져 압력과 중력만 남는다는 것을 설명할 수 있다.'
+  - '유체 요소의 힘 평형과 1차 근사로 압력장의 식 $\partial P/\partial z = -\rho g$를 유도하고, 축 방향에 맞게 부호를 정할 수 있다.'
+  - '밀도가 일정한 유체와 등온 이상기체의 압력 분포를 구하고, 어느 식을 써야 하는지 판단할 수 있다.'
+  - 절대압력·게이지압력·대기압을 구분하고 기압계와 액주계의 눈금을 압력으로 바꿀 수 있다.
+  - 잠긴 평면에 작용하는 정수압의 합력과 압력 중심을 식과 압력 프리즘으로 구할 수 있다.
+  - 부력을 압력 분포에서 유도하고 물체가 뜨는 조건과 잠기는 부피를 구할 수 있다.
+lead: '유체역학의 출발점 $ma = \sum F = F_p + F_\mu + F_g$에서 가장 단순한 경우, 곧 유체가 멈춰 있는 경우를 다룹니다. 가속도가 0이고 점성력은 움직일 때만 나타나므로 압력에 의한 힘과 중력만 남고, 이 둘의 평형에서 압력이 깊이에 따라 어떻게 변하는지가 정해집니다. 이 압력 분포로 댐·수문·탱크 벽이 받는 힘과 잠긴 물체의 부력을 구합니다.'
+summary:
+  - '정지한 유체에서는 $a = 0$이고 속도 기울기가 없어 전단응력도 0이므로, $ma = \sum F$는 $0 = F_p + F_g$로 줄어듭니다. 구할 것은 압력의 분포입니다.'
+  - '전단응력이 없으면 한 점의 압력은 방향과 무관합니다(파스칼 법칙). 같은 높이의 두 피스톤은 압력이 같아 $F_1/A_1 = F_2/A_2$가 됩니다.'
+  - '작은 유체 요소의 힘 평형에 1차 근사를 쓰면 $\partial P/\partial z = -\rho g$, $\partial P/\partial x = \partial P/\partial y = 0$을 얻습니다. 압력은 높이만의 함수이고 중력 방향으로 갈수록 커집니다.'
+  - '밀도가 일정하면 $P = P_0 + \rho g h$로 깊이에 비례해 변하고, 등온 이상기체에서는 $P_2 = P_1\exp[-g(z_2 - z_1)/RT]$로 지수 함수로 변합니다.'
+  - '$P_{abs} = P_{atm} + P_{gauge}$입니다. 기압계와 액주계는 $\Delta P = \rho g h$를 써서 압력을 액체 기둥의 높이로 읽습니다.'
+  - '잠긴 평면이 받는 합력은 도심의 압력에 넓이를 곱한 $F_R = \rho g h_c A$이고, 작용점인 압력 중심은 $y_R = y_c + I_{xc}/(y_c A)$로 도심보다 아래에 있습니다.'
+  - '직사각형 평면에서는 압력 프리즘의 부피가 합력이고 프리즘의 도심이 작용선을 정합니다. 수면까지 닿은 수직 벽에서 합력은 바닥에서 $h/3$ 높이에 작용합니다.'
+  - '부력은 물체 위아래의 압력 차가 만드는 힘으로 $F_B = \rho_f g V$이며, 물체의 밀도와 무관하게 밀어낸 유체의 무게와 같습니다.'
+keywords:
+  - id: fluid-statics
+    term: 유체 정역학
+    en: Fluid statics
+    kind: concept
+    role: 'F = ma에서 가속도와 점성력을 지운 첫 번째 경우'
+    sections: [정지한 유체와 파스칼 법칙]
+    desc:
+      - '정지한 유체: $U = 0$, $a = 0$ → $0 = F_p + F_g$'
+      - '속도 기울기 없음 → 전단응력 0, 점성력은 운동할 때만 나타남'
+      - '목표: 압력 분포 → 벽이 받는 힘, 부력'
+  - id: pressure
+    term: 압력
+    en: Pressure
+    kind: concept
+    role: '정지한 유체가 면에 주는 유일한 표면력'
+    sections: [정지한 유체와 파스칼 법칙]
+    desc:
+      - '유체 안 한 점에서 단위 넓이의 면에 수직으로 작용하는 힘'
+      - '크기만 있는 양(스칼라), 힘의 방향은 면이 정함'
+      - '단위: Pa = N/m², 1 bar = 100 kPa'
+    eq: 'P = \frac{F}{A}'
+  - id: pascal-law
+    term: 파스칼 법칙
+    en: Pascal's law
+    kind: law
+    role: '전단응력이 없을 때 압력을 방향 없는 양으로 만드는 법칙'
+    sections: [정지한 유체와 파스칼 법칙]
+    desc:
+      - '전단응력이 없으면 한 점의 압력은 방향과 무관'
+      - '닫힌 용기의 유체에 가한 압력은 전체에 그대로 전달'
+      - '유압기: 같은 높이의 두 피스톤 $P_1 = P_2$ → 힘은 넓이 비로 커짐'
+    eq: '\frac{F_1}{A_1} = \frac{F_2}{A_2}'
+  - id: first-order-approx
+    term: 1차 근사
+    en: First-order (Taylor) approximation
+    kind: concept
+    role: '유체 요소의 면에 걸리는 힘을 중심 값과 기울기로 쓰는 도구'
+    sections: [유체 요소의 힘 평형과 압력장]
+    desc:
+      - '테일러 급수에서 1차 항까지만 남긴 근사'
+      - '오차는 $\delta x^2$에 비례 → 요소를 작게 잡으면 사라짐'
+      - '미소 요소 해석(미분 해석)의 기본 도구, 6장에서 다시 사용'
+    eq: 'f\!\left(a \pm \frac{\delta x}{2}\right) \approx f(a) \pm \left.\frac{df}{dx}\right|_a \frac{\delta x}{2}'
+  - id: hydrostatic-eq
+    term: 압력장의 식
+    en: Hydrostatic equation (pressure field)
+    kind: equation
+    role: '정지한 유체 요소에 쓴 F = ma, 곧 압력 힘 = 무게'
+    sections: [유체 요소의 힘 평형과 압력장]
+    desc:
+      - '유체 요소의 $z$ 방향 평형: 위아래 면의 압력 힘 차이 = 무게'
+      - '$x$, $y$ 방향에는 체적력이 없어 압력 변화 없음'
+      - '밀도가 변하는 유체에도 성립, 적분할 때 밀도 조건을 넣음'
+    eq: '\frac{\partial P}{\partial z} = -\rho g,\quad \frac{\partial P}{\partial x} = \frac{\partial P}{\partial y} = 0'
+  - id: hydrostatic-distribution
+    term: 정수압 분포
+    en: Hydrostatic pressure distribution
+    kind: equation
+    role: '벽이 받는 힘과 부력을 구할 때 적분하는 압력 분포'
+    sections: [정수압 분포]
+    desc:
+      - '밀도 일정 → 압력은 깊이에 비례(직선), 기울기 $\rho g$'
+      - '용기 모양과 무관, 이어진 같은 유체의 같은 높이 = 같은 압력'
+      - '축 방향 확인: 높이 $z$로는 $P_0 - \rho g z$, 깊이 $h$로는 $P_0 + \rho g h$'
+    eq: 'P = P_0 + \rho g h'
+  - id: isothermal-atmosphere
+    term: 압축성 유체의 압력 분포
+    en: Pressure variation in a compressible fluid
+    kind: equation
+    role: '밀도 일정 가정을 뺐을 때 압력장 식이 주는 분포'
+    sections: [압축성 유체의 압력 분포]
+    desc:
+      - '이상기체 $\rho = P/RT$를 압력장의 식에 대입해 적분'
+      - '등온이면 높이에 대해 지수 함수로 감소'
+      - '$g\,\Delta z/RT \ll 1$이면 밀도 일정 식과 거의 같음'
+    eq: 'P_2 = P_1 \exp\!\left[-\frac{g\,(z_2 - z_1)}{RT}\right]'
+  - id: gauge-pressure
+    term: 절대압력과 게이지압력
+    en: Absolute and gauge pressure
+    kind: concept
+    role: '압력 값이 무엇을 기준으로 잰 것인지 정하는 약속'
+    sections: [절대압력·게이지압력과 기압계]
+    desc:
+      - '절대압력: 완전 진공 기준, 항상 0 이상'
+      - '게이지압력: 그곳의 대기압 기준, 음수이면 진공압'
+      - '표면이 대기에 열린 액체: 게이지압력 $P = \rho g h$'
+    eq: 'P_{abs} = P_{atm} + P_{gauge}'
+  - id: barometer
+    term: 기압계
+    en: Barometer
+    kind: application
+    role: '정수압 분포로 대기압을 액주 높이로 읽는 장치'
+    sections: [절대압력·게이지압력과 기압계]
+    desc:
+      - '위가 막힌 관 속 액체 기둥의 높이로 대기압 측정'
+      - '관 위쪽은 증기압만 남은 거의 진공'
+      - '수은: 표준 대기압에서 760 mm, 물이면 약 10.3 m'
+    eq: 'P_{atm} = \rho g h + P_{vapor} \approx \rho g h'
+  - id: manometer
+    term: 액주계
+    en: Manometer
+    kind: application
+    role: '압력 차를 액체 기둥의 높이로 바꿔 읽는 장치'
+    sections: [액주계]
+    desc:
+      - '피에조미터 관: 위가 열린 관, $P_A = \rho g h$(게이지압력)'
+      - 'U자관: 밀도가 큰 계기 액체로 큰 압력·기체 압력 측정'
+      - '풀이: 내려가면 $+\rho g h$, 올라가면 $-\rho g h$, 같은 유체의 같은 높이는 같은 압력'
+    eq: 'P_A = \rho_m g h_2 - \rho g h_1'
+  - id: hydrostatic-force
+    term: 정수압의 합력
+    en: Hydrostatic resultant force
+    kind: equation
+    role: '압력 분포를 적분해 벽이 받는 힘 하나로 바꾼 값'
+    sections: [평면에 작용하는 합력]
+    desc:
+      - '잠긴 평면에 걸리는 압력을 넓이 전체에 적분한 힘'
+      - '도심에서의 압력 × 넓이, 면의 모양·기울기와 무관'
+      - '수면까지 닿은 수직 벽: $F_R = \tfrac12\rho g h^2 b$'
+    eq: 'F_R = \rho g \sin\theta\, y_c A = \rho g h_c A'
+  - id: area-centroid
+    term: 도심
+    en: Centroid
+    kind: concept
+    role: '합력의 크기를 정하는 대표 깊이를 주는 점'
+    sections: [평면에 작용하는 합력]
+    desc:
+      - '넓이의 1차 모멘트로 정의한 면의 중심'
+      - '두께가 균일한 판의 무게중심과 같은 점'
+      - '도심 깊이 $h_c = y_c\sin\theta$의 압력이 면의 평균 압력'
+    eq: '\int_A y\,dA = y_c A'
+  - id: second-moment-area
+    term: 면적 2차 모멘트
+    en: Second moment of area
+    kind: concept
+    role: '압력 중심이 도심에서 얼마나 내려가는지 정하는 면의 성질'
+    sections: [압력 중심]
+    desc:
+      - '$I_x = \int_A y^2\,dA$, 기준 축에 따라 값이 달라짐'
+      - '평행축 정리: $I_x = I_{xc} + A y_c^2$'
+      - '직사각형 $ba^3/12$, 원 $\pi R^4/4$ (도심축 기준)'
+    eq: 'I_x = I_{xc} + A\,y_c^2'
+  - id: center-of-pressure
+    term: 압력 중심
+    en: Center of pressure
+    kind: concept
+    role: '합력이 실제로 지나는 점, 모멘트 계산의 기준'
+    sections: [압력 중심, 압력 프리즘]
+    desc:
+      - '합력 하나로 바꾸어도 모멘트가 같아지는 작용점'
+      - '항상 도심보다 아래, 깊이 잠길수록 도심에 가까워짐'
+      - '좌우 대칭인 면은 $x_R = x_c$'
+    eq: 'y_R = y_c + \frac{I_{xc}}{y_c A}'
+  - id: pressure-prism
+    term: 압력 프리즘
+    en: Pressure prism
+    kind: concept
+    role: '직사각형 면의 합력과 작용점을 그림으로 구하는 방법'
+    sections: [압력 프리즘]
+    desc:
+      - '면 위에 압력을 높이로 세워 만든 입체'
+      - '부피 = 합력의 크기, 도심 = 합력의 작용선'
+      - '수면까지 닿은 수직 벽: 삼각형 프리즘, 바닥에서 $h/3$'
+    eq: 'F_R = \frac12(\rho g h)(bh)'
+  - id: buoyancy
+    term: 부력
+    en: Buoyant force
+    kind: law
+    role: '깊이에 따른 압력 차가 잠긴 물체에 만드는 위쪽 힘'
+    sections: [부력]
+    desc:
+      - '물체 표면에 걸리는 압력의 합력, 위로 향함'
+      - '밀어낸 유체의 무게와 같음(아르키메데스의 원리)'
+      - '물체의 밀도와 무관, 유체 밀도와 잠긴 부피로 결정'
+    eq: 'F_B = \rho_f\, g\, V'
+  - id: float-condition
+    term: 뜬 물체의 평형
+    en: Equilibrium of a floating body
+    kind: condition
+    role: '부력과 무게를 견주어 물체의 운동과 잠긴 부피를 정하는 조건'
+    sections: [부력]
+    desc:
+      - '$ma = F_B - W_s = (\rho_f - \rho_s)gV$ → 밀도 비교로 뜨고 가라앉음 결정'
+      - '뜬 물체: 잠긴 부피의 부력 = 물체 무게'
+      - '잠긴 부피 비 = 밀도 비'
+    eq: '\frac{V_{\text{잠김}}}{V} = \frac{\rho_s}{\rho_f}'
+
+map:
+  nodes:
+    - {k: fluid-statics, row: 0, col: 2, note: '$a = 0$, $0 = F_p + F_g$'}
+    - {k: pressure, row: 1, col: 1, note: '$P = F/A$'}
+    - {k: first-order-approx, row: 1, col: 3, note: 중심 값 + 기울기}
+    - {k: pascal-law, row: 2, col: 0, note: '$F_1/A_1 = F_2/A_2$'}
+    - {k: hydrostatic-eq, row: 2, col: 2, note: '$\partial P/\partial z = -\rho g$'}
+    - {k: hydrostatic-distribution, row: 3, col: 1, note: '$P = P_0 + \rho g h$'}
+    - {k: isothermal-atmosphere, row: 3, col: 3, note: '$P_2 = P_1e^{-g\Delta z/RT}$'}
+    - {k: gauge-pressure, row: 4, col: 0, note: '$P_{abs} = P_{atm} + P_{gauge}$'}
+    - {k: area-centroid, row: 4, col: 1, note: '$\int y\,dA = y_cA$'}
+    - {k: hydrostatic-force, row: 4, col: 2, note: '$F_R = \rho g h_c A$'}
+    - {k: second-moment-area, row: 4, col: 3, note: '$I_x = I_{xc} + Ay_c^2$'}
+    - {k: buoyancy, row: 4, col: 4, note: '$F_B = \rho_f gV$'}
+    - {k: barometer, row: 5, col: 0, note: '$P_{atm} \approx \rho g h$'}
+    - {k: manometer, row: 5, col: 1, note: 같은 높이 = 같은 압력}
+    - {k: center-of-pressure, row: 5, col: 2, note: '$y_R = y_c + I_{xc}/y_cA$'}
+    - {k: pressure-prism, row: 5, col: 3, note: 부피 = 합력}
+    - {k: float-condition, row: 5, col: 4, note: '$V_{\text{잠김}}/V = \rho_s/\rho_f$'}
+  edges:
+    - [fluid-statics, pressure, 구할 것]
+    - [fluid-statics, first-order-approx, 해석 도구]
+    - [pressure, pascal-law, 방향 무관]
+    - [pressure, hydrostatic-eq, 위치 변화]
+    - [first-order-approx, hydrostatic-eq, 힘 평형]
+    - [hydrostatic-eq, hydrostatic-distribution, ρ 일정, condition]
+    - [hydrostatic-eq, isothermal-atmosphere, 등온 기체, condition]
+    - [hydrostatic-distribution, gauge-pressure, 기준 압력]
+    - [hydrostatic-distribution, hydrostatic-force, 면에 적분]
+    - [area-centroid, hydrostatic-force, 도심 깊이]
+    - [hydrostatic-distribution, buoyancy, 위아래 차]
+    - [gauge-pressure, barometer, 대기압 측정]
+    - [gauge-pressure, manometer, 액주 높이]
+    - [hydrostatic-force, center-of-pressure, 작용점]
+    - [second-moment-area, center-of-pressure, 도심축 값]
+    - [hydrostatic-force, pressure-prism, 그림 해석]
+    - [buoyancy, float-condition, 무게와 비교]
+
+formulas:
+  - name: 파스칼 법칙(유압기)
+    tex: '\frac{F_1}{A_1} = \frac{F_2}{A_2}'
+    when: 같은 높이의 두 피스톤이 한 유체로 이어져 있을 때
+  - name: 1차 근사
+    tex: 'f\!\left(a \pm \frac{\delta x}{2}\right) \approx f(a) \pm \left.\frac{df}{dx}\right|_a \frac{\delta x}{2}'
+    when: 유체 요소 면의 값을 중심 값과 기울기로 나타낼 때
+  - name: 압력장의 식
+    tex: '\frac{\partial P}{\partial z} = -\rho g,\quad \frac{\partial P}{\partial x} = \frac{\partial P}{\partial y} = 0'
+    when: '정지한 유체($z$는 위쪽이 +), 밀도가 변해도 성립'
+  - name: 정수압 분포
+    tex: 'P = P_0 + \rho g h'
+    when: '밀도가 일정한 유체, $h$는 압력 $P_0$인 면에서 아래로 잰 깊이'
+  - name: 두 점 사이의 압력 차
+    tex: 'P_2 - P_1 = -\rho g\,(z_2 - z_1)'
+    when: 밀도가 일정한 유체의 두 높이를 비교할 때
+  - name: 등온 이상기체의 압력 분포
+    tex: 'P_2 = P_1 \exp\!\left[-\frac{g\,(z_2 - z_1)}{RT}\right]'
+    when: '높이 차가 커서 기체의 밀도 변화를 무시할 수 없을 때($T$ 일정)'
+  - name: 절대압력과 게이지압력
+    tex: 'P_{abs} = P_{atm} + P_{gauge}'
+    when: 압력계 읽음값을 절대압력으로 바꿀 때
+  - name: 기압계
+    tex: 'P_{atm} = \rho g h + P_{vapor} \approx \rho g h'
+    when: 액체 기둥의 높이로 대기압을 구할 때
+  - name: U자관 액주계
+    tex: 'P_A + \rho g h_1 = \rho_m g h_2'
+    when: '계면이 A보다 $h_1$ 아래, 계기 액체의 높이 차가 $h_2$, 다른 쪽이 대기에 열려 있을 때(게이지압력)'
+  - name: 평면에 작용하는 합력
+    tex: 'F_R = \rho g \sin\theta\, y_c A = \rho g h_c A'
+    when: '잠긴 평면이 받는 힘의 크기($h_c$는 도심의 깊이)'
+  - name: 압력 중심
+    tex: 'y_R = y_c + \frac{I_{xc}}{y_c A},\qquad x_R = x_c + \frac{I_{xyc}}{y_c A}'
+    when: '합력의 작용점($y$는 수면과 만나는 선에서 면을 따라 잰 거리)'
+  - name: 수면까지 닿은 수직 직사각형 벽
+    tex: 'F_R = \frac12\rho g h^2 b,\qquad \text{작용점: 바닥에서 } \frac{h}{3}'
+    when: '폭 $b$, 수심 $h$인 벽을 압력 프리즘으로 풀 때'
+  - name: 부력
+    tex: 'F_B = \rho_f\, g\, V'
+    when: '유체 속에 잠긴 부피 $V$에 작용하는 위쪽 힘'
+  - name: 뜬 물체의 잠긴 부피
+    tex: '\frac{V_{\text{잠김}}}{V} = \frac{\rho_s}{\rho_f}'
+    when: '균일한 물체가 액체에 떠서 평형일 때($\rho_s < \rho_f$)'
+
+derivations:
+  - id: hydrostatic-pressure-field
+    title: 압력장의 식 ∂P/∂z = −ρg
+    steps:
+      - label: 출발식
+        text: '중심 압력이 $P$이고 크기가 $\delta x\,\delta y\,\delta z$인 유체 요소에 뉴턴의 운동 법칙을 씁니다.'
+        tex: '\delta m\,\vec a = \delta\vec F_p + \delta\vec F_\mu + \delta\vec F_g'
+      - label: 가정
+        text: '유체가 정지해 있어 가속도가 0이고, 속도 기울기가 없어 전단응력(점성력)도 0입니다.'
+        tex: '\vec a = 0,\quad \delta\vec F_\mu = 0 \quad\Rightarrow\quad 0 = \delta\vec F_p + \delta\vec F_g'
+      - label: 면의 압력(1차 근사)
+        text: '중심에서 $\delta z/2$ 떨어진 윗면과 아랫면의 압력을 중심 값과 기울기로 나타냅니다.'
+        tex: 'P_{\text{위}} = P + \frac{\partial P}{\partial z}\frac{\delta z}{2},\qquad P_{\text{아래}} = P - \frac{\partial P}{\partial z}\frac{\delta z}{2}'
+      - label: z 방향 평형
+        text: '아랫면이 위로 미는 힘에서 윗면이 아래로 미는 힘과 무게를 뺀 값이 0입니다.'
+        tex: '\left(P - \frac{\partial P}{\partial z}\frac{\delta z}{2}\right)\delta x\,\delta y - \left(P + \frac{\partial P}{\partial z}\frac{\delta z}{2}\right)\delta x\,\delta y - \rho g\,\delta x\,\delta y\,\delta z = 0'
+      - label: 정리
+        text: '중심 압력 $P$는 지워지고 기울기 항만 남습니다.'
+        tex: '-\frac{\partial P}{\partial z}\,\delta x\,\delta y\,\delta z = \rho g\,\delta x\,\delta y\,\delta z'
+      - label: 결과
+        text: '요소의 부피로 나눕니다. $x$, $y$ 방향에는 체적력이 없으므로 같은 방법으로 압력 기울기가 0입니다.'
+        tex: '\frac{\partial P}{\partial z} = -\rho g,\qquad \frac{\partial P}{\partial x} = \frac{\partial P}{\partial y} = 0'
+  - id: plane-resultant-force
+    title: 평면에 작용하는 합력과 압력 중심
+    steps:
+      - label: 가정
+        text: '유체의 밀도가 일정하고, 대기압은 면의 양쪽에 똑같이 걸려 상쇄되므로 게이지압력 $\rho g h$만 셉니다.'
+        tex: 'P = \rho g h = \rho g\,y\sin\theta'
+      - label: 미소 넓이의 힘
+        text: '수면과 만나는 선에서 면을 따라 $y$만큼 떨어진 미소 넓이 $dA$에 걸리는 힘입니다.'
+        tex: 'dF = \rho g\,y\sin\theta\,dA'
+      - label: 적분
+        text: '면 전체에 더합니다. $\rho$, $g$, $\theta$는 적분 밖으로 나옵니다.'
+        tex: 'F_R = \rho g\sin\theta\int_A y\,dA'
+      - label: 도심의 정의
+        text: '넓이의 1차 모멘트는 도심까지의 거리와 넓이의 곱입니다.'
+        tex: '\int_A y\,dA = y_c A \quad\Rightarrow\quad F_R = \rho g\sin\theta\,y_c A = \rho g h_c A'
+      - label: 모멘트 평형
+        text: '합력이 만드는 모멘트가 분포한 힘의 모멘트 합과 같도록 작용점 $y_R$을 정합니다.'
+        tex: 'F_R\,y_R = \int_A y\,dF = \rho g\sin\theta\int_A y^2\,dA = \rho g\sin\theta\,I_x'
+      - label: 평행축 정리
+        text: '합력의 식으로 나누고 $I_x = I_{xc} + A y_c^2$을 넣습니다.'
+        tex: 'y_R = \frac{I_x}{y_c A} = \frac{I_{xc} + A y_c^2}{y_c A}'
+      - label: 결과
+        text: '둘째 항이 항상 양수이므로 압력 중심은 도심보다 아래에 있습니다.'
+        tex: 'y_R = y_c + \frac{I_{xc}}{y_c A}'
+  - id: buoyancy-force
+    title: 부력 F_B = ρ_f g V
+    steps:
+      - label: 가정
+        text: '유체의 밀도 $\rho_f$가 일정하고 유체와 물체가 모두 정지해 있습니다. 물체(부피 $V$)를 감싸는 육면체(윗면 깊이 $h_1$, 아랫면 깊이 $h_2$, 단면적 $A$)를 잡습니다.'
+        tex: 'P = \rho_f\,g\,h'
+      - label: 윗면과 아랫면의 힘
+        text: '육면체의 윗면은 아래로, 아랫면은 위로 밀립니다. 옆면의 힘은 서로 상쇄됩니다.'
+        tex: 'F_1 = \rho_f g h_1 A,\qquad F_2 = \rho_f g h_2 A'
+      - label: 육면체 안 유체의 무게
+        text: '육면체의 부피에서 물체의 부피를 뺀 만큼이 유체입니다.'
+        tex: 'W_f = \rho_f\,g\,[(h_2 - h_1)A - V]'
+      - label: 유체의 힘 평형
+        text: '육면체 안의 유체는 위쪽 힘 $F_2$, 아래쪽 힘 $F_1$과 무게 $W_f$, 그리고 물체가 유체를 아래로 미는 힘(부력의 반작용, 크기 $F_B$)을 받아 정지해 있습니다.'
+        tex: 'F_2 - F_1 - W_f - F_B = 0'
+      - label: 대입
+        text: '세 힘을 넣으면 육면체의 크기와 깊이가 지워집니다.'
+        tex: 'F_B = \rho_f g (h_2 - h_1)A - \rho_f g\,[(h_2 - h_1)A - V]'
+      - label: 결과
+        text: '부력은 물체가 밀어낸 유체의 무게와 같고 물체의 밀도는 들어 있지 않습니다.'
+        tex: 'F_B = \rho_f\,g\,V'
+
+examples:
+  - id: ex-2-1
+    source: 자체 예제
+    question: |
+      닫힌 탱크에 압축 공기와 기름(비중 $0.85$)이 들어 있고, 탱크 옆면에 수은(비중 $13.6$) U자관 액주계가 달려 있습니다. U자관의 다른 쪽 끝은 대기에 열려 있습니다. 기름과 수은이 만나는 계면은 탱크 안 기름의 자유표면보다 $0.80\ \text{m}$ 아래에 있고, 수은의 높이 차는 $0.25\ \text{m}$입니다. 탱크 안 공기의 게이지압력을 구하세요. ($g = 9.81\ \text{m/s}^2$)
+    solution: |
+      **기준 높이**: 기름과 수은이 만나는 계면 높이에서 U자관의 양쪽을 비교합니다. 그 아래는 이어진 같은 유체(수은)이므로 같은 높이의 압력이 같습니다.
+
+      **탱크 쪽**: 공기는 밀도가 작아 공기 속의 압력 변화를 무시하면 기름 표면의 압력이 곧 $P_{air}$입니다. 표면에서 계면까지 $h_1 = 0.80\ \text{m}$ 내려가므로
+
+      $$P_{\text{계면}} = P_{air} + \rho_{oil}\,g\,h_1$$
+
+      **열린 쪽**: 대기(게이지압력 0)에서 수은 기둥을 $h_2 = 0.25\ \text{m}$ 내려가면 같은 높이에 닿습니다.
+
+      $$P_{\text{계면}} = \rho_m\,g\,h_2$$
+
+      **정리**: 두 식을 같다고 두면
+
+      $$P_{air} = \rho_m g h_2 - \rho_{oil} g h_1 = 13600 \times 9.81 \times 0.25 - 850 \times 9.81 \times 0.80 \approx 33354 - 6671 = 26683\ \text{Pa}$$
+
+      수은 기둥이 받치는 압력에서 기름 기둥의 몫을 뺀 값이 공기의 압력입니다.
+    answer: '$P_{air} \approx 26.7\ \text{kPa}$ (게이지압력)'
+  - id: ex-2-2
+    source: 자체 예제
+    question: |
+      수조의 수직 벽에 폭 $2.0\ \text{m}$, 높이 $1.5\ \text{m}$인 직사각형 수문이 있고, 수문의 윗변은 수면보다 $1.0\ \text{m}$ 아래에 있습니다. 물이 수문에 주는 합력의 크기와 압력 중심의 깊이를 구하세요. ($\rho = 1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)
+    solution: |
+      **도심**: 직사각형의 도심은 가운데이므로 깊이는 $h_c = 1.0 + 1.5/2 = 1.75\ \text{m}$이고, 넓이는 $A = 2.0 \times 1.5 = 3.0\ \text{m}^2$입니다.
+
+      **합력**: 도심의 압력에 넓이를 곱합니다.
+
+      $$F_R = \rho g h_c A = 1000 \times 9.81 \times 1.75 \times 3.0 \approx 51500\ \text{N}$$
+
+      **압력 중심**: 수직면이므로 $y$가 곧 깊이입니다. $I_{xc} = ba^3/12 = 2.0 \times 1.5^3/12 = 0.5625\ \text{m}^4$이므로
+
+      $$y_R = y_c + \frac{I_{xc}}{y_c A} = 1.75 + \frac{0.5625}{1.75 \times 3.0} \approx 1.75 + 0.107 = 1.857\ \text{m}$$
+
+      **압력 프리즘으로 확인**: 윗변의 압력은 $9.81\ \text{kPa}$, 아랫변의 압력은 $24.53\ \text{kPa}$인 사다리꼴 분포이므로 평균 압력 $17.17\ \text{kPa}$에 넓이 $3.0\ \text{m}^2$를 곱하면 같은 $51.5\ \text{kN}$이 나옵니다. 압력 중심은 도심보다 약 $0.11\ \text{m}$ 아래입니다.
+    answer: '$F_R \approx 51.5\ \text{kN}$, 압력 중심은 수면에서 약 $1.86\ \text{m}$ 깊이'
+  - id: ex-2-3
+    source: 자체 예제
+    question: |
+      수평면과 $30^\circ$를 이루는 저수지의 경사 벽에 지름 $1.2\ \text{m}$인 원형 점검창이 있습니다. 창 도심의 깊이(수면에서 수직으로 잰 거리)는 $4.0\ \text{m}$입니다. 물이 창에 주는 합력과, 압력 중심이 도심에서 벽을 따라 얼마나 아래에 있는지 구하세요. ($\rho = 1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)
+    solution: |
+      **합력**: 크기는 기울기와 무관하게 도심 깊이와 넓이로 정해집니다. $A = \pi \times 0.6^2 \approx 1.131\ \text{m}^2$이므로
+
+      $$F_R = \rho g h_c A = 1000 \times 9.81 \times 4.0 \times 1.131 \approx 44400\ \text{N}$$
+
+      **면을 따라 잰 거리**: 압력 중심의 식에는 깊이가 아니라 수면과 만나는 선에서 벽을 따라 잰 거리를 넣습니다.
+
+      $$y_c = \frac{h_c}{\sin\theta} = \frac{4.0}{\sin 30^\circ} = 8.0\ \text{m}$$
+
+      **압력 중심**: 원의 $I_{xc} = \pi R^4/4$를 넣으면 $I_{xc}/A = R^2/4$이므로
+
+      $$y_R - y_c = \frac{I_{xc}}{y_c A} = \frac{R^2}{4y_c} = \frac{0.6^2}{4 \times 8.0} \approx 0.011\ \text{m}$$
+
+      창이 깊이 잠겨 있어 창 위아래의 압력 차가 평균 압력에 견주어 작으므로, 압력 중심은 도심에서 약 $1\ \text{cm}$밖에 내려가지 않습니다.
+    answer: '$F_R \approx 44.4\ \text{kN}$, 압력 중심은 도심에서 벽을 따라 약 $1.1\ \text{cm}$ 아래'
+  - id: ex-2-4
+    source: 자체 예제
+    question: |
+      지름 $0.30\ \text{m}$, 길이 $1.2\ \text{m}$인 균일한 나무 원기둥(밀도 $650\ \text{kg/m}^3$)이 바닷물(밀도 $1025\ \text{kg/m}^3$)에 똑바로 선 채 떠 있습니다. (1) 물에 잠긴 길이를 구하세요. (2) 이 원기둥을 완전히 잠기게 누르고 있으려면 아래로 얼마의 힘을 주어야 합니까? ($g = 9.81\ \text{m/s}^2$)
+    solution: |
+      **(1) 뜬 상태의 평형**: 잠긴 부분의 부력이 원기둥의 무게와 같습니다. 단면적이 일정하므로 잠긴 길이의 비가 곧 잠긴 부피의 비입니다.
+
+      $$\frac{V_{\text{잠김}}}{V} = \frac{\rho_s}{\rho_f} = \frac{650}{1025} \approx 0.634 \quad\Rightarrow\quad l_{\text{잠김}} = 0.634 \times 1.2 \approx 0.76\ \text{m}$$
+
+      **(2) 완전히 잠긴 상태**: 부피는 $V = \pi \times 0.15^2 \times 1.2 \approx 0.0848\ \text{m}^3$입니다. 부력은 유체의 밀도로, 무게는 물체의 밀도로 계산합니다.
+
+      $$F_B = \rho_f g V = 1025 \times 9.81 \times 0.0848 \approx 853\ \text{N},\qquad W_s = \rho_s g V = 650 \times 9.81 \times 0.0848 \approx 541\ \text{N}$$
+
+      정지해 있으려면 $F_B - W_s - F = 0$이므로
+
+      $$F = (\rho_f - \rho_s)\,g\,V = 375 \times 9.81 \times 0.0848 \approx 312\ \text{N}$$
+
+      완전히 잠긴 뒤에는 더 깊이 눌러도 부력이 변하지 않으므로 필요한 힘도 같습니다.
+    answer: '잠긴 길이 약 $0.76\ \text{m}$, 누르는 힘 약 $312\ \text{N}$'
+
+visuals:
+  - id: hydraulic-press-plot
+    kind: plot
+    title: 유압기의 지름비와 출력 힘
+    section: 정지한 유체와 파스칼 법칙
+    caption: '두 피스톤의 압력이 같으므로 힘은 넓이 비, 곧 지름비의 제곱으로 커집니다. 점선은 힘이 지름비에 비례한다고 볼 때의 값입니다. 누르는 힘 $F_1$을 바꾸어도 두 선의 비는 그대로입니다.'
+    x: {label: 지름비 D_2/D_1, min: 1, max: 10}
+    y: {label: 출력 힘 F_2 (kN), min: 0, max: 100}
+    param: {name: F1, label: 누르는 힘 F_1, min: 100, max: 1000, step: 100, value: 200, unit: N}
+    curves:
+      - {label: 'F_2 = F_1 (D_2/D_1)²', expr: 'F1 * x^2 / 1000'}
+      - {label: '지름비에 비례한다면', expr: 'F1 * x / 1000', dash: true}
+    readouts:
+      - {label: 'D_2/D_1 = 2일 때 F_2', expr: 'F1 * 4 / 1000', unit: kN}
+      - {label: 'D_2/D_1 = 4일 때 F_2', expr: 'F1 * 16 / 1000', unit: kN}
+    predict:
+      q: '유압기에서 큰 피스톤의 지름을 2배로 바꾸면, 같은 힘으로 눌렀을 때 들어 올리는 힘은 몇 배가 될까요?'
+      options: [2배, 4배, 변하지 않는다]
+      answer: 1
+      explain: '두 피스톤의 압력이 같으므로 힘은 넓이에 비례하고, 넓이는 지름의 제곱에 비례합니다. $F_1 = 200\ \text{N}$일 때 지름비 2에서 $0.8\ \text{kN}$이던 힘이 지름비 4에서 $3.2\ \text{kN}$으로 4배가 됩니다.'
+
+  - id: taylor-approx-plot
+    kind: plot
+    title: 곡선과 1차 근사(접선)
+    section: 유체 요소의 힘 평형과 압력장
+    caption: '예로 든 함수 $f(x) = \sqrt{x}$와, 점 $a$에서 중심 값과 기울기만으로 만든 1차 근사입니다. $a$ 가까이에서는 두 선이 거의 겹칩니다. 유체 요소를 충분히 작게 잡으면 면의 압력을 $P \pm (\partial P/\partial z)(\delta z/2)$로 써도 되는 까닭입니다.'
+    x: {label: x, min: 0.2, max: 4}
+    y: {label: f(x), min: 0, max: 2.6}
+    param: {name: a, label: 전개 위치 a, min: 0.5, max: 3, step: 0.25, value: 1}
+    curves:
+      - {label: '참값 f(x) = √x', expr: 'sqrt(x)'}
+      - {label: '1차 근사 f(a) + f′(a)(x − a)', expr: 'sqrt(a) + (x - a) / (2 * sqrt(a))', dash: true}
+    readouts:
+      - {label: 'a에서 1 떨어진 곳의 오차', expr: 'sqrt(a) + 1 / (2 * sqrt(a)) - sqrt(a + 1)'}
+      - {label: 'a에서 0.1 떨어진 곳의 오차', expr: 'sqrt(a) + 0.1 / (2 * sqrt(a)) - sqrt(a + 0.1)'}
+    predict:
+      q: '전개 위치 $a$에서 떨어진 거리를 1에서 0.1로, 곧 1/10로 줄이면 1차 근사의 오차는 어떻게 될까요?'
+      options: ['1/10로 줄어든다', '1/10보다 훨씬 더 줄어든다', 거의 그대로다]
+      answer: 1
+      explain: '버린 항 가운데 가장 큰 것이 거리의 제곱에 비례하므로 오차는 대략 1/100로 줄어듭니다. $a = 1$에서 오차는 0.086에서 0.0012로 약 1/70이 됩니다.'
+  - id: pressure-field-steps
+    kind: flow
+    title: 압력장의 식을 얻는 순서
+    section: 유체 요소의 힘 평형과 압력장
+    caption: '뉴턴의 운동 법칙에서 무엇을 지우고 무엇을 남겼는지가 보이도록 유도를 순서대로 적었습니다.'
+    steps:
+      - title: 유체 요소
+        text: '$\delta m\,a = \delta F_p + \delta F_\mu + \delta F_g$'
+      - title: 정지 조건
+        text: '$a = 0$, 전단응력 없음 → $0 = \delta F_p + \delta F_g$'
+      - title: 면의 압력
+        text: '1차 근사 $P \pm \dfrac{\partial P}{\partial z}\dfrac{\delta z}{2}$'
+      - title: 힘 평형
+        text: '위아래 면의 압력 힘 차이 = 무게'
+      - title: 압력장
+        text: '$\dfrac{\partial P}{\partial z} = -\rho g$'
+
+  - id: hydrostatic-tank
+    kind: schematic
+    title: 깊이에 비례해 커지는 압력
+    section: 정수압 분포
+    figure: hydrostatic
+    labels:
+      surface: 자유표면
+      depth: 깊이 h
+      p0: 표면 압력 P_0
+      p: 'P = P_0 + ρgh'
+      note: '같은 깊이 = 같은 압력 (용기 모양과 무관)'
+    caption: '벽에 걸리는 압력 화살표가 깊이에 비례해 길어집니다. 압력은 깊이만으로 정해지고, 화살표는 언제나 벽에 수직입니다.'
+  - id: depth-pressure-plot
+    kind: plot
+    title: 깊이와 게이지압력
+    section: 정수압 분포
+    caption: '표면이 대기에 열린 액체의 게이지압력 $P = \rho g h$입니다. 직선의 기울기가 비중량 $\rho g$이므로 비중을 바꾸면 기울기만 달라집니다.'
+    x: {label: 깊이 h (m), min: 0, max: 20}
+    y: {label: 게이지압력 P (kPa), min: 0, max: 320}
+    param: {name: SG, label: 액체의 비중 SG, min: 0.7, max: 1.6, step: 0.05, value: 1}
+    curves:
+      - {label: '선택한 액체 P = ρgh', expr: '9.81 * SG * x'}
+      - {label: '물 (SG = 1)', expr: '9.81 * x', dash: true}
+    readouts:
+      - {label: 'h = 10 m일 때 게이지압력', expr: '9.81 * SG * 10', unit: kPa}
+      - {label: '대기압(101.3 kPa)만큼 늘어나는 깊이', expr: '101.325 / (9.81 * SG)', unit: m}
+    predict:
+      q: '물속으로 10 m 내려가면 게이지압력은 대기압(약 100 kPa)의 몇 배쯤 될까요?'
+      options: [약 0.1배, 약 1배, 약 10배]
+      answer: 1
+      explain: '$\rho g h = 1000 \times 9.81 \times 10 \approx 98\ \text{kPa}$로 대기압 하나와 거의 같습니다. 물속에서는 약 10.3 m 내려갈 때마다 압력이 대기압만큼씩 늘어납니다.'
+
+  - id: atmosphere-pressure-plot
+    kind: plot
+    title: 높이에 따른 공기의 압력 — 밀도 일정과 등온 이상기체
+    section: 압축성 유체의 압력 분포
+    caption: '지표 압력 101.3 kPa에서 출발한 두 식입니다. 낮은 높이에서는 두 선이 겹치고, 높이 올라갈수록 밀도 일정 식(점선)이 압력을 지나치게 작게 줍니다. 온도를 바꾸면 $RT/g$가 달라져 벌어지는 높이도 달라집니다.'
+    x: {label: 높이 z (km), min: 0, max: 10}
+    y: {label: 압력 P (kPa), min: 0, max: 110}
+    param: {name: T, label: 공기 온도 T, min: 220, max: 300, step: 4, value: 288, unit: K}
+    curves:
+      - {label: '등온 이상기체 P_0 exp(−gz/RT)', expr: '101.325 * exp(-9.81 * x * 1000 / (287 * T))'}
+      - {label: '밀도 일정 P_0 − ρ_0 g z', expr: '101.325 - 101.325 / (0.287 * T) * 9.81 * x', dash: true}
+    readouts:
+      - {label: 'z = 1 km, 등온 이상기체', expr: '101.325 * exp(-9.81 * 1000 / (287 * T))', unit: kPa}
+      - {label: 'z = 1 km, 밀도 일정', expr: '101.325 - 101.325 / (0.287 * T) * 9.81', unit: kPa}
+      - {label: 'z = 8 km, 등온 이상기체', expr: '101.325 * exp(-9.81 * 8000 / (287 * T))', unit: kPa}
+    predict:
+      q: '지상에서 높이 1 km인 곳의 기압을 구할 때, 공기 밀도를 지표 값으로 일정하다고 두면 등온 이상기체 식과 얼마나 다를까요? (288 K)'
+      options: ['1% 정도밖에 다르지 않다', '10% 정도 다르다', 절반 가까이 다르다]
+      answer: 0
+      explain: '1 km에서 등온 이상기체 식은 약 90.0 kPa, 밀도 일정 식은 약 89.3 kPa로 1%도 다르지 않습니다. 8 km에서는 39.2 kPa와 5.1 kPa로 크게 벌어지므로, 높이 차가 $RT/g \approx 8.4\ \text{km}$에 견주어 작을 때만 밀도를 일정하게 둘 수 있습니다.'
+
+  - id: abs-gauge-pressure
+    kind: pressure
+    title: 절대압력·게이지압력과 수은 액주계
+    section: 절대압력·게이지압력과 기압계
+    patm: 101.325
+    fluid: 수은
+    rho: 13600
+    range: [20, 250]
+    caption: '슬라이더로 탱크의 절대압력을 바꾸어 보세요. 대기압보다 높으면 게이지압력이 양수, 낮으면 음수(진공압)가 됩니다. 액주계의 높이 차는 절대압력이 아니라 대기압과의 차이에 비례합니다.'
+    predict:
+      q: '탱크의 절대압력을 대기압보다 낮은 60 kPa로 내리면 수은 액주계의 높이 차는 얼마쯤 될까요?'
+      options: [약 4 cm, 약 31 cm, 약 45 cm]
+      answer: 1
+      explain: '액주계는 대기압과의 차이를 잽니다. $(101.3 - 60)\ \text{kPa} = \rho g\,\Delta h$에서 $\Delta h \approx 0.31\ \text{m}$입니다. 45 cm는 절대압력 60 kPa를 그대로 높이로 바꾼 값입니다.'
+  - id: barometer-height-plot
+    kind: plot
+    title: 기압계 액체의 비중과 액주 높이
+    section: 절대압력·게이지압력과 기압계
+    caption: '같은 대기압을 받치는 액체 기둥의 높이 $h = P_{atm}/\rho g$입니다. 밀도가 클수록 기둥이 짧아집니다. 가로축 오른쪽 끝(비중 13.6)이 수은입니다.'
+    x: {label: 액체의 비중 SG, min: 0.8, max: 13.6, log: true}
+    y: {label: 액주 높이 h (m), min: 0, max: 15}
+    param: {name: Patm, label: 대기압 P_atm, min: 60, max: 110, step: 5, value: 100, unit: kPa}
+    curves:
+      - {label: 'h = P_atm / ρg', expr: 'Patm / (9.81 * x)'}
+    readouts:
+      - {label: '물(SG = 1)의 높이', expr: 'Patm / 9.81', unit: m}
+      - {label: '수은(SG = 13.6)의 높이', expr: 'Patm / (9.81 * 13.6) * 1000', unit: mm}
+    predict:
+      q: '수은 기압계는 대기압에서 약 76 cm를 가리킵니다. 수은 대신 물을 넣어 기압계를 만들면 물기둥의 높이는 얼마쯤 될까요?'
+      options: [약 76 cm, 약 1 m, 약 10 m]
+      answer: 2
+      explain: '같은 압력을 받치려면 밀도가 1/13.6인 만큼 기둥이 13.6배 길어야 합니다. 대기압 100 kPa에서 수은은 약 750 mm, 물은 약 10.2 m입니다.'
+
+  - id: utube-manometer-plot
+    kind: plot
+    title: U자관 눈금과 A점의 압력
+    section: 액주계
+    caption: '기름(비중 0.85)이 든 관의 점 A에 수은 U자관을 달았을 때 $P_A = \rho_m g h_2 - \rho g h_1$입니다. 점선은 기름 기둥 $h_1$을 빼먹고 수은 높이 차만으로 읽은 값입니다. $h_1$을 키우면 실선이 아래로 평행하게 내려갑니다.'
+    x: {label: 수은의 높이 차 h_2 (cm), min: 0, max: 40}
+    y: {label: A점의 게이지압력 P_A (kPa), min: -10, max: 55}
+    param: {name: h1, label: 기름 기둥 h_1, min: 0, max: 100, step: 5, value: 40, unit: cm}
+    curves:
+      - {label: 'P_A = ρ_m g h_2 − ρ g h_1', expr: '1.33416 * x - 0.083385 * h1'}
+      - {label: '기름 기둥을 빼먹으면 ρ_m g h_2', expr: '1.33416 * x', dash: true}
+    readouts:
+      - {label: 'h_2 = 0일 때 P_A', expr: '-0.083385 * h1', unit: kPa}
+      - {label: 'h_2 = 20 cm일 때 P_A', expr: '1.33416 * 20 - 0.083385 * h1', unit: kPa}
+    predict:
+      q: 'U자관의 수은 높이 차가 0인데, A점에서 수은 계면까지 기름 기둥이 40 cm 내려가 있습니다. A점의 게이지압력은 어떨까요?'
+      options: [0이다, 0보다 크다, 0보다 작다]
+      answer: 2
+      explain: '수은 높이 차가 0이면 계면의 압력이 대기압과 같고, A점은 그보다 기름 기둥 40 cm만큼 위에 있으므로 $P_A = -\rho g h_1 \approx -3.3\ \text{kPa}$입니다. 높이 차가 0이라고 압력까지 0은 아닙니다.'
+
+  - id: plane-force-gate
+    kind: schematic
+    title: 잠긴 평면의 합력과 작용점
+    section: 평면에 작용하는 합력
+    figure: plane-force
+    labels:
+      surface: 자유표면
+      gate: 수문 (넓이 A)
+      fr: '합력 F_R = ρg h_c A'
+      centroid: 도심 C
+      cp: 압력 중심 CP
+      prism: 압력 분포 ρgh
+    caption: '깊이에 비례하는 압력을 면 전체에 더한 것이 합력입니다. 크기는 도심의 압력으로 구하지만, 화살표가 닿는 곳은 도심보다 아래에 있는 압력 중심입니다.'
+  - id: gate-force-plot
+    kind: plot
+    title: 수심과 수직 벽이 받는 합력
+    section: 평면에 작용하는 합력
+    caption: '수면까지 닿은 폭 $b$인 수직 벽의 합력 $F_R = \tfrac12\rho g h^2 b$입니다. 점선은 같은 넓이의 판이 깊이 $h$의 바닥에 수평으로 놓였을 때의 힘으로, 도심 깊이가 두 배라서 힘도 두 배입니다.'
+    x: {label: 수심 h (m), min: 0, max: 10}
+    y: {label: 합력 F_R (kN), min: 0, max: 2500}
+    param: {name: b, label: 벽의 폭 b, min: 1, max: 5, step: 0.5, value: 2, unit: m}
+    curves:
+      - {label: '수직 벽 ρg(h/2)·bh', expr: '0.5 * 9.81 * x^2 * b'}
+      - {label: '같은 넓이의 수평 바닥 ρgh·bh', expr: '9.81 * x^2 * b', dash: true}
+    readouts:
+      - {label: 'h = 2 m일 때 수직 벽의 F_R', expr: '0.5 * 9.81 * 4 * b', unit: kN}
+      - {label: 'h = 4 m일 때 수직 벽의 F_R', expr: '0.5 * 9.81 * 16 * b', unit: kN}
+    predict:
+      q: '수조의 수심이 2배가 되면 수직 벽이 물에서 받는 합력은 몇 배가 될까요?'
+      options: [4배, 2배, 8배]
+      answer: 0
+      explain: '도심 깊이 $h/2$와 잠긴 넓이 $bh$가 함께 2배가 되므로 합력은 4배입니다. 폭 2 m인 벽에서 수심 2 m일 때 약 39 kN, 4 m일 때 약 157 kN입니다.'
+
+  - id: cp-offset-plot
+    kind: plot
+    title: 잠긴 깊이와 압력 중심의 위치
+    section: 압력 중심
+    caption: '높이 $a$인 수직 직사각형 판에서 압력 중심이 도심보다 얼마나 아래에 있는지를 나타낸 $I_{xc}/(y_cA) = a^2/(12y_c)$입니다. 윗변이 수면에 닿았을 때 가장 크고($a/6$, 점선), 깊이 잠길수록 0에 가까워집니다.'
+    x: {label: 판 윗변의 깊이 (m), min: 0, max: 10}
+    y: {label: 압력 중심 − 도심 거리 (m), min: 0, max: 0.7}
+    param: {name: a, label: 판의 높이 a, min: 1, max: 4, step: 0.5, value: 2, unit: m}
+    curves:
+      - {label: 'y_R − y_c = a²/(12 y_c)', expr: 'a^2 / (12 * (x + a / 2))'}
+      - {label: '윗변이 수면일 때 a/6', expr: 'a / 6 + 0 * x', dash: true}
+    readouts:
+      - {label: '윗변이 수면일 때', expr: 'a / 6', unit: m}
+      - {label: '윗변 깊이 2 m일 때', expr: 'a^2 / (12 * (2 + a / 2))', unit: m}
+      - {label: '윗변 깊이 10 m일 때', expr: 'a^2 / (12 * (10 + a / 2))', unit: m}
+    predict:
+      q: '같은 수문을 더 깊은 곳에 달면 압력 중심과 도심 사이의 거리는 어떻게 될까요?'
+      options: [늘어난다, 변하지 않는다, 줄어든다]
+      answer: 2
+      explain: '깊어질수록 판 위아래의 압력 차는 그대로인데 평균 압력만 커지므로 분포가 균일한 쪽에 가까워집니다. 높이 2 m인 판에서 이 거리는 윗변이 수면일 때 0.33 m, 깊이 2 m일 때 0.11 m, 10 m일 때 0.03 m입니다.'
+
+  - id: prism-moment-plot
+    kind: plot
+    title: 수심과 벽을 넘어뜨리려는 모멘트
+    section: 압력 프리즘
+    caption: '수면까지 닿은 수직 벽에서 바닥을 축으로 한 모멘트 $M = F_R \cdot h/3 = \tfrac16\rho g b h^3$입니다. 점선은 합력이 도심($h/2$)에 작용한다고 잘못 보았을 때의 값으로, 실제보다 1.5배 큽니다.'
+    x: {label: 수심 h (m), min: 0, max: 8}
+    y: {label: 바닥 기준 모멘트 M (kN·m), min: 0, max: 4200}
+    param: {name: b, label: 벽의 폭 b, min: 1, max: 5, step: 0.5, value: 2, unit: m}
+    curves:
+      - {label: '압력 중심(바닥에서 h/3)으로 계산', expr: '9.81 * b * x^3 / 6'}
+      - {label: '도심(h/2)에 작용한다고 보면', expr: '9.81 * b * x^3 / 4', dash: true}
+    readouts:
+      - {label: 'h = 2 m일 때 M', expr: '9.81 * b * 8 / 6', unit: kN·m}
+      - {label: 'h = 4 m일 때 M', expr: '9.81 * b * 64 / 6', unit: kN·m}
+    predict:
+      q: '수심이 2배가 되면, 물이 수직 벽을 바닥을 축으로 넘어뜨리려는 모멘트는 몇 배가 될까요?'
+      options: [2배, 4배, 8배]
+      answer: 2
+      explain: '합력이 4배가 되고 작용점의 높이 $h/3$도 2배가 되므로 모멘트는 8배입니다. 폭 2 m인 벽에서 수심 2 m일 때 약 26 kN·m, 4 m일 때 약 209 kN·m입니다.'
+
+  - id: buoyancy-body
+    kind: schematic
+    title: 잠긴 물체에 걸리는 압력과 부력
+    section: 부력
+    figure: buoyancy
+    labels:
+      body: 물체 (부피 V)
+      fb: '부력 F_B = ρ_f gV'
+      w: 무게 W_s
+      displaced: 부력 = 밀어낸 유체의 무게
+      surface: 자유표면
+    caption: '아랫면이 윗면보다 깊어 압력 화살표가 더 깁니다. 이 차이를 물체 표면 전체에 더한 것이 부력입니다.'
+  - id: buoyancy-weight-plot
+    kind: plot
+    title: 물체의 밀도와 부력·무게
+    section: 부력
+    caption: '부피 10 L인 물체가 완전히 잠겨 있을 때의 부력과 무게입니다. 부력은 물체의 밀도와 무관해 수평선이고, 무게는 밀도에 비례합니다. 두 선이 만나는 곳(물체 밀도 = 유체 밀도)의 왼쪽에서는 떠오르고 오른쪽에서는 가라앉습니다.'
+    x: {label: 물체의 밀도 ρ_s (kg/m³), min: 200, max: 3000}
+    y: {label: 힘 (N), min: 0, max: 300}
+    param: {name: rhof, label: 유체의 밀도 ρ_f, min: 800, max: 1300, step: 25, value: 1000, unit: kg/m³}
+    consts: {V: 0.01}
+    curves:
+      - {label: '부력 F_B = ρ_f gV', expr: 'rhof * 9.81 * V + 0 * x'}
+      - {label: '무게 W_s = ρ_s gV', expr: 'x * 9.81 * V', dash: true}
+    readouts:
+      - {label: '부력 F_B', expr: 'rhof * 9.81 * V', unit: N}
+      - {label: '밀도 2700 kg/m³인 물체의 무게', expr: '2700 * 9.81 * V', unit: N}
+      - {label: '밀도 600 kg/m³인 물체가 뜰 때 잠긴 부피 비', expr: '600 / rhof'}
+    predict:
+      q: '크기가 같은 나무 공과 쇠 공을 물속에 완전히 잠기게 잡고 있습니다. 어느 공이 받는 부력이 더 클까요?'
+      options: [쇠 공, 나무 공, 둘이 같다]
+      answer: 2
+      explain: '부력 $\rho_f g V$에는 물체의 밀도가 없으므로 부피가 같으면 부력도 같습니다. 물에서 부피 10 L인 물체는 밀도와 관계없이 약 98 N을 받고, 달라지는 것은 무게뿐입니다.'

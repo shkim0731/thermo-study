@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { VisualView } from "@/lib/view";
+import { FLUIDA_FIGURES } from "./SchematicFluidA";
+import { FLUIDB_FIGURES } from "./SchematicFluidB";
 import { ARROW, Arr, BOX as box, DASH, Reservoir, StateDot, Svg, TONE, type Tone, Tx } from "./kit";
 
 type Props = Extract<VisualView, { kind: "schematic" }>;
@@ -1160,6 +1162,8 @@ const FIGURES: Record<Props["figure"], (l: L) => ReactNode> = {
   "refrig-ts": RefrigTs,
   "brayton-ts": BraytonTs,
   "air-cycles": AirCycles,
+  ...FLUIDA_FIGURES,
+  ...FLUIDB_FIGURES,
 };
 
 /** 개념 도식: 모양은 여기서 그리고, 그림 속 글자는 YAML의 labels에서 받습니다. */

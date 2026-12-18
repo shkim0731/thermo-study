@@ -1,0 +1,817 @@
+# 유체역학 8장 — 손글씨 강의노트 p69–p76과 슬라이드 8장을 참조해 자체 작성 (교수님 검토 필요)
+no: 8
+title: 관내 유동
+en: Internal flow
+objectives:
+  - '레이놀즈 수로 관내 유동이 층류인지 난류인지 판별하고, 입구 길이와 완전 발달 유동의 뜻을 설명할 수 있다.'
+  - '완전 발달 유동의 유체 요소에 힘의 균형을 세워 $\Delta P = 4L\tau_w/D$를 얻고, 층류의 포물선 속도 분포와 하겐–푸아죄유 법칙을 유도할 수 있다.'
+  - '압력강하를 $\Delta P = f\,(L/D)\,\tfrac12\rho U^2$ 꼴로 쓰고, 층류의 $f = 64/Re$와 손실수두 $h_L$을 에너지 방정식에 넣어 쓸 수 있다.'
+  - '난류의 요동과 난류 전단응력, 벽 근처의 영역별 속도 분포와 멱법칙을 층류와 견주어 설명할 수 있다.'
+  - '무디 선도나 콜브룩 식으로 난류의 마찰계수를 구하고, 주손실과 부차적 손실을 더해 배관의 압력손실과 펌프 동력을 계산할 수 있다.'
+  - '비원형 관에 수력지름을 쓰고, 오리피스·노즐·벤투리 유량계의 유량을 유량계수로 보정할 수 있다.'
+lead: '$F = ma$에서 출발해 나비에–스토크스 방정식과 속도장까지 온 과목의 흐름이, 이 장에서 처음으로 공학이 원하는 값인 관의 압력손실에 닿습니다. 곧은 관의 완전 발달 유동에서는 가속도가 0이라 압력 힘과 점성 힘만 맞서므로, 3장에서 버렸던 점성 항이 주인공이 됩니다. 층류는 식으로 끝까지 풀고, 난류는 7장의 차원해석과 실험으로 채워서 모든 결과를 $\Delta P = f\,(L/D)\,\tfrac12\rho U^2$ 하나로 모읍니다.'
+summary:
+  - '관내 유동의 목표는 압력강하 $\Delta P$입니다. 원관에서는 $Re = \rho UD/\mu$가 약 2300보다 작으면 층류, 그보다 충분히 크면 난류이고, 어느 쪽인지에 따라 $\Delta P$를 구하는 식이 달라집니다.'
+  - '입구에서 벽의 경계층이 자라 관 중심에서 만난 뒤에는 속도 분포가 변하지 않는 완전 발달 유동이 됩니다. 입구 길이는 층류에서 $l_e/D = 0.06Re$, 난류에서 $l_e/D = 4.4Re^{1/6}$입니다.'
+  - '완전 발달 유동은 가속도가 0이므로 압력 힘과 점성 힘이 균형을 이룹니다. 전단응력은 반지름에 비례하고 $\Delta P = 4L\tau_w/D$이며, 이 관계는 층류와 난류에서 모두 성립합니다.'
+  - '층류에서는 $\tau = -\mu\,du/dr$을 넣어 포물선 속도 분포 $u = U_c[1 - (2r/D)^2]$를 얻습니다. 평균 속도는 중심 속도의 절반이고, 유량은 $Q = \pi D^4\Delta P/(128\mu L)$입니다(하겐–푸아죄유 법칙).'
+  - '압력강하를 동압으로 나누면 $\Delta P = f\,(L/D)\,\tfrac12\rho U^2$, 손실수두로는 $h_L = f\,(L/D)\,U^2/2g$입니다. 층류의 마찰계수는 $f = 64/Re$입니다.'
+  - '난류의 속도는 $u = \bar u + u''$으로 흔들리고, 요동이 운동량을 옮겨 난류 전단응력 $-\rho\overline{u''v''}$를 만듭니다. 속도 분포는 가운데가 납작하고 벽 근처에서 급하게 변하며, 멱법칙 $\bar u/U_c = (1 - r/R)^{1/n}$으로 근사합니다.'
+  - '난류의 마찰계수는 $f = \phi(Re, \varepsilon/D)$로 실험에서 얻으며 무디 선도와 콜브룩 식으로 정리되어 있습니다. 거친 관에서 $Re$가 충분히 크면 $f$는 $\varepsilon/D$만의 함수가 됩니다.'
+  - '밸브·엘보·확대·축소 같은 부속의 부차적 손실은 $h_{L,m} = K_L U^2/2g$이고, 배관 전체의 손실은 $h_L = h_{L,M} + h_{L,m}$입니다.'
+  - '비원형 관은 수력지름 $D_h = 4A/P_w$를 지름 대신 쓰고, 오리피스·노즐·벤투리 유량계는 이상 유량에 유량계수를 곱해 실제 유량을 구합니다.'
+keywords:
+  - id: internal-flow
+    term: 관내 유동
+    en: Internal flow
+    kind: concept
+    role: '속도장에서 압력손실이라는 공학 결과를 얻는 자리'
+    sections: [층류와 난류]
+    desc:
+      - '벽으로 둘러싸인 유로를 유체가 가득 채우고 흐르는 유동'
+      - '곧은 관·완전 발달: $a = 0$ → 압력 힘 = 점성 힘'
+      - '구하려는 값: 압력강하 $\Delta P$와 필요한 펌프 동력'
+    eq: '\Delta P=f\,\frac{L}{D}\,\frac12\rho U^2'
+  - id: laminar-flow
+    term: 층류
+    en: Laminar flow
+    kind: condition
+    role: '점성력이 지배해 F = ma가 식으로 끝까지 풀리는 흐름'
+    sections: [층류와 난류, 층류 속도 분포와 하겐–푸아죄유 법칙]
+    desc:
+      - '유체가 층을 이루어 나란히 흐르고 서로 섞이지 않는 흐름'
+      - '원관: $Re < 2300$ (임계 레이놀즈 수, 실험값)'
+      - '$\Delta P \propto U$, 벽의 조도와 무관'
+    eq: 'Re=\frac{\rho UD}{\mu}<2300'
+  - id: turbulent-flow
+    term: 난류
+    en: Turbulent flow
+    kind: condition
+    role: '관성력이 지배해 실험과 차원해석에 기대야 하는 흐름'
+    sections: [층류와 난류, 난류의 요동과 전단응력]
+    desc:
+      - '속도가 시간에 따라 불규칙하게 흔들리는 흐름: $u = \bar u + u''$'
+      - '원관: $Re$가 약 4000보다 크면 난류 (2300 ~ 4000은 천이)'
+      - '혼합·열전달 증가 ↔ 압력강하·항력 증가'
+    eq: 'u(t)=\bar u+u'''
+  - id: entrance-length
+    term: 입구 길이
+    en: Entrance length
+    kind: concept
+    role: '완전 발달 식을 쓸 수 있는 구간이 시작되는 곳'
+    sections: [입구 영역과 완전 발달 유동]
+    desc:
+      - '관 입구에서 완전 발달 유동이 시작되는 곳까지의 거리 $l_e$'
+      - '벽의 경계층이 자라 관 중심에서 만나는 데 필요한 길이'
+      - '입구 영역: 가속도가 있어 압력 기울기가 더 가파름'
+    eq: '\frac{l_e}{D}=0.06\,Re\ (\text{층류}),\quad \frac{l_e}{D}=4.4\,Re^{1/6}\ (\text{난류})'
+  - id: fully-developed-flow
+    term: 완전 발달 유동
+    en: Fully developed flow
+    kind: condition
+    role: 'F = ma에서 ma를 0으로 만드는 조건'
+    sections: [입구 영역과 완전 발달 유동]
+    desc:
+      - '속도 분포가 흐름 방향으로 변하지 않는 유동: $u = u(r)$'
+      - '정상이면 가속도 0 → 압력 힘과 점성 힘의 균형'
+      - '압력 기울기 $\partial P/\partial x$ 일정 → $\Delta P \propto L$'
+    eq: '\frac{\partial u}{\partial x}=0'
+  - id: pipe-force-balance
+    term: 압력 힘과 점성 힘의 균형
+    en: Balance of pressure and viscous forces
+    kind: law
+    role: '완전 발달 관 유동에 쓴 F = ma (a = 0)'
+    sections: [힘의 균형과 벽면 전단응력]
+    desc:
+      - '반지름 $r$, 길이 $L$인 원통형 유체 요소에 쓴 뉴턴 제2법칙'
+      - '양 끝의 압력 힘 차 = 옆면의 전단력'
+      - '전단응력은 반지름에 비례 (층류·난류 공통)'
+    eq: '\frac{\Delta P}{L}=\frac{2\tau}{r}'
+  - id: pipe-wall-shear
+    term: 벽면 전단응력
+    en: Wall shear stress
+    kind: concept
+    role: '압력강하의 원인, 벽이 유체를 붙잡는 힘'
+    sections: [힘의 균형과 벽면 전단응력]
+    desc:
+      - '관 벽($r = D/2$)에서의 전단응력 $\tau_w$, 단면에서 최댓값'
+      - '$\Delta P \cdot \pi D^2/4 = \tau_w \cdot \pi DL$ (압력 힘 = 벽 마찰력)'
+      - '마찰계수와의 관계: $f = 8\tau_w/\rho U^2$'
+    eq: '\Delta P=\frac{4L\,\tau_w}{D}'
+  - id: parabolic-profile
+    term: 포물선 속도 분포
+    en: Parabolic velocity profile
+    kind: equation
+    role: '층류 관 유동의 속도장, N–S 방정식의 엄밀해'
+    sections: [층류 속도 분포와 하겐–푸아죄유 법칙]
+    desc:
+      - '힘의 균형 + $\tau = -\mu\,du/dr$ + 점착 조건의 결과'
+      - '중심에서 최대 $U_c = \Delta P\,D^2/16\mu L$, 벽에서 0'
+      - '평균 속도 $U_{ave} = \tfrac12U_c$'
+    eq: 'u(r)=U_c\left[1-\left(\frac{2r}{D}\right)^2\right]'
+  - id: hagen-poiseuille-law
+    term: 하겐–푸아죄유 법칙
+    en: Hagen–Poiseuille law
+    kind: law
+    role: '속도장을 적분해 얻는 층류의 압력강하–유량 관계'
+    sections: [층류 속도 분포와 하겐–푸아죄유 법칙]
+    desc:
+      - '층류 원관의 유량과 압력강하의 관계'
+      - '$\Delta P \propto \mu LQ/D^4$: 지름이 절반이면 16배'
+      - '밀도와 무관 (가속도가 0이라 관성 항 없음)'
+    eq: 'Q=\frac{\pi D^4\,\Delta P}{128\,\mu L}'
+  - id: friction-factor
+    term: 마찰계수
+    en: Friction factor
+    kind: concept
+    role: '압력강하를 무차원으로 담는 그릇, 층류·난류 공통'
+    sections: [마찰계수와 손실수두, 주손실과 무디 선도]
+    desc:
+      - '압력강하를 동압과 길이 비로 나눈 무차원 수 $f$'
+      - '층류: $f = 64/Re$ (해석 결과)'
+      - '난류: $f = \phi(Re, \varepsilon/D)$ (실험)'
+    eq: 'f=\frac{\Delta P}{(L/D)\,\tfrac12\rho U^2}'
+  - id: major-loss
+    term: 주손실
+    en: Major loss
+    kind: equation
+    role: '이 과목이 관 안에서 얻으려던 답, 곧은 관의 압력손실'
+    sections: [마찰계수와 손실수두, 주손실과 무디 선도]
+    desc:
+      - '곧은 관에서 벽 마찰로 생기는 손실'
+      - '압력강하 = 동압 × 길이 비 × 마찰계수'
+      - '손실수두로: $h_{L,M} = \Delta P/\rho g$, 에너지 방정식의 손실 항'
+    eq: 'h_{L,M}=f\,\frac{L}{D}\,\frac{U^2}{2g}'
+  - id: turbulent-shear
+    term: 난류 전단응력
+    en: Turbulent shear stress (Reynolds stress)
+    kind: concept
+    role: '요동이 만드는 추가 마찰, 식으로 풀 수 없는 항'
+    sections: [난류의 요동과 전단응력]
+    desc:
+      - '요동이 운동량을 층 사이로 옮겨 생기는 겉보기 전단응력'
+      - '$\tau = \mu\,d\bar u/dy - \rho\overline{u''v''}$, 벽 바로 옆을 빼면 난류 항이 지배'
+      - '요동을 알 수 없어 모델이나 실험이 필요'
+    eq: '\tau_{turb}=-\rho\,\overline{u''v''}>0'
+  - id: viscous-sublayer
+    term: 점성저층
+    en: Viscous sublayer
+    kind: concept
+    role: '난류에서도 점성이 지배해 벽면 전단을 정하는 얇은 층'
+    sections: [난류 속도 분포]
+    desc:
+      - '난류의 벽 바로 옆에서 점성 전단이 지배하는 얇은 층'
+      - '범위 $0 \le yu^*/\nu \le 5$, 마찰 속도 $u^* = \sqrt{\tau_w/\rho}$'
+      - '조도가 이 층보다 크면 거칠기가 손실을 키움'
+    eq: '\frac{\bar u}{u^*}=\frac{yu^*}{\nu}'
+  - id: power-law-profile
+    term: 멱법칙 속도 분포
+    en: Power-law velocity profile
+    kind: equation
+    role: '난류 속도장을 한 식으로 근사하는 경험식'
+    sections: [난류 속도 분포]
+    desc:
+      - '난류의 시간 평균 속도 분포를 나타내는 경험식'
+      - '$n$은 $Re$와 함께 커짐(6 ~ 10), 흔히 $n = 7$'
+      - '가운데가 납작: $n = 7$이면 $U_{ave} \approx 0.82\,U_c$'
+    eq: '\frac{\bar u}{U_c}=\left(1-\frac{r}{R}\right)^{1/n}'
+  - id: moody-chart
+    term: 무디 선도와 콜브룩 식
+    en: Moody chart and Colebrook formula
+    kind: application
+    role: '난류의 마찰계수를 실험으로 채운 지도'
+    sections: [주손실과 무디 선도]
+    desc:
+      - '$f$를 $Re$와 상대 조도 $\varepsilon/D$의 함수로 그린 실험 선도'
+      - '차원해석: $\Delta P/\tfrac12\rho U^2 = (L/D)\,\phi(Re, \varepsilon/D)$'
+      - '콜브룩 식: 선도의 난류 부분을 나타내는 경험식, $f$가 양변에 있어 반복 계산'
+      - '거친 관·큰 $Re$(완전 난류): $f$가 $Re$와 무관'
+    eq: '\frac{1}{\sqrt f}=-2.0\log_{10}\!\left(\frac{\varepsilon/D}{3.7}+\frac{2.51}{Re\sqrt f}\right)'
+  - id: minor-loss
+    term: 부차적 손실
+    en: Minor loss
+    kind: concept
+    role: '곧은 관 밖(부속)에서 잃는 압력을 더하는 항'
+    sections: [부차적 손실]
+    desc:
+      - '밸브·엘보·확대·축소·입구·출구에서 생기는 손실'
+      - '손실계수 $K_L = \Delta P/\tfrac12\rho U^2$, 형상에 따라 실험으로 정함'
+      - '전체 손실: $h_L = h_{L,M} + h_{L,m}$'
+    eq: 'h_{L,m}=K_L\frac{U^2}{2g}'
+  - id: hydraulic-diameter
+    term: 수력지름
+    en: Hydraulic diameter
+    kind: concept
+    role: '원관의 결과를 비원형 단면으로 넓히는 길이'
+    sections: [비원형 관과 유량 측정]
+    desc:
+      - '비원형 관에서 지름 대신 쓰는 길이, $P_w$는 유체가 닿는 벽 둘레'
+      - '직사각형 $a \times b$: $D_h = 2ab/(a + b)$'
+      - '층류 $f = C/Re_{D_h}$, 난류는 무디 선도에 $D_h$ 사용'
+    eq: 'D_h=\frac{4A}{P_w}'
+  - id: discharge-coefficient
+    term: 유량계수
+    en: Discharge coefficient
+    kind: application
+    role: '손실 없는 이상 유량을 실제 유량으로 고치는 계수'
+    sections: [비원형 관과 유량 측정]
+    desc:
+      - '실제 유량과 이상 유량(베르누이 식)의 비'
+      - '오리피스 $C_o$, 노즐 $C_n$, 벤투리 $C_v$: $\beta$와 $Re$의 함수(실험)'
+      - '오리피스 약 0.6, 벤투리 약 0.98'
+    eq: 'Q=C_o\,A_2\sqrt{\frac{2(P_1-P_2)}{\rho\,(1-\beta^4)}}'
+map:
+  nodes:
+    - {k: internal-flow, row: 0, col: 2, note: '$\Delta P$를 구함'}
+    - {k: entrance-length, row: 1, col: 0.5, note: '$l_e/D = 0.06Re$'}
+    - {k: laminar-flow, row: 1, col: 2, note: '$Re < 2300$'}
+    - {k: turbulent-flow, row: 1, col: 3.5, note: '$u = \bar u + u''$'}
+    - {k: fully-developed-flow, row: 2, col: 0, note: '$\partial u/\partial x = 0$'}
+    - {k: pipe-force-balance, row: 2, col: 1, note: '$\Delta P/L = 2\tau/r$'}
+    - {k: parabolic-profile, row: 2, col: 2, note: '$U_c[1-(2r/D)^2]$'}
+    - {k: turbulent-shear, row: 2, col: 3, note: '$-\rho\overline{u''v''}$'}
+    - {k: power-law-profile, row: 2, col: 4, note: '$(1-r/R)^{1/n}$'}
+    - {k: pipe-wall-shear, row: 3, col: 0.5, note: '$\Delta P = 4L\tau_w/D$'}
+    - {k: hagen-poiseuille-law, row: 3, col: 2, note: '$Q \propto D^4\Delta P/\mu L$'}
+    - {k: viscous-sublayer, row: 3, col: 3.2, note: '$yu^*/\nu \le 5$'}
+    - {k: friction-factor, row: 4, col: 1.5, note: '층류 $f = 64/Re$'}
+    - {k: moody-chart, row: 4, col: 3, note: '$f = \phi(Re, \varepsilon/D)$'}
+    - {k: hydraulic-diameter, row: 5, col: 0, note: '$D_h = 4A/P_w$'}
+    - {k: major-loss, row: 5, col: 1.5, note: '$f\,(L/D)\,U^2/2g$'}
+    - {k: minor-loss, row: 5, col: 2.8, note: '$K_L\,U^2/2g$'}
+    - {k: discharge-coefficient, row: 5, col: 4, note: '$Q = C_oQ_{ideal}$'}
+  edges:
+    - [internal-flow, entrance-length, 입구에서]
+    - [internal-flow, laminar-flow, Re 작음, condition]
+    - [internal-flow, turbulent-flow, Re 큼, condition]
+    - [entrance-length, fully-developed-flow, 지난 뒤]
+    - [fully-developed-flow, pipe-force-balance, a = 0, condition]
+    - [laminar-flow, parabolic-profile, 속도장]
+    - [pipe-force-balance, parabolic-profile, 점성 법칙]
+    - [turbulent-flow, turbulent-shear, 요동]
+    - [turbulent-flow, power-law-profile, 속도장]
+    - [pipe-force-balance, pipe-wall-shear, 벽에서]
+    - [parabolic-profile, hagen-poiseuille-law, 적분]
+    - [turbulent-shear, viscous-sublayer, 벽 근처]
+    - [pipe-wall-shear, friction-factor, 무차원화]
+    - [hagen-poiseuille-law, friction-factor, ÷ 동압]
+    - [viscous-sublayer, moody-chart, 조도]
+    - [moody-chart, friction-factor, 난류 f]
+    - [friction-factor, major-loss, 곧은 관]
+    - [friction-factor, hydraulic-diameter, 비원형 관]
+    - [major-loss, minor-loss, 부속 더함]
+    - [minor-loss, discharge-coefficient, 유량계]
+
+formulas:
+  - name: 레이놀즈 수와 유동 영역
+    tex: 'Re = \frac{\rho UD}{\mu} = \frac{UD}{\nu},\qquad Re < 2300\ (\text{층류}),\quad Re > 4000\ (\text{난류})'
+    when: '원관을 가득 채운 유동. $U$는 단면 평균 속도 $Q/A$, 임계값은 실험값'
+  - name: 입구 길이
+    tex: '\frac{l_e}{D} = 0.06\,Re\ \ (\text{층류}),\qquad \frac{l_e}{D} = 4.4\,Re^{1/6}\ \ (\text{난류})'
+    when: 완전 발달 식을 쓸 수 있는 구간이 어디서 시작하는지 볼 때
+  - name: 힘의 균형과 벽면 전단응력
+    tex: '\frac{\Delta P}{L} = \frac{2\tau}{r} = \frac{4\tau_w}{D}'
+    when: '정상·완전 발달·수평 원관. 층류와 난류 모두 성립'
+  - name: 층류의 속도 분포
+    tex: 'u(r) = U_c\left[1 - \left(\frac{2r}{D}\right)^2\right],\qquad U_c = \frac{\Delta P\,D^2}{16\mu L} = 2\,U_{ave}'
+    when: '완전 발달 층류, 뉴턴 유체. $r$은 관 중심에서 잰 거리'
+  - name: 하겐–푸아죄유 법칙
+    tex: 'Q = \frac{\pi D^4\,\Delta P}{128\,\mu L}\qquad\Leftrightarrow\qquad \Delta P = \frac{128\,\mu LQ}{\pi D^4} = \frac{32\,\mu L\,U_{ave}}{D^2}'
+    when: '완전 발달 층류 원관($Re < 2300$)의 유량–압력강하 관계'
+  - name: 압력강하와 주손실
+    tex: '\Delta P = f\,\frac{L}{D}\,\frac12\rho U^2,\qquad h_{L,M} = \frac{\Delta P}{\rho g} = f\,\frac{L}{D}\,\frac{U^2}{2g}'
+    when: '곧은 관의 완전 발달 유동(층류·난류 공통). $f$만 영역에 맞게 고름'
+  - name: 층류의 마찰계수
+    tex: 'f = \frac{64}{Re}'
+    when: '원관의 완전 발달 층류. 조도와 무관'
+  - name: 손실이 있는 에너지 방정식
+    tex: '\frac{P_1}{\rho g} + \frac{U_1^2}{2g} + z_1 + h_s = \frac{P_2}{\rho g} + \frac{U_2^2}{2g} + z_2 + h_L'
+    when: '정상·비압축성 관 유동의 두 단면 사이. $h_s$는 펌프가 더한 수두(없으면 0), $h_L$은 전체 손실수두'
+  - name: 난류의 전단응력
+    tex: '\tau = \mu\frac{d\bar u}{dy} - \rho\,\overline{u''v''},\qquad u = \bar u + u'''
+    when: '난류. $y$는 벽에서 잰 거리. 벽 바로 옆을 빼면 둘째 항이 지배'
+  - name: 난류의 속도 분포
+    tex: '\begin{gathered} \frac{\bar u}{u^*} = \frac{yu^*}{\nu}\ \ \left(0 \le \frac{yu^*}{\nu} \le 5\right),\qquad \frac{\bar u}{u^*} = 2.5\ln\frac{yu^*}{\nu} + 5.0 \\ \frac{\bar u}{U_c} = \left(1 - \frac{r}{R}\right)^{1/n} \end{gathered}'
+    when: '첫 줄은 벽 근처(점성저층, 그 바깥의 중첩층), $u^* = \sqrt{\tau_w/\rho}$. 둘째 줄은 단면 전체의 근사(흔히 $n = 7$)'
+  - name: 콜브룩 식과 근사식
+    tex: '\begin{gathered} \frac{1}{\sqrt f} = -2.0\log_{10}\!\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{Re\sqrt f}\right) \\ f = \frac{0.316}{Re^{1/4}}\ \ (\text{매끈한 관}),\qquad f = \left[1.14 + 2\log_{10}\frac{D}{\varepsilon}\right]^{-2}\ \ (\text{완전 난류}) \end{gathered}'
+    when: '난류의 마찰계수. 콜브룩 식은 반복 계산, 매끈한 관 식은 $Re \lesssim 10^5$에서의 근사'
+  - name: 부차적 손실과 전체 압력손실
+    tex: 'h_{L,m} = K_L\frac{U^2}{2g},\qquad \Delta P = \left(f\,\frac{L}{D} + \sum K_L\right)\frac12\rho U^2'
+    when: '부속(밸브·엘보·입구·출구)이 있는 배관. 둘째 식은 관 지름이 일정한 수평 배관'
+  - name: 수력지름
+    tex: 'D_h = \frac{4A}{P_w},\qquad Re_{D_h} = \frac{\rho UD_h}{\mu},\qquad f = \frac{C}{Re_{D_h}}\ \ (\text{층류})'
+    when: '비원형 관. 직사각형 $a \times b$는 $D_h = 2ab/(a+b)$, $C$는 단면 모양에 따른 상수(원 64)'
+  - name: 오리피스 유량계
+    tex: 'Q = C_o\,A_2\sqrt{\frac{2(P_1 - P_2)}{\rho\,(1 - \beta^4)}},\qquad \beta = \frac{D_2}{D_1}'
+    when: '관 속 유량 측정. $C_o = 1$이면 이상 유량, 노즐·벤투리는 $C_n$·$C_v$로 바꿈'
+derivations:
+  - id: pipe-shear-balance
+    title: 힘의 균형에서 ΔP = 4Lτ_w/D
+    steps:
+      - label: 가정
+        text: 정상 상태의 완전 발달 유동이고 관이 수평이라 중력을 무시합니다. 그러면 유체 요소의 가속도가 0입니다.
+        tex: '\frac{\partial u}{\partial t} = 0,\qquad \frac{\partial u}{\partial x} = 0 \quad\Rightarrow\quad ma = 0'
+      - label: 힘의 균형
+        text: '관 중심축에 놓인 반지름 $r$, 길이 $L$의 원통형 유체 요소에 뉴턴 제2법칙을 씁니다. 양 끝 면의 압력 힘과 옆면의 전단력이 맞섭니다.'
+        tex: 'P_1\,\pi r^2 - (P_1 - \Delta P)\,\pi r^2 - \tau\cdot2\pi rL = 0'
+      - label: 정리
+        text: '$P_1$이 지워지고 압력 기울기와 전단응력의 관계가 남습니다.'
+        tex: '\frac{\Delta P}{L} = \frac{2\tau}{r}'
+      - label: 전단응력 분포
+        text: '$\Delta P/L$은 $r$과 무관하므로 $\tau$는 $r$에 비례합니다. 벽 $r = D/2$에서의 값을 $\tau_w$라 합니다.'
+        tex: '\tau = \frac{2\tau_w}{D}\,r'
+      - label: 결과식
+        text: '$r = D/2$를 넣으면 압력강하가 벽면 전단응력으로 정해집니다.'
+        tex: '\Delta P = \frac{4L\,\tau_w}{D}'
+  - id: laminar-pipe-profile
+    title: 층류의 속도 분포와 하겐–푸아죄유 법칙
+    steps:
+      - label: 출발식
+        text: 완전 발달 유동의 힘의 균형
+        tex: '\frac{\Delta P}{L} = \frac{2\tau}{r}'
+      - label: 가정
+        text: '층류이고 뉴턴 유체이므로 전단응력이 속도 기울기에 비례합니다. $r$이 커질수록 $u$가 줄어들어 음의 부호가 붙습니다.'
+        tex: '\tau = -\mu\frac{du}{dr}'
+      - label: 대입과 적분
+        text: '두 식에서 $\tau$를 지우고 $r$에 대해 적분합니다.'
+        tex: '\frac{du}{dr} = -\frac{\Delta P}{2\mu L}\,r \quad\Rightarrow\quad u = -\frac{\Delta P}{4\mu L}\,r^2 + C_1'
+      - label: 경계 조건
+        text: '벽에서 속도가 0이라는 점착 조건으로 적분 상수를 정합니다.'
+        tex: 'u\big|_{r=D/2} = 0 \quad\Rightarrow\quad C_1 = \frac{\Delta P\,D^2}{16\mu L}'
+      - label: 속도 분포
+        text: '중심 속도 $U_c = \Delta P\,D^2/16\mu L$인 포물선입니다.'
+        tex: 'u(r) = \frac{\Delta P\,D^2}{16\mu L}\left[1 - \left(\frac{2r}{D}\right)^2\right]'
+      - label: 유량
+        text: '넓이 $dA = 2\pi r\,dr$인 고리로 나누어 적분합니다.'
+        tex: 'Q = \int_0^{D/2} u\,2\pi r\,dr = 2\pi U_c\left[\frac{r^2}{2} - \frac{r^4}{D^2}\right]_0^{D/2} = \frac{\pi D^2}{8}\,U_c'
+      - label: 결과식
+        text: '$U_c$를 넣으면 유량이 지름의 네제곱에 비례합니다.'
+        tex: 'Q = \frac{\pi D^4\,\Delta P}{128\,\mu L}'
+  - id: laminar-friction-factor
+    title: 층류의 마찰계수 f = 64/Re와 손실수두
+    steps:
+      - label: 출발식
+        text: '하겐–푸아죄유 법칙에 $Q = U\,\pi D^2/4$를 넣어 평균 속도로 씁니다.'
+        tex: '\Delta P = \frac{128\,\mu LQ}{\pi D^4} = \frac{32\,\mu LU}{D^2}'
+      - label: 무차원화
+        text: '양변을 동압 $\tfrac12\rho U^2$로 나눕니다.'
+        tex: '\frac{\Delta P}{\tfrac12\rho U^2} = \frac{32\,\mu LU/D^2}{\tfrac12\rho U^2} = 64\,\frac{\mu}{\rho UD}\,\frac{L}{D}'
+      - label: 레이놀즈 수
+        text: '$\mu/\rho UD$는 레이놀즈 수의 역수입니다.'
+        tex: '\frac{\Delta P}{\tfrac12\rho U^2} = \frac{64}{Re}\,\frac{L}{D}'
+      - label: 마찰계수
+        text: '$L/D$ 앞의 무차원 수를 마찰계수 $f$라 부릅니다.'
+        tex: '\Delta P = f\,\frac{L}{D}\,\frac12\rho U^2,\qquad f = \frac{64}{Re}'
+      - label: 결과식
+        text: '$\rho g$로 나누면 에너지 방정식에 들어가는 손실수두입니다.'
+        tex: 'h_L = \frac{\Delta P}{\rho g} = f\,\frac{L}{D}\,\frac{U^2}{2g}'
+examples:
+  - id: ex-8-1
+    source: 자체 예제
+    question: |
+      밀도 $880\ \text{kg/m}^3$, 점성계수 $0.12\ \text{Pa·s}$인 기름이 지름 $30\ \text{mm}$, 길이 $12\ \text{m}$의 수평 원관을 $0.6\ \text{L/s}$로 흐릅니다. 유동 영역을 판별하고 압력강하, 중심 속도, 벽면 전단응력, 입구 길이를 구하세요.
+    solution: |
+      **유동 영역**: 평균 속도와 레이놀즈 수를 먼저 구합니다.
+
+      $$U = \frac{Q}{\pi D^2/4} = \frac{0.6\times10^{-3}}{\pi(0.03)^2/4} \approx 0.849\ \text{m/s},\qquad Re = \frac{\rho UD}{\mu} = \frac{880\times0.849\times0.03}{0.12} \approx 187$$
+
+      $Re < 2300$이므로 층류이고 $f = 64/Re \approx 0.343$입니다.
+
+      **압력강하**: 하겐–푸아죄유 법칙을 씁니다.
+
+      $$\Delta P = \frac{32\,\mu LU}{D^2} = \frac{32\times0.12\times12\times0.849}{(0.03)^2} \approx 4.35\times10^4\ \text{Pa} = 43.5\ \text{kPa}$$
+
+      $f\,(L/D)\,\tfrac12\rho U^2 = 0.343\times400\times317\ \text{Pa}$로 계산해도 같은 값입니다.
+
+      **중심 속도와 벽면 전단응력**: 층류에서는 $U_c = 2U \approx 1.70\ \text{m/s}$이고, 힘의 균형에서
+
+      $$\tau_w = \frac{\Delta P\,D}{4L} = \frac{4.35\times10^4\times0.03}{4\times12} \approx 27.2\ \text{Pa}$$
+
+      **입구 길이**: $l_e = 0.06\,Re\,D = 0.06\times187\times0.03 \approx 0.34\ \text{m}$입니다. 관 길이 $12\ \text{m}$에 견주어 짧으므로 관 전체를 완전 발달 유동으로 본 계산이 타당합니다.
+    answer: '층류($Re \approx 187$), $\Delta P \approx 43.5\ \text{kPa}$, $U_c \approx 1.70\ \text{m/s}$, $\tau_w \approx 27.2\ \text{Pa}$, $l_e \approx 0.34\ \text{m}$'
+  - id: ex-8-2
+    source: 자체 예제
+    question: |
+      $20\ ^\circ\text{C}$의 물($\rho = 998\ \text{kg/m}^3$, $\mu = 1.0\times10^{-3}\ \text{Pa·s}$)이 지름 $50\ \text{mm}$, 길이 $40\ \text{m}$의 수평 상용 강관($\varepsilon = 0.045\ \text{mm}$)을 $4\ \text{L/s}$로 흐릅니다. 마찰계수와 압력강하, 손실수두를 구하세요.
+    solution: |
+      **유동 영역**:
+
+      $$U = \frac{4\times10^{-3}}{\pi(0.05)^2/4} \approx 2.04\ \text{m/s},\qquad Re = \frac{998\times2.04\times0.05}{1.0\times10^{-3}} \approx 1.02\times10^5$$
+
+      난류이고 상대 조도는 $\varepsilon/D = 0.045/50 = 0.0009$입니다.
+
+      **마찰계수**: 콜브룩 식은 $f$가 양변에 있으므로 값을 가정해 되풀이합니다. $f = 0.02$에서 시작하면
+
+      $$\frac{1}{\sqrt f} = -2.0\log_{10}\!\left(\frac{0.0009}{3.7} + \frac{2.51}{1.02\times10^5\sqrt{0.02}}\right) \quad\Rightarrow\quad f \approx 0.0219$$
+
+      이 값을 다시 넣으면 $0.0218$이고 더는 변하지 않습니다. 무디 선도에서 읽어도 같은 값입니다.
+
+      **압력강하**: 동압은 $\tfrac12\rho U^2 = \tfrac12\times998\times(2.04)^2 \approx 2071\ \text{Pa}$입니다.
+
+      $$\Delta P = f\,\frac{L}{D}\,\frac12\rho U^2 = 0.0218\times\frac{40}{0.05}\times2071 \approx 3.61\times10^4\ \text{Pa} = 36.1\ \text{kPa}$$
+
+      **손실수두**: $h_L = \Delta P/\rho g = 3.61\times10^4/(998\times9.81) \approx 3.69\ \text{m}$입니다. 층류 식 $64/Re \approx 0.00063$을 잘못 쓰면 압력강하를 약 35분의 1로 작게 잡게 됩니다.
+    answer: '$f \approx 0.0218$, $\Delta P \approx 36.1\ \text{kPa}$, $h_L \approx 3.69\ \text{m}$'
+  - id: ex-8-3
+    source: 자체 예제
+    question: |
+      예제 8-2의 관($D = 50\ \text{mm}$, $L = 40\ \text{m}$, $f = 0.0218$)으로 아래 저수조의 물을 수면이 $8\ \text{m}$ 높은 위 저수조로 $4\ \text{L/s}$씩 올립니다. 관에는 모난 입구($K_L = 0.5$), 90° 엘보 2개(각 $0.3$), 완전히 연 글로브 밸브($10$), 출구($1.0$)가 있습니다. 펌프가 물에 주어야 할 수두와 동력을 구하세요. 두 저수조는 대기에 열려 있습니다.
+    solution: |
+      **에너지 방정식**: 두 수면을 단면 1, 2로 잡으면 압력은 모두 대기압이고 수면의 속도는 무시할 수 있습니다.
+
+      $$h_s = (z_2 - z_1) + h_L = (z_2 - z_1) + h_{L,M} + h_{L,m}$$
+
+      **주손실**: 속도수두는 $U^2/2g = (2.04)^2/(2\times9.81) \approx 0.212\ \text{m}$입니다.
+
+      $$h_{L,M} = f\,\frac{L}{D}\,\frac{U^2}{2g} = 0.0218\times800\times0.212 \approx 3.69\ \text{m}$$
+
+      **부차적 손실**: $\sum K_L = 0.5 + 2\times0.3 + 10 + 1.0 = 12.1$이므로
+
+      $$h_{L,m} = \sum K_L\,\frac{U^2}{2g} = 12.1\times0.212 \approx 2.56\ \text{m}$$
+
+      **펌프 수두와 동력**:
+
+      $$h_s = 8 + 3.69 + 2.56 \approx 14.25\ \text{m},\qquad \dot W = \rho gQ\,h_s = 998\times9.81\times0.004\times14.25 \approx 558\ \text{W}$$
+
+      부속의 손실은 곧은 관 $\sum K_L/f \approx 555$지름, 곧 약 $28\ \text{m}$에 해당합니다. 그 대부분이 글로브 밸브 하나에서 나옵니다.
+    answer: '$h_s \approx 14.2\ \text{m}$, $\dot W \approx 0.56\ \text{kW}$ (주손실 $3.69\ \text{m}$, 부차적 손실 $2.56\ \text{m}$)'
+  - id: ex-8-4
+    source: 자체 예제
+    question: |
+      밀도 $850\ \text{kg/m}^3$, 점성계수 $0.005\ \text{Pa·s}$인 기름이 단면 $80\ \text{mm}\times20\ \text{mm}$인 직사각형 덕트를 $1.6\times10^{-4}\ \text{m}^3/\text{s}$로 흐릅니다. 수력지름, 레이놀즈 수, 길이 $1\ \text{m}$당 압력강하를 구하세요. (종횡비 4인 직사각형의 층류 상수 $C = 72.9$)
+    solution: |
+      **수력지름**: 단면적 $A = 0.08\times0.02 = 1.6\times10^{-3}\ \text{m}^2$, 벽 둘레 $P_w = 2(0.08 + 0.02) = 0.2\ \text{m}$입니다.
+
+      $$D_h = \frac{4A}{P_w} = \frac{4\times1.6\times10^{-3}}{0.2} = 0.032\ \text{m}$$
+
+      **레이놀즈 수**: 평균 속도는 실제 단면적으로 구합니다.
+
+      $$U = \frac{Q}{A} = \frac{1.6\times10^{-4}}{1.6\times10^{-3}} = 0.1\ \text{m/s},\qquad Re_{D_h} = \frac{850\times0.1\times0.032}{0.005} = 544$$
+
+      층류이므로 $f = C/Re_{D_h} = 72.9/544 \approx 0.134$입니다.
+
+      **압력강하**:
+
+      $$\frac{\Delta P}{L} = \frac{f}{D_h}\,\frac12\rho U^2 = \frac{0.134}{0.032}\times\frac12\times850\times(0.1)^2 \approx 17.8\ \text{Pa/m}$$
+
+      원관의 $64$ 대신 $72.9$를 쓰는 만큼 같은 $Re_{D_h}$의 원관보다 마찰계수가 약 14 % 큽니다.
+    answer: '$D_h = 32\ \text{mm}$, $Re_{D_h} = 544$(층류), $\Delta P/L \approx 17.8\ \text{Pa/m}$'
+visuals:
+  - id: re-velocity-plot
+    kind: plot
+    title: 속도와 레이놀즈 수
+    section: 층류와 난류
+    predict:
+      q: '지름 $25\ \text{mm}$인 수도관에 $20\ ^\circ\text{C}$의 물이 평균 $1\ \text{m/s}$로 흐릅니다. 이 흐름은 층류일까요, 난류일까요?'
+      options:
+        - 층류
+        - 층류와 난류의 경계(천이)
+        - 난류
+      answer: 2
+      explain: '$Re = UD/\nu = 1\times0.025/(1.0\times10^{-6}) = 25000$으로 임계값 2300의 열 배가 넘습니다. 그림의 읽기 값처럼 이 관에서 물이 층류로 흐르려면 속도가 약 $0.09\ \text{m/s}$보다 느려야 하므로, 일상의 물 배관은 거의 언제나 난류입니다.'
+    caption: '관 지름을 정했을 때 평균 속도에 따른 레이놀즈 수입니다(두 축 모두 로그 눈금). 점선이 임계값 2300이고, 그 아래가 층류입니다. 동점성계수가 큰 기름은 같은 속도에서도 층류로 남고, 지름을 줄이면 세 곡선이 모두 내려갑니다.'
+    x: {label: '평균 속도 U (m/s)', min: 0.01, max: 10, log: true}
+    y: {label: '레이놀즈 수 Re', min: 1, max: 1000000, log: true}
+    param: {name: D, label: 관 지름 D, min: 5, max: 100, step: 5, value: 25, unit: mm}
+    consts: {nuw: 0.000001, nua: 0.000015, nuo: 0.0001}
+    curves:
+      - {label: '물 (ν = 1.0×10⁻⁶ m²/s)', expr: 'x * D / 1000 / nuw'}
+      - {label: '공기 (ν = 1.5×10⁻⁵ m²/s)', expr: 'x * D / 1000 / nua'}
+      - {label: '기름 (ν = 1.0×10⁻⁴ m²/s)', expr: 'x * D / 1000 / nuo'}
+      - {label: '임계 레이놀즈 수 2300', expr: '2300', dash: true}
+    readouts:
+      - {label: '물이 층류로 흐르는 최대 속도', expr: '2300 * nuw / (D / 1000)', unit: m/s}
+      - {label: '공기가 층류로 흐르는 최대 속도', expr: '2300 * nua / (D / 1000)', unit: m/s}
+      - {label: 'U = 1 m/s일 때 물의 Re', expr: '1 * D / 1000 / nuw'}
+  - id: pipe-entrance-figure
+    kind: schematic
+    title: 입구 영역과 완전 발달 영역
+    section: 입구 영역과 완전 발달 유동
+    figure: pipe-entrance
+    labels:
+      entrance: '입구 영역 (분포가 변함)'
+      developed: 완전 발달 영역
+      le: '입구 길이 l_e'
+      profile: '더는 변하지 않음'
+    caption: '입구의 균일한 분포가 벽의 경계층이 자라면서 바뀌고, 경계층이 관 중심에서 만난 뒤에는 같은 분포가 그대로 이어집니다. 그 지점까지의 거리가 입구 길이입니다.'
+  - id: entrance-length-plot
+    kind: plot
+    title: 레이놀즈 수와 입구 길이
+    section: 입구 영역과 완전 발달 유동
+    predict:
+      q: '$Re = 2000$인 층류와 $Re = 20000$인 난류 가운데, 입구 길이(지름의 배수)가 더 긴 쪽은 어느 것일까요?'
+      options:
+        - '$Re = 2000$인 층류'
+        - '$Re = 20000$인 난류'
+        - 둘이 비슷하다
+      answer: 0
+      explain: '층류는 $l_e/D = 0.06\times2000 = 120$, 난류는 $4.4\times20000^{1/6} \approx 23$입니다. 난류는 요동이 운동량을 빠르게 섞어 분포가 금방 자리 잡으므로, 레이놀즈 수가 열 배인데도 입구 길이는 5분의 1에 그칩니다.'
+    caption: '입구 길이를 지름의 배수로 나타냈습니다(두 축 모두 로그 눈금). 층류에서는 $Re$에 비례해 빠르게 길어지지만, 난류로 넘어가면 뚝 떨어진 뒤 $Re^{1/6}$로 아주 천천히 늘어납니다. 두 식이 겹친 $2300 \sim 4000$은 천이 구간입니다.'
+    x: {label: '레이놀즈 수 Re', min: 100, max: 100000, log: true}
+    y: {label: '입구 길이 l_e/D', min: 1, max: 1000, log: true}
+    curves:
+      - {label: '층류 l_e/D = 0.06 Re', expr: 'x <= 4000 ? 0.06 * x : NaN'}
+      - {label: '난류 l_e/D = 4.4 Re^(1/6)', expr: 'x >= 2300 ? 4.4 * x^(1/6) : NaN'}
+    readouts:
+      - {label: 'Re = 2000(층류)일 때 l_e/D', expr: '0.06 * 2000'}
+      - {label: 'Re = 20000(난류)일 때 l_e/D', expr: '4.4 * 20000^(1/6)'}
+  - id: shear-linear-plot
+    kind: plot
+    title: 반지름에 따른 전단응력
+    section: 힘의 균형과 벽면 전단응력
+    predict:
+      q: '완전 발달한 관 유동에서 전단응력은 관 중심에서 벽으로 가면서 어떻게 변할까요?'
+      options:
+        - 어디서나 같다
+        - '중심에서 0, 벽까지 직선으로 커진다'
+        - '중심에서 가장 크고 벽에서 0이 된다'
+      answer: 1
+      explain: '힘의 균형 $\Delta P/L = 2\tau/r$에서 $\Delta P/L$이 일정하므로 $\tau$는 $r$에 비례합니다. 그림에서 압력 기울기가 $800\ \text{Pa/m}$이면 벽에서 $4\ \text{Pa}$, 반지름의 절반에서 $2\ \text{Pa}$, 중심에서 0입니다.'
+    caption: '지름 $20\ \text{mm}$인 관에서 압력 기울기를 바꿔 봅니다. 전단응력 분포는 언제나 원점을 지나는 직선이고, 길이 $1\ \text{m}$ 구간의 압력 힘과 벽 마찰력은 늘 같은 값입니다. 이 균형에는 점성 법칙을 쓰지 않았으므로 난류에서도 그대로 성립합니다.'
+    x: {label: '반지름 방향 위치 r/(D/2)', min: 0, max: 1}
+    y: {label: '전단응력 τ (Pa)', min: 0, max: 10}
+    param: {name: g, label: '압력 기울기 ΔP/L', min: 100, max: 2000, step: 100, value: 800, unit: Pa/m}
+    consts: {D: 0.02}
+    curves:
+      - {label: '전단응력 τ = (ΔP/L)·r/2', expr: 'g * x * D / 4'}
+    readouts:
+      - {label: '벽면 전단응력 τ_w', expr: 'g * D / 4', unit: Pa}
+      - {label: '길이 1 m의 압력 힘 ΔP·πD²/4', expr: 'g * pi * D^2 / 4', unit: N}
+      - {label: '길이 1 m의 벽 마찰력 τ_w·πD·L', expr: 'g * D / 4 * pi * D', unit: N}
+  - id: laminar-flow-share-plot
+    kind: plot
+    title: 포물선 분포와 유량의 몫
+    section: 층류 속도 분포와 하겐–푸아죄유 법칙
+    predict:
+      q: '층류 원관에서 반지름의 절반 안쪽(단면적의 25 %)은 전체 유량의 몇 %를 나를까요?'
+      options:
+        - '25 %'
+        - '약 44 %'
+        - '약 75 %'
+      answer: 1
+      explain: '포물선 분포를 $r$까지 적분하면 유량의 몫은 $2(r/R)^2 - (r/R)^4$입니다. $r/R = 0.5$에서 $0.4375$이므로 넓이로는 4분의 1인 중심부가 유량의 약 44 %를 나릅니다. 벽 근처의 유체는 넓이는 넓지만 느립니다.'
+    caption: '층류의 속도 분포 $u/U_c = 1 - (r/R)^2$와, 중심에서 반지름 $r$까지의 원이 차지하는 넓이의 몫·유량의 몫입니다($R = D/2$). 유량 곡선이 넓이 곡선보다 위에 있는 만큼 빠른 중심부가 유량을 더 많이 나릅니다.'
+    x: {label: '반지름 방향 위치 r/R', min: 0, max: 1}
+    y: {label: '비 (–)', min: 0, max: 1.05}
+    curves:
+      - {label: '속도 u/U_c', expr: '1 - x^2'}
+      - {label: 'r 안쪽이 나르는 유량의 몫', expr: '2 * x^2 - x^4'}
+      - {label: 'r 안쪽의 넓이의 몫', expr: 'x^2', dash: true}
+    readouts:
+      - {label: 'r/R = 0.5 안쪽의 유량의 몫', expr: '2 * 0.5^2 - 0.5^4'}
+      - {label: 'r/R = 0.5 안쪽의 넓이의 몫', expr: '0.5^2'}
+      - {label: '평균 속도 U_ave/U_c', expr: '0.5'}
+  - id: hp-diameter-ratio-plot
+    kind: plot
+    title: 관 지름과 층류의 압력강하
+    section: 층류 속도 분포와 하겐–푸아죄유 법칙
+    predict:
+      q: '층류로 흐르는 관의 안쪽에 때가 끼어 지름이 10 % 줄었습니다. 같은 유량을 보내려면 압력강하는 얼마나 커져야 할까요?'
+      options:
+        - '약 10 %'
+        - '약 20 %'
+        - '약 50 %'
+      answer: 2
+      explain: '$\Delta P \propto Q/D^4$이므로 $1/0.9^4 \approx 1.52$배, 곧 약 52 % 늘어납니다. 그림의 읽기 값에서 유량 비가 1일 때 $D/D_0 = 0.9$의 압력강하 비가 1.52이고, $D/D_0 = 0.5$에서는 16입니다.'
+    caption: '처음 상태($D_0$, $Q_0$)의 압력강하를 1로 두고, 지름과 유량을 바꾸었을 때의 압력강하 비입니다(세로축은 로그 눈금). 유량에는 비례할 뿐이지만 지름에는 네제곱으로 반응합니다.'
+    x: {label: '지름 비 D/D_0', min: 0.5, max: 1.5}
+    y: {label: '압력강하 비 ΔP/ΔP_0', min: 0.05, max: 40, log: true}
+    param: {name: q, label: '유량 비 Q/Q_0', min: 0.5, max: 2, step: 0.25, value: 1}
+    curves:
+      - {label: '층류 ΔP ∝ Q/D⁴', expr: 'q / x^4'}
+      - {label: '지름을 바꾸지 않았을 때', expr: 'q', dash: true}
+    readouts:
+      - {label: 'D/D_0 = 0.9일 때 ΔP/ΔP_0', expr: 'q / 0.9^4'}
+      - {label: 'D/D_0 = 0.5일 때 ΔP/ΔP_0', expr: 'q / 0.5^4'}
+  - id: pressure-along-pipe-plot
+    kind: plot
+    title: 관을 따라 내려가는 압력
+    section: 마찰계수와 손실수두
+    predict:
+      q: '$\Delta P = f\,(L/D)\,\tfrac12\rho U^2$에는 $U^2$이 들어 있습니다. 층류로 흐르는 관에서 속도를 2배로 올리면 압력강하는 몇 배가 될까요?'
+      options:
+        - 2배
+        - 4배
+        - 8배
+      answer: 0
+      explain: '층류에서는 $f = 64/Re$가 속도에 반비례하므로 $U^2$과 곱하면 $\Delta P \propto U$입니다. 그림에서 $1\ \text{m/s}$일 때 $Re = 180$, $f \approx 0.356$, $\Delta P = 80\ \text{kPa}$이고, $2\ \text{m/s}$로 올리면 $f$가 $0.178$로 반이 되어 $\Delta P = 160\ \text{kPa}$로 2배에 그칩니다.'
+    caption: '밀도 $900\ \text{kg/m}^3$, 점성계수 $0.1\ \text{Pa·s}$인 기름이 지름 $20\ \text{mm}$의 수평 관을 층류로 흐를 때의 압력입니다. 점성을 무시한 베르누이 식은 압력이 그대로라고 하지만(점선), 실제로는 거리에 비례해 내려갑니다. 속도를 바꾸며 $Re$, $f$, $\Delta P$가 함께 어떻게 변하는지 읽어 보세요.'
+    x: {label: '입구에서의 거리 x (m)', min: 0, max: 10}
+    y: {label: '압력 P (kPa)', min: 0, max: 220}
+    param: {name: U, label: 평균 속도 U, min: 0.2, max: 2, step: 0.2, value: 1, unit: m/s}
+    consts: {rho: 900, mu: 0.1, D: 0.02}
+    curves:
+      - {label: '실제 유동 (점성 있음)', expr: '200 - 32 * mu * U * x / D^2 / 1000'}
+      - {label: '베르누이 식 (점성 무시)', expr: '200', dash: true}
+    readouts:
+      - {label: '레이놀즈 수 Re', expr: 'rho * U * D / mu'}
+      - {label: '마찰계수 f = 64/Re', expr: '64 / (rho * U * D / mu)'}
+      - {label: '10 m에서 ΔP = f (L/D) ½ρU²', expr: '64 / (rho * U * D / mu) * (10 / D) * 0.5 * rho * U^2 / 1000', unit: kPa}
+      - {label: '손실수두 h_L', expr: '64 / (rho * U * D / mu) * (10 / D) * U^2 / (2 * 9.81)', unit: m}
+  - id: turbulent-fluctuation-plot
+    kind: plot
+    title: 난류의 속도 요동
+    section: 난류의 요동과 전단응력
+    predict:
+      q: '요동 $u''$의 시간 평균은 정의에 따라 0입니다. 그러면 $u''^2$의 시간 평균도 0일까요?'
+      options:
+        - '0이다'
+        - '0보다 크다'
+        - '0보다 작다'
+      answer: 1
+      explain: '$u''$은 양과 음을 오가며 상쇄되지만 제곱은 늘 양수라 평균이 남습니다. 그림에서 난류 강도가 0.1이면 $\overline{u''} = 0$이지만 $\overline{u''^2} = 0.04\ \text{m}^2/\text{s}^2$입니다. 같은 까닭으로 $\overline{u''v''}$도 0이 아니어서 난류 전단응력이 생깁니다.'
+    caption: '난류의 한 점에서 잰 속도를 흉내 낸 예시 신호입니다(실제 난류는 훨씬 불규칙합니다). 시간 평균 $\bar u = 2\ \text{m/s}$(점선) 둘레로 흔들리며, 요동의 크기를 키워도 평균은 변하지 않습니다.'
+    x: {label: '시간 t (s)', min: 0, max: 1}
+    y: {label: '속도 u (m/s)', min: 0, max: 4}
+    param: {name: a, label: '난류 강도 √(u′² 평균)/ū', min: 0, max: 0.3, step: 0.02, value: 0.1}
+    consts: {ub: 2, c: 1.07211}
+    curves:
+      - {label: '순간 속도 u = ū + u′', expr: 'ub + a * ub * c * (sin(2 * pi * 3 * x) + 0.7 * sin(2 * pi * 7 * x + 1) + 0.5 * sin(2 * pi * 13 * x + 2.3))'}
+      - {label: '시간 평균 ū', expr: 'ub', dash: true}
+    readouts:
+      - {label: 'u′의 시간 평균', expr: '0', unit: m/s}
+      - {label: 'u′²의 시간 평균', expr: '(a * ub)^2', unit: m²/s²}
+      - {label: '요동의 크기 √(u′² 평균)', expr: 'a * ub', unit: m/s}
+  - id: pipe-profiles-figure
+    kind: schematic
+    title: 층류와 난류의 속도 분포
+    section: 난류 속도 분포
+    figure: pipe-profiles
+    labels:
+      laminar: '층류: 포물선'
+      turbulent: '난류: 가운데가 납작'
+      umax: '중심 속도 U_c'
+      mean: '평균 속도 U_ave'
+    caption: '같은 평균 속도라면 층류는 중심이 평균의 2배까지 뾰족하고, 난류는 요동이 운동량을 고르게 섞어 가운데가 납작합니다. 대신 난류는 벽 바로 옆에서 속도가 급하게 떨어져 벽면 전단응력이 큽니다.'
+  - id: power-law-profile-plot
+    kind: plot
+    title: 멱법칙 속도 분포
+    section: 난류 속도 분포
+    predict:
+      q: '층류에서는 평균 속도가 중심 속도의 0.5배입니다. 멱법칙 지수 $n = 7$인 난류에서는 몇 배일까요?'
+      options:
+        - '0.5배 (층류와 같다)'
+        - '약 0.65배'
+        - '약 0.82배'
+      answer: 2
+      explain: '멱법칙을 단면에 대해 적분하면 $U_{ave}/U_c = 2n^2/[(n+1)(2n+1)]$이고 $n = 7$에서 $0.817$입니다. 분포가 납작해서 평균이 중심값에 가깝습니다. $n$을 10으로 올리면 $0.866$까지 커집니다.'
+    caption: '중심 속도로 나눈 속도 분포입니다. 가로축 0이 관 중심, 1이 벽입니다. 지수 $n$을 키우면($Re$가 커지면) 난류 분포가 더 납작해지고 벽 근처의 기울기가 더 가팔라집니다. 점선의 층류 포물선과 견주어 보세요.'
+    x: {label: '반지름 방향 위치 r/R', min: 0, max: 1}
+    y: {label: '속도 ū/U_c', min: 0, max: 1.05}
+    param: {name: n, label: 멱법칙 지수 n, min: 6, max: 10, step: 1, value: 7}
+    curves:
+      - {label: '난류 (1 − r/R)^(1/n)', expr: '(1 - x)^(1 / n)'}
+      - {label: '층류 1 − (r/R)²', expr: '1 - x^2', dash: true}
+      - {label: '난류의 평균 속도 U_ave/U_c', expr: '2 * n^2 / ((n + 1) * (2 * n + 1))', dash: true}
+    readouts:
+      - {label: '난류 U_ave/U_c', expr: '2 * n^2 / ((n + 1) * (2 * n + 1))'}
+      - {label: '층류 U_ave/U_c', expr: '0.5'}
+  - id: moody-plot
+    kind: plot
+    title: 무디 선도
+    section: 주손실과 무디 선도
+    predict:
+      q: '상대 조도 $\varepsilon/D = 0.01$인 거친 관에서 레이놀즈 수를 $10^6$에서 $10^7$으로 열 배 올리면 마찰계수는 어떻게 될까요?'
+      options:
+        - '층류처럼 10분의 1로 줄어든다'
+        - '절반쯤으로 줄어든다'
+        - 거의 변하지 않는다
+      answer: 2
+      explain: '거친 관에서 $Re$가 충분히 크면 거칠기가 점성저층 밖으로 드러나 $f$가 $\varepsilon/D$만으로 정해집니다(완전 난류). 그림에서 $\varepsilon/D = 0.01$일 때 $f$는 $10^6$에서 $0.0380$, $10^7$에서 $0.0379$로 사실상 같습니다. 이 영역에서는 $\Delta P \propto U^2$입니다.'
+    caption: '콜브룩 식으로 그린 마찰계수입니다(두 축 모두 로그 눈금). 슬라이더로 상대 조도를 바꾸면 난류 곡선이 위아래로 움직이고, 오른쪽으로 갈수록 수평해집니다. 점선은 매끈한 관($\varepsilon = 0$)으로, 매끈해도 마찰계수는 0이 아닙니다. 층류 직선 $64/Re$는 $Re < 2300$에서만 쓰입니다.'
+    x: {label: '레이놀즈 수 Re', min: 600, max: 100000000, log: true}
+    y: {label: '마찰계수 f', min: 0.008, max: 0.1, log: true}
+    param: {name: k, label: '상대 조도 ε/D (×10⁻³)', min: 0.5, max: 20, step: 0.5, value: 10}
+    curves:
+      - label: '층류 64/Re (Re < 2300에서만)'
+        expr: '64 / x'
+      - label: '난류: 콜브룩 식 (슬라이더의 ε/D)'
+        expr: 'x >= 2300 ? 1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/x))/x))/x))/x))/x))^2 : NaN'
+      - label: '난류: 매끈한 관 (ε = 0)'
+        expr: 'x >= 2300 ? 1/(-2*log10(0/3.7 + 2.51*(-2*log10(0/3.7 + 2.51*(-2*log10(0/3.7 + 2.51*(-2*log10(0/3.7 + 2.51*(-2*log10(0/3.7 + 2.51*7/x))/x))/x))/x))/x))^2 : NaN'
+        dash: true
+    readouts:
+      - label: 'Re = 10⁵일 때 f'
+        expr: '1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/1e5))/1e5))/1e5))/1e5))/1e5))^2'
+      - label: 'Re = 10⁶일 때 f'
+        expr: '1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/1e6))/1e6))/1e6))/1e6))/1e6))^2'
+      - label: 'Re = 10⁷일 때 f'
+        expr: '1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/1e7))/1e7))/1e7))/1e7))/1e7))^2'
+      - label: '완전 난류의 f = [1.14 + 2 log(D/ε)]⁻²'
+        expr: '(1.14 + 2 * log10(1000 / k))^(-2)'
+  - id: dp-velocity-plot
+    kind: plot
+    title: 속도와 압력강하 — 층류에서 난류로
+    section: 주손실과 무디 선도
+    predict:
+      q: '매끈한 관을 난류로 흐르는 물의 속도를 $1\ \text{m/s}$에서 $2\ \text{m/s}$로 2배 올리면 압력강하는 약 몇 배가 될까요?'
+      options:
+        - '2배 (층류와 같다)'
+        - '약 3.4배'
+        - 8배
+      answer: 1
+      explain: '난류에서는 $f$가 속도에 따라 조금만 줄어들어 $\Delta P$가 $U$의 1.75 ~ 2제곱에 비례합니다. 그림의 매끈한 관($\varepsilon/D = 0$)에서 $0.65\ \text{kPa/m}$가 $2.19\ \text{kPa/m}$로 약 3.4배가 되고, 조도를 키우면 4배에 가까워집니다. 층류의 2배와 견주어 보세요.'
+    caption: '$20\ ^\circ\text{C}$의 물이 지름 $20\ \text{mm}$인 관을 흐를 때 길이 $1\ \text{m}$당 압력강하입니다(두 축 모두 로그 눈금). 약 $0.12\ \text{m/s}$($Re = 2300$)에서 난류로 바뀌면 압력강하가 뛰어오르고 기울기도 가팔라집니다. 점선은 층류 식을 그대로 연장한 것입니다.'
+    x: {label: '평균 속도 U (m/s)', min: 0.02, max: 3, log: true}
+    y: {label: '길이당 압력강하 ΔP/L (kPa/m)', min: 0.001, max: 20, log: true}
+    param: {name: k, label: '상대 조도 ε/D (×10⁻³)', min: 0, max: 20, step: 1, value: 0}
+    consts: {rho: 998, mu: 0.001, D: 0.02, c: 19960}
+    curves:
+      - label: '실제: 층류 → 난류(콜브룩 식)'
+        expr: 'c * x < 2300 ? 32 * mu * x / D^2 / 1000 : 1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/(c*x)))/(c*x)))/(c*x)))/(c*x)))/(c*x)))^2 / D * 0.5 * rho * x^2 / 1000'
+      - label: '층류 식의 연장 ΔP ∝ U'
+        expr: '32 * mu * x / D^2 / 1000'
+        dash: true
+    readouts:
+      - label: 'U = 1 m/s일 때 ΔP/L'
+        expr: '1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/c))/c))/c))/c))/c))^2 / D * 0.5 * rho * 1^2 / 1000'
+        unit: kPa/m
+      - label: 'U = 2 m/s일 때 ΔP/L'
+        expr: '1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/(2*c)))/(2*c)))/(2*c)))/(2*c)))/(2*c)))^2 / D * 0.5 * rho * 2^2 / 1000'
+        unit: kPa/m
+      - label: '속도 2배에 압력강하는 몇 배'
+        expr: '(1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/(2*c)))/(2*c)))/(2*c)))/(2*c)))/(2*c)))^2 * 4) / (1/(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*(-2*log10(k/1000/3.7 + 2.51*7/c))/c))/c))/c))/c))^2)'
+  - id: pipe-loss-figure
+    kind: schematic
+    title: 주손실과 부차적 손실
+    section: 부차적 손실
+    figure: pipe-loss
+    labels:
+      major: '주손실: 곧은 관의 마찰'
+      minor: '부차적 손실: 밸브·엘보'
+      p1: 'P_1'
+      p2: 'P_2'
+      l: '길이 L'
+      d: '지름 D'
+    caption: '단면 1과 2 사이에서 잃는 압력은 곧은 관의 벽 마찰(주손실)과 부속에서의 손실(부차적 손실)을 더한 값입니다. 주손실은 $f\,(L/D)$, 부차적 손실은 $K_L$을 동압에 곱해 구합니다.'
+  - id: minor-equivalent-plot
+    kind: plot
+    title: 부속의 손실은 곧은 관 몇 지름과 같은가
+    section: 부차적 손실
+    predict:
+      q: '완전히 연 글로브 밸브($K_L = 10$) 하나의 손실은 마찰계수 $f = 0.02$인 곧은 관 몇 지름 길이의 손실과 같을까요?'
+      options:
+        - '5지름'
+        - '50지름'
+        - '500지름'
+      answer: 2
+      explain: '$f\,(L/D) = K_L$에서 $L/D = 10/0.02 = 500$입니다. 그림에서 $\sum K_L = 10$의 수평선이 주손실 직선과 $L/D = 500$에서 만납니다. 지름 $50\ \text{mm}$ 관이라면 밸브 하나가 곧은 관 $25\ \text{m}$와 맞먹으므로 "부차적"이라는 이름과 달리 작지 않습니다.'
+    caption: '손실을 동압 $\tfrac12\rho U^2$의 배수로 나타냈습니다($f = 0.02$). 주손실은 관 길이에 비례해 자라고, 부차적 손실은 길이와 무관한 일정한 값입니다. 두 선이 만나는 곳보다 짧은 배관에서는 부속의 손실이 더 큽니다.'
+    x: {label: '관 길이 L/D', min: 0, max: 1000}
+    y: {label: '손실 ΔP/(½ρU²)', min: 0, max: 42}
+    param: {name: K, label: '손실계수의 합 ΣK_L', min: 0, max: 20, step: 1, value: 10}
+    consts: {f: 0.02}
+    curves:
+      - {label: '주손실 f·L/D', expr: 'f * x'}
+      - {label: '부차적 손실 ΣK_L', expr: 'K', dash: true}
+      - {label: '전체 손실', expr: 'f * x + K'}
+    readouts:
+      - {label: '부속과 같은 손실을 내는 관 길이 L/D', expr: 'K / f'}
+      - {label: 'L/D = 100인 배관에서 부차적 손실의 몫', expr: 'K / (f * 100 + K)'}
+  - id: duct-aspect-plot
+    kind: plot
+    title: 직사각형 관의 종횡비와 압력강하
+    section: 비원형 관과 유량 측정
+    predict:
+      q: '단면적이 같은 원관과 정사각형 관에 같은 유량을 층류로 보냅니다. 압력강하가 더 큰 쪽은 어느 것일까요?'
+      options:
+        - 원관
+        - 정사각형 관
+        - 둘이 같다
+      answer: 1
+      explain: '정사각형은 넓이가 같은 원보다 벽 둘레가 길어 수력지름이 원 지름의 $0.89$배로 작습니다. $C = 56.9$가 $64$보다 작은 것을 감안해도 압력강하는 원관의 약 $1.13$배입니다. 종횡비 4에서는 약 $2.3$배, 10에서는 약 $5.1$배로 납작할수록 손실이 커집니다.'
+    caption: '단면적과 유량을 같게 두고 직사각형의 종횡비만 바꾸었습니다. 넓이가 같은 원관의 지름 $D$에 대한 수력지름의 비와, 원관에 대한 층류 압력강하의 비입니다($C$는 표의 값을 잇는 곡선으로 계산). 납작할수록 벽이 가까워져 수력지름이 줄고 손실이 커집니다.'
+    x: {label: '종횡비 a/b', min: 1, max: 10}
+    y: {label: '원관에 대한 비', min: 0, max: 6}
+    curves:
+      - {label: '수력지름 비 D_h/D', expr: 'sqrt(pi * x) / (x + 1)'}
+      - {label: '층류 압력강하 비 (원관 = 1)', expr: '96 * (1 - 1.3553 / x + 1.9467 / x^2 - 1.7012 / x^3 + 0.9564 / x^4 - 0.2537 / x^5) / 64 * (x + 1)^2 / (pi * x)'}
+      - {label: '원관', expr: '1', dash: true}
+    readouts:
+      - {label: '정사각형(a/b = 1)의 D_h/D', expr: 'sqrt(pi) / 2'}
+      - {label: '정사각형의 압력강하 비', expr: '56.9 / 64 * 4 / pi'}
+      - {label: 'a/b = 4의 압력강하 비', expr: '72.9 / 64 * 25 / (4 * pi)'}
+  - id: orifice-flow-plot
+    kind: plot
+    title: 오리피스 유량계의 이상 유량과 실제 유량
+    section: 비원형 관과 유량 측정
+    predict:
+      q: '오리피스에서 잰 압력차를 베르누이 식(손실 없음)에 넣어 구한 유량은 실제 유량과 견주어 어떨까요?'
+      options:
+        - 실제보다 작다
+        - 실제와 거의 같다
+        - '실제보다 훨씬 크다'
+      answer: 2
+      explain: '오리피스를 지난 흐름은 구멍보다 더 좁게 수축하고 박리로 에너지를 잃으므로 실제 유량은 이상 유량의 약 0.6배입니다. 그림에서 $\beta = 0.5$, 압력차 $20\ \text{kPa}$일 때 이상 유량은 $3.21\ \text{L/s}$이지만 실제는 $1.96\ \text{L/s}$입니다. 그래서 유량계수 $C_o$로 보정합니다.'
+    caption: '지름 $50\ \text{mm}$인 관에 놓인 오리피스로 물의 유량을 잴 때, 측정한 압력차와 유량의 관계입니다. 점선은 손실을 무시한 이상 유량, 실선은 유량계수 $C_o = 0.61$(대표값)을 곱한 실제 유량입니다. 지름비 $\beta$를 바꾸면 같은 압력차가 가리키는 유량이 달라집니다.'
+    x: {label: '압력차 P_1 − P_2 (kPa)', min: 0, max: 50}
+    y: {label: '유량 Q (L/s)', min: 0, max: 12}
+    param: {name: b, label: '지름비 β = D_2/D_1', min: 0.3, max: 0.7, step: 0.05, value: 0.5}
+    consts: {rho: 998, D1: 0.05, Co: 0.61}
+    curves:
+      - {label: '실제 유량 Q = C_o·Q_ideal', expr: 'Co * pi * (b * D1)^2 / 4 * sqrt(2 * x * 1000 / (rho * (1 - b^4))) * 1000'}
+      - {label: '이상 유량 Q_ideal', expr: 'pi * (b * D1)^2 / 4 * sqrt(2 * x * 1000 / (rho * (1 - b^4))) * 1000', dash: true}
+    readouts:
+      - {label: '20 kPa일 때 이상 유량', expr: 'pi * (b * D1)^2 / 4 * sqrt(2 * 20000 / (rho * (1 - b^4))) * 1000', unit: L/s}
+      - {label: '20 kPa일 때 실제 유량', expr: 'Co * pi * (b * D1)^2 / 4 * sqrt(2 * 20000 / (rho * (1 - b^4))) * 1000', unit: L/s}

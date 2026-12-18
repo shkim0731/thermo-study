@@ -1,5 +1,6 @@
 import Link from "next/link";
-import CourseFlow from "@/components/CourseFlow";
+import CourseFlow, { flowShort } from "@/components/CourseFlow";
+import { sub as subscript } from "@/components/visual/rich";
 import NavLink from "@/components/NavLink";
 import { subHref, subItems } from "@/lib/chapterNav";
 import { chapterSlug, type Module } from "@/lib/content/load";
@@ -93,7 +94,7 @@ export default function ChapterShell({ m, index, sub, children }: { m: Module; i
               <CourseFlow flow={m.flow} active={stage.id} className="hidden w-[230px] flex-none sm:block" />
               <span className="min-w-0 text-[14px] leading-snug">
                 <span className="block text-mute">
-                  {m.flow.given.label} → {m.flow.want.label} · <b className="text-hot">{stage.title}</b>
+                  {subscript(flowShort(m.flow))} · <b className="text-hot">{stage.title}</b>
                 </span>
                 <b className="block text-[15px]">{role.question}</b>
               </span>

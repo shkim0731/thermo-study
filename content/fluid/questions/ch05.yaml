@@ -1,0 +1,309 @@
+# 유체역학 5장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-05-ox-001
+  type: ox
+  chapters: [5]
+  difficulty: 1
+  keywords: [cv-mass-conservation, integral-continuity]
+  source: 자체
+  inChapter: true
+  q: 정상유동에서는 유체가 압축성이더라도 검사체적에 들어오는 질량유량의 합과 나가는 질량유량의 합이 같다.
+  answer: true
+  explain: '정상유동이면 $dM_{cv}/dt = 0$이므로 $\sum \dot m_{in} = \sum \dot m_{out}$입니다. 압축성이면 체적유량 $Q$는 달라질 수 있지만 질량유량은 같습니다.'
+- id: fluid-05-ox-002
+  type: ox
+  chapters: [5]
+  difficulty: 1
+  keywords: [integral-continuity, section-mean-velocity]
+  source: 자체
+  inChapter: true
+  q: 비압축성 정상유동에서 원관의 지름이 절반으로 줄면 단면 평균 속도는 2배가 된다.
+  answer: false
+  explain: '$A_1U_1 = A_2U_2$이고 단면적은 지름의 제곱에 비례하므로, 지름이 절반이면 단면적이 $\tfrac14$이 되어 평균 속도는 4배가 됩니다.'
+- id: fluid-05-ox-003
+  type: ox
+  chapters: [5]
+  difficulty: 1
+  keywords: [linear-momentum-eq, momentum-flux]
+  source: 자체
+  inChapter: true
+  q: 단면적이 일정한 굽은 관을 유체가 일정한 속력으로 지나면 운동량 유량이 변하지 않으므로, 운동량을 바꾸는 데 필요한 힘은 없다.
+  answer: false
+  explain: 운동량은 벡터라서 속력이 같아도 방향이 바뀌면 운동량 유량이 변합니다. 선운동량 방정식을 성분별로 쓰면 각 방향에서 그 변화만큼의 힘이 필요합니다.
+- id: fluid-05-ox-004
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [cv-forces, anchoring-force]
+  source: 자체
+  inChapter: true
+  q: 선운동량 방정식의 압력 힘을 게이지압으로 계산해도 되는 까닭은, 대기압이 닫힌 검사면 전체에 고르게 작용해 합력이 0이기 때문이다.
+  answer: true
+  explain: 고른 압력이 닫힌 면 전체에 작용하면 합력이 0입니다. 그래서 모든 압력에서 대기압을 뺀 게이지압만으로 힘을 계산해도 결과가 같습니다.
+- id: fluid-05-ox-005
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [linear-momentum-eq, cv-forces, finite-cv]
+  source: 자체
+  inChapter: true
+  q: 선운동량 방정식은 점성력을 무시한 식이므로 마찰이 있는 실제 유동에는 쓸 수 없다.
+  answer: false
+  explain: '선운동량 방정식은 $ma = \sum F$를 수송정리로 옮긴 식이라 어떤 힘도 버리지 않습니다. 점성에 의한 전단은 벽이 유체에 주는 힘에 포함되어 우변에 들어갑니다. 점성력을 무시한 식은 3장의 베르누이 식입니다.'
+- id: fluid-05-ox-006
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [moving-cv, relative-velocity-w]
+  source: 자체
+  inChapter: true
+  q: 분류와 같은 방향으로 분류 속도의 절반으로 움직이는 날개가 받는 힘은, 같은 날개가 멈춰 있을 때의 절반이다.
+  answer: false
+  explain: '힘은 상대 속도의 제곱 $W^2 = (U_1 - U_{cv})^2$에 비례합니다. 상대 속도가 절반이면 날개에 닿는 질량유량도, 유체 1 kg의 운동량 변화도 절반이 되어 힘은 $\tfrac14$입니다.'
+- id: fluid-05-ox-007
+  type: ox
+  chapters: [5]
+  difficulty: 2
+  keywords: [mechanical-energy-eq, head-loss]
+  source: 자체
+  inChapter: true
+  q: '펌프나 터빈이 없는 정상 비압축성 실제 유동에서 $P/\rho + \tfrac12U^2 + gz$는 흐름을 따라 늘어날 수 없다.'
+  answer: true
+  explain: '역학적 에너지 방정식에서 $w_{shaft} = 0$이면 출구 값은 입구 값에서 손실을 뺀 것이고, 손실은 열역학 제2법칙 때문에 항상 0 이상입니다. 손실이 0일 때만 일정하게 유지됩니다(베르누이 식).'
+
+- id: fluid-05-mc-001
+  type: mc
+  chapters: [5]
+  difficulty: 1
+  keywords: [finite-cv, linear-momentum-eq]
+  source: 자체
+  inChapter: true
+  q: '레이놀즈 수송정리에 $b = \vec U$를 넣어 선운동량 방정식을 만들 때, 좌변 $DB_{sys}/Dt$를 힘의 합으로 바꿔 주는 법칙은?'
+  options:
+    - 질량 보존 법칙
+    - 뉴턴의 제2법칙
+    - 열역학 제1법칙
+    - 열역학 제2법칙
+  answer: 1
+  explain: '$b = \vec U$이면 $B$는 계의 운동량이고, 그 변화율이 계에 작용하는 외력의 합과 같다는 것이 뉴턴의 제2법칙입니다. $b = 1$에는 질량 보존, $b = e$에는 열역학 제1법칙이 짝이 됩니다.'
+- id: fluid-05-mc-002
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [cv-forces, linear-momentum-eq]
+  source: 자체
+  inChapter: true
+  q: 관 속 유동에 선운동량 방정식을 쓸 때, 벽면의 점성 전단응력은 식의 어디에 나타나는가?
+  options:
+    - 점성력은 무시하므로 어디에도 나타나지 않는다
+    - 검사면을 넘는 운동량 유량 항에 들어간다
+    - 벽이 유체에 주는 힘의 일부로 우변에 들어간다
+    - 입구·출구 단면의 압력 힘에 더해진다
+  answer: 2
+  explain: 검사체적 해석은 힘을 하나도 버리지 않습니다. 고체 벽이 유체에 주는 힘은 벽면 압력과 전단응력을 합친 것이며, 이것이 고정력·반력으로 한꺼번에 우변에 나타납니다.
+- id: fluid-05-mc-003
+  type: mc
+  chapters: [5]
+  difficulty: 3
+  keywords: [anchoring-force, cv-forces]
+  source: 자체
+  inChapter: true
+  q: 수평 관 끝에 이어진 노즐이 물을 대기로 분출합니다(마찰 무시). 노즐과 관의 이음매가 받는 힘에 대한 설명으로 옳은 것은?
+  options:
+    - 분출의 반작용으로 노즐이 관 쪽으로 밀리므로 이음매는 눌린다
+    - 입구의 압력 힘이 운동량 증가분보다 커서 노즐이 하류로 밀리므로 이음매는 당겨진다
+    - 압력 힘과 운동량 증가분이 정확히 같아 이음매는 힘을 받지 않는다
+    - 유량이 작을 때는 당겨지고 클 때는 눌린다
+  answer: 1
+  explain: '운동량 식 $\dot m(U_2 - U_1) = P_1A_1 - F_A$에 베르누이 식의 $P_1$을 넣으면 $F_A = \tfrac12\rho A_1(U_2 - U_1)^2$으로 유량과 관계없이 항상 양수입니다. 남는 압력 힘이 노즐을 하류로 밀어내므로 이음매는 당겨집니다.'
+- id: fluid-05-mc-004
+  type: mc
+  chapters: [5]
+  difficulty: 1
+  keywords: [relative-velocity-w, moving-cv, deforming-cv]
+  source: 자체
+  inChapter: true
+  q: 움직이는 검사체적의 검사면을 넘는 질량유량을 계산할 때 면적분에 넣는 속도는?
+  options:
+    - '지면에서 본 유체의 속도 $\vec U$'
+    - '검사체적의 속도 $\vec U_{cv}$'
+    - '검사면에 대한 유체의 상대 속도 $\vec W = \vec U - \vec U_{cv}$'
+    - '두 속도의 합 $\vec U + \vec U_{cv}$'
+  answer: 2
+  explain: '검사면을 실제로 넘나드는 양은 검사면에 올라탄 관찰자가 보는 속도로 정해집니다. 유체와 검사면이 같은 속도로 움직이면 $\vec W = 0$이어서 아무것도 넘지 않습니다.'
+- id: fluid-05-mc-005
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [energy-eq-cv, shaft-work-rate]
+  source: 자체
+  inChapter: true
+  q: '에너지 방정식의 유출 항에 $e = i + \tfrac12U^2 + gz$ 말고 $P/\rho$가 더 들어가는 까닭은?'
+  options:
+    - 유체가 압축성이어서 밀도 변화를 보정해야 하기 때문에
+    - 검사면에서 압력이 하는 일을 좌변의 유출 항으로 옮겨 합쳤기 때문에
+    - 축일을 단위 질량당으로 나타낸 항이기 때문에
+    - 점성 마찰로 잃는 에너지를 나타내는 항이기 때문에
+  answer: 1
+  explain: '일은 축일과 검사면에서 압력이 하는 일로 나뉩니다. 압력이 하는 일 $-\int_{cs} P\,\vec U\cdot\hat n\,dA$를 좌변으로 옮기면 유체 1 kg이 $P/\rho$를 더 실어 나르는 꼴이 되고, $i + P/\rho$를 엔탈피로 묶습니다.'
+- id: fluid-05-mc-006
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [head-loss, mechanical-energy-eq]
+  source: 자체
+  inChapter: true
+  q: 역학적 에너지 방정식의 손실에 대한 설명으로 옳은 것은?
+  options:
+    - 에너지 보존이 깨져 사라진 에너지이다
+    - 역학적 에너지가 점성 때문에 내부에너지와 열로 바뀐 몫이다
+    - 펌프가 유체에 준 일 가운데 속도를 올리는 데 쓰인 몫이다
+    - 비압축성 유동에서는 항상 0이다
+  answer: 1
+  explain: '손실은 $i_{out} - i_{in} - q_{in}$으로, 에너지가 없어진 것이 아니라 쓸 수 있는 역학적 에너지가 내부에너지 증가와 밖으로 나간 열로 바뀐 것입니다. 마찰이 없을 때만 0이고 실제 유동에서는 양수입니다.'
+- id: fluid-05-mc-007
+  type: mc
+  chapters: [5]
+  difficulty: 2
+  keywords: [finite-cv]
+  source: 자체
+  inChapter: true
+  q: 유한 검사체적 해석만으로는 구할 수 없는 것은?
+  options:
+    - 굽은 관을 붙잡는 데 필요한 힘
+    - 탱크 수위가 올라가는 빠르기
+    - 관 단면 안의 속도 분포
+    - 손실수두가 주어졌을 때 펌프의 동력
+  answer: 2
+  explain: 적분형 보존식은 검사면에서의 값만으로 유량·힘·동력 같은 전체 값을 줍니다. 검사체적 안의 속도·압력 분포를 알려면 모든 점에서 성립하는 미분방정식(6장)이 필요합니다.
+
+- id: fluid-05-calc-001
+  type: calc
+  chapters: [5]
+  difficulty: 1
+  keywords: [integral-continuity, section-mean-velocity]
+  source: 자체
+  inChapter: true
+  q: '지름 {D1} mm인 관에 물이 평균 속도 {U1} m/s로 흐르다가 지름 {D2} mm인 관으로 좁아집니다. 좁은 관에서의 평균 속도는? (정상 비압축성 유동)'
+  params:
+    D1: { min: 60, max: 100, step: 20 }
+    D2: { min: 20, max: 40, step: 10 }
+    U1: { min: 1, max: 3, step: 0.5 }
+  answer: U1 * (D1 / D2)^2
+  unit: m/s
+  explain: '$A_1U_1 = A_2U_2$이고 단면적은 지름의 제곱에 비례하므로 $U_2 = U_1(D_1/D_2)^2$입니다. 좁은 관의 평균 속도 ≈ {answer} m/s.'
+- id: fluid-05-calc-002
+  type: calc
+  chapters: [5]
+  difficulty: 1
+  keywords: [cv-mass-conservation, deforming-cv]
+  source: 자체
+  inChapter: true
+  q: '수평 단면적이 {A} m²인 탱크에 물이 {Qin} L/s로 들어오고 {Qout} L/s로 나갑니다. 수위가 올라가는 속도는 몇 mm/s입니까?'
+  params:
+    A: { min: 0.5, max: 2, step: 0.5 }
+    Qin: { min: 4, max: 8, step: 1 }
+    Qout: { min: 1, max: 3, step: 1 }
+  answer: (Qin - Qout) / A
+  unit: mm/s
+  explain: '비압축성이므로 안에 쌓이는 체적의 증가율이 유량의 차이와 같습니다. $A\,dl/dt = Q_{in} - Q_{out}$에서 1 L/s를 1 m²로 나누면 1 mm/s이므로 수위 상승 속도 ≈ {answer} mm/s.'
+- id: fluid-05-calc-003
+  type: calc
+  chapters: [5]
+  difficulty: 1
+  keywords: [jet-impact-force, momentum-flux]
+  source: 자체
+  inChapter: true
+  q: '지름 {d} mm, 속도 {U} m/s인 물 분류가 고정된 평판에 수직으로 부딪힙니다. 평판이 받는 힘은? ($\rho = 1000\ \text{kg/m}^3$, 무게·마찰 무시)'
+  params:
+    d: { min: 20, max: 50, step: 10 }
+    U: { min: 5, max: 20, step: 5 }
+  answer: 1000 * pi / 4 * (d / 1000)^2 * U^2
+  unit: N
+  explain: '분류 방향의 운동량 유량 $\rho U^2A$가 판에서 0이 되므로 판이 받는 힘은 $F = \rho U^2A$입니다. $A = \pi d^2/4$를 넣으면 ≈ {answer} N.'
+- id: fluid-05-calc-004
+  type: calc
+  chapters: [5]
+  difficulty: 3
+  keywords: [anchoring-force, integral-continuity]
+  source: 자체
+  inChapter: true
+  q: '수평으로 놓인 지름 60 mm 관 끝의 노즐(출구 지름 {D2} mm)에서 물이 {Q} L/s로 대기 중에 분출됩니다. 마찰을 무시할 때 노즐을 붙잡는 데 필요한 고정력의 크기는? ($\rho = 1000\ \text{kg/m}^3$)'
+  params:
+    D2: { min: 20, max: 30, step: 5 }
+    Q: { min: 3, max: 6, step: 1 }
+  answer: 0.5 * 1000 * (pi / 4 * 0.06^2) * (Q / 1000 / (pi / 4 * (D2 / 1000)^2) - Q / 1000 / (pi / 4 * 0.06^2))^2
+  unit: N
+  explain: '연속 방정식으로 $U_1$, $U_2$를 구하고 베르누이 식으로 $P_1 = \tfrac12\rho(U_2^2 - U_1^2)$을 구한 뒤, 운동량 식 $\dot m(U_2 - U_1) = P_1A_1 - F_A$를 풉니다. 정리하면 $F_A = \tfrac12\rho A_1(U_2 - U_1)^2$이고 고정력 ≈ {answer} N.'
+- id: fluid-05-calc-005
+  type: calc
+  chapters: [5]
+  difficulty: 2
+  keywords: [moving-cv, relative-velocity-w, jet-impact-force]
+  source: 자체
+  inChapter: true
+  q: '속도 {U1} m/s, 단면적 5 cm²인 물 분류가 같은 방향으로 {Ucv} m/s로 움직이는 날개에 부딪혀 {th}° 꺾입니다. 날개가 받는 분류 방향의 힘은? ($\rho = 1000\ \text{kg/m}^3$, 무게·마찰 무시)'
+  params:
+    U1: { min: 20, max: 30, step: 5 }
+    Ucv: { min: 5, max: 10, step: 5 }
+    th: { min: 90, max: 180, step: 30 }
+  answer: 1000 * 0.0005 * (U1 - Ucv)^2 * (1 - cos(th * pi / 180))
+  unit: N
+  explain: '날개와 함께 움직이는 검사체적에서는 속도를 상대 속도 $W = U_1 - U_{cv}$로 씁니다. $F_x = \rho AW^2(1 - \cos\theta)$에 넣으면 ≈ {answer} N.'
+- id: fluid-05-calc-006
+  type: calc
+  chapters: [5]
+  difficulty: 2
+  keywords: [shaft-work-rate, head-loss, mechanical-energy-eq]
+  source: 자체
+  inChapter: true
+  q: '펌프가 물을 {Q} L/s씩, 수면이 {dz} m 더 높은 저수조로 올립니다. 두 수면은 대기에 열려 있고 관의 손실수두가 {hL} m일 때 펌프가 물에 주어야 하는 동력은? ($\rho = 1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    Q: { min: 10, max: 40, step: 10 }
+    dz: { min: 10, max: 30, step: 5 }
+    hL: { min: 2, max: 4, step: 1 }
+  answer: 9.81 * Q * (dz + hL) / 1000
+  unit: kW
+  explain: '두 수면에서 압력과 속도가 같으므로 수두 꼴의 에너지 식은 $h_s = \Delta z + h_L$이 됩니다. 동력은 $\dot W_{shaft} = \rho gQ\,h_s$ ≈ {answer} kW입니다.'
+
+- id: fluid-05-derive-001
+  type: derive
+  chapters: [5]
+  difficulty: 2
+  keywords: [jet-impact-force, linear-momentum-eq]
+  source: 자체
+  inChapter: true
+  q: '평판에 수직으로 부딪히는 분류가 판에 주는 힘 $F_x = \rho U^2A$를 유도하는 단계를 올바른 순서로 배열하세요.'
+  derivation: jet-plate-force
+  mode: order
+  explain: '선운동량 방정식에서 출발해 정상유동·대기압·무게 무시로 항을 줄이고, 들어오는 운동량 유량 $-\rho U^2A$와 나가는 운동량 유량 0을 넣어 $x$ 성분 식을 풉니다.'
+- id: fluid-05-derive-002
+  type: derive
+  chapters: [5]
+  difficulty: 1
+  keywords: [integral-continuity, cv-mass-conservation]
+  source: 자체
+  inChapter: true
+  q: '수송정리에서 $A_1U_1 = A_2U_2$를 얻는 유도에서 가려진 가정을 고르세요.'
+  derivation: cv-continuity-derivation
+  mode: assume
+  distractors:
+    - '유체에 점성이 없습니다: $\mu = 0$'
+    - '검사체적 안의 압력이 어디서나 같습니다: $P_1 = P_2$'
+    - '검사체적이 유체와 같은 속도로 움직입니다: $\vec W = 0$'
+  explain: '정상유동이어야 $dM_{cv}/dt = 0$이 되고, 단면에서 균일해야 질량유량을 $\rho AU$로 쓸 수 있습니다. 질량 보존은 점성이나 압력 분포와 관계없이 성립합니다.'
+- id: fluid-05-derive-003
+  type: derive
+  chapters: [5]
+  difficulty: 2
+  keywords: [head-loss, mechanical-energy-eq, energy-eq-cv]
+  source: 자체
+  inChapter: true
+  q: 에너지 방정식에서 역학적 에너지 방정식을 얻는 유도에서 가려진 단계(손실의 정의)를 고르세요.
+  derivation: mech-energy-loss
+  mode: fill
+  step: 3
+  distractors:
+    - '\text{loss} = i_{in} - i_{out} - q_{in}'
+    - '\text{loss} = h_{out} - h_{in} - q_{in}'
+    - '\text{loss} = i_{out} - i_{in} + w_{shaft}'
+  explain: '역학적 에너지가 아닌 항, 곧 내부에너지 증가 $i_{out} - i_{in}$에서 들어온 열 $q_{in}$을 뺀 것이 손실입니다. 마찰로 역학적 에너지가 줄면 그만큼 유체가 데워지거나 열로 빠져나갑니다.'

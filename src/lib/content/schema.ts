@@ -32,18 +32,21 @@ export const keywordMapSchema = z.object({
 
 /** 과목의 큰 흐름(예: 열 → 일). 그림은 CourseFlow.tsx가 그리고, 글은 여기서 받습니다 */
 export const flowParts = ["system", "balance", "limit", "cycle"] as const;
-export const legendMarks = ["heat", "work", "mass", "boundary", "hot", "cold", "state"] as const;
+export const legendMarks = ["heat", "work", "mass", "boundary", "hot", "cold", "state", "force", "pressure", "velocity", "wall"] as const;
 const flowEnd = z.object({ label: text, note: text });
 export const flowSchema = z.object({
   headline: text,
   tagline: text,
-  given: flowEnd,
-  want: flowEnd,
-  waste: flowEnd,
-  system: text,
-  sink: text,
+  // 열역학형 그림(주어진 것 → 장치 → 원하는 것, 아래로 버려지는 것)
+  given: flowEnd.optional(),
+  want: flowEnd.optional(),
+  waste: flowEnd.optional(),
+  system: text.optional(),
+  sink: text.optional(),
+  /** 사슬형 그림: 왼쪽에서 오른쪽으로 잇는 상자(nodes)와 끝에서 갈라지는 가지(ends). 단계는 on으로 켤 상자 id를 고릅니다 */
+  chain: z.object({ nodes: z.array(z.object({ id, label: text, note: text })).min(2).max(4), ends: z.array(z.object({ id, label: text, note: text })).min(1).max(3) }).optional(),
   /** 흐름의 단계: 그림의 어느 부분(part)을 맡는지, 어느 장이 속하는지 */
-  stages: z.array(z.object({ id, title: text, question: text, part: z.enum(flowParts), chapters: z.array(chapterNo).min(1) })).min(2).max(5),
+  stages: z.array(z.object({ id, title: text, question: text, part: z.enum(flowParts).optional(), on: z.array(id).optional(), chapters: z.array(chapterNo).min(1) })).min(2).max(5),
   /** 장별 역할: 이 장이 답하는 질문, 앞에서 받는 것, 다음에 넘기는 것 */
   roles: z.array(z.object({ chapter: chapterNo, question: text, takes: text, gives: text })),
   /** 그림 규칙(범례): 표시는 코드가 그리고 뜻은 여기서 */
@@ -239,6 +242,33 @@ export const SCHEMATIC_LABELS = {
   "refrig-ts": ["t", "s", "high", "low", "qin", "qout"],
   "brayton-ts": ["t", "s", "high", "low", "qin", "qout"],
   "air-cycles": ["p", "v", "otto", "diesel", "qin", "qout"],
+  // ── 유체역학 (SchematicFluid.tsx) ──
+  "shear-flow": ["top", "bottom", "u", "gap", "tau", "profile"],
+  capillary: ["tube", "h", "theta", "sigma", "liquid"],
+  hydrostatic: ["surface", "depth", "p0", "p", "note"],
+  "plane-force": ["surface", "gate", "fr", "centroid", "cp", "prism"],
+  buoyancy: ["body", "fb", "w", "displaced", "surface"],
+  "streamline-particle": ["s", "n", "p1", "p2", "weight", "velocity"],
+  pitot: ["static", "stagnation", "flow", "dh"],
+  venturi: ["a1", "a2", "u1", "u2", "p1", "p2"],
+  "free-jet": ["surface", "h", "jet", "u"],
+  "euler-lagrange": ["euler", "lagrange", "point", "particle"],
+  "flow-lines": ["streamline", "pathline", "streakline", "note"],
+  rtt: ["system", "cv", "in", "out", "t0", "t1"],
+  "momentum-cv": ["cv", "in", "out", "force", "p1", "p2"],
+  "jet-vane": ["jet", "vane", "force", "u"],
+  "energy-line": ["egl", "hgl", "loss", "pump", "datum"],
+  "fluid-element": ["translate", "stretch", "rotate", "shear"],
+  "element-forces": ["normal", "shear", "body", "dx", "dy"],
+  "plate-flows": ["couette", "poiseuille", "u", "dpdx", "h"],
+  "potential-flows": ["uniform", "source", "vortex"],
+  "model-prototype": ["model", "prototype", "geo", "kin", "dyn"],
+  "pipe-entrance": ["entrance", "developed", "le", "profile"],
+  "pipe-profiles": ["laminar", "turbulent", "umax", "mean"],
+  "pipe-loss": ["major", "minor", "p1", "p2", "l", "d"],
+  "drag-lift": ["flow", "drag", "lift", "pressure", "shear", "chord"],
+  "boundary-layer": ["laminar", "transition", "turbulent", "delta", "u", "x"],
+  separation: ["bluff", "streamlined", "wake", "sep"],
 } as const;
 type SchematicFigure = keyof typeof SCHEMATIC_LABELS;
 

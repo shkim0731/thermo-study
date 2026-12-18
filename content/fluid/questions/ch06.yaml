@@ -1,0 +1,309 @@
+# 유체역학 6장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-06-ox-001
+  type: ox
+  chapters: [6]
+  difficulty: 1
+  keywords: [vorticity, element-motion]
+  source: 자체
+  inChapter: true
+  q: 유선이 모두 곧은 평행선인 유동은 언제나 비회전 유동이다.
+  answer: false
+  explain: '단순 전단 유동 $u = ky$, $v = 0$은 유선이 평행한 직선이지만 $\omega_z = \tfrac12(\partial v/\partial x - \partial u/\partial y) = -k/2$로 유체 요소가 회전합니다. 회전 여부는 유선의 모양이 아니라 속도 기울기로 정해집니다.'
+- id: fluid-06-ox-002
+  type: ox
+  chapters: [6]
+  difficulty: 1
+  keywords: [diff-continuity]
+  source: 자체
+  inChapter: true
+  q: '비압축성 유동의 연속 방정식 $\nabla\cdot\vec U = 0$은 정상 유동에서만 성립하고, 비정상 유동에서는 $\partial\rho/\partial t$ 항을 따로 넣어야 한다.'
+  answer: false
+  explain: '밀도가 일정하면 $\partial\rho/\partial t = 0$이고 $\rho$를 미분 밖으로 꺼낼 수 있으므로, 속도가 시간에 따라 변하더라도 $\nabla\cdot\vec U = 0$이 그대로 성립합니다.'
+- id: fluid-06-ox-003
+  type: ox
+  chapters: [6]
+  difficulty: 2
+  keywords: [stream-function, irrotational-flow]
+  source: 자체
+  inChapter: true
+  q: 유동함수는 2차원 비압축성 유동이면 점성이 있거나 회전 유동이어도 정의할 수 있다.
+  answer: true
+  explain: '유동함수는 연속 방정식 $\partial u/\partial x + \partial v/\partial y = 0$만으로 정의되므로 비점성·비회전 조건이 필요 없습니다. 비회전 조건이 있어야 정의되는 것은 속도 퍼텐셜입니다.'
+- id: fluid-06-ox-004
+  type: ox
+  chapters: [6]
+  difficulty: 2
+  keywords: [euler-eq, navier-stokes]
+  source: 자체
+  inChapter: true
+  q: 오일러 방정식은 점성력을 버렸기 때문에 선형 미분방정식이 되어 해를 서로 더할 수 있다.
+  answer: false
+  explain: '점성 항을 버려도 가속도의 $(\vec U\cdot\nabla)\vec U$ 항이 남아 오일러 방정식은 여전히 비선형입니다. 선형이 되는 것은 비회전 조건까지 더해 $\nabla^2\phi = 0$으로 바꾼 퍼텐셜 유동입니다.'
+- id: fluid-06-ox-005
+  type: ox
+  chapters: [6]
+  difficulty: 2
+  keywords: [elementary-flows, vorticity]
+  source: 자체
+  inChapter: true
+  q: '속도가 $u_\theta = \Gamma/(2\pi r)$인 자유 와류는 유체가 원을 그리며 돌지만, 중심을 뺀 모든 곳에서 와도가 0이다.'
+  answer: true
+  explain: '와도는 $\zeta_z = \dfrac1r\dfrac{d(ru_\theta)}{dr}$인데 자유 와류에서는 $ru_\theta$가 일정하므로 0입니다. 요소는 원 궤도를 따라 옮겨 가지만 스스로 돌지는 않습니다. 강체처럼 도는 강제 와류($u_\theta = \Omega r$)는 와도가 $2\Omega$인 회전 유동입니다.'
+- id: fluid-06-ox-006
+  type: ox
+  chapters: [6]
+  difficulty: 2
+  keywords: [dalembert-paradox, cylinder-potential-flow]
+  source: 자체
+  inChapter: true
+  q: 달랑베르 역설은 퍼텐셜 유동 이론에 계산 오류가 있어서 원기둥의 항력이 0으로 나온다는 뜻이다.
+  answer: false
+  explain: '계산은 옳습니다. 점성을 버린 모델에서는 표면 압력이 앞뒤 대칭이 되어 항력이 정말로 0입니다. 역설은 이 결과가 실제와 다르다는 것이고, 항력을 설명하려면 버렸던 점성력(경계층과 박리)을 되살려야 한다는 것을 보여 줍니다.'
+- id: fluid-06-ox-007
+  type: ox
+  chapters: [6]
+  difficulty: 3
+  keywords: [navier-stokes, plate-poiseuille]
+  source: 자체
+  inChapter: true
+  q: 고정된 평행 평판 사이의 완전 발달 층류에서는 유체가 움직이고 있지만 유체 요소에 작용하는 알짜힘이 0이다.
+  answer: true
+  explain: '정상이고 $u = u(y)$뿐이므로 가속도 항이 모두 0입니다. 따라서 나비에–스토크스 방정식은 $0 = -\partial P/\partial x + \mu\,d^2u/dy^2$로 줄어, 압력 힘과 점성력이 정확히 비깁니다.'
+
+- id: fluid-06-mc-001
+  type: mc
+  chapters: [6]
+  difficulty: 1
+  keywords: [element-motion, diff-continuity]
+  source: 자체
+  inChapter: true
+  q: '유체 요소의 운동 가운데 비압축성 유동에서 합이 0이어야 하는 것은?'
+  options:
+    - '세 방향 선형 변형률의 합 $\partial u/\partial x + \partial v/\partial y + \partial w/\partial z$'
+    - '회전 각속도 $\tfrac12(\partial v/\partial x - \partial u/\partial y)$'
+    - '각변형률 $\partial v/\partial x + \partial u/\partial y$'
+    - '병진 속도 $u$, $v$, $w$의 합'
+  answer: 0
+  explain: '선형 변형률의 합은 체적 팽창률 $\nabla\cdot\vec U$이고, 비압축성이면 요소의 체적이 변하지 않으므로 0이어야 합니다. 회전과 각 변형은 체적을 바꾸지 않으므로 비압축성 유동에서도 0일 필요가 없습니다.'
+- id: fluid-06-mc-002
+  type: mc
+  chapters: [6]
+  difficulty: 1
+  keywords: [euler-eq, navier-stokes]
+  source: 자체
+  inChapter: true
+  q: '$ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$ 가운데 오일러 방정식이 버린 항은?'
+  options:
+    - 가속도 항(좌변)
+    - 압력 힘
+    - 점성력
+    - 중력
+  answer: 2
+  explain: '오일러 방정식은 $\mu = 0$으로 보아 전단응력을 없애고 수직응력을 압력만으로 둔 식 $\rho\,D\vec U/Dt = -\nabla P + \rho\vec g$입니다. 가속도까지 0으로 두면 2장의 정수압 식이 됩니다.'
+- id: fluid-06-mc-003
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [irrotational-flow, velocity-potential, laplace-eq, euler-eq]
+  source: 자체
+  inChapter: true
+  q: 유동을 다루는 범위가 넓은 것부터 좁은 것 순서로 바르게 늘어놓은 것은?
+  options:
+    - 퍼텐셜 유동 ⊃ 비점성 유동(오일러) ⊃ 실제 유동(N–S)
+    - 실제 유동(N–S) ⊃ 퍼텐셜 유동 ⊃ 비점성 유동(오일러)
+    - 실제 유동(N–S) ⊃ 비점성 유동(오일러) ⊃ 퍼텐셜 유동
+    - 비점성 유동(오일러) ⊃ 실제 유동(N–S) ⊃ 퍼텐셜 유동
+  answer: 2
+  explain: 나비에–스토크스 방정식에서 점성력을 버리면 오일러 방정식이 되고, 거기에 비회전·비압축성 조건을 더하면 퍼텐셜 유동이 됩니다. 가정을 더할수록 범위가 좁아지며, 베르누이 식은 그 가장 안쪽에 있습니다.
+- id: fluid-06-mc-004
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [flow-superposition, laplace-eq]
+  source: 자체
+  inChapter: true
+  q: 퍼텐셜 유동에서 두 유동을 더해 새로운 유동을 만들 수 있는(중첩) 까닭은?
+  options:
+    - 비점성이라 유체끼리 서로 영향을 주지 않기 때문이다
+    - '지배 방정식 $\nabla^2\phi = 0$이 선형이기 때문이다'
+    - 베르누이 식에서 압력을 서로 더할 수 있기 때문이다
+    - 정상 유동이라 시간에 따라 변하지 않기 때문이다
+  answer: 1
+  explain: '라플라스 방정식은 선형이어서 $\phi_1$, $\phi_2$가 해이면 $\phi_1 + \phi_2$도 해입니다. 더할 수 있는 것은 퍼텐셜·유동함수·속도이고, 압력은 속도의 제곱에 달려 있어 더할 수 없으므로 합친 속도장에서 베르누이 식으로 따로 구합니다.'
+- id: fluid-06-mc-005
+  type: mc
+  chapters: [6]
+  difficulty: 2
+  keywords: [cylinder-potential-flow]
+  source: 자체
+  inChapter: true
+  q: '균일류 $U_0$ 속에 놓인 원기둥 둘레의 퍼텐셜 유동에서 표면 압력이 가장 낮은 곳과 그곳의 속도는?'
+  options:
+    - '앞 정체점, 속도 0'
+    - '흐름에 수직인 위아래 점, 속도 $U_0$'
+    - '흐름에 수직인 위아래 점, 속도 $2U_0$'
+    - '뒤 정체점, 속도 $2U_0$'
+  answer: 2
+  explain: '표면 속도 $u_{\theta s} = -2U_0\sin\theta$는 위아래($\theta = \pm\pi/2$)에서 $2U_0$로 가장 크고, 베르누이 식에 따라 그곳의 압력이 $P_0 - 3\cdot\tfrac12\rho U_0^2$로 가장 낮습니다. 앞뒤 정체점은 압력이 가장 높은 곳입니다.'
+- id: fluid-06-mc-006
+  type: mc
+  chapters: [6]
+  difficulty: 3
+  keywords: [navier-stokes, plate-poiseuille, poiseuille-flow]
+  source: 자체
+  inChapter: true
+  q: 평행 평판이나 원관의 완전 발달 층류에서 나비에–스토크스 방정식의 엄밀해를 구할 수 있는 가장 직접적인 까닭은?
+  options:
+    - 점성이 작아 점성 항을 무시할 수 있기 때문이다
+    - 유동이 비회전이라 속도 퍼텐셜을 쓸 수 있기 때문이다
+    - '속도가 흐름 방향으로 변하지 않아 비선형인 가속도 항이 사라지기 때문이다'
+    - 압력이 어디서나 같아 압력 항이 사라지기 때문이다
+  answer: 2
+  explain: '정상·한 방향·완전 발달 조건에서는 $\partial u/\partial x = 0$, $v = w = 0$이어서 $(\vec U\cdot\nabla)\vec U$가 0이 됩니다. 남는 것은 압력 힘과 점성력의 평형이라 적분만 하면 됩니다. 이 유동은 점성이 지배하고 와도가 0이 아닌 회전 유동입니다.'
+- id: fluid-06-mc-007
+  type: mc
+  chapters: [6]
+  difficulty: 3
+  keywords: [couette-flow]
+  source: 자체
+  inChapter: true
+  q: '아래 판은 고정되고 위 판이 $U_0$로 움직이는 쿠에트 유동에, 판이 움직이는 방향으로 압력이 높아지는 역압력 기울기를 걸었습니다. 기울기를 점점 키울 때 나타나는 현상으로 옳은 것은?'
+  options:
+    - 속도 분포는 직선을 유지한 채 기울기만 줄어든다
+    - 위 판 바로 아래의 유체부터 반대 방향으로 흐른다
+    - 고정된 아래 판 근처의 유체부터 반대 방향으로 흐른다
+    - 모든 유체가 한꺼번에 방향을 바꾼다
+  answer: 2
+  explain: '속도는 판이 끄는 직선 분포에 압력이 만드는 포물선 분포를 더한 것입니다. 위 판에 붙은 유체는 점착 조건으로 $U_0$를 유지하므로, 판의 끄는 효과가 약한 아래 판 근처에서 먼저 속도가 음수가 되어 역류가 생깁니다.'
+
+- id: fluid-06-calc-001
+  type: calc
+  chapters: [6]
+  difficulty: 1
+  keywords: [vorticity, element-motion]
+  source: 자체
+  inChapter: true
+  q: '2차원 유동의 속도장이 $u = -ay$, $v = bx$이고 a = {a} s⁻¹, b = {b} s⁻¹입니다. 유체 요소의 회전 각속도 $\omega_z$는? (반시계 방향이 양)'
+  params:
+    a: { min: 1, max: 5, step: 1 }
+    b: { min: 2, max: 8, step: 2 }
+  answer: (b + a) / 2
+  unit: rad/s
+  explain: '$\omega_z = \tfrac12(\partial v/\partial x - \partial u/\partial y) = \tfrac12(b + a)$ ≈ {answer} rad/s입니다. 와도는 그 두 배입니다. a와 b가 같으면 각변형률 $\partial v/\partial x + \partial u/\partial y$가 0이 되어 강체처럼 회전만 합니다.'
+- id: fluid-06-calc-002
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [stream-function]
+  source: 자체
+  inChapter: true
+  q: '유동함수가 $\psi = axy$ (m²/s)이고 a = {a} s⁻¹입니다. 점 A(1, 1)과 점 B({x}, {y}) 사이를 지나는 단위 깊이당 체적유량은? (좌표 단위는 m)'
+  params:
+    a: { min: 1, max: 4, step: 1 }
+    x: { min: 2, max: 4, step: 1 }
+    y: { min: 2, max: 3, step: 1 }
+  answer: a * (x * y - 1)
+  unit: m²/s
+  explain: '두 점 사이의 유량은 유동함수 값의 차입니다. $q = \psi_B - \psi_A = a(x_By_B - 1)$ ≈ {answer} m²/s. 두 점을 어떤 곡선으로 잇든 값은 같습니다.'
+- id: fluid-06-calc-003
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [flow-superposition, elementary-flows]
+  source: 자체
+  inChapter: true
+  q: '속도 {U} m/s의 균일류 속에 세기 {m} m²/s인 용출을 두어 반무한체를 만들었습니다. 용출에서 앞쪽 정체점까지의 거리는?'
+  params:
+    U: { min: 2, max: 10, step: 2 }
+    m: { min: 1, max: 5, step: 1 }
+  answer: m / (2 * pi * U)
+  unit: m
+  explain: '정체점에서는 용출이 내는 속도 $m/(2\pi r)$와 균일류 $U_0$가 비깁니다. $b = m/(2\pi U_0)$ ≈ {answer} m. 하류에서 물체의 전체 폭은 $2\pi b = m/U_0$입니다.'
+- id: fluid-06-calc-004
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [cylinder-potential-flow]
+  source: 자체
+  inChapter: true
+  q: '밀도 1.2 kg/m³인 공기가 {U} m/s로 원기둥을 지나갑니다. 퍼텐셜 유동으로 볼 때, 먼 상류의 압력 $P_0$와 원기둥 표면의 가장 낮은 압력의 차 $P_0 - P_{s,min}$은? (중력 무시)'
+  params:
+    U: { min: 10, max: 40, step: 5 }
+  answer: 3 * 0.5 * 1.2 * U^2
+  unit: Pa
+  explain: '표면 압력은 $P_s - P_0 = \tfrac12\rho U_0^2(1 - 4\sin^2\theta)$이고 위아래($\sin^2\theta = 1$)에서 가장 낮아 $P_0 - P_{s,min} = 3\cdot\tfrac12\rho U_0^2$ ≈ {answer} Pa입니다. 그곳의 속도가 $2U_0$이기 때문입니다.'
+- id: fluid-06-calc-005
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [plate-poiseuille]
+  source: 자체
+  inChapter: true
+  q: '점성계수 {mu} Pa·s인 기름이 간격 {gap} mm인 고정된 두 평행 평판 사이를 층류로 흐릅니다. 흐름 방향 1 m마다 압력이 {dP} kPa씩 낮아질 때 단면 평균 속도는?'
+  params:
+    mu: { min: 0.1, max: 0.4, step: 0.1 }
+    gap: { min: 2, max: 6, step: 2 }
+    dP: { min: 5, max: 20, step: 5 }
+  answer: (gap / 2000)^2 * dP * 1000 / (3 * mu)
+  unit: m/s
+  tol: 0.02
+  explain: '간격의 절반이 $h$이므로 $U_{ave} = \dfrac{h^2}{3\mu}\dfrac{\Delta P}{L}$ ≈ {answer} m/s입니다. 간격 전체를 $h$에 넣지 않도록 주의합니다. 중심의 최대 속도는 평균의 1.5배입니다.'
+- id: fluid-06-calc-006
+  type: calc
+  chapters: [6]
+  difficulty: 2
+  keywords: [poiseuille-flow]
+  source: 자체
+  inChapter: true
+  q: '점성계수 {mu} Pa·s인 기름이 안지름 {D} mm, 길이 {L} m인 수평 원관을 유량 {Q} L/min의 층류로 흐릅니다. 이 구간의 압력강하는?'
+  params:
+    mu: { min: 0.1, max: 0.3, step: 0.1 }
+    D: { min: 10, max: 20, step: 5 }
+    L: { min: 2, max: 6, step: 2 }
+    Q: { min: 2, max: 6, step: 2 }
+  answer: 8 * mu * L * (Q / 60000) / (pi * (D / 2000)^4) / 1000
+  unit: kPa
+  explain: '푸아죄유 유동에서 $\Delta P = \dfrac{8\mu LQ}{\pi R^4}$입니다. 유량을 m³/s로, 반지름($D/2$)을 m로 바꿔 넣으면 ≈ {answer} kPa입니다. 반지름이 네제곱으로 들어가므로 지름과 반지름을 혼동하면 16배 차이가 납니다.'
+
+- id: fluid-06-derive-001
+  type: derive
+  chapters: [6]
+  difficulty: 2
+  keywords: [diff-continuity]
+  source: 자체
+  inChapter: true
+  q: 미소 검사체적의 질량 보존에서 비압축성 연속 방정식까지 유도하는 단계를 올바른 순서로 배열하세요.
+  derivation: diff-continuity-derivation
+  mode: order
+  explain: '쌓이는 율과 순유출률의 합이 0이라는 식에서 출발해, 1차 근사로 양쪽 면의 질량 유속을 적고 한 방향의 순유출을 구한 뒤 세 방향을 더합니다. 마지막에 밀도가 일정하다는 가정을 넣으면 $\nabla\cdot\vec U = 0$이 됩니다.'
+- id: fluid-06-derive-002
+  type: derive
+  chapters: [6]
+  difficulty: 2
+  keywords: [plate-poiseuille, navier-stokes]
+  source: 자체
+  inChapter: true
+  q: 나비에–스토크스 방정식에서 고정 평판 사이의 속도 분포를 구하는 유도에서 가려진 가정을 고르세요.
+  derivation: plate-flow-from-ns
+  mode: assume
+  distractors:
+    - '유체가 비점성입니다: $\mu = 0$'
+    - '유동이 비회전입니다: $\nabla\times\vec U = 0$'
+    - '압력이 흐름 방향으로 변하지 않습니다: $\partial P/\partial x = 0$'
+  explain: '정상·한 방향·완전 발달이라는 가정이 가속도 항을 없애 줍니다. 점성을 버리면 벽의 점착 조건을 줄 수 없고, 압력 기울기가 없으면 고정 평판 사이에서는 유체를 밀 힘이 없어 흐름이 생기지 않습니다. 이 유동은 와도가 0이 아닌 회전 유동입니다.'
+- id: fluid-06-derive-003
+  type: derive
+  chapters: [6]
+  difficulty: 3
+  keywords: [cylinder-potential-flow, dalembert-paradox]
+  source: 자체
+  inChapter: true
+  q: 원기둥 둘레의 퍼텐셜 유동에서 표면 압력을 구하는 유도의 빈 단계에 들어갈 식을 고르세요.
+  derivation: cylinder-surface-pressure
+  mode: fill
+  step: 5
+  distractors:
+    - 'P_s=P_0+\tfrac12\rho U_0^2\left(1-2\sin^2\theta\right)'
+    - 'P_s=P_0+\tfrac12\rho U_0^2\left(1-4\sin\theta\right)'
+    - 'P_s=P_0-\tfrac12\rho U_0^2\left(1-4\sin^2\theta\right)'
+  explain: '표면 속도가 $u_{\theta s} = -2U_0\sin\theta$이므로 베르누이 식에서 $\tfrac12\rho u_{\theta s}^2 = \tfrac12\rho U_0^2\cdot4\sin^2\theta$를 빼면 $P_s = P_0 + \tfrac12\rho U_0^2(1 - 4\sin^2\theta)$가 됩니다. 정체점($\theta = 0, \pi$)에서 $P_0 + \tfrac12\rho U_0^2$가 되는지로 확인할 수 있습니다.'

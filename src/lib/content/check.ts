@@ -68,6 +68,17 @@ export function checkModules(modules: Module[]): string[] {
     if (m.map) out.push(...checkMap(m.map, new Set(kwChapter.keys()), `${at("module.yaml")} › map`));
     if (m.flow) {
       const where = `${at("module.yaml")} › flow`;
+      const f = m.flow;
+      if (f.chain) {
+        const ids = new Set([...f.chain.nodes, ...f.chain.ends].map((x) => x.id));
+        for (const st of f.stages) {
+          if (!st.on?.length) out.push(`${where} › stages › ${st.id}: 사슬형 그림에서는 on(켤 상자 id)이 필요합니다`);
+          for (const o of st.on ?? []) if (!ids.has(o)) out.push(`${where} › stages › ${st.id}: on의 '${o}'가 chain에 없습니다`);
+        }
+      } else {
+        if (!(f.given && f.want && f.waste && f.system && f.sink)) out.push(`${where}: chain이 없으면 given·want·waste·system·sink가 모두 필요합니다`);
+        for (const st of f.stages) if (!st.part) out.push(`${where} › stages › ${st.id}: part가 필요합니다`);
+      }
       const staged = m.flow.stages.flatMap((s) => s.chapters);
       dupes(staged.map(String), `${where} › stages의 장 번호`, out);
       dupes(m.flow.roles.map((r) => String(r.chapter)), `${where} › roles의 장 번호`, out);

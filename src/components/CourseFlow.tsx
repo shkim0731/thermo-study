@@ -1,7 +1,8 @@
 import type { Flow } from "@/lib/content/schema";
 import { rich } from "@/components/visual/rich";
 
-type Part = Flow["stages"][number]["part"];
+type Part = NonNullable<Flow["stages"][number]["part"]>;
+type Props = { flow: Flow; active?: string; className?: string };
 
 /** 단계(part)마다 그림에서 켜지는 부분 */
 const ON: Record<Part, { ends: boolean; system: boolean; arrows: boolean; waste: boolean; loop: boolean }> = {
@@ -32,9 +33,10 @@ function Arrow({ x1, y1, x2, y2, tone, w = 6 }: { x1: number; y1: number; x2: nu
  * 과목의 큰 흐름 도식(주어진 것 → 장치 → 원하는 것, 아래로 버려지는 것).
  * active를 주면 그 단계가 맡은 부분만 진하게 보입니다. 모듈 홈과 모든 장 페이지가 같은 그림을 씁니다.
  */
-export default function CourseFlow({ flow, active, className }: { flow: Flow; active?: string; className?: string }) {
+function HeatWorkFlow({ flow: f, active, className }: Props) {
+  const flow = { ...f, given: f.given!, want: f.want!, waste: f.waste!, system: f.system!, sink: f.sink! };
   const stage = flow.stages.find((s) => s.id === active);
-  const on = stage ? ON[stage.part] : undefined;
+  const on = stage?.part ? ON[stage.part] : undefined;
   const dim = (lit: boolean | undefined) => ({ opacity: on && !lit ? 0.4 : 1 });
   const label = `${flow.given.label}(${flow.given.note}) → ${flow.system} → ${flow.want.label}(${flow.want.note}), ${flow.waste.label}`;
 
@@ -99,7 +101,7 @@ export default function CourseFlow({ flow, active, className }: { flow: Flow; ac
 
       {/* 단계 번호표 */}
       {flow.stages.map((s, i) => {
-        const [x, y] = BADGE[s.part];
+        const [x, y] = BADGE[s.part ?? "system"];
         const lit = !stage || s === stage;
         return (
           <g key={s.id} style={{ opacity: lit ? 1 : 0.3 }}>
@@ -112,6 +114,98 @@ export default function CourseFlow({ flow, active, className }: { flow: Flow; ac
       })}
     </svg>
   );
+}
+
+/**
+ * 사슬형 큰 그림: 상자(nodes)를 왼쪽에서 오른쪽으로 잇고, 끝에서 가지(ends)로 갈라집니다.
+ * 예: F = ma → 나비에–스토크스 방정식 → 속도장 → 관 안: 압력손실 / 관 밖: 항력·양력
+ */
+function ChainFlow({ flow, active, className }: Props) {
+  const { nodes, ends } = flow.chain!;
+  const stage = flow.stages.find((s) => s.id === active);
+  const lit = (id: string) => !stage || (stage.on ?? []).includes(id);
+  const W = 640;
+  const H = 212;
+  const nw = 118;
+  const nh = 64;
+  const ew = 138;
+  const eh = Math.min(56, (H - 24 - (ends.length - 1) * 14) / ends.length);
+  const x0 = 10;
+  const gap = (W - x0 - 10 - ew - nodes.length * nw) / nodes.length;
+  const nx = (i: number) => x0 + i * (nw + gap);
+  const cy = H / 2;
+  const ex = W - 10 - ew;
+  const ey = (j: number) => cy + (j - (ends.length - 1) / 2) * (eh + 14);
+  const badge = (id: string) => flow.stages.findIndex((s) => (s.on ?? [])[0] === id);
+  const label = [...nodes.map((n) => n.label), ends.map((e) => e.label).join(" / ")].join(" → ");
+  const arrow = (x1: number, y1: number, x2: number, y2: number, on: boolean, key: string) => {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const bx = x2 - 11 * Math.cos(a);
+    const by = y2 - 11 * Math.sin(a);
+    return (
+      <g key={key} style={{ opacity: on ? 1 : 0.4 }}>
+        <line x1={x1} y1={y1} x2={bx} y2={by} className="stroke-ink" strokeWidth={3} />
+        <path d={`M${x2},${y2}L${bx + 6 * Math.sin(a)},${by - 6 * Math.cos(a)}L${bx - 6 * Math.sin(a)},${by + 6 * Math.cos(a)}Z`} className="fill-ink" />
+      </g>
+    );
+  };
+  const mark = (id: string, x: number, y: number) => {
+    const i = badge(id);
+    if (i < 0) return null;
+    const s = flow.stages[i];
+    return (
+      <g style={{ opacity: !stage || s === stage ? 1 : 0.3 }}>
+        <circle cx={x} cy={y} r={11} className={s === stage ? "fill-hot stroke-page" : "fill-deep stroke-page"} strokeWidth={2} />
+        <text x={x} y={y + 4.5} textAnchor="middle" className="fill-white" style={{ fontSize: 13, fontWeight: 700 }}>
+          {i + 1}
+        </text>
+      </g>
+    );
+  };
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className={className ?? "w-full max-w-[780px]"} role="img" aria-label={label}>
+      {nodes.map((n, i) => (
+        <g key={n.id}>
+          <g style={{ opacity: lit(n.id) ? 1 : 0.4 }}>
+            <rect x={nx(i)} y={cy - nh / 2} width={nw} height={nh} rx={10} className={i === 0 ? "fill-k-equation/20 stroke-k-equation" : "fill-cool/15 stroke-ink"} strokeWidth={2} />
+            <text x={nx(i) + nw / 2} y={cy - 3} textAnchor="middle" className="fill-ink" style={{ fontSize: 15, fontWeight: 700 }}>
+              {rich(n.label, 15)}
+            </text>
+            <text x={nx(i) + nw / 2} y={cy + 17} textAnchor="middle" className="fill-mute" style={{ fontSize: 11 }}>
+              {n.note}
+            </text>
+          </g>
+          {mark(n.id, nx(i) + 12, cy - nh / 2)}
+          {i < nodes.length - 1 && arrow(nx(i) + nw + 3, cy, nx(i + 1) - 3, cy, lit(n.id) || lit(nodes[i + 1].id), `a${i}`)}
+        </g>
+      ))}
+      {ends.map((e, j) => (
+        <g key={e.id}>
+          {arrow(nx(nodes.length - 1) + nw + 3, cy, ex - 3, ey(j), lit(e.id), `e${j}`)}
+          <g style={{ opacity: lit(e.id) ? 1 : 0.4 }}>
+            <rect x={ex} y={ey(j) - eh / 2} width={ew} height={eh} rx={10} className="fill-hot/20 stroke-hot" strokeWidth={2} />
+            <text x={ex + ew / 2} y={ey(j) - 2} textAnchor="middle" className="fill-ink" style={{ fontSize: 15, fontWeight: 700 }}>
+              {rich(e.label, 15)}
+            </text>
+            <text x={ex + ew / 2} y={ey(j) + 16} textAnchor="middle" className="fill-mute" style={{ fontSize: 11 }}>
+              {e.note}
+            </text>
+          </g>
+          {mark(e.id, ex + 12, ey(j) - eh / 2)}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** 과목의 큰 그림: module.yaml flow에 chain이 있으면 사슬형, 없으면 열역학형으로 그립니다 */
+export default function CourseFlow(props: Props) {
+  return props.flow.chain ? <ChainFlow {...props} /> : <HeatWorkFlow {...props} />;
+}
+
+/** 큰 그림을 한 줄로 줄인 말(예: 열 → 일) */
+export function flowShort(flow: Flow) {
+  return flow.chain ? `${flow.chain.nodes[0].label} → ${flow.chain.nodes.at(-1)!.label}` : `${flow.given!.label} → ${flow.want!.label}`;
 }
 
 /** 그림 규칙 범례의 표시 하나 */
@@ -130,6 +224,15 @@ export function LegendMark({ mark }: { mark: NonNullable<Flow["legend"]>[number]
       {mark === "boundary" && <rect x={4} y={3} width={34} height={14} rx={3} className="fill-none stroke-ink" strokeWidth={1.8} strokeDasharray="5 3" />}
       {mark === "hot" && <rect x={4} y={3} width={34} height={14} rx={3} className="fill-hot/25 stroke-hot" strokeWidth={1.5} />}
       {mark === "cold" && <rect x={4} y={3} width={34} height={14} rx={3} className="fill-cool/25 stroke-cool" strokeWidth={1.5} />}
+      {mark === "force" && line("stroke-k-equation", "fill-k-equation")}
+      {mark === "pressure" && line("stroke-hot", "fill-hot")}
+      {mark === "velocity" && line("stroke-cool", "fill-cool")}
+      {mark === "wall" && (
+        <>
+          <line x1={3} x2={39} y1={8} y2={8} className="stroke-ink" strokeWidth={2.2} />
+          <path d="M6,9l-4,6M14,9l-4,6M22,9l-4,6M30,9l-4,6M38,9l-4,6" className="stroke-mute" strokeWidth={1.3} />
+        </>
+      )}
       {mark === "state" && (
         <>
           <path d="M4,16C14,15 22,9 38,4" className="fill-none stroke-mute" strokeWidth={1.6} />

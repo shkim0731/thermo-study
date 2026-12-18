@@ -1,0 +1,644 @@
+# 유체역학 7장 — 강의노트(손글씨 p65–p68, 슬라이드 7장)를 참조해 자체 작성 (교수님 검토 필요)
+no: 7
+title: 차원해석과 상사
+en: Dimensional analysis and similitude
+objectives:
+  - 나비에–스토크스 방정식을 풀 수 없을 때 차원해석이 실험 변수를 어떻게 줄이는지 관 압력강하의 예로 설명할 수 있다.
+  - '버킹엄 π 정리로 π 항의 개수 $k - r$을 정하고, 반복 변수를 골라 π 항을 구할 수 있다.'
+  - '레이놀즈·오일러·프루드·스트로할·마하 수를 정의하고 각각이 어떤 힘의 비인지 말할 수 있다.'
+  - 나비에–스토크스 방정식을 무차원화해 각 항의 계수가 어떤 무차원수인지 보이고, 그 크기로 버릴 항을 판단할 수 있다.
+  - 기하학적·운동학적·역학적 상사의 뜻을 구분하고, 레이놀즈 수 상사와 프루드 수 상사로 모형 실험 조건을 정할 수 있다.
+  - 모형에서 잰 힘을 무차원 묶음으로 실물의 값으로 옮길 수 있다.
+lead: '6장에서 $ma = F_{\text{압력}} + F_{\text{점성}} + F_{\text{중력}}$의 모든 항을 살린 나비에–스토크스 방정식을 세웠지만, 이 식은 단순한 흐름에서만 풀립니다. 이 장에서는 식을 푸는 대신 변수를 무차원 묶음으로 줄여 실험으로 답을 찾는 방법과, 작은 모형의 결과를 실물로 옮기는 상사 법칙을 배웁니다. 여기서 나오는 레이놀즈 수 같은 무차원수는 관성력에 견준 각 힘의 크기이므로, 어떤 힘을 살리고 버릴지 판단하는 기준이 되어 8장의 압력손실과 9장의 항력·양력으로 이어집니다.'
+summary:
+  - '점성력을 버린 퍼텐셜 유동은 관의 압력강하를 0으로 예측하고, 점성력을 살린 식은 일반적으로 풀기 어렵습니다. 그래서 압력강하 같은 공학적 결과는 실험으로 구하며, 차원해석은 그 실험의 변수를 줄여 줍니다.'
+  - '버킹엄 π 정리에 따르면 변수 $k$개와 기본 차원 $r$개로 이루어진 관계는 $k - r$개의 무차원 π 항 사이의 관계로 줄어듭니다. 정리는 π 항의 개수와 꼴만 알려 주고, 함수의 모양은 실험이나 해석으로 정합니다.'
+  - '관의 단위 길이당 압력강하 $\Delta P_l = f(\rho, U, D, \mu)$는 $\Delta P_l D/(\rho U^2) = \phi(Re)$로 줄어들어, 유체와 지름이 달라도 한 곡선 위에 모입니다.'
+  - '레이놀즈 수 $Re = \rho Ul/\mu$는 관성력과 점성력의 비입니다. $Re \ll 1$이면 관성력을 버린 크리핑 유동이고, 임계 레이놀즈 수(원관 약 2300, 평판 경계층 약 $5 \times 10^5$)를 넘으면 층류가 난류로 바뀝니다.'
+  - '오일러 수는 압력 힘, 프루드 수는 중력, 스트로할 수는 비정상성, 마하 수는 압축성이 관성력에 견주어 얼마나 큰지를 나타냅니다. $Ma < 0.3$이면 비압축성으로 다룹니다.'
+  - '나비에–스토크스 방정식을 무차원화하면 각 항 앞에 $St$, $Eu$, $1/Fr^2$, $1/Re$가 붙습니다. 계수의 크기가 그 힘의 중요도이므로 $Re \gg 1$이면 점성 항을, $Re \ll 1$이면 가속도 항을 버릴 수 있습니다.'
+  - '모형과 실물이 기하학적으로 닮았고 관련된 무차원수가 모두 같으면 두 흐름은 상사이며, 힘의 무차원 묶음 $F/(\rho U^2l^2)$가 같습니다. 레이놀즈 수 상사에서는 작은 모형을 더 빠르게, 프루드 수 상사에서는 더 느리게 흘립니다.'
+keywords:
+  - id: dimensional-analysis
+    term: 차원해석
+    en: Dimensional analysis
+    kind: concept
+    role: '풀기 어려운 N–S 방정식 대신 실험으로 답을 찾게 하는 도구'
+    sections: [차원해석이 필요한 이유]
+    desc:
+      - '변수를 무차원 묶음으로 바꿔 개수를 줄이는 방법'
+      - '조건마다 다른 실험 곡선 → 한 곡선으로 모음'
+      - '쓰임: 모형 실험(상사), 실험 결과의 일반화'
+  - id: basic-dimensions
+    term: 기본 차원
+    en: Basic (reference) dimensions
+    kind: concept
+    role: '힘과 가속도를 같은 잣대로 비교하게 하는 바탕'
+    sections: [버킹엄 π 정리]
+    desc:
+      - '모든 물리량의 차원을 나타내는 최소한의 차원'
+      - '$MLT$ 계 또는 $FLT$ 계, $F = MLT^{-2}$로 서로 바꿈'
+      - '유체역학의 대부분 문제에서 개수 $r = 3$'
+    eq: 'F = MLT^{-2}'
+  - id: dimensional-homogeneity
+    term: 차원의 동차성
+    en: Dimensional homogeneity
+    kind: condition
+    role: 'F = ma의 모든 항이 같은 차원이라는 전제'
+    sections: [버킹엄 π 정리]
+    desc:
+      - '물리적으로 옳은 식은 모든 항의 차원이 같음'
+      - '식을 무차원 꼴로 다시 쓸 수 있는 근거'
+      - 'π 정리의 전제 조건'
+  - id: buckingham-pi
+    term: 버킹엄 π 정리
+    en: Buckingham pi theorem
+    kind: law
+    role: '실험할 무차원 묶음의 개수를 정해 주는 규칙'
+    sections: [버킹엄 π 정리, 관 압력강하의 π 항 구하기]
+    desc:
+      - '변수 $k$개, 기본 차원 $r$개 → 독립인 π 항 $k - r$개'
+      - '$u_1 = f(u_2, \dots, u_k)$ → $\Pi_1 = \phi(\Pi_2, \dots, \Pi_{k-r})$'
+      - '함수 $\phi$의 모양은 실험·해석으로 결정'
+    eq: '\Pi_1 = \phi(\Pi_2, \Pi_3, \dots, \Pi_{k-r})'
+  - id: pi-term
+    term: π 항
+    en: Pi term (dimensionless product)
+    kind: concept
+    role: '힘과 힘의 비를 담는 무차원 묶음'
+    sections: [버킹엄 π 정리, 관 압력강하의 π 항 구하기]
+    desc:
+      - '변수들을 곱하고 나눠 차원을 없앤 묶음'
+      - '역수·거듭제곱·서로의 곱으로 바꿔도 여전히 π 항'
+      - '관 유동: $\Pi_1 = \Delta P_l D/(\rho U^2)$, $\Pi_2 = \mu/(\rho UD)$'
+    eq: '\Pi_1 = \frac{\Delta P_l\,D}{\rho U^2}'
+  - id: repeating-variables
+    term: 반복 변수
+    en: Repeating variables
+    kind: concept
+    role: 'π 항마다 들어가 차원을 지워 주는 기준 변수'
+    sections: [관 압력강하의 π 항 구하기]
+    desc:
+      - '모든 π 항에 되풀이해 넣는 변수 $r$개'
+      - '조건: 모든 기본 차원 포함, 자기들끼리는 무차원 묶음 불가'
+      - '관 유동: $\rho$, $U$, $D$ (구하려는 $\Delta P_l$은 제외)'
+  - id: reynolds-number
+    term: 레이놀즈 수
+    en: Reynolds number
+    kind: equation
+    role: '관성력과 점성력 중 무엇이 흐름을 지배하는지 가르는 수'
+    sections: [레이놀즈 수, 관 압력강하의 π 항 구하기]
+    desc:
+      - '관성력 $\rho U^2l^2$ ÷ 점성력 $\mu Ul$'
+      - '대표 길이 $l$: 관은 지름, 평판은 앞전에서의 거리'
+      - '같은 $Re$ = 같은 유동 양상'
+    eq: 'Re = \frac{\rho Ul}{\mu} = \frac{Ul}{\nu}'
+  - id: creeping-flow
+    term: 크리핑 유동
+    en: Creeping (Stokes) flow
+    kind: condition
+    role: 'ma를 버리고 압력과 점성력만 남기는 극한'
+    sections: [레이놀즈 수, 지배 방정식의 무차원화]
+    desc:
+      - '$Re \ll 1$: 점성이 아주 크거나 크기가 아주 작은 흐름'
+      - '관성력(가속도 항) 무시 → 압력 힘 = 점성력'
+      - '스토크스 유동이라고도 함'
+    eq: 'Re \ll 1'
+  - id: re-critical
+    term: 임계 레이놀즈 수
+    en: Critical Reynolds number
+    kind: condition
+    role: '속도장이 층류에서 난류로 바뀌는 문턱'
+    sections: [레이놀즈 수]
+    desc:
+      - '층류가 난류로 바뀌기 시작하는 $Re$'
+      - '원관 내부 유동: 약 2300 (약 4000 이상 난류)'
+      - '평판 경계층: 약 $5 \times 10^5$ (길이는 앞전에서의 거리)'
+    eq: 'Re_{cr} \approx 2300\ (\text{원관})'
+  - id: euler-number
+    term: 오일러 수
+    en: Euler number
+    kind: equation
+    role: '압력강하를 동압에 견주어 재는 수'
+    sections: [오일러·프루드·스트로할·마하 수]
+    desc:
+      - '압력 힘 ÷ 관성력 (정압 ÷ 동압의 크기)'
+      - '압력차로 쓰면 $\Delta P/(\rho U^2)$'
+      - '국소 압력강하·에너지 손실의 척도'
+    eq: 'Eu = \frac{P}{\rho U^2}'
+  - id: froude-number
+    term: 프루드 수
+    en: Froude number
+    kind: equation
+    role: '중력 항을 살려야 하는 흐름인지 가르는 수'
+    sections: [오일러·프루드·스트로할·마하 수]
+    desc:
+      - '유속 ÷ 표면파의 전파 속도 $\sqrt{gl}$'
+      - '$Fr^2$ = 관성력 ÷ 중력'
+      - '배, 개수로처럼 자유표면이 있는 흐름의 지배 수'
+    eq: 'Fr = \frac{U}{\sqrt{gl}}'
+  - id: strouhal-number
+    term: 스트로할 수
+    en: Strouhal number
+    kind: equation
+    role: '시간 변화 항을 살려야 하는지 가르는 수'
+    sections: [오일러·프루드·스트로할·마하 수]
+    desc:
+      - '국소 가속도(비정상) ÷ 대류 가속도'
+      - '$f$ = 흐름이 되풀이되는 주파수, $l$ = 대표 길이'
+      - '$St \ll 1$이면 정상 유동으로 다룸'
+    eq: 'St = \frac{fl}{U}'
+  - id: mach-number
+    term: 마하 수
+    en: Mach number
+    kind: equation
+    role: '밀도를 일정하게 둘 수 있는지 가르는 수'
+    sections: [오일러·프루드·스트로할·마하 수]
+    desc:
+      - '유속 ÷ 음속 $c = \sqrt{E_v/\rho}$'
+      - '$Ma < 0.3$: 비압축성으로 다룸'
+      - '$0.3 < Ma < 1$ 압축성 아음속, $Ma > 1$ 초음속'
+    eq: 'Ma = \frac{U}{c}'
+  - id: ns-nondimensional
+    term: 지배 방정식의 무차원화
+    en: Nondimensionalization of the governing equations
+    kind: equation
+    role: 'N–S 방정식의 각 힘 앞에 무차원수를 드러내는 과정'
+    sections: [지배 방정식의 무차원화]
+    desc:
+      - '기준량 $U$, $l$, $P_0$, $1/f$로 변수를 나눠 별표 변수로 바꿈'
+      - '각 항의 계수: $St$, $1$, $Eu$, $1/Fr^2$, $1/Re$'
+      - '계수의 크기 = 그 힘의 중요도 → 버릴 항 판단'
+    eq: 'St\,\frac{\partial\vec U^*}{\partial t^*} + (\vec U^*\!\cdot\!\nabla^*)\vec U^* = -Eu\,\nabla^*P^* - \frac{1}{Fr^2}\,\hat z + \frac{1}{Re}\,\nabla^{*2}\vec U^*'
+  - id: similitude
+    term: 상사
+    en: Similitude
+    kind: concept
+    role: '작은 모형의 속도장을 실물의 속도장으로 옮기는 원리'
+    sections: [모형과 실물의 상사]
+    desc:
+      - '모형과 실물의 π 항이 모두 같으면 무차원 결과도 같음'
+      - '세 조건: 기하학적·운동학적·역학적 상사'
+      - '모두 맞추기 어려우면 지배적인 무차원수 하나를 맞춤'
+    eq: '\Pi_{i,m} = \Pi_{i,p}'
+  - id: geometric-similarity
+    term: 기하학적 상사
+    en: Geometric similarity
+    kind: condition
+    role: '모형과 실물의 경계 모양을 같게 하는 조건'
+    sections: [모형과 실물의 상사]
+    desc:
+      - '모든 대응 길이의 비가 같음(모양이 같고 크기만 다름)'
+      - '축척 $l_m/l_p$'
+      - '나머지 두 상사의 전제'
+    eq: '\frac{l_m}{l_p} = \text{일정}'
+  - id: kinematic-similarity
+    term: 운동학적 상사
+    en: Kinematic similarity
+    kind: condition
+    role: '모형과 실물의 유선 모양을 같게 하는 조건'
+    sections: [모형과 실물의 상사]
+    desc:
+      - '대응하는 점에서 속도의 비가 같고 방향이 같음'
+      - '유선 모양이 닮음'
+      - '무차원 속도장 $\vec U/U$가 일치'
+  - id: dynamic-similarity
+    term: 역학적 상사
+    en: Dynamic similarity
+    kind: condition
+    role: '모형과 실물에서 힘의 비를 같게 하는 조건'
+    sections: [모형과 실물의 상사]
+    desc:
+      - '대응하는 점에서 힘의 비가 같음'
+      - '관련된 무차원수($Re$, $Fr$ 등)가 모형과 실물에서 같음'
+      - '이때 $F/(\rho U^2l^2)$가 같아 힘을 옮길 수 있음'
+    eq: '\frac{F_m}{\rho_mU_m^2l_m^2} = \frac{F_p}{\rho_pU_p^2l_p^2}'
+map:
+  nodes:
+    - {k: dimensional-analysis, row: 0, col: 2, note: 변수를 무차원 묶음으로}
+    - {k: basic-dimensions, row: 1, col: 0.5, note: '$MLT$ 또는 $FLT$'}
+    - {k: dimensional-homogeneity, row: 1, col: 2, note: 모든 항의 차원 같음}
+    - {k: ns-nondimensional, row: 1, col: 3.5, note: 식을 기준량으로 나눔}
+    - {k: repeating-variables, row: 2, col: 0, note: '$\rho,\ U,\ D$'}
+    - {k: buckingham-pi, row: 2, col: 1.5, note: 'π 항 $k - r$개'}
+    - {k: pi-term, row: 2, col: 3, note: '$\Pi_1 = \phi(\Pi_2, \dots)$'}
+    - {k: reynolds-number, row: 3, col: 0, note: '$Re = \rho Ul/\mu$'}
+    - {k: euler-number, row: 3, col: 1, note: '$Eu = P/\rho U^2$'}
+    - {k: froude-number, row: 3, col: 2, note: '$Fr = U/\sqrt{gl}$'}
+    - {k: strouhal-number, row: 3, col: 3, note: '$St = fl/U$'}
+    - {k: mach-number, row: 3, col: 4, note: '$Ma = U/c$'}
+    - {k: creeping-flow, row: 4, col: 0, note: '$Re \ll 1$'}
+    - {k: re-critical, row: 4, col: 1, note: '원관 $Re_{cr} \approx 2300$'}
+    - {k: similitude, row: 4, col: 3, note: '$\Pi_m = \Pi_p$'}
+    - {k: geometric-similarity, row: 5, col: 2, note: 길이의 비}
+    - {k: kinematic-similarity, row: 5, col: 3, note: 속도의 비}
+    - {k: dynamic-similarity, row: 5, col: 4, note: 힘의 비}
+  edges:
+    - [dimensional-analysis, basic-dimensions, 차원으로 분해]
+    - [dimensional-analysis, dimensional-homogeneity, 전제, condition]
+    - [dimensional-analysis, ns-nondimensional, 식이 있으면]
+    - [basic-dimensions, buckingham-pi, r개]
+    - [dimensional-homogeneity, buckingham-pi, 성립 조건, condition]
+    - [buckingham-pi, repeating-variables, r개 고름]
+    - [buckingham-pi, pi-term, k − r개]
+    - [ns-nondimensional, pi-term, 계수로 나옴]
+    - [pi-term, reynolds-number, 점성력]
+    - [pi-term, euler-number, 압력 힘]
+    - [pi-term, froude-number, 중력]
+    - [pi-term, strouhal-number, 비정상성]
+    - [pi-term, mach-number, 압축성]
+    - [reynolds-number, creeping-flow, 아주 작으면, condition]
+    - [reynolds-number, re-critical, 층류·난류]
+    - [froude-number, similitude, 값을 맞춤]
+    - [strouhal-number, similitude, 값을 맞춤]
+    - [similitude, geometric-similarity, 모양]
+    - [similitude, kinematic-similarity, 유선]
+    - [similitude, dynamic-similarity, 힘]
+
+formulas:
+  - name: 버킹엄 π 정리
+    tex: 'u_1 = f(u_2, \dots, u_k) \quad\Rightarrow\quad \Pi_1 = \phi(\Pi_2, \dots, \Pi_{k-r})'
+    when: '변수 $k$개, 기본 차원 $r$개. π 항의 개수는 $k - r$'
+  - name: 관 압력강하의 무차원 관계
+    tex: '\frac{\Delta P_l\,D}{\rho U^2} = \phi\!\left(\frac{\rho UD}{\mu}\right),\qquad \Delta P_l = \frac{\Delta P}{l}'
+    when: '매끈한 원관의 완전 발달 유동. 층류이면 $\phi = 32/Re$'
+  - name: 레이놀즈 수
+    tex: 'Re = \frac{\rho Ul}{\mu} = \frac{Ul}{\nu} = \frac{\text{관성력}}{\text{점성력}}'
+    when: '점성력을 살릴지, 층류인지 난류인지 판단할 때. 관에서는 $l = D$'
+  - name: 임계 레이놀즈 수
+    tex: 'Re_{cr} \approx 2300\ (\text{원관}),\qquad Re_{cr} \approx 5 \times 10^5\ (\text{평판 경계층})'
+    when: 층류에서 난류로 바뀌는 문턱. 원관은 지름, 평판은 앞전에서의 거리 기준
+  - name: 오일러 수
+    tex: 'Eu = \frac{P}{\rho U^2}\quad\text{또는}\quad\frac{\Delta P}{\rho U^2}'
+    when: 압력 힘을 관성력(동압)에 견줄 때. 압력강하와 에너지 손실의 척도
+  - name: 프루드 수
+    tex: 'Fr = \frac{U}{\sqrt{gl}},\qquad Fr^2 = \frac{\text{관성력}}{\text{중력}}'
+    when: 자유표면이 있어 중력이 흐름을 좌우할 때(배, 개수로)
+  - name: 스트로할 수
+    tex: 'St = \frac{fl}{U} = \frac{\text{국소 가속도}}{\text{대류 가속도}}'
+    when: '주파수 $f$로 되풀이되는 비정상 유동. $St \ll 1$이면 정상 유동으로 다룸'
+  - name: 마하 수
+    tex: 'Ma = \frac{U}{c},\qquad c = \sqrt{\frac{E_v}{\rho}}'
+    when: '압축성을 따질 때. $Ma < 0.3$이면 비압축성으로 다룸'
+  - name: 무차원 나비에–스토크스 방정식
+    tex: 'St\,\frac{\partial v^*}{\partial t^*} + u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} = -Eu\,\frac{\partial P^*}{\partial y^*} - \frac{1}{Fr^2} + \frac{1}{Re}\left(\frac{\partial^2 v^*}{\partial x^{*2}} + \frac{\partial^2 v^*}{\partial y^{*2}}\right)'
+    when: '2차원 비압축성 뉴턴 유체의 $y$ 방향(중력은 $-y$). $x$ 방향 식에는 $1/Fr^2$ 항이 없음'
+  - name: 레이놀즈 수 상사의 모형 속도
+    tex: 'U_m = U_p\,\frac{l_p}{l_m}\,\frac{\nu_m}{\nu_p}'
+    when: 점성력이 중요한 흐름(관, 완전히 잠긴 물체)의 모형 실험
+  - name: 프루드 수 상사의 모형 속도
+    tex: 'U_m = U_p\sqrt{\frac{l_m}{l_p}}'
+    when: 자유표면이 있는 흐름(배, 수문, 개수로)의 모형 실험. 중력가속도는 같다고 봄
+  - name: 힘의 환산
+    tex: '\frac{F_p}{F_m} = \frac{\rho_p}{\rho_m}\left(\frac{U_p}{U_m}\right)^2\left(\frac{l_p}{l_m}\right)^2'
+    when: '역학적 상사가 성립해 $F/(\rho U^2l^2)$가 같을 때'
+derivations:
+  - id: pipe-pi-terms
+    title: 관 압력강하의 π 항
+    steps:
+      - label: 변수 나열
+        text: '단위 길이당 압력강하 $\Delta P_l = \Delta P/l$에 관여하는 변수를 적습니다. 변수는 모두 $k = 5$개입니다.'
+        tex: '\Delta P_l = f(\rho,\ U,\ D,\ \mu)'
+      - label: 가정
+        text: '매끈한 원관의 완전 발달한 비압축성 유동이라, 관 길이 방향 위치나 벽의 거칠기, 중력은 변수에 넣지 않습니다.'
+      - label: 차원 확인
+        text: '$FLT$ 계로 적으면 기본 차원은 $r = 3$개이므로 π 항은 $k - r = 2$개입니다.'
+        tex: '\Delta P_l \doteq FL^{-3},\quad \rho \doteq FL^{-4}T^2,\quad U \doteq LT^{-1},\quad D \doteq L,\quad \mu \doteq FL^{-2}T'
+      - label: 반복 변수
+        text: '세 기본 차원을 모두 포함하고 서로 독립인 $\rho$, $U$, $D$를 반복 변수로 고릅니다.'
+        tex: '\Pi_1 = \Delta P_l\,\rho^aU^bD^c,\qquad \Pi_2 = \mu\,\rho^aU^bD^c'
+      - label: 첫째 π 항
+        text: '$F$: $1 + a = 0$, $L$: $-3 - 4a + b + c = 0$, $T$: $2a - b = 0$을 풀면 $a = -1$, $b = -2$, $c = 1$입니다.'
+        tex: '\Pi_1 = \frac{\Delta P_l\,D}{\rho U^2}'
+      - label: 둘째 π 항
+        text: '$F$: $1 + a = 0$, $L$: $-2 - 4a + b + c = 0$, $T$: $1 + 2a - b = 0$을 풀면 $a = b = c = -1$입니다.'
+        tex: '\Pi_2 = \frac{\mu}{\rho UD}'
+      - label: 결과식
+        text: '$\Pi_2$의 역수도 무차원이므로 레이놀즈 수로 바꿔 통상적인 꼴로 씁니다.'
+        tex: '\frac{\Delta P_l\,D}{\rho U^2} = \phi\!\left(\frac{\rho UD}{\mu}\right)'
+  - id: reynolds-force-ratio
+    title: 레이놀즈 수 = 관성력 ÷ 점성력
+    steps:
+      - label: 가정
+        text: '흐름의 속도는 대표 속도 $U$ 정도, 속도가 변하는 거리는 대표 길이 $l$ 정도라고 보고 크기만 어림합니다.'
+      - label: 관성력
+        text: '크기 $l$인 유체 덩어리의 질량은 $\rho l^3$, 대류 가속도는 $U\,\partial U/\partial x \sim U^2/l$입니다.'
+        tex: 'ma \sim \rho l^3\cdot\frac{U^2}{l} = \rho U^2l^2'
+      - label: 점성력
+        text: '전단응력은 $\tau = \mu\,du/dy \sim \mu U/l$이고 면적 $l^2$에 작용합니다.'
+        tex: 'F_{\text{점성}} \sim \frac{\mu U}{l}\cdot l^2 = \mu Ul'
+      - label: 결과식
+        text: 두 힘의 비를 잡으면 레이놀즈 수가 됩니다.
+        tex: '\frac{\text{관성력}}{\text{점성력}} \sim \frac{\rho U^2l^2}{\mu Ul} = \frac{\rho Ul}{\mu} = Re'
+  - id: ns-nondim-steps
+    title: 나비에–스토크스 방정식의 무차원화
+    steps:
+      - label: 출발식
+        text: '2차원 비압축성 뉴턴 유체의 $y$ 방향 나비에–스토크스 방정식(중력은 $-y$ 방향)'
+        tex: '\rho\left(\frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}\right) = -\frac{\partial P}{\partial y} - \rho g + \mu\left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}\right)'
+      - label: 무차원 변수
+        text: '기준 속도 $U$, 기준 길이 $l$, 기준 압력 $P_0$, 기준 주파수 $f$로 나눠 별표 변수를 만듭니다.'
+        tex: 'u^* = \frac{u}{U},\quad v^* = \frac{v}{U},\quad x^* = \frac{x}{l},\quad y^* = \frac{y}{l},\quad P^* = \frac{P}{P_0},\quad t^* = ft'
+      - label: 대입
+        text: '예를 들어 $\partial v/\partial x = (U/l)\,\partial v^*/\partial x^*$, $\partial^2 v/\partial x^2 = (U/l^2)\,\partial^2 v^*/\partial x^{*2}$입니다. 각 항 앞에 그 힘의 크기가 모입니다.'
+        tex: '\left[\rho Uf\right]\frac{\partial v^*}{\partial t^*} + \left[\frac{\rho U^2}{l}\right]\left(u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*}\right) = -\left[\frac{P_0}{l}\right]\frac{\partial P^*}{\partial y^*} - \left[\rho g\right] + \left[\frac{\mu U}{l^2}\right]\nabla^{*2}v^*'
+      - label: 관성력으로 나눔
+        text: '식 전체를 대류 가속도 항의 크기 $\rho U^2/l$로 나눕니다.'
+        tex: '\left[\frac{fl}{U}\right]\frac{\partial v^*}{\partial t^*} + u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} = -\left[\frac{P_0}{\rho U^2}\right]\frac{\partial P^*}{\partial y^*} - \left[\frac{gl}{U^2}\right] + \left[\frac{\mu}{\rho Ul}\right]\nabla^{*2}v^*'
+      - label: 결과식
+        text: '대괄호 안이 차례로 $St$, $Eu$, $1/Fr^2$, $1/Re$입니다.'
+        tex: 'St\,\frac{\partial v^*}{\partial t^*} + u^*\frac{\partial v^*}{\partial x^*} + v^*\frac{\partial v^*}{\partial y^*} = -Eu\,\frac{\partial P^*}{\partial y^*} - \frac{1}{Fr^2} + \frac{1}{Re}\,\nabla^{*2}v^*'
+examples:
+  - id: ex-7-1
+    source: 자체 예제
+    question: |
+      흐름 속에 놓인 매끈한 구가 받는 항력 $F_D$는 구의 지름 $D$, 유속 $U$, 유체의 밀도 $\rho$와 점성계수 $\mu$에 따라 달라진다고 봅니다. 버킹엄 π 정리로 이 관계를 무차원 꼴로 줄이세요.
+    solution: |
+      **변수와 차원**: $F_D = f(D, U, \rho, \mu)$이므로 $k = 5$입니다. $FLT$ 계에서 $F_D \doteq F$, $D \doteq L$, $U \doteq LT^{-1}$, $\rho \doteq FL^{-4}T^2$, $\mu \doteq FL^{-2}T$이고 기본 차원은 $r = 3$개이므로 π 항은 $k - r = 2$개입니다.
+
+      **반복 변수**: 관 유동과 마찬가지로 $\rho$, $U$, $D$를 고릅니다.
+
+      **첫째 π 항**: $\Pi_1 = F_D\,\rho^aU^bD^c$가 무차원이려면 $F$: $1 + a = 0$, $T$: $2a - b = 0$, $L$: $-4a + b + c = 0$이어야 하므로 $a = -1$, $b = -2$, $c = -2$입니다.
+
+      $$\Pi_1 = \frac{F_D}{\rho U^2D^2}$$
+
+      **둘째 π 항**: $\Pi_2 = \mu\,\rho^aU^bD^c$는 관 유동에서 구한 것과 같아 $\Pi_2 = \mu/(\rho UD)$이고, 역수를 잡으면 레이놀즈 수입니다.
+
+      $$\frac{F_D}{\rho U^2D^2} = \phi\!\left(\frac{\rho UD}{\mu}\right)$$
+
+      변수 다섯 개의 관계가 무차원 묶음 두 개의 관계로 줄었습니다. 왼쪽 묶음에 상수를 곱해 다듬은 것이 9장의 항력계수입니다.
+    answer: '$\dfrac{F_D}{\rho U^2D^2} = \phi(Re)$, $Re = \dfrac{\rho UD}{\mu}$'
+  - id: ex-7-2
+    source: 자체 예제
+    question: |
+      다음 세 흐름에서 알맞은 무차원수를 구하고 흐름의 성격을 판단하세요.
+
+      - (가) 지름 $25\ \text{mm}$ 관 속을 평균 속도 $0.06\ \text{m/s}$로 흐르는 물($\nu = 1.0 \times 10^{-6}\ \text{m}^2/\text{s}$)
+      - (나) 수심 $0.5\ \text{m}$인 개수로를 $1.2\ \text{m/s}$로 흐르는 물
+      - (다) 음속이 $340\ \text{m/s}$인 공기 속을 $100\ \text{m/s}$로 달리는 열차 둘레의 흐름
+    solution: |
+      **(가) 레이놀즈 수**: 관에서는 대표 길이가 지름입니다.
+
+      $$Re = \frac{UD}{\nu} = \frac{0.06 \times 0.025}{1.0 \times 10^{-6}} = 1500$$
+
+      임계값 2300보다 작으므로 층류입니다.
+
+      **(나) 프루드 수**: 자유표면이 있어 중력이 중요하고, 대표 길이는 수심입니다.
+
+      $$Fr = \frac{U}{\sqrt{gl}} = \frac{1.2}{\sqrt{9.81 \times 0.5}} \approx 0.54$$
+
+      유속이 표면파의 전파 속도 $\sqrt{gl} \approx 2.21\ \text{m/s}$보다 느린 흐름입니다.
+
+      **(다) 마하 수**:
+
+      $$Ma = \frac{U}{c} = \frac{100}{340} \approx 0.29$$
+
+      $0.3$보다 작으므로 공기라도 밀도가 일정하다고 보고 비압축성으로 다룰 수 있습니다.
+    answer: '(가) $Re = 1500$, 층류 (나) $Fr \approx 0.54$ (다) $Ma \approx 0.29$, 비압축성으로 다룸'
+  - id: ex-7-3
+    source: 자체 예제
+    question: |
+      길이 $4\ \text{m}$인 물체가 공기($\rho = 1.2\ \text{kg/m}^3$, $\nu = 1.5 \times 10^{-5}\ \text{m}^2/\text{s}$) 속을 $20\ \text{m/s}$로 움직일 때의 항력을 알고자 합니다. 축척 $1/5$의 모형을 물($\rho = 1000\ \text{kg/m}^3$, $\nu = 1.0 \times 10^{-6}\ \text{m}^2/\text{s}$)이 흐르는 수조에서 시험합니다. 레이놀즈 수를 맞추는 물의 속도를 구하고, 그때 모형의 항력이 $900\ \text{N}$으로 측정되었다면 실물의 항력은 얼마인지 구하세요.
+    solution: |
+      **상사 조건**: 완전히 잠긴 물체이므로 점성력과 관성력의 비인 레이놀즈 수를 맞춥니다.
+
+      $$U_m = U_p\,\frac{l_p}{l_m}\,\frac{\nu_m}{\nu_p} = 20 \times 5 \times \frac{1.0 \times 10^{-6}}{1.5 \times 10^{-5}} \approx 6.67\ \text{m/s}$$
+
+      두 흐름의 레이놀즈 수는 모두 $20 \times 4/(1.5 \times 10^{-5}) \approx 5.3 \times 10^6$입니다. 물은 동점성계수가 공기의 $1/15$이라, 모형이 작아도 실물보다 느린 속도로 조건을 맞출 수 있습니다.
+
+      **힘의 환산**: 역학적 상사이면 $F/(\rho U^2l^2)$가 같습니다.
+
+      $$F_p = F_m\,\frac{\rho_p}{\rho_m}\left(\frac{U_p}{U_m}\right)^2\left(\frac{l_p}{l_m}\right)^2 = 900 \times \frac{1.2}{1000} \times 3^2 \times 5^2 = 243\ \text{N}$$
+
+      모형이 더 작은데도 힘이 더 크게 측정된 것은 물의 밀도가 공기의 약 830배이기 때문입니다.
+    answer: '$U_m \approx 6.67\ \text{m/s}$, $F_p = 243\ \text{N}$'
+  - id: ex-7-4
+    source: 자체 예제
+    question: |
+      길이 $120\ \text{m}$인 배가 $12\ \text{m/s}$로 항해할 때의 파도에 의한 저항을 축척 $1/64$ 모형으로 수조에서 시험합니다. 모형을 끄는 속도를 구하세요. 또 같은 실험에서 레이놀즈 수까지 맞추려면 수조의 액체는 동점성계수가 바닷물의 몇 배여야 하는지 구하세요.
+    solution: |
+      **상사 조건**: 배가 만드는 파도는 중력이 좌우하므로 프루드 수를 맞춥니다.
+
+      $$Fr = \frac{U_p}{\sqrt{gl_p}} = \frac{12}{\sqrt{9.81 \times 120}} \approx 0.35$$
+
+      $$U_m = U_p\sqrt{\frac{l_m}{l_p}} = \frac{12}{\sqrt{64}} = 1.5\ \text{m/s}$$
+
+      **레이놀즈 수까지 맞추려면**: $U_ml_m/\nu_m = U_pl_p/\nu_p$에 위의 속도비를 넣습니다.
+
+      $$\frac{\nu_m}{\nu_p} = \frac{U_m}{U_p}\,\frac{l_m}{l_p} = \left(\frac{l_m}{l_p}\right)^{3/2} = \frac{1}{64^{1.5}} = \frac{1}{512}$$
+
+      물보다 동점성계수가 500배나 작은 액체는 없으므로 두 수를 함께 맞출 수 없습니다. 그래서 배의 모형 시험에서는 프루드 수를 맞추고, 점성에 의한 마찰 저항은 따로 보정합니다.
+    answer: '$U_m = 1.5\ \text{m/s}$ ($Fr \approx 0.35$), 동점성계수는 $1/512$배'
+visuals:
+  - id: dim-pipe-raw-plot
+    kind: plot
+    title: 조건마다 달라지는 압력강하 곡선
+    section: 차원해석이 필요한 이유
+    predict:
+      q: '층류로 흐르는 관에서 평균 속도는 그대로 두고 지름만 10 mm에서 20 mm로 키우면, 단위 길이당 압력강하는 몇 배가 될까요?'
+      options:
+        - '1/2배'
+        - '1/4배'
+        - '1/16배'
+      answer: 1
+      explain: '층류에서는 $\Delta P_l = 32\mu U/D^2$이라 속도가 같으면 지름의 제곱에 반비례합니다. $\mu = 0.1\ \text{Pa·s}$, $U = 1\ \text{m/s}$일 때 $32\ \text{kPa/m}$에서 $8\ \text{kPa/m}$로 줄어듭니다. $1/16$배는 유량을 같게 둘 때의 값입니다.'
+    caption: '밀도 $900\ \text{kg/m}^3$인 기름이 층류로 흐를 때의 $\Delta P_l = 32\mu U/D^2$입니다. 지름마다 곡선이 다르고, 점성계수를 바꾸면 세 곡선이 모두 움직입니다. 식을 모른 채 실험만으로 이 곡선들을 모두 얻으려면 얼마나 많이 재야 할지 생각해 보세요.'
+    x: {label: 평균 속도 U (m/s), min: 0, max: 1.5}
+    y: {label: 단위 길이당 압력강하 ΔP_l (kPa/m), min: 0, max: 100}
+    param: {name: mu, label: 점성계수 μ, min: 0.02, max: 0.2, step: 0.01, value: 0.1, unit: Pa·s}
+    curves:
+      - {label: 'D = 10 mm', expr: '320 * mu * x'}
+      - {label: 'D = 20 mm', expr: '80 * mu * x'}
+      - {label: 'D = 30 mm', expr: '35.556 * mu * x'}
+    readouts:
+      - {label: 'U = 1 m/s, D = 10 mm일 때 ΔP_l', expr: '320 * mu', unit: kPa/m}
+      - {label: 'U = 1 m/s, D = 20 mm일 때 ΔP_l', expr: '80 * mu', unit: kPa/m}
+      - {label: 'U = 1 m/s, D = 10 mm일 때 Re', expr: '9 / mu'}
+  - id: dim-experiment-count-plot
+    kind: plot
+    title: 변수의 개수와 실험 횟수
+    section: 버킹엄 π 정리
+    predict:
+      q: '$\Delta P_l = f(\rho, U, D, \mu)$를 실험으로 찾으려 합니다. 네 독립 변수를 각각 10단계로 바꿔 모든 조합을 재는 경우와, π 항으로 묶어 재는 경우의 실험 횟수는?'
+      options:
+        - '40번 → 4번'
+        - '10 000번 → 100번'
+        - '10 000번 → 10번'
+      answer: 2
+      explain: '독립 변수가 4개이면 조합은 $10^4$가지입니다. π 항은 $5 - 3 = 2$개이고 그중 독립 변수 구실을 하는 것은 $Re$ 하나뿐이므로, $Re$를 10단계로 바꾸는 10번이면 같은 정보를 얻습니다.'
+    caption: '변수 $k$개 가운데 하나는 구하려는 양이므로, 차원이 있는 채로는 독립 변수가 $k - 1$개, 무차원으로는 $k - r - 1$개입니다. 변수가 하나 늘 때마다 실험 횟수가 몇 배가 되는지 슬라이더로 확인해 보세요.'
+    x: {label: 변수 하나를 바꾸는 단계 수 n, min: 2, max: 10}
+    y: {label: 실험 횟수, min: 1, max: 1000000, log: true}
+    param: {name: k, label: 변수의 개수 k, min: 4, max: 7, step: 1, value: 5}
+    consts: {r: 3}
+    curves:
+      - {label: '차원이 있는 변수 그대로: n^(k−1)', expr: 'x^(k - 1)'}
+      - {label: 'π 항으로 묶어서: n^(k−r−1)', expr: 'x^(k - r - 1)'}
+    readouts:
+      - {label: 'π 항의 개수 k − r', expr: 'k - r'}
+      - {label: 'n = 10일 때 변수 그대로', expr: '10^(k - 1)', unit: 번}
+      - {label: 'n = 10일 때 π 항으로', expr: '10^(k - r - 1)', unit: 번}
+  - id: dim-pi-procedure
+    kind: flow
+    title: π 항을 구하는 순서
+    section: 관 압력강하의 π 항 구하기
+    steps:
+      - title: 변수 나열
+        text: '$\Delta P_l = f(\rho, U, D, \mu)$ → $k = 5$'
+      - title: 차원 적기
+        text: '$FLT$ 또는 $MLT$ → $r = 3$'
+      - title: π 항의 개수
+        text: '$k - r = 2$'
+      - title: 반복 변수 고르기
+        text: '$\rho$, $U$, $D$ ($r$개)'
+      - title: π 항 만들기
+        text: '남은 변수 × 반복 변수의 거듭제곱 → 지수 결정'
+      - title: 무차원 확인·정리
+        text: '$\Pi_1 = \phi(\Pi_2)$'
+  - id: dim-pipe-collapse-plot
+    kind: plot
+    title: 무차원으로 그린 관 압력강하
+    section: 관 압력강하의 π 항 구하기
+    predict:
+      q: '같은 기름을 같은 속도로 보내면서 관 지름을 10 mm에서 20 mm로 바꾸면, 이 조건을 나타내는 점은 무차원 그래프에서 어떻게 될까요?'
+      options:
+        - '같은 곡선 위에서 자리만 옮긴다'
+        - '다른 곡선으로 옮겨 간다'
+        - '움직이지 않는다'
+      answer: 0
+      explain: '지름이 두 배가 되면 $Re$가 100에서 200으로, $\Pi_1$이 0.32에서 0.16으로 바뀌지만 점은 여전히 $\Pi_1 = 32/Re$ 위에 있습니다. 단위 길이당 압력강하는 $28.8\ \text{kPa/m}$에서 $7.2\ \text{kPa/m}$로 달라져도 곡선은 하나입니다.'
+    caption: '앞 그림의 곡선 다발을 $\Pi_1 = \Delta P_l D/(\rho U^2)$와 $Re$로 다시 그리면 곡선 하나가 됩니다. 점선은 기름($\rho = 900\ \text{kg/m}^3$, $\nu = 1 \times 10^{-4}\ \text{m}^2/\text{s}$)을 $1\ \text{m/s}$로 보낼 때의 $\Pi_1$ 값이고, 층류 곡선과 만나는 곳이 지금 조건입니다. 난류 곡선은 실험으로 얻은 것으로 8장에서 다룹니다.'
+    x: {label: 레이놀즈 수 Re = ρUD/μ, min: 50, max: 100000, log: true}
+    y: {label: Π_1 = ΔP_l·D / (ρU²), min: 0.005, max: 1, log: true}
+    param: {name: D, label: 관 지름 D, min: 10, max: 100, step: 5, value: 10, unit: mm}
+    consts: {nu: 0.0001, rho: 900, U: 1}
+    curves:
+      - {label: '층류: 32/Re (6장의 해)', expr: 'x < 2300 ? 32 / x : 1000000'}
+      - {label: '난류, 매끈한 관 (실험)', expr: 'x > 4000 ? 0.158 * x^(-0.25) : 1000000'}
+      - {label: '지금 조건의 Π_1', expr: '32 * nu / (U * D / 1000)', dash: true}
+    readouts:
+      - {label: 'Re', expr: 'U * D / 1000 / nu'}
+      - {label: 'Π_1', expr: '32 * nu / (U * D / 1000)'}
+      - {label: 'ΔP_l', expr: '32 * rho * nu * U / (D / 1000)^2 / 1000', unit: kPa/m}
+  - id: dim-re-force-plot
+    kind: plot
+    title: 관성력과 점성력의 크기
+    section: 레이놀즈 수
+    predict:
+      q: '물속에서 크기 1 mm인 물체 둘레의 흐름에서 관성력과 점성력의 크기가 같아지는 속도는 어느 정도일까요?'
+      options:
+        - '약 1 m/s'
+        - '약 1 mm/s'
+        - '약 10 m/s'
+      answer: 1
+      explain: '$Re = \rho Ul/\mu = 1$이 되는 속도는 $U = \mu/(\rho l) = 10^{-3}/(1000 \times 10^{-3}) = 10^{-3}\ \text{m/s}$, 곧 $1\ \text{mm/s}$입니다. 이보다 빠른 일상의 물 흐름은 대부분 관성력이 훨씬 큽니다.'
+    caption: '물($\rho = 1000\ \text{kg/m}^3$, $\mu = 0.001\ \text{Pa·s}$) 속에서 관성력 $\rho U^2l^2$과 점성력 $\mu Ul$의 크기를 어림한 것입니다. 두 선이 만나는 곳이 $Re = 1$이고, 그 왼쪽은 점성력이, 오른쪽은 관성력이 지배합니다. 크기 $l$을 바꾸면 만나는 속도가 어떻게 옮겨 가는지 보세요.'
+    x: {label: 속도 U (mm/s), min: 0.01, max: 1000, log: true}
+    y: {label: 힘의 크기 (nN), min: 0.001, max: 1000000, log: true}
+    param: {name: l, label: 대표 길이 l, min: 0.5, max: 10, step: 0.5, value: 1, unit: mm}
+    curves:
+      - {label: '관성력 ρU²l²', expr: 'x^2 * l^2'}
+      - {label: '점성력 μUl', expr: 'x * l'}
+    readouts:
+      - {label: '두 힘이 같아지는 속도 (Re = 1)', expr: '1 / l', unit: mm/s}
+      - {label: 'U = 100 mm/s일 때 Re', expr: '100 * l'}
+  - id: dim-froude-plot
+    kind: plot
+    title: 유속과 프루드 수
+    section: 오일러·프루드·스트로할·마하 수
+    predict:
+      q: '개수로의 수심이 4배로 깊어지면, 프루드 수가 1이 되는 유속(표면파의 전파 속도)은 몇 배가 될까요?'
+      options:
+        - '2배'
+        - '4배'
+        - '변하지 않는다'
+      answer: 0
+      explain: '표면파의 전파 속도는 $\sqrt{gl}$이라 수심의 제곱근에 비례합니다. 수심 1 m에서 약 $3.13\ \text{m/s}$, 4 m에서 약 $6.26\ \text{m/s}$입니다.'
+    caption: '대표 길이 $l$을 수심으로 잡은 프루드 수입니다. 점선 $Fr = 1$과 만나는 유속이 표면파의 전파 속도 $\sqrt{gl}$이며, 같은 유속이라도 얕은 흐름일수록 프루드 수가 큽니다.'
+    x: {label: 유속 U (m/s), min: 0, max: 10}
+    y: {label: 프루드 수 Fr, min: 0, max: 3}
+    param: {name: l, label: 수심 l, min: 0.25, max: 4, step: 0.25, value: 1, unit: m}
+    curves:
+      - {label: 'Fr = U / √(gl)', expr: 'x / sqrt(9.81 * l)'}
+      - {label: 'Fr = 1', expr: '1', dash: true}
+    readouts:
+      - {label: 'Fr = 1이 되는 유속 √(gl)', expr: 'sqrt(9.81 * l)', unit: m/s}
+      - {label: 'U = 2 m/s일 때 Fr', expr: '2 / sqrt(9.81 * l)'}
+  - id: dim-mach-density-plot
+    kind: plot
+    title: 마하 수와 밀도 변화
+    section: 오일러·프루드·스트로할·마하 수
+    predict:
+      q: '마하 수 0.3으로 흐르는 기체에서 흐름 때문에 생기는 밀도 변화는 대략 어느 정도일까요?'
+      options:
+        - '약 0.5 %'
+        - '약 5 %'
+        - '약 30 %'
+      answer: 1
+      explain: '밀도 변화는 $\Delta\rho/\rho \sim \tfrac12Ma^2$으로 어림되므로 $Ma = 0.3$에서 약 $4.5\ \%$입니다. 이 정도를 무시할 수 있다고 보고 $Ma < 0.3$을 비압축성의 기준으로 씁니다.'
+    caption: '동압 크기의 압력 변화 $\tfrac12\rho U^2$가 만드는 밀도 변화를 $\Delta\rho/\rho = \Delta P/E_v \sim \tfrac12Ma^2$으로 어림한 것입니다. 허용할 밀도 변화를 정하면 비압축성으로 다룰 수 있는 마하 수의 한계가 정해집니다.'
+    x: {label: 마하 수 Ma, min: 0, max: 1}
+    y: {label: 밀도 변화 Δρ/ρ (%), min: 0, max: 50}
+    param: {name: e, label: 허용하는 밀도 변화, min: 1, max: 10, step: 0.5, value: 4.5, unit: '%'}
+    curves:
+      - {label: 'Δρ/ρ ≈ Ma²/2', expr: '50 * x^2'}
+      - {label: '허용하는 밀도 변화', expr: 'e', dash: true}
+    readouts:
+      - {label: '비압축성으로 다룰 수 있는 마하 수의 한계', expr: 'sqrt(e / 50)'}
+  - id: dim-ns-terms-plot
+    kind: plot
+    title: 무차원 식에서 각 항의 계수
+    section: 지배 방정식의 무차원화
+    predict:
+      q: '레이놀즈 수가 아주 커지면 무차원 나비에–스토크스 방정식에서 어떤 항이 가장 먼저 작아져 버릴 수 있게 될까요?'
+      options:
+        - '압력 항'
+        - '대류 가속도 항'
+        - '점성 항'
+      answer: 2
+      explain: '점성 항의 계수는 $1/Re$이므로 $Re = 10^4$이면 대류 가속도 항(계수 1)의 만분의 일입니다. 이 항을 버린 것이 오일러 방정식이고, 3장과 6장의 비점성 유동이 그 경우입니다.'
+    caption: '대류 가속도 항의 계수를 1로 놓았을 때 점성 항($1/Re$)과 중력 항($1/Fr^2$)의 계수입니다. $Re \ll 1$에서는 점성 항이 가속도 항보다 훨씬 커서 오히려 가속도 항을 버립니다(크리핑 유동). 다만 $Re$가 커도 벽 바로 옆의 얇은 층에서는 점성 항이 남으며, 이것이 9장의 경계층입니다.'
+    x: {label: 레이놀즈 수 Re, min: 0.01, max: 1000000, log: true}
+    y: {label: 무차원 식의 계수, min: 0.000001, max: 1000, log: true}
+    param: {name: Fr, label: 프루드 수 Fr, min: 0.1, max: 3, step: 0.1, value: 1}
+    curves:
+      - {label: '점성 항 1/Re', expr: '1 / x'}
+      - {label: '중력 항 1/Fr²', expr: '1 / Fr^2'}
+      - {label: '대류 가속도 항 (기준 = 1)', expr: '1', dash: true}
+    readouts:
+      - {label: '중력 항의 계수 1/Fr²', expr: '1 / Fr^2'}
+  - id: dim-model-prototype
+    kind: schematic
+    title: 모형과 실물
+    section: 모형과 실물의 상사
+    figure: model-prototype
+    labels:
+      model: '모형 (l_m, U_m)'
+      prototype: '실물 (l_p, U_p)'
+      geo: '기하학적: 길이의 비'
+      kin: '운동학적: 속도의 비'
+      dyn: '역학적: 힘의 비'
+    caption: '모양이 같고(기하학적 상사) 관련된 무차원수가 같으면(역학적 상사) 유선 모양도 같아지고(운동학적 상사), 모형에서 잰 무차원 결과를 실물에 그대로 쓸 수 있습니다.'
+  - id: dim-similarity-speed-plot
+    kind: plot
+    title: 축척과 모형 속도
+    section: 모형과 실물의 상사
+    predict:
+      q: '실물과 같은 유체로 축척 1/10 모형을 시험하면서 레이놀즈 수를 맞추려면 모형 쪽 유속은 실물의 몇 배여야 할까요?'
+      options:
+        - '실물의 1/10배'
+        - '실물과 같다'
+        - '실물의 10배'
+      answer: 2
+      explain: '$Re = Ul/\nu$가 같아야 하므로 길이가 $1/10$이면 속도는 10배여야 합니다. 프루드 수 상사라면 반대로 $\sqrt{0.1} \approx 0.32$배로 느려지므로, 같은 유체로는 두 조건을 함께 맞출 수 없습니다.'
+    caption: '레이놀즈 수 상사는 $U_m/U_p = (\nu_m/\nu_p)(l_p/l_m)$, 프루드 수 상사는 $U_m/U_p = \sqrt{l_m/l_p}$입니다. 두 선이 만나는 축척에서만 두 수를 함께 맞출 수 있습니다. 모형 유체의 동점성계수를 낮추면 만나는 점이 어디로 가는지 보세요.'
+    x: {label: 축척 l_m / l_p, min: 0.01, max: 1, log: true}
+    y: {label: 속도비 U_m / U_p, min: 0.01, max: 1000, log: true}
+    param: {name: nr, label: 동점성계수의 비 ν_m / ν_p, min: 0.05, max: 1, step: 0.05, value: 1}
+    curves:
+      - {label: 'Re 상사', expr: 'nr / x'}
+      - {label: 'Fr 상사', expr: 'sqrt(x)'}
+    readouts:
+      - {label: '축척 1/10에서 Re 상사의 속도비', expr: 'nr / 0.1'}
+      - {label: '축척 1/10에서 Fr 상사의 속도비', expr: 'sqrt(0.1)'}
+      - {label: '두 상사를 함께 맞출 수 있는 축척', expr: 'nr^(2/3)'}

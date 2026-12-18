@@ -1,0 +1,305 @@
+# 유체역학 2장 문항 — 자체 작성 (교수님 검토 필요). calc의 {변수}는 출제할 때마다 바뀝니다.
+- id: fluid-02-ox-001
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [fluid-statics]
+  source: 자체
+  inChapter: true
+  q: 정지한 유체에서 전단응력이 0인 까닭은 유체가 멈추면 점성계수가 0이 되기 때문이다.
+  answer: false
+  explain: '점성계수는 유체의 성질이라 멈춰 있어도 그대로입니다. 전단응력이 0인 것은 $\tau = \mu\,du/dy$에서 속도 기울기가 0이기 때문입니다. 그래서 $ma = \sum F$에서 점성력 항이 빠지고 압력과 중력만 남습니다.'
+- id: fluid-02-ox-002
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [pascal-law, pressure]
+  source: 자체
+  inChapter: true
+  q: 정지한 유체 속 한 점에서 잰 압력은 재는 면이 위를 향하는지 옆을 향하는지에 따라 값이 달라진다.
+  answer: false
+  explain: '전단응력이 없으면 한 점의 압력은 방향과 무관합니다(파스칼 법칙). 달라지는 것은 힘의 방향으로, 힘은 언제나 면에 수직으로 작용합니다.'
+- id: fluid-02-ox-003
+  type: ox
+  chapters: [2]
+  difficulty: 1
+  keywords: [hydrostatic-distribution]
+  source: 자체
+  inChapter: true
+  q: 위로 갈수록 넓어지는 용기와 좁아지는 용기에 같은 액체를 같은 높이로 채우면, 담긴 양이 달라도 바닥의 압력은 같다.
+  answer: true
+  explain: '밀도가 일정한 유체의 압력은 $P = P_0 + \rho g h$로 깊이만으로 정해지고 용기의 모양이나 담긴 양과 무관합니다.'
+- id: fluid-02-ox-004
+  type: ox
+  chapters: [2]
+  difficulty: 2
+  keywords: [hydrostatic-eq, isothermal-atmosphere]
+  source: 자체
+  inChapter: true
+  q: '압력장의 식 $\partial P/\partial z = -\rho g$는 밀도가 일정한 유체에만 성립하므로 기체에는 쓸 수 없다.'
+  answer: false
+  explain: '이 식은 정지한 유체 요소의 힘 평형에서 나온 것으로 밀도가 변해도 성립합니다. 밀도 조건은 적분할 때 넣습니다. 밀도가 일정하면 직선 분포가, 등온 이상기체($\rho = P/RT$)이면 지수 함수 분포가 나옵니다.'
+- id: fluid-02-ox-005
+  type: ox
+  chapters: [2]
+  difficulty: 2
+  keywords: [gauge-pressure]
+  source: 자체
+  inChapter: true
+  q: 게이지압력은 음수가 될 수 있지만 절대압력은 음수가 될 수 없다.
+  answer: true
+  explain: '게이지압력은 대기압을 기준으로 재므로 대기압보다 낮은 곳에서는 음수(진공압)입니다. 절대압력은 완전 진공을 0으로 재므로 0보다 작아질 수 없습니다.'
+- id: fluid-02-ox-006
+  type: ox
+  chapters: [2]
+  difficulty: 2
+  keywords: [center-of-pressure, hydrostatic-force]
+  source: 자체
+  inChapter: true
+  q: 물에 잠긴 수직 평면이 받는 합력의 크기는 도심의 압력에 넓이를 곱해 구하므로, 합력의 작용선도 도심을 지난다.
+  answer: false
+  explain: '크기는 $F_R = \rho g h_c A$로 도심의 압력을 쓰지만, 깊을수록 압력이 커서 아래쪽이 더 세게 밀리므로 작용점은 도심보다 아래인 압력 중심입니다. $y_R = y_c + I_{xc}/(y_c A)$에서 둘째 항이 항상 양수입니다.'
+- id: fluid-02-ox-007
+  type: ox
+  chapters: [2]
+  difficulty: 3
+  keywords: [buoyancy]
+  source: 자체
+  inChapter: true
+  q: 밀도가 일정한 액체 속에 완전히 잠긴 단단한 물체를 더 깊은 곳으로 옮기면, 주위 압력이 커지므로 부력도 커진다.
+  answer: false
+  explain: '부력은 압력 자체가 아니라 물체 아래쪽과 위쪽의 압력 차에서 나옵니다. 더 깊이 내려가면 위아래 압력이 똑같이 늘어 차이는 그대로이므로 $F_B = \rho_f g V$는 변하지 않습니다.'
+
+- id: fluid-02-mc-001
+  type: mc
+  chapters: [2]
+  difficulty: 1
+  keywords: [fluid-statics, hydrostatic-eq]
+  source: 자체
+  inChapter: true
+  q: '유체 요소에 쓴 $ma = F_p + F_\mu + F_g$(압력·점성·중력)를 정지한 유체에 적용하면 어떤 식이 남습니까?'
+  options:
+    - '$0 = F_p + F_g$'
+    - '$ma = F_p + F_g$'
+    - '$0 = F_\mu + F_g$'
+    - '$ma = F_p + F_\mu$'
+  answer: 0
+  explain: '정지해 있으므로 가속도가 0이고, 속도 기울기가 없어 점성력도 0입니다. 압력에 의한 힘과 중력의 평형만 남으며, 이것을 유체 요소에 쓴 결과가 $\partial P/\partial z = -\rho g$입니다.'
+- id: fluid-02-mc-002
+  type: mc
+  chapters: [2]
+  difficulty: 1
+  keywords: [hydrostatic-distribution]
+  source: 자체
+  inChapter: true
+  q: '수면을 원점으로 하고 위쪽을 +로 잡은 $z$축을 씁니다. 수면의 압력이 $P_0$일 때 물속($z < 0$)의 압력을 바르게 나타낸 식은?'
+  options:
+    - '$P = P_0 + \rho g z$'
+    - '$P = P_0 - \rho g z$'
+    - '$P = P_0 - \rho g / z$'
+    - '$P = P_0$ (깊이와 무관)'
+  answer: 1
+  explain: '$dP/dz = -\rho g$를 적분하면 $P = P_0 - \rho g z$입니다. 물속에서는 $z$가 음수이므로 압력이 $P_0$보다 커집니다. 아래쪽을 +로 잡은 깊이 $h = -z$로 쓰면 익숙한 $P = P_0 + \rho g h$가 됩니다.'
+- id: fluid-02-mc-003
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [barometer]
+  source: 자체
+  inChapter: true
+  q: 기압계의 액체로 물 대신 수은을 쓰는 까닭을 가장 잘 설명한 것은?
+  options:
+    - 수은은 점성이 커서 액면이 흔들리지 않기 때문이다
+    - 수은은 밀도가 커서 액주가 짧고, 증기압이 매우 작아 관 위쪽을 진공으로 볼 수 있기 때문이다
+    - 수은은 표면장력이 작아 관벽에 달라붙지 않기 때문이다
+    - 수은은 압축성이 커서 압력 변화에 민감하기 때문이다
+  answer: 1
+  explain: '$P_{atm} = \rho g h + P_{vapor}$에서 밀도가 물의 13.6배라 액주가 약 0.76 m로 짧고(물이면 약 10 m), 증기압이 매우 작아 $P_{atm} \approx \rho g h$로 읽을 수 있습니다.'
+- id: fluid-02-mc-004
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [manometer, hydrostatic-distribution]
+  source: 자체
+  inChapter: true
+  q: 물과 수은이 든 U자관 액주계를 풀 때 압력이 같다고 둘 수 있는 두 점은?
+  options:
+    - 높이가 같으면 어느 두 점이나
+    - 한쪽은 물속, 다른 쪽은 수은 속에 있는 같은 높이의 두 점
+    - 이어진 수은 속에 있는 같은 높이의 두 점
+    - U자관의 양쪽 액면
+  answer: 2
+  explain: '같은 높이에서 압력이 같다는 규칙은 정지해 있고 서로 이어진 같은 유체 안에서만 성립합니다. 중간에 다른 유체를 거치면 그 구간의 밀도가 달라 같은 높이라도 압력이 달라집니다.'
+- id: fluid-02-mc-005
+  type: mc
+  chapters: [2]
+  difficulty: 2
+  keywords: [hydrostatic-force, center-of-pressure]
+  source: 자체
+  inChapter: true
+  q: 수직 벽에 달린 직사각형 수문을 같은 벽의 더 깊은 곳으로 옮겼습니다. 합력의 크기와, 압력 중심과 도심 사이의 거리는 각각 어떻게 됩니까?
+  options:
+    - 합력은 커지고 거리는 늘어난다
+    - 합력은 커지고 거리는 줄어든다
+    - 합력은 그대로이고 거리는 줄어든다
+    - 합력은 커지고 거리는 그대로이다
+  answer: 1
+  explain: '$F_R = \rho g h_c A$는 도심 깊이에 비례해 커집니다. 압력 중심과 도심의 거리 $I_{xc}/(y_c A)$는 $y_c$가 커질수록 줄어듭니다. 깊은 곳에서는 판 위아래의 압력 차가 평균 압력에 견주어 작아져 분포가 균일한 쪽에 가까워지기 때문입니다.'
+- id: fluid-02-mc-006
+  type: mc
+  chapters: [2]
+  difficulty: 3
+  keywords: [pressure-prism, center-of-pressure]
+  source: 자체
+  inChapter: true
+  q: '수면까지 닿은 수직 직사각형 벽(수심 $h$)에서 합력이 바닥에서 $h/3$ 높이에 작용하는 까닭은?'
+  options:
+    - 벽의 도심이 바닥에서 $h/3$ 높이에 있기 때문이다
+    - 압력 분포가 삼각형이고, 합력은 이 삼각형 프리즘의 도심을 지나기 때문이다
+    - 압력이 깊이의 제곱에 비례해 커지기 때문이다
+    - 대기압이 수면 쪽에만 걸리기 때문이다
+  answer: 1
+  explain: '게이지압력은 수면에서 0, 바닥에서 $\rho g h$인 삼각형 분포입니다. 합력의 작용선은 압력 프리즘의 도심을 지나고, 삼각형의 도심은 밑변에서 높이의 1/3인 곳에 있습니다. 벽의 도심은 $h/2$에 있습니다.'
+- id: fluid-02-mc-007
+  type: mc
+  chapters: [2]
+  difficulty: 3
+  keywords: [float-condition, buoyancy]
+  source: 자체
+  inChapter: true
+  q: 민물에 떠 있던 나무토막을 밀도가 더 큰 바닷물로 옮겨 다시 띄웠습니다. 평형 상태에서 부력과 잠긴 부피는 각각 어떻게 됩니까?
+  options:
+    - 부력은 커지고 잠긴 부피는 그대로이다
+    - 부력은 커지고 잠긴 부피는 줄어든다
+    - 부력은 그대로이고 잠긴 부피는 줄어든다
+    - 부력과 잠긴 부피 모두 그대로이다
+  answer: 2
+  explain: '떠서 평형인 물체의 부력은 언제나 물체의 무게와 같으므로 변하지 않습니다. $\rho_f g V_{\text{잠김}} = W_s$에서 유체의 밀도가 커진 만큼 잠긴 부피가 줄어듭니다.'
+
+- id: fluid-02-calc-001
+  type: calc
+  chapters: [2]
+  difficulty: 1
+  keywords: [hydrostatic-distribution, gauge-pressure]
+  source: 자체
+  inChapter: true
+  q: '표면이 대기에 열린 탱크에 비중 {SG}인 액체가 들어 있습니다. 표면에서 {h} m 깊이의 게이지압력은? ($g = 9.81\ \text{m/s}^2$, 물의 밀도 $1000\ \text{kg/m}^3$)'
+  params:
+    SG: { min: 0.8, max: 1.2, step: 0.1 }
+    h: { min: 2, max: 10, step: 2 }
+  answer: 9.81 * SG * h
+  unit: kPa
+  explain: '표면이 대기에 열려 있으므로 게이지압력은 $P = \rho g h$입니다. 밀도는 비중에 물의 밀도를 곱한 값이므로 $P$ ≈ {answer} kPa입니다.'
+- id: fluid-02-calc-002
+  type: calc
+  chapters: [2]
+  difficulty: 2
+  keywords: [manometer]
+  source: 자체
+  inChapter: true
+  q: '기름(비중 0.85)이 든 관의 점 A에 수은(비중 13.6) U자관 액주계를 달았고, 다른 쪽 끝은 대기에 열려 있습니다. 기름과 수은의 계면은 A보다 {h1} cm 아래에 있고, 수은의 높이 차는 {h2} cm입니다. A점의 게이지압력은? ($g = 9.81\ \text{m/s}^2$)'
+  params:
+    h1: { min: 20, max: 60, step: 20 }
+    h2: { min: 15, max: 35, step: 5 }
+  answer: 13.6 * 9.81 * h2 / 100 - 0.85 * 9.81 * h1 / 100
+  unit: kPa
+  explain: '계면 높이에서 양쪽 압력이 같습니다. A에서 기름 기둥을 내려가면 $P_A + \rho g h_1$, 열린 쪽에서 수은 기둥을 내려가면 $\rho_m g h_2$이므로 $P_A = \rho_m g h_2 - \rho g h_1$ ≈ {answer} kPa입니다.'
+- id: fluid-02-calc-003
+  type: calc
+  chapters: [2]
+  difficulty: 2
+  keywords: [hydrostatic-force, area-centroid]
+  source: 자체
+  inChapter: true
+  q: '수조의 수직 벽에 폭 {b} m, 높이 {a} m인 직사각형 수문이 있고, 윗변은 수면보다 {d} m 아래에 있습니다. 물이 수문에 주는 합력의 크기는? ($\rho = 1000\ \text{kg/m}^3$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    b: { min: 2, max: 4, step: 1 }
+    a: { min: 1, max: 2, step: 0.5 }
+    d: { min: 1, max: 3, step: 1 }
+  answer: 9.81 * (d + a / 2) * a * b
+  unit: kN
+  explain: '도심의 깊이는 윗변 깊이에 높이의 절반을 더한 값입니다. 합력은 도심의 압력에 넓이를 곱한 $F_R = \rho g h_c A$ ≈ {answer} kN입니다.'
+- id: fluid-02-calc-004
+  type: calc
+  chapters: [2]
+  difficulty: 3
+  keywords: [center-of-pressure, second-moment-area]
+  source: 자체
+  inChapter: true
+  q: '수조의 수직 벽에 높이 {a} m인 직사각형 수문이 있고, 윗변은 수면보다 {d} m 아래에 있습니다. 압력 중심은 수문의 도심보다 몇 cm 아래에 있습니까? (직사각형의 $I_{xc} = ba^3/12$)'
+  params:
+    a: { min: 1, max: 3, step: 1 }
+    d: { min: 1, max: 4, step: 1 }
+  answer: 100 * a^2 / (12 * (d + a / 2))
+  unit: cm
+  explain: '$y_R - y_c = I_{xc}/(y_c A)$에 $I_{xc} = ba^3/12$, $A = ba$를 넣으면 폭이 지워져 $a^2/(12 y_c)$가 됩니다. 수직면이므로 $y_c$는 도심의 깊이이고, 그 값은 약 {answer} cm입니다.'
+- id: fluid-02-calc-005
+  type: calc
+  chapters: [2]
+  difficulty: 2
+  keywords: [float-condition, buoyancy]
+  source: 자체
+  inChapter: true
+  q: '밀도 {rs} kg/m³인 균일한 물체가 밀도 {rf} kg/m³인 액체에 떠서 평형을 이루고 있습니다. 물체 전체 부피 가운데 액면 위로 나온 부분은 몇 %입니까?'
+  params:
+    rs: { min: 500, max: 900, step: 100 }
+    rf: { min: 1000, max: 1200, step: 100 }
+  answer: (1 - rs / rf) * 100
+  unit: '%'
+  explain: '잠긴 부분의 부력이 물체의 무게와 같으므로 잠긴 부피의 비는 밀도의 비 $\rho_s/\rho_f$입니다. 액면 위로 나온 부분은 나머지인 약 {answer} %입니다.'
+- id: fluid-02-calc-006
+  type: calc
+  chapters: [2]
+  difficulty: 3
+  keywords: [isothermal-atmosphere]
+  source: 자체
+  inChapter: true
+  q: '지표의 기압이 101.3 kPa입니다. 공기를 온도 {T} K로 일정한 이상기체로 볼 때, 지표에서 {z} m 높이의 기압은? ($R = 287\ \text{J/kg·K}$, $g = 9.81\ \text{m/s}^2$)'
+  params:
+    T: { min: 250, max: 290, step: 20 }
+    z: { min: 1000, max: 5000, step: 1000 }
+  answer: 101.3 * exp(-9.81 * z / (287 * T))
+  unit: kPa
+  explain: '$dP/dz = -\rho g$에 $\rho = P/RT$를 넣어 적분하면 $P_2 = P_1\exp[-g(z_2 - z_1)/RT]$입니다. 값을 넣으면 약 {answer} kPa입니다. 높이 차가 커서 밀도를 일정하게 둘 수 없는 경우입니다.'
+
+- id: fluid-02-derive-001
+  type: derive
+  chapters: [2]
+  difficulty: 2
+  keywords: [hydrostatic-eq, first-order-approx]
+  source: 자체
+  inChapter: true
+  q: '정지한 유체 요소의 힘 평형에서 압력장의 식 $\partial P/\partial z = -\rho g$를 유도하는 단계를 올바른 순서로 배열하세요.'
+  derivation: hydrostatic-pressure-field
+  mode: order
+  explain: '유체 요소에 뉴턴의 운동 법칙을 쓰고, 정지 조건으로 가속도와 점성력을 지운 다음, 위아래 면의 압력을 1차 근사로 나타내 무게와 평형을 이루게 합니다. 중심 압력은 지워지고 압력 기울기와 비중량만 남습니다.'
+- id: fluid-02-derive-002
+  type: derive
+  chapters: [2]
+  difficulty: 2
+  keywords: [hydrostatic-eq, fluid-statics]
+  source: 자체
+  inChapter: true
+  q: '압력장의 식 $\partial P/\partial z = -\rho g$를 유도할 때 가려진 가정을 고르세요.'
+  derivation: hydrostatic-pressure-field
+  mode: assume
+  distractors:
+    - '유체의 밀도가 어디서나 일정합니다: $\rho = \text{일정}$'
+    - '유체가 온도가 일정한 이상기체입니다: $\rho = P/RT$'
+    - '압력이 어느 방향으로도 변하지 않습니다: $\nabla P = 0$'
+  explain: '필요한 것은 유체가 정지해 있어 가속도와 전단응력이 없다는 조건뿐입니다. 밀도가 일정하다는 조건은 이 식을 적분해 $P = P_0 + \rho g h$를 얻을 때 비로소 들어갑니다.'
+- id: fluid-02-derive-003
+  type: derive
+  chapters: [2]
+  difficulty: 3
+  keywords: [buoyancy]
+  source: 자체
+  inChapter: true
+  q: 물체를 감싼 육면체 안의 유체에 힘 평형을 세워 부력을 구하는 유도에서 가려진 결과식을 고르세요.
+  derivation: buoyancy-force
+  mode: fill
+  distractors:
+    - 'F_B = \rho_s\,g\,V'
+    - 'F_B = \rho_f\,g\,(h_2 - h_1)A'
+    - 'F_B = (\rho_f - \rho_s)\,g\,V'
+  explain: '위아래 면의 힘 차이 $\rho_f g (h_2 - h_1)A$에서 육면체 안 유체의 무게를 빼면 육면체의 크기와 깊이가 지워지고 $\rho_f g V$만 남습니다. 물체의 밀도 $\rho_s$는 식에 나타나지 않습니다.'
