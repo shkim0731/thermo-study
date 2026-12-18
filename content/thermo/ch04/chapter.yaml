@@ -20,6 +20,7 @@ keywords:
     term: 검사체적
     en: Control volume
     kind: concept
+    role: '터빈·보일러처럼 유체가 흐르는 장치를 셈하는 틀'
     desc:
       - '질량이 경계(검사면)를 넘나드는 해석 영역 = 개방계'
       - '공간에 고정 → 지나가는 질량·에너지를 셈'
@@ -28,6 +29,7 @@ keywords:
     term: 연속방정식
     en: Continuity equation
     kind: law
+    role: '드나드는 질량의 장부를 맞추는 식'
     desc:
       - '질량 보존: $dm_{cv}/dt=\sum\dot m_i-\sum\dot m_e$'
       - '질량유량 $\dot m=\rho AU=AU/v$'
@@ -37,6 +39,7 @@ keywords:
     term: 유동일
     en: Flow work
     kind: concept
+    role: '흐르는 유체의 에너지를 엔탈피로 세게 만드는 몫'
     desc:
       - '유체를 검사체적 안으로 밀어 넣는 일'
       - '단위 질량당 $Pv$'
@@ -45,6 +48,7 @@ keywords:
     term: 정상상태
     en: Steady state
     kind: condition
+    role: '시간 변화 항을 지워 장치 해석을 단순하게 하는 조건'
     desc:
       - '검사체적 안의 질량·에너지·상태가 시간에 따라 변하지 않음'
       - '$dm_{cv}/dt=0$, $dE_{cv}/dt=0$'
@@ -53,6 +57,7 @@ keywords:
     term: 정상유동 에너지 방정식
     en: Steady-flow energy equation
     kind: equation
+    role: '장치 하나에서 열·일·엔탈피 변화를 잇는 기본 식'
     desc:
       - '입구·출구가 하나씩인 정상유동의 에너지 보존(단위 질량당)'
       - '$q=\dot Q/\dot m$, $w=\dot W/\dot m$'
@@ -62,6 +67,7 @@ keywords:
     term: 노즐·디퓨저
     en: Nozzle and diffuser
     kind: application
+    role: '엔탈피를 일 대신 속도로 바꾸는 통로'
     desc:
       - '노즐: 압력 ↓ → 속도 ↑ (디퓨저는 반대)'
       - '가정: 단열, 일 없음'
@@ -70,6 +76,7 @@ keywords:
     term: 교축
     en: Throttling
     kind: application
+    role: '일을 얻지 않고 압력만 떨어뜨리는 장치'
     desc:
       - '밸브·모세관으로 유로를 좁혀 압력을 떨어뜨림'
       - '가정: 단열, 일 없음, 운동에너지 변화 무시'
@@ -78,6 +85,7 @@ keywords:
     term: 터빈
     en: Turbine
     kind: application
+    role: '유체의 엔탈피를 원하는 일로 뽑아내는 곳'
     desc:
       - '유체의 에너지로 축일을 얻는 장치'
       - '가정: 대개 단열, 운동·위치에너지 무시'
@@ -86,6 +94,7 @@ keywords:
     term: 압축기·펌프
     en: Compressor and pump
     kind: application
+    role: '사이클을 돌리려고 일을 되돌려 넣는 곳'
     desc:
       - '축일을 들여 압력을 높이는 장치 (기체: 압축기, 액체: 펌프)'
       - '단열이면 $-w=h_e-h_i$'
@@ -94,6 +103,7 @@ keywords:
     term: 열교환기
     en: Heat exchanger
     kind: application
+    role: '열을 받아들이고 버리는 사이클의 출입구'
     desc:
       - '두 유체 사이에서 열을 주고받는 장치 (보일러·응축기 등)'
       - '가정: 외부와 단열, 일 없음'
@@ -103,6 +113,7 @@ keywords:
     term: 혼합실
     en: Mixing chamber
     kind: application
+    role: '두 흐름의 에너지를 일 없이 하나로 합치는 곳'
     desc:
       - '두 흐름을 직접 섞는 장치'
       - '가정: 단열, 일 없음'
@@ -112,6 +123,7 @@ keywords:
     term: 증기 동력 사이클
     en: Steam power plant
     kind: application
+    role: '받은 열과 버린 열의 차이가 일이 됨을 보여 주는 전체 그림'
     desc:
       - '보일러 → 터빈 → 응축기 → 펌프'
       - '장치별로 정상유동 에너지 방정식 적용'
@@ -120,6 +132,7 @@ keywords:
     term: 과도 과정
     en: Transient process
     kind: condition
+    role: '채우고 비울 때 안에 쌓이는 양까지 세는 해석'
     desc:
       - '검사체적 안의 상태가 시간에 따라 변함 (탱크 채우기·비우기)'
       - '질량: $m_2-m_1=m_i-m_e$'
@@ -129,6 +142,7 @@ keywords:
     term: 다중 장치 해석
     en: Multiple flow devices
     kind: application
+    role: '모르는 중간 상태를 경계 안에 숨기는 요령'
     desc:
       - '여러 장치를 하나의 검사체적으로 묶음'
       - '경계 안쪽의 중간 상태가 식에서 사라짐'
@@ -366,6 +380,14 @@ visuals:
         dke: 0
     caption: |
       장치를 고르면 단위 질량당 에너지 수지 $q - w = \Delta h + \Delta ke$가 막대로 보입니다. 왼쪽 두 막대(들어온 열 $q$, 받은 일 $-w$)의 합이 오른쪽 두 막대(엔탈피 변화, 운동에너지 변화)의 합과 같습니다. 0인 항이 곧 그 장치의 가정입니다. 위치에너지 변화는 모두 무시했습니다.
+    predict:
+      q: '교축 밸브에서 물의 압력이 1 MPa에서 200 kPa로 크게 떨어집니다. 이때 엔탈피 변화 $\Delta h$ 막대는 어떻게 될까요?'
+      options:
+        - '압력과 함께 크게 줄어든다'
+        - '조금 줄어든다'
+        - '0이다 (변하지 않는다)'
+      answer: 2
+      explain: '밸브에서는 열도 일도 없고 운동에너지 변화도 무시하므로 수지의 네 항이 모두 0이어서 $h_i = h_e$입니다. 장치 목록에서 교축 밸브를 고르면 막대가 하나도 서지 않는 것으로 확인됩니다.'
   - id: mass-balance
     kind: balance
     section: 검사체적과 질량 보존
@@ -380,6 +402,14 @@ visuals:
     steady: 들어오는 질량유량과 나가는 질량유량이 같습니다 → 안의 질량이 변하지 않습니다 (정상상태).
     down: 나가는 질량유량이 더 큽니다 → 검사체적 안의 질량이 줄어듭니다 (과도 과정).
     caption: 두 슬라이더로 입구·출구 질량유량을 바꿔 보세요. 점선이 검사면이고, 안에 쌓인 질량의 변화율이 연속방정식의 좌변입니다. 에너지 등 다른 물리량의 수지도 같은 틀(안의 변화 = 들어온 것 − 나간 것)로 씁니다.
+    predict:
+      q: '입구·출구 질량유량이 5 kg/s로 같은 상태에서 둘을 함께 8 kg/s로 올리면 검사체적 안의 질량은 어떻게 될까요?'
+      options:
+        - '변하지 않는다'
+        - '늘어난다'
+        - '줄어든다'
+      answer: 0
+      explain: '안의 질량을 바꾸는 것은 유량의 크기가 아니라 들어온 유량과 나간 유량의 차이입니다. 두 슬라이더를 모두 5에서 8 kg/s로 올리면 $dm/dt = 8 - 8 = 0$으로 정상상태가 유지됩니다.'
   - id: flow-work
     kind: schematic
     section: 유동일과 엔탈피
@@ -442,3 +472,96 @@ visuals:
       valve: 밸브
       tank: '단열 탱크: 처음 진공'
       result: 'i_2 = h_i  →  T_2 = kT_i'
+  - id: continuity-plot
+    kind: plot
+    section: 검사체적과 질량 보존
+    title: 같은 질량유량에서 단면적·비체적과 속도
+    caption: '질량유량을 $0.5\ \text{kg/s}$로 고정하고 $U = \dot m v/A$를 그렸습니다. 슬라이더로 비체적을 키우면(가열·감압) 같은 단면적에서도 속도와 체적유량이 함께 커지는 것을 확인합니다.'
+    x: {label: 단면적 A (cm²), min: 20, max: 200}
+    y: {label: 속도 U (m/s), min: 0, max: 500}
+    param: {name: v, label: 비체적 v, min: 0.2, max: 2, step: 0.1, value: 0.9, unit: m³/kg}
+    consts: {m: 0.5}
+    curves:
+      - {label: 'U = ṁv/A (슬라이더의 v)', expr: 'm * v / (x * 1e-4)'}
+      - {label: '기준: v = 0.9 m³/kg', expr: 'm * 0.9 / (x * 1e-4)', dash: true}
+    readouts:
+      - {label: 'A = 50 cm²에서 속도 U', expr: 'm * v / (50 * 1e-4)', unit: m/s}
+      - {label: '체적유량 V̇ = ṁv', expr: 'm * v', unit: m³/s}
+    predict:
+      q: '질량유량 0.5 kg/s, 단면적 50 cm²인 관에서 기체를 가열해 비체적이 0.9에서 1.8 m³/kg으로 두 배가 되면 속도는 어떻게 될까요?'
+      options:
+        - '그대로다 (질량유량이 같으므로)'
+        - '두 배가 된다'
+        - '절반이 된다'
+      answer: 1
+      explain: '보존되는 것은 질량유량이고 $U = \dot m v/A$이므로 비체적이 커진 만큼 속도가 빨라집니다. 슬라이더를 1.8로 옮기면 $A = 50\ \text{cm}^2$에서 속도가 90 m/s에서 180 m/s로, 체적유량이 0.45에서 0.9 m³/s로 늘어납니다.'
+  - id: nozzle-velocity-plot
+    kind: plot
+    section: 정상유동 장치
+    title: 노즐의 온도 낙차와 출구 속도 (공기)
+    caption: '단열 노즐의 $U_e = \sqrt{U_i^2 + 2C_{p0}(T_i - T_e)}$를 공기($C_{p0} = 1.004\ \text{kJ/kg·K}$)에 대해 그렸습니다. 온도가 수십 K만 떨어져도 속도가 수백 m/s가 되고, 입구 속도는 출구 속도에 거의 영향을 주지 않는 것을 봅니다.'
+    x: {label: 온도 낙차 T_i − T_e (K), min: 0, max: 200}
+    y: {label: 출구 속도 U_e (m/s), min: 0, max: 750}
+    param: {name: Ui, label: 입구 속도 U_i, min: 10, max: 300, step: 10, value: 10, unit: m/s}
+    consts: {cp: 1004}
+    curves:
+      - {label: '출구 속도 U_e', expr: 'sqrt(Ui^2 + 2 * cp * x)'}
+      - {label: '입구 속도 U_i', expr: 'Ui', dash: true}
+    readouts:
+      - {label: '낙차 50 K일 때 U_e (예제 4-1)', expr: 'sqrt(Ui^2 + 2 * cp * 50)', unit: m/s}
+      - {label: '입구 운동에너지 ½U_i²', expr: 'Ui^2 / 2000', unit: kJ/kg}
+    predict:
+      q: '온도 낙차가 50 K인 공기 노즐에서 입구 속도를 10 m/s에서 100 m/s로 열 배 올리면 출구 속도는 어떻게 될까요?'
+      options:
+        - '거의 그대로다 (약 15 m/s 증가)'
+        - '90 m/s쯤 빨라진다'
+        - '열 배 가까이 빨라진다'
+      answer: 0
+      explain: '에너지 방정식에서 더해지는 것은 속도가 아니라 운동에너지 $\tfrac12U^2$이고, 입구의 5 kJ/kg은 엔탈피 낙차 50.2 kJ/kg에 견주어 작습니다. 슬라이더를 100 m/s로 옮겨도 출구 속도는 317 m/s에서 332 m/s로 오르는 데 그칩니다.'
+  - id: tank-fill-plot
+    kind: plot
+    section: '과도 과정: 탱크 채우기'
+    title: 공급관 온도와 채운 뒤 탱크 온도
+    caption: '진공 탱크를 단열로 채운 뒤의 온도 $T_2 = kT_i$(실선)를 공급관 온도(점선)와 견줍니다. 두 선의 간격이 유동일이 내부에너지로 바뀌어 생긴 온도 상승이며, 비열비가 클수록 벌어집니다.'
+    x: {label: 공급관 온도 T_i (K), min: 250, max: 500}
+    y: {label: 탱크 최종 온도 T_2 (K), min: 200, max: 900}
+    param: {name: k, label: 비열비 k, min: 1.1, max: 1.66, step: 0.02, value: 1.4, unit: ''}
+    curves:
+      - {label: '채운 뒤 T_2 = kT_i', expr: 'k * x'}
+      - {label: '공급관 온도 T_i', expr: 'x', dash: true}
+    readouts:
+      - {label: 'T_i = 300 K일 때 T_2 (예제 4-5)', expr: '300 * k', unit: K}
+      - {label: '온도 상승 T_2 − T_i', expr: '300 * (k - 1)', unit: K}
+    predict:
+      q: '300 K 공기가 흐르는 공급관에서 단열 진공 탱크를 채우면, 다 채운 뒤 탱크 안 공기의 온도는 어떻게 될까요?'
+      options:
+        - '300 K보다 낮다 (진공으로 팽창하므로)'
+        - '300 K보다 높다'
+        - '300 K 그대로다'
+      answer: 1
+      explain: '뒤따르는 공기가 밀어 넣는 유동일 $Pv$가 탱크 안에서 내부에너지로 바뀌어 $i_2 = h_i$, 곧 $T_2 = kT_i$가 됩니다. $k = 1.4$에서 실선은 $T_i = 300\ \text{K}$일 때 420 K를 가리켜 점선보다 120 K 위에 있습니다.'
+  - id: mixing-valve-plot
+    kind: plot
+    section: 공학적 응용
+    title: 온수·냉수 혼합 밸브의 출구 온도
+    caption: '혼합실 식 $\dot m_1h_1 + \dot m_2h_2 = \dot m_3h_3$에 액체의 $h \approx CT$를 넣으면 출구 온도는 온수 비율에 따라 냉수 온도와 온수 온도 사이를 직선으로 움직입니다. 슬라이더로 온수 온도를 바꿔 원하는 온도를 만드는 비율이 어떻게 달라지는지 봅니다.'
+    x: {label: 온수 비율 (온수 질량유량 ÷ 전체 질량유량), min: 0, max: 1}
+    y: {label: 출구 온도 T_3 (°C), min: 0, max: 100}
+    param: {name: Th, label: 온수 온도, min: 50, max: 90, step: 5, value: 80, unit: °C}
+    consts: {Tc: 20}
+    curves:
+      - {label: '출구 온도 T_3', expr: 'x * Th + (1 - x) * Tc'}
+      - {label: '온수 온도', expr: 'Th', dash: true}
+      - {label: '냉수 온도 20 °C', expr: 'Tc', dash: true}
+    readouts:
+      - {label: '온수 비율 0.4일 때 T_3 (예제 4-4)', expr: '0.4 * Th + 0.6 * Tc', unit: °C}
+      - {label: '40 °C를 만드는 온수 비율', expr: '(40 - Tc) / (Th - Tc)', unit: ''}
+    predict:
+      q: '20 °C 냉수와 섞어 40 °C 물을 만듭니다. 온수 온도를 80 °C에서 60 °C로 낮추면 필요한 온수 비율(온수 ÷ 전체)은 얼마가 될까요?'
+      options:
+        - '약 0.33 그대로다'
+        - '약 0.4'
+        - '0.5'
+        - '약 0.67'
+      answer: 2
+      explain: '출구 온도는 질량유량으로 가중한 평균이므로 온수 비율은 $(40 - 20)/(T_h - 20)$입니다. 슬라이더를 80 °C에서 60 °C로 내리면 읽기 값이 0.33에서 0.5로 바뀌어, 온수가 식을수록 더 많이 섞어야 함을 확인합니다.'

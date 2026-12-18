@@ -23,6 +23,7 @@ keywords:
     sections: [엑서지와 주위]
     en: Exergy
     kind: concept
+    role: '주어진 에너지 가운데 일로 바꿀 수 있는 몫을 재는 잣대'
     desc:
       - '계가 주위와 평형에 이를 때까지 얻을 수 있는 최대 유용 일'
       - '계의 상태 + 주위($T_0$, $P_0$)로 정해짐, 단위 kJ'
@@ -33,6 +34,7 @@ keywords:
     sections: [엑서지와 주위]
     en: Surroundings (ambient)
     kind: concept
+    role: '남은 열을 버리는 곳이자 엑서지를 재는 기준 환경'
     desc:
       - '계를 둘러싼 매우 큰 환경: $T_0$, $P_0$ 일정'
       - '보통 $T_0 = 25\ {}^\circ\text{C}$(298.15 K), $P_0 = 100\ \text{kPa}$'
@@ -41,6 +43,7 @@ keywords:
     term: 사장 상태
     en: Dead state
     kind: condition
+    role: '더 얻을 일이 없는 엑서지의 영점'
     desc:
       - '계가 주위와 열적·역학적 평형: $T = T_0$, $P = P_0$'
       - '속도 0, 기준 높이 → 더 얻을 일 없음'
@@ -50,6 +53,7 @@ keywords:
     sections: [열의 엑서지, 엑서지 전달]
     en: Exergy of heat transfer
     kind: equation
+    role: '받은 열 가운데 일이 될 수 있는 최대 몫'
     desc:
       - '온도 $T$에서 전달되는 열 $Q$로 얻을 수 있는 최대 일'
       - '$T$와 $T_0$ 사이 카르노 기관의 일과 같음'
@@ -59,6 +63,7 @@ keywords:
     term: 무효 에너지
     en: Unavailable energy
     kind: concept
+    role: '아무리 잘 써도 주위로 버려야 하는 열의 몫'
     desc:
       - '열 가운데 일로 바꿀 수 없어 주위로 버려야 하는 몫'
       - '$Q_0 = T_0\,Q/T$ (= $T_0 \times$ 전달된 엔트로피)'
@@ -67,6 +72,7 @@ keywords:
     term: 가역 일
     en: Reversible work
     kind: concept
+    role: '같은 상태 변화에서 얻을 수 있는 일의 상한'
     desc:
       - '실제와 같은 입구·출구(처음·나중) 상태에서 얻을 수 있는 최대 일'
       - '조건: $S_{gen} = 0$, 주위($T_0$)와는 가역적으로 열 교환'
@@ -77,6 +83,7 @@ keywords:
     sections: [가역 일과 엑서지 파괴, 엑서지 수지식]
     en: Exergy destruction (irreversibility)
     kind: law
+    role: '비가역성 때문에 잃은 일을 kJ로 매긴 값'
     desc:
       - '가역 일과 실제 일의 차 = 잃어버린 일'
       - '주위 온도 × 엔트로피 생성 (구이–스토돌라 관계)'
@@ -87,6 +94,7 @@ keywords:
     sections: [유동 엑서지와 비유동 엑서지]
     en: Flow exergy
     kind: equation
+    role: '흐르는 유체가 장치로 실어 오는 일할 능력'
     desc:
       - '흐르는 유체 1 kg이 사장 상태로 나갈 때까지 낼 수 있는 최대 일'
       - '$\psi = (h - T_0s) - (h_0 - T_0s_0) + \tfrac12U^2 + gz$'
@@ -97,6 +105,7 @@ keywords:
     sections: [유동 엑서지와 비유동 엑서지]
     en: Nonflow (closed-system) exergy
     kind: equation
+    role: '용기 속 물질에 저장된 일할 능력'
     desc:
       - '밀폐계 1 kg이 사장 상태에 이를 때까지 낼 수 있는 최대 유용 일'
       - '$P_0(v - v_0)$: 대기를 밀어내는 데 쓰여 쓸 수 없는 일을 뺀 항'
@@ -106,6 +115,7 @@ keywords:
     term: 엑서지 전달
     en: Exergy transfer
     kind: concept
+    role: '열·일·질량이 경계를 넘으며 실어 나르는 일할 능력'
     desc:
       - '열: $(1 - T_0/T)Q$ ($T$ = 열이 넘는 경계의 온도)'
       - '일: $W - P_0\Delta V$ (축일·전기일은 전부 엑서지)'
@@ -114,6 +124,7 @@ keywords:
     term: 엑서지 수지식
     en: Exergy balance
     kind: equation
+    role: '일할 능력이 어디로 들어와 어디서 사라졌는지 적는 장부'
     desc:
       - '안의 엑서지 변화 = 들어온 엑서지 − 나간 엑서지 − 파괴'
       - '에너지식 − $T_0 \times$ 엔트로피식으로 얻음'
@@ -124,6 +135,7 @@ keywords:
     sections: [엑서지 수지식]
     en: Decrease of exergy principle
     kind: law
+    role: '일할 능력은 줄기만 한다는 제2법칙의 kJ 표현'
     desc:
       - '고립계의 엑서지는 늘지 않음: $\Delta X_{isol} = -T_0S_{gen} \le 0$'
       - '엔트로피 증가 원리를 일의 단위(kJ)로 쓴 것'
@@ -133,6 +145,7 @@ keywords:
     sections: [제2법칙 효율]
     en: Second-law efficiency
     kind: equation
+    role: '장치가 가역 한계에 얼마나 가까운지 재는 자'
     desc:
       - '공급한 엑서지 가운데 원하는 형태로 얻은 엑서지의 비'
       - '$= 1 - $ 파괴(및 버린) 엑서지 / 공급한 엑서지'
@@ -143,6 +156,7 @@ keywords:
     sections: [제2법칙 효율, 공학적 응용]
     en: Exergy analysis of turbines and compressors
     kind: application
+    role: '터빈·압축기에서 잃은 일을 찾아내는 계산'
     desc:
       - '단열 터빈: $w_{rev} = \psi_i - \psi_e$, $\eta_{II} = w/(\psi_i - \psi_e)$'
       - '단열 압축기: $\eta_{II} = (\psi_e - \psi_i)/(-w)$'
@@ -153,6 +167,7 @@ keywords:
     sections: [제2법칙 효율, 공학적 응용]
     en: Exergy analysis of heat exchangers
     kind: application
+    role: '온도차가 일할 능력을 깎는 것을 보여 주는 사례'
     desc:
       - '에너지는 그대로 전달, 엑서지는 온도차 때문에 파괴'
       - '$\eta_{II}$ = 저온 유체가 얻은 엑서지 / 고온 유체가 잃은 엑서지'
@@ -458,3 +473,122 @@ visuals:
         text: '$X_{dest} = T_0S_{gen}$'
       - title: 가역 일 · 효율
         text: '$W_{rev} = W + X_{dest}$, $\eta_{II}$'
+  - id: exergy-dead-state-plot
+    kind: plot
+    title: 사장 상태에서 멀어질수록 커지는 엑서지
+    section: 엑서지와 주위
+    caption: '비열 $1\ \text{kJ/kg·K}$인 물체 1 kg을 예로, 주위 기준 에너지와 엑서지를 물체의 온도에 따라 그렸습니다. 엑서지는 $T = T_0$(사장 상태)에서 0이고, 주위보다 뜨거워도 차가워도 양수입니다. 주위 온도 $T_0$를 바꾸면 같은 물체의 엑서지가 달라지는 것도 확인해 보세요.'
+    predict:
+      q: '주위 온도가 $300\ \text{K}$일 때, 주위보다 차가운 $200\ \text{K}$ 물체의 엑서지는 어떤 값일까요?'
+      options:
+        - 음수이다
+        - 0이다
+        - 양수이다
+      answer: 2
+      explain: '주위보다 차가운 물체도 주위를 고온 열원으로 삼아 열기관을 돌릴 수 있으므로 엑서지가 양수입니다. 그래프에서 주위 기준 에너지는 $-100\ \text{kJ/kg}$이지만 엑서지는 약 $21.6\ \text{kJ/kg}$이고, 0이 되는 곳은 $T = T_0$ 한 점뿐입니다.'
+    x: {label: 물체의 온도 T (K), min: 200, max: 900}
+    y: {label: 물체 1 kg당 (kJ/kg), min: -150, max: 700}
+    param: {name: T0, label: 주위 온도 T₀, min: 250, max: 350, step: 5, value: 300, unit: K}
+    consts: {C: 1}
+    curves:
+      - {label: '주위 기준 에너지 C(T − T₀)', expr: 'C * (x - T0)', dash: true}
+      - {label: '엑서지 C[(T − T₀) − T₀ ln(T/T₀)]', expr: 'C * ((x - T0) - T0 * log(x / T0))'}
+    readouts:
+      - {label: '600 K 물체의 주위 기준 에너지', expr: 'C * (600 - T0)', unit: kJ/kg}
+      - {label: '600 K 물체의 엑서지', expr: 'C * ((600 - T0) - T0 * log(600 / T0))', unit: kJ/kg}
+  - id: exergy-flow-nonflow-plot
+    kind: plot
+    title: 압력에 따른 유동 엑서지 ψ와 비유동 엑서지 φ
+    section: 유동 엑서지와 비유동 엑서지
+    caption: '주위와 온도가 같은 공기($T = T_0$, $R = 0.287\ \text{kJ/kg·K}$, 운동·위치에너지 무시)의 $\psi$와 $\phi$입니다. $P = P_0$에서 둘 다 0이고, $P < P_0$에서 $\phi$는 양수로 남지만 $\psi$는 음수가 됩니다. 두 곡선의 간격이 $(P - P_0)v$입니다.'
+    predict:
+      q: '주위와 온도가 같은 공기가 대기압의 0.2배로 탱크에 들어 있습니다. 이 탱크 속 공기(밀폐계)의 엑서지 $\phi$는 어떤 값일까요?'
+      options:
+        - 양수이다
+        - 0이다
+        - 음수이다
+      answer: 0
+      explain: '대기가 탱크를 밀고 들어오며 일을 할 수 있으므로 압력이 주위보다 낮아도 $\phi$는 양수입니다. $T_0 = 300\ \text{K}$에서 $P/P_0 = 0.2$일 때 $\phi \approx 205.8\ \text{kJ/kg}$이고, 같은 점에서 유동 엑서지 $\psi$는 약 $-138.6\ \text{kJ/kg}$으로 음수입니다.'
+    x: {label: 압력비 P/P₀, min: 0.2, max: 10, log: true}
+    y: {label: 비엑서지 (kJ/kg), min: -420, max: 260}
+    param: {name: T0, label: 주위 온도 T₀, min: 250, max: 350, step: 5, value: 300, unit: K}
+    consts: {R: 0.287}
+    curves:
+      - {label: '유동 ψ = R·T₀ ln(P/P₀)', expr: 'R * T0 * log(x)'}
+      - {label: '비유동 φ = R·T₀ [ln(P/P₀) + P₀/P − 1]', expr: 'R * T0 * (log(x) + 1 / x - 1)'}
+      - {label: '차 (P − P₀)v = R·T₀ (1 − P₀/P)', expr: 'R * T0 * (1 - 1 / x)', dash: true}
+    readouts:
+      - {label: 'P/P₀ = 10일 때 ψ', expr: 'R * T0 * log(10)', unit: kJ/kg}
+      - {label: 'P/P₀ = 10일 때 φ (예제 8-4)', expr: 'R * T0 * (log(10) + 0.1 - 1)', unit: kJ/kg}
+      - {label: 'P/P₀ = 0.2일 때 φ', expr: 'R * T0 * (log(0.2) + 5 - 1)', unit: kJ/kg}
+  - id: exergy-transfer-fraction-plot
+    kind: plot
+    title: 전달되는 에너지 1 kJ에 실린 엑서지
+    section: 엑서지 전달
+    caption: '축일·전기일은 전부 엑서지이지만, 열에 실린 엑서지는 열이 넘는 경계의 온도 $T$에 따라 달라집니다. $T = T_0$에서 넘는 열은 엑서지가 0이고, $T < T_0$에서는 부호가 바뀌어 열이 들어올 때 엑서지가 줄어듭니다.'
+    predict:
+      q: '주위 온도가 $300\ \text{K}$일 때, 열이 넘는 경계의 온도를 $1000\ \text{K}$에서 $1500\ \text{K}$로 1.5배 올리면 열 1 kJ에 실린 엑서지는 어떻게 될까요?'
+      options:
+        - 1.5배로 늘어난다
+        - 조금만 늘어난다
+        - 변하지 않는다
+      answer: 1
+      explain: '열에 실린 엑서지의 비율은 $1 - T_0/T$라서 온도가 높아질수록 1에 가까워지며 오름폭이 줄어듭니다. 그래프에서 $1000\ \text{K}$의 0.70이 $1500\ \text{K}$에서 0.80으로 오르는 데 그칩니다.'
+    x: {label: 열이 넘는 경계의 온도 T (K), min: 200, max: 2000}
+    y: {label: 엑서지 ÷ 에너지, min: -0.8, max: 1.1}
+    param: {name: T0, label: 주위 온도 T₀, min: 250, max: 350, step: 5, value: 300, unit: K}
+    curves:
+      - {label: '열: 1 − T₀/T', expr: '1 - T0 / x'}
+      - {label: '축일·전기일: 1', expr: '1', dash: true}
+    readouts:
+      - {label: '500 K에서 넘는 열', expr: '1 - T0 / 500'}
+      - {label: '1000 K에서 넘는 열', expr: '1 - T0 / 1000'}
+      - {label: '1500 K에서 넘는 열', expr: '1 - T0 / 1500'}
+  - id: exergy-heat-transfer-loss-plot
+    kind: plot
+    title: 온도차 열전달이 파괴하는 엑서지
+    section: 공학적 응용
+    caption: '온도 $T_H$의 열원에서 온도 $T_L$의 유체로 열 1 kJ이 넘어갈 때의 엑서지입니다($T_0 = 300\ \text{K}$). 받는 쪽 온도가 열원에 가까울수록 파괴가 줄어듭니다. 연소 가스와 증기의 온도차가 큰 보일러에서 파괴가 큰 이유이고, 재열·재생으로 열을 받는 평균 온도를 높이는 까닭입니다.'
+    predict:
+      q: '$1500\ \text{K}$ 열원의 열 1 kJ이 $600\ \text{K}$ 유체로 손실 없이 모두 전달됩니다. 열원이 내준 엑서지 가운데 얼마나 파괴될까요?'
+      options:
+        - 3분의 1 넘게 파괴된다
+        - 10분의 1쯤 파괴된다
+        - 파괴되지 않는다
+      answer: 0
+      explain: '에너지는 1 kJ 그대로 넘어가지만 온도가 낮아진 만큼 일로 바꿀 수 있는 몫이 줄어듭니다. 그래프에서 열원이 내준 엑서지 $0.80\ \text{kJ}$ 가운데 $0.30\ \text{kJ}$이 파괴되고 $0.50\ \text{kJ}$만 남습니다.'
+    x: {label: 열을 받는 쪽 온도 T_L (K), min: 300, max: 2000}
+    y: {label: 열 1 kJ당 엑서지 (kJ), min: 0, max: 1}
+    param: {name: Th, label: 열원 온도 T_H, min: 600, max: 2000, step: 50, value: 1500, unit: K}
+    consts: {T0: 300}
+    curves:
+      - {label: '열원이 내준 엑서지 1 − T₀/T_H', expr: 'x <= Th ? 1 - T0 / Th : 0 / 0', dash: true}
+      - {label: '받은 쪽에 남은 엑서지 1 − T₀/T_L', expr: 'x <= Th ? 1 - T0 / x : 0 / 0'}
+      - {label: '파괴 T₀(1/T_L − 1/T_H)', expr: 'x <= Th ? T0 * (1 / x - 1 / Th) : 0 / 0'}
+    readouts:
+      - {label: 'T_L = 600 K일 때 파괴', expr: 'T0 * (1 / 600 - 1 / Th)', unit: kJ}
+      - {label: '열원이 내준 엑서지', expr: '1 - T0 / Th', unit: kJ}
+  - id: exergy-heating-eta2-plot
+    kind: plot
+    title: 전기 난방과 열펌프의 제2법칙 효율
+    section: 공학적 응용
+    caption: '실내를 $295\ \text{K}$($22\ {}^\circ\text{C}$)로 유지할 때의 $\eta_{II}$입니다. 전기 히터는 에너지 효율이 100 %여도 $\eta_{II} = 1 - T_0/T$가 몇 %에 그치고, 성능계수 $\beta^\prime$인 열펌프는 그 $\beta^\prime$배입니다. 바깥이 추울수록 난방 열의 엑서지가 커져 두 값이 모두 올라갑니다.'
+    predict:
+      q: '바깥이 $273\ \text{K}$일 때 전기를 모두 열로 바꾸는 전기 히터로 실내를 $295\ \text{K}$로 유지합니다. 이 히터의 제2법칙 효율은 어느 정도일까요?'
+      options:
+        - 100 %에 가깝다
+        - 50 % 안팎이다
+        - 10 %에도 못 미친다
+      answer: 2
+      explain: '전기는 전부 엑서지인데 $295\ \text{K}$의 난방 열에 실린 엑서지는 $1 - T_0/T$뿐이라 약 0.075에 그칩니다. 성능계수 3.5인 열펌프는 그 3.5배인 약 0.26이고, 가역 열펌프($\beta^\prime \approx 13.4$)라야 1이 됩니다.'
+    x: {label: 바깥 온도 T₀ (K), min: 250, max: 290}
+    y: {label: 제2법칙 효율 η_II, min: 0, max: 1}
+    param: {name: cop, label: "열펌프 성능계수 β′", min: 2, max: 6, step: 0.5, value: 3.5}
+    consts: {Tr: 295}
+    curves:
+      - {label: '전기 히터 1 − T₀/T', expr: '1 - x / Tr', dash: true}
+      - {label: '열펌프 β′(1 − T₀/T)', expr: 'cop * (1 - x / Tr)'}
+    readouts:
+      - {label: 'T₀ = 273 K일 때 전기 히터', expr: '1 - 273 / Tr'}
+      - {label: 'T₀ = 273 K일 때 열펌프', expr: 'cop * (1 - 273 / Tr)'}
+      - {label: 'T₀ = 273 K일 때 가역 열펌프의 β′', expr: 'Tr / (Tr - 273)'}

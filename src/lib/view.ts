@@ -2,6 +2,7 @@
 import type { Chapter, Module } from "./content/load";
 import type { DataTable, Keyword, KeywordKind, KeywordMap, Question, Visual } from "./content/schema";
 import { md, mdInline, tex } from "./markdown";
+import { plotData } from "./plotData";
 
 export type LinkView = { href: string; label: string };
 
@@ -12,6 +13,8 @@ export type KeywordView = {
   kind: KeywordKind;
   /** 요점(개괄식), 줄마다 HTML */
   desc: string[];
+  /** 과목 흐름에서의 역할(HTML) */
+  role?: string;
   eq?: string;
   /** 응용 노드 도식 URL */
   image?: string;
@@ -57,11 +60,12 @@ export function keywordView(m: Module, c: Chapter, k: Keyword): KeywordView {
     en: k.en,
     kind: k.kind,
     desc: k.desc.map(mdInline),
+    role: k.role ? mdInline(k.role) : undefined,
     eq: k.eq ? tex(k.eq) : undefined,
     image: k.image ? `/img/${m.id}/${c.slug}/${k.image}` : undefined,
     chapter: { no: c.no, href: base, label: `${c.no}장 ${c.title}` },
-    sections: relatedSections(k, c).map((s) => ({ href: `${base}#${s.id}`, label: s.h })),
-    questions: shown.flatMap((q, i) => (q.keywords.includes(k.id) ? [{ href: `${base}#${questionAnchor(q.id)}`, label: `Q${i + 1}` }] : [])),
+    sections: relatedSections(k, c).map((s) => ({ href: `${base}/${s.id}`, label: s.h })),
+    questions: shown.flatMap((q, i) => (q.keywords.includes(k.id) ? [{ href: `${base}/quiz#${questionAnchor(q.id)}`, label: `Q${i + 1}` }] : [])),
   };
 }
 
@@ -121,10 +125,11 @@ function series(t: DataTable | undefined): Series {
 export function visualView(m: Module, c: Chapter, v: Visual) {
   const base = {
     /** 가벼운 그림(도식·순서도·수지)은 카드 본문 위에 놓고 카드 폭을 넓히지 않습니다 */
-    light: v.kind === "schematic" || v.kind === "flow" || v.kind === "balance",
+    light: v.kind === "schematic" || v.kind === "flow" || v.kind === "balance" || v.kind === "plot",
     id: v.id,
     title: mdInline(v.title),
     caption: v.caption ? md(v.caption) : undefined,
+    predict: v.predict && { q: mdInline(v.predict.q), options: v.predict.options.map(mdInline), answer: v.predict.answer, explain: mdInline(v.predict.explain) },
     sectionId: v.section ? c.sections.find((s) => s.h === v.section)?.id : undefined,
   };
   switch (v.kind) {
@@ -167,6 +172,17 @@ export function visualView(m: Module, c: Chapter, v: Visual) {
       return { ...base, kind: v.kind, steps: v.steps.map((s) => ({ title: mdInline(s.title), text: s.text ? mdInline(s.text) : undefined })) };
     case "balance":
       return { ...base, kind: v.kind, unit: v.unit, max: v.max, inLabel: v.inLabel, outLabel: v.outLabel, rateLabel: v.rateLabel, storeLabel: v.storeLabel, up: v.up, steady: v.steady, down: v.down };
+    case "plot":
+      return {
+        ...base,
+        kind: v.kind,
+        x: v.x,
+        y: v.y,
+        param: v.param ? { label: v.param.label, unit: v.param.unit } : undefined,
+        curves: v.curves.map((c) => ({ label: c.label, dash: c.dash })),
+        readouts: v.readouts.map((r) => ({ label: r.label, unit: r.unit })),
+        ...plotData(v),
+      };
     case "pv-work":
       return { ...base, kind: v.kind, start: v.start, v2: v.v2, p2: v.p2, paths: v.paths.map((p) => ({ label: p.label, n: p.n, via: p.via })) };
   }

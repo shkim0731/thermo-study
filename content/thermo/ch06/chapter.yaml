@@ -21,6 +21,7 @@ keywords:
     term: 클라우지우스 부등식
     en: Inequality of Clausius
     kind: law
+    role: '제2법칙을 사이클의 부등식 하나로 옮긴 출발점'
     desc:
       - '모든 사이클에서 $\oint\delta Q/T\le0$'
       - '등호: 가역 사이클 / 부등호: 비가역 사이클'
@@ -32,6 +33,7 @@ keywords:
     term: 엔트로피
     en: Entropy
     kind: concept
+    role: '열의 질을 숫자로 매겨 한계를 계산하게 하는 성질'
     desc:
       - '가역 과정의 $\delta Q/T$로 정의되는 성질(상태함수)'
       - '종량 성질 $S$ [kJ/K], 비엔트로피 $s=S/m$ [kJ/kg·K]'
@@ -42,6 +44,7 @@ keywords:
     term: 순수물질의 엔트로피
     en: Entropy of a pure substance
     kind: concept
+    role: '작동 유체의 엔트로피를 물성표에서 읽어 오는 방법'
     desc:
       - '물성표에서 $v$, $i$, $h$와 같은 방법으로 읽음'
       - '포화 혼합물: $s=s_f+x\,s_{fg}$'
@@ -53,6 +56,7 @@ keywords:
     term: 가역 과정의 열
     en: Heat transfer in a reversible process
     kind: equation
+    role: '엔트로피 변화에서 주고받은 열을 되짚는 식'
     desc:
       - '$\delta Q_{rev}=T\,dS$ (엔트로피 정의를 뒤집은 식)'
       - '가역 등온: $q=T\,(s_2-s_1)$'
@@ -63,6 +67,7 @@ keywords:
     term: T–s 선도
     en: Temperature–entropy diagram
     kind: concept
+    role: '받은 열·버린 열·얻은 일을 넓이로 보여 주는 지도'
     desc:
       - '세로축 $T$, 가로축 $s$'
       - '가역 과정 곡선 아래 면적 = 열'
@@ -73,6 +78,7 @@ keywords:
     term: 깁스 관계식
     en: Gibbs relations (T ds relations)
     kind: equation
+    role: '엔트로피를 잴 수 있는 성질 P·v·T와 이어 주는 다리'
     desc:
       - '제1법칙 + $\delta q_{rev}=T\,ds$ + $\delta w_{rev}=P\,dv$'
       - '$T\,ds=di+P\,dv$, $T\,ds=dh-v\,dP$'
@@ -83,6 +89,7 @@ keywords:
     term: 고체·액체의 엔트로피 변화
     en: Entropy change of a solid or liquid
     kind: equation
+    role: '고체·액체가 열을 주고받을 때 쓰는 엔트로피 계산식'
     desc:
       - '가정: 비압축성($dv\approx0$), 비열 $C$ 일정'
       - '온도만의 함수, 압력 영향 무시'
@@ -93,6 +100,7 @@ keywords:
     term: 이상기체의 엔트로피 변화
     en: Entropy change of an ideal gas
     kind: equation
+    role: '기체 작동 유체의 엔트로피를 온도와 압력으로 구하는 식'
     desc:
       - '깁스 관계식에 $Pv=RT$, $dh=C_{p0}\,dT$ 대입'
       - '비열 일정: $C_{p0}\ln(T_2/T_1)-R\ln(P_2/P_1)$'
@@ -104,6 +112,7 @@ keywords:
     term: 표준 엔트로피
     en: Standard entropy
     kind: concept
+    role: '넓은 온도 범위에서 비열 변화를 표로 대신하는 값'
     desc:
       - '$s_T^0=\int_{T_0}^{T}(C_{p0}/T)\,dT$: 온도만의 함수(이상기체표)'
       - '비열의 온도 변화를 반영'
@@ -114,6 +123,7 @@ keywords:
     term: 등엔트로피 과정
     en: Isentropic process
     kind: condition
+    role: '손실 없는 장치가 따라가는 이상적 기준 경로'
     desc:
       - '$s_2=s_1$인 과정'
       - '가역 + 단열 → 등엔트로피'
@@ -124,6 +134,7 @@ keywords:
     term: 등엔트로피 관계식
     en: Isentropic relations for an ideal gas
     kind: equation
+    role: '이상적 압축·팽창의 끝 온도와 압력을 정하는 식'
     desc:
       - '이상기체, 비열 일정, $\Delta s=0$'
       - '$T_2/T_1=(P_2/P_1)^{(k-1)/k}=(v_1/v_2)^{k-1}$'
@@ -134,6 +145,7 @@ keywords:
     term: 가역 폴리트로픽 과정
     en: Reversible polytropic process
     kind: application
+    role: '열 출입이 있는 압축·팽창을 지수 하나로 묶는 모형'
     desc:
       - '$Pv^n=$ 일정: $n=0$ 정압, $1$ 등온, $k$ 등엔트로피, $\infty$ 정적'
       - '일($n\ne1$): $w=R\,(T_2-T_1)/(1-n)$'
@@ -145,6 +157,7 @@ keywords:
     term: 엔트로피 생성
     en: Entropy generation
     kind: concept
+    role: '비가역성이 남긴 흔적을 숫자로 재는 양'
     desc:
       - '비가역성(마찰, 온도차 열전달, 자유 팽창, 혼합) 때문에 생기는 엔트로피'
       - '$S_{gen}\ge0$: 가역이면 0, 음수는 불가능'
@@ -155,6 +168,7 @@ keywords:
     term: 엔트로피 방정식
     en: Entropy equation for a control mass
     kind: equation
+    role: '전달과 생성을 나눠 엔트로피를 결산하는 장부'
     desc:
       - '변화 = 열에 따른 전달 + 생성'
       - '$T$ = 열이 넘는 경계의 온도'
@@ -166,6 +180,7 @@ keywords:
     term: 손실 일
     en: Lost work
     kind: concept
+    role: '비가역성 때문에 놓친 일을 엔트로피 생성으로 환산한 값'
     desc:
       - '비가역성 때문에 얻지 못한 일 = $T\,\delta S_{gen}$'
       - '같은 상태 변화에서 실제 일 < 가역 일'
@@ -176,6 +191,7 @@ keywords:
     term: 변화율 형태의 엔트로피 식
     en: Entropy as a rate equation
     kind: equation
+    role: '연속 운전 장치의 손실을 시간당으로 따지는 식'
     desc:
       - '엔트로피 방정식을 시간당으로 쓴 식'
       - '정상상태: $dS/dt=0$ → $\dot S_{gen}=-\sum\dot Q/T$'
@@ -186,6 +202,7 @@ keywords:
     term: 엔트로피 증가의 원리
     en: Principle of the increase of entropy
     kind: law
+    role: '과정이 실제로 일어날 수 있는지 가리는 판정 기준'
     desc:
       - '계 + 주위(고립계)의 엔트로피는 줄어들지 않음'
       - '$>0$ 실제 과정, $=0$ 가역 과정, $<0$ 불가능'
@@ -196,6 +213,7 @@ keywords:
     term: 엔트로피와 무질서
     en: Entropy and disorder
     kind: concept
+    role: '열이 일보다 쓰기 어려운 까닭을 분자 수준에서 보는 관점'
     desc:
       - '미시상태의 수를 재는 척도: $S=k_B\ln\Omega$'
       - '고체 < 액체 < 기체 순으로 큼'
@@ -487,3 +505,196 @@ visuals:
       - { title: '$\Delta S_{surr}$', text: '$-Q/T_0$' }
       - { title: 판정, text: '$\Delta S_{net} \ge 0$?' }
     caption: '제1법칙으로 에너지 수지를 먼저 맞춘 뒤, 계와 주위의 엔트로피 변화를 더해 부호를 봅니다. 양수면 실제로 일어나는 과정, 0이면 가역 과정, 음수면 일어날 수 없는 과정입니다.'
+  - id: clausius-cycle-plot
+    kind: plot
+    section: 클라우지우스 부등식
+    title: 열기관 사이클의 ∮δQ/T와 열효율
+    caption: '$T_H = 1000\ \text{K}$에서 열 $Q_H = 1000\ \text{kJ}$을 받는 열기관의 $\oint\delta Q/T = Q_H/T_H - Q_L/T_L$입니다. 효율이 카르노 효율과 같을 때만 0이 되고, 그보다 낮으면(비가역) 음수이며, 0 위쪽은 제2법칙에 어긋나 불가능합니다.'
+    predict:
+      q: '효율 $\eta = 0.3$인 열기관에서 저온 열원 온도 $T_L$을 300 K에서 400 K로 올리면 $\oint\delta Q/T$는 어떻게 될까요?'
+      options:
+        - 더 큰 음수가 된다
+        - 0에 가까워진다
+        - 변하지 않는다
+      answer: 1
+      explain: '$T_L$이 오르면 카르노 효율이 0.70에서 0.60으로 내려가, 같은 효율 0.3의 기관이 가역 사이클에 더 가까워집니다. $\oint\delta Q/T$는 $-1.33\ \text{kJ/K}$에서 $-0.75\ \text{kJ/K}$로 0에 가까워집니다.'
+    x: {label: 열효율 η, min: 0, max: 0.8}
+    y: {label: ∮δQ/T (kJ/K), min: -3.2, max: 1}
+    param: {name: Tl, label: 저온 열원 온도 T_L, min: 250, max: 400, step: 10, value: 300, unit: K}
+    consts: {Th: 1000, Qh: 1000}
+    curves:
+      - {label: '∮δQ/T = Q_H/T_H − Q_L/T_L', expr: 'Qh/Th - Qh*(1 - x)/Tl'}
+      - {label: '0 (가역 사이클)', expr: '0', dash: true}
+    readouts:
+      - {label: '카르노 효율 1 − T_L/T_H', expr: '1 - Tl/Th', unit: ''}
+      - {label: 'η = 0.3일 때 ∮δQ/T', expr: 'Qh/Th - Qh*0.7/Tl', unit: kJ/K}
+  - id: entropy-path-plot
+    kind: plot
+    section: 엔트로피의 정의
+    title: 두 가역 경로를 따라 쌓이는 ∫δq/T
+    caption: '공기를 $300\ \text{K}$에서 $T_2$로, 비체적을 3배로 바꾸는 두 가역 경로입니다. A는 정적 가열 뒤 등온 팽창, C는 등온 팽창 뒤 정적 가열입니다. 가는 길과 받은 열은 서로 다르지만 끝에서 $\int\delta q/T$는 같은 값이 되며, 이 값이 $s_2 - s_1$입니다.'
+    predict:
+      q: '경로 A는 높은 온도에서 팽창하므로 경로 C보다 열을 더 많이 받습니다. 끝 상태에서 두 경로의 $\int\delta q/T$는 어떻게 될까요?'
+      options:
+        - 두 경로가 같다
+        - 경로 A가 더 크다
+        - 경로 C가 더 크다
+      answer: 0
+      explain: 'A는 열을 더 받지만 그만큼 높은 온도에서 받으므로 $\delta q/T$의 합은 같아집니다. $T_2 = 600\ \text{K}$에서 열은 $404\ \text{kJ/kg}$과 $310\ \text{kJ/kg}$으로 다르지만 두 곡선은 끝에서 $0.812\ \text{kJ/kg·K}$로 만납니다.'
+    x: {label: '과정 진행 (0 = 상태 1, 1 = 상태 2)', min: 0, max: 1}
+    y: {label: ∫δq/T (kJ/kg·K), min: 0, max: 1.2}
+    param: {name: T2, label: 끝 온도 T_2, min: 400, max: 900, step: 50, value: 600, unit: K}
+    consts: {T1: 300, Cv: 0.717, R: 0.287, r: 3}
+    curves:
+      - {label: '경로 A: 정적 가열 → 등온 팽창', expr: 'x < 0.5 ? Cv*log(1 + (T2/T1 - 1)*2*x) : Cv*log(T2/T1) + R*log(1 + (r - 1)*(2*x - 1))'}
+      - {label: '경로 C: 등온 팽창 → 정적 가열', expr: 'x < 0.5 ? R*log(1 + (r - 1)*2*x) : R*log(r) + Cv*log(1 + (T2/T1 - 1)*(2*x - 1))', dash: true}
+    readouts:
+      - {label: 's_2 − s_1 (두 경로 공통)', expr: 'Cv*log(T2/T1) + R*log(r)', unit: kJ/kg·K}
+      - {label: '경로 A의 열 q_A', expr: 'Cv*(T2 - T1) + R*T2*log(r)', unit: kJ/kg}
+      - {label: '경로 C의 열 q_C', expr: 'Cv*(T2 - T1) + R*T1*log(r)', unit: kJ/kg}
+  - id: sat-mixture-s-plot
+    kind: plot
+    section: 순수물질의 엔트로피
+    title: 건도에 따른 물의 비엔트로피
+    caption: '포화 혼합물의 엔트로피는 건도 0의 $s_f$에서 건도 1의 $s_g$까지 직선으로 늘어납니다. 압력이 높을수록 $s_f$는 커지고 $s_{fg} = h_{fg}/T_{sat}$는 작아져 선이 완만해집니다.'
+    predict:
+      q: '압력이 높아지면 포화온도도 올라갑니다. 포화증기(건도 1)의 엔트로피 $s_g$는 압력이 높을수록 어떻게 될까요?'
+      options:
+        - 커진다
+        - 거의 같다
+        - 작아진다
+      answer: 2
+      explain: '압력이 높을수록 $s_f$는 커지지만 $s_{fg} = h_{fg}/T_{sat}$가 더 크게 줄어듭니다. 건도 1에서 읽으면 100 kPa는 7.36, 1000 kPa는 6.59, 5000 kPa는 $5.97\ \text{kJ/kg·K}$로 작아집니다.'
+    x: {label: 건도 x, min: 0, max: 1}
+    y: {label: s (kJ/kg·K), min: 0, max: 8}
+    curves:
+      - {label: '100 kPa (99.6 °C)', expr: '1.3026 + x*6.0568'}
+      - {label: '1000 kPa (179.9 °C)', expr: '2.1387 + x*4.4478'}
+      - {label: '5000 kPa (264.0 °C)', expr: '2.9202 + x*3.0532'}
+  - id: gibbs-first-law
+    kind: schematic
+    section: 열역학적 성질 관계식
+    title: 제1법칙에 가역 과정의 열과 일을 넣기
+    figure: energy-balance
+    labels:
+      system: 단순 압축성 물질 (단위 질량)
+      de: di
+      q: δq
+      qNote: '가역: T ds'
+      w: δw
+      wNote: '가역: P dv'
+    caption: '제1법칙 $\delta q = di + \delta w$의 열과 일을 가역 과정의 식으로 바꾸면 $T\,ds = di + P\,dv$가 됩니다. 남은 것이 모두 성질이므로 이 식은 과정이 가역인지와 관계없이 두 상태 사이에서 성립합니다.'
+  - id: solid-liquid-ds-plot
+    kind: plot
+    section: 고체·액체의 엔트로피 변화
+    title: 끝 온도에 따른 고체·액체의 엔트로피 변화
+    caption: '$s_2 - s_1 = C\ln(T_2/T_1)$을 물질별로 그렸습니다. 모든 곡선이 $T_2 = T_1$에서 0을 지나고, 비열이 큰 물은 같은 온도 변화에서도 엔트로피가 훨씬 크게 변합니다.'
+    predict:
+      q: '물을 300 K에서 350 K로 데울 때와 320 K에서 370 K로 데울 때, 같은 50 K 상승에서 엔트로피 변화는 어떻게 다를까요?'
+      options:
+        - 온도 폭이 같으므로 같다
+        - 320 K에서 시작할 때 더 작다
+        - 320 K에서 시작할 때 더 크다
+      answer: 1
+      explain: '엔트로피 변화는 온도의 차가 아니라 비 $T_2/T_1$로 정해지므로, 높은 온도에서 시작하면 같은 폭이라도 작아집니다. 물은 300 K에서 시작하면 $0.644\ \text{kJ/kg·K}$, 320 K에서 시작하면 $0.607\ \text{kJ/kg·K}$입니다.'
+    x: {label: 끝 온도 T_2 (K), min: 280, max: 370}
+    y: {label: s_2 − s_1 (kJ/kg·K), min: -1.2, max: 1.2}
+    param: {name: T1, label: 처음 온도 T_1, min: 280, max: 370, step: 5, value: 300, unit: K}
+    curves:
+      - {label: '물 (C = 4.18)', expr: '4.18*log(x/T1)'}
+      - {label: '알루미늄 (C = 0.90)', expr: '0.90*log(x/T1)'}
+      - {label: '철 (C = 0.45)', expr: '0.45*log(x/T1)'}
+    readouts:
+      - {label: 'T_2 = 350 K일 때 물의 s_2 − s_1', expr: '4.18*log(350/T1)', unit: kJ/kg·K}
+  - id: ideal-gas-ds-plot
+    kind: plot
+    section: 이상기체의 엔트로피 변화
+    title: 온도비·압력비에 따른 공기의 엔트로피 변화
+    caption: '온도가 오르면 엔트로피가 늘고 압력이 오르면 줄어듭니다. 압력비를 바꾸면 곡선이 위아래로 옮겨 가며, 곡선이 0을 지나는 온도비가 그 압력비에서의 등엔트로피 과정입니다.'
+    predict:
+      q: '공기를 압력이 4배가 되도록 압축했더니 온도가 2배가 되었습니다. 엔트로피는 어떻게 되었을까요?'
+      options:
+        - 압축했으므로 줄어든다
+        - 변하지 않는다
+        - 늘어난다
+      answer: 2
+      explain: '압력비 4에서 엔트로피가 그대로인 온도비는 1.49인데 온도가 그보다 더 올랐으므로 엔트로피가 늘어납니다. 온도비 2에서 곡선을 읽으면 $s_2 - s_1 \approx +0.298\ \text{kJ/kg·K}$입니다.'
+    x: {label: 온도비 T_2/T_1, min: 0.5, max: 3}
+    y: {label: s_2 − s_1 (kJ/kg·K), min: -1.4, max: 1.6}
+    param: {name: pr, label: 압력비 P_2/P_1, min: 0.25, max: 8, step: 0.25, value: 4, unit: ''}
+    consts: {Cp: 1.004, R: 0.287}
+    curves:
+      - {label: 'C_p0 ln(T_2/T_1) − R ln(P_2/P_1)', expr: 'Cp*log(x) - R*log(pr)'}
+      - {label: '정압 (P_2 = P_1)', expr: 'Cp*log(x)', dash: true}
+    readouts:
+      - {label: '압력 항 −R ln(P_2/P_1)', expr: '-R*log(pr)', unit: kJ/kg·K}
+      - {label: 's_2 = s_1이 되는 T_2/T_1', expr: 'pr^(R/Cp)', unit: ''}
+  - id: polytropic-pv-plot
+    kind: plot
+    section: 등엔트로피 과정과 가역 폴리트로픽 과정
+    title: 폴리트로픽 지수 n에 따른 압축 과정의 P–v 선도
+    caption: '같은 상태 1에서 공기($k = 1.4$)를 압축할 때 $n$이 클수록 곡선이 가파르고 온도가 더 오릅니다. $n < k$이면 열을 내보내 $s$가 줄고, $n = k$이면 등엔트로피선과 겹치며 $q = 0$, $\Delta s = 0$이 됩니다.'
+    predict:
+      q: '공기를 $n = 1.25$인 폴리트로픽 과정으로 부피가 1/5이 되도록 압축하면 온도가 약 1.5배로 오릅니다. 이때 열은 어느 쪽으로 흐를까요?'
+      options:
+        - 열을 내보낸다
+        - 열을 받는다
+        - 열 출입이 없다
+      answer: 0
+      explain: '$n < k$인 압축은 등엔트로피 압축($T_2/T_1 = 1.90$)보다 온도가 덜 오르며, 그 차이만큼 열을 내보낸 것입니다. $n = 1.25$에서 $q/(RT_1) \approx -0.74$이고, $n$을 1.4로 올리면 0이 됩니다.'
+    x: {label: 비체적 비 v/v_1, min: 0.1, max: 1}
+    y: {label: 압력비 P/P_1, min: 0, max: 26}
+    param: {name: n, label: 폴리트로픽 지수 n, min: 0, max: 1.8, step: 0.05, value: 1.25, unit: ''}
+    consts: {k: 1.4}
+    curves:
+      - {label: 'Pv^n = 일정', expr: 'x^(-n)'}
+      - {label: '등온 (n = 1)', expr: 'x^(-1)', dash: true}
+      - {label: '등엔트로피 (n = k = 1.4)', expr: 'x^(-k)', dash: true}
+    readouts:
+      - {label: 'v_2/v_1 = 0.2까지 압축: T_2/T_1', expr: '0.2^(1 - n)', unit: ''}
+      - {label: '열 q/(R·T_1)', expr: 'abs(n - 1) < 1e-6 ? log(0.2) : (0.2^(1 - n) - 1)*(1/(k - 1) + 1/(1 - n))', unit: ''}
+      - {label: '엔트로피 변화 (s_2 − s_1)/R', expr: '(k - n)/(k - 1)*log(0.2)', unit: ''}
+  - id: microstate-prob-plot
+    kind: plot
+    section: 엔트로피와 무질서
+    title: 팽창한 기체가 원래 부피로 되모일 확률
+    caption: '분자 하나가 원래 부피 $V_1$ 안에 있을 확률은 $V_1/V_2$이고, $N$개가 모두 그럴 확률은 $(V_1/V_2)^N$입니다. 분자 수를 늘리면 확률이 급격히 0으로 떨어지며, 그만큼 미시상태 수가 늘어 $\Delta S = Nk_B\ln(V_2/V_1)$만큼 엔트로피가 커집니다.'
+    predict:
+      q: '부피가 2배로 팽창한 기체에서 분자 수를 5개에서 10개로 두 배 늘리면, 모든 분자가 원래 부피 안에 모여 있을 확률은 어떻게 될까요?'
+      options:
+        - 절반으로 줄어든다
+        - 약 1/32로 줄어든다
+        - 거의 변하지 않는다
+      answer: 1
+      explain: '확률은 $(1/2)^N$이라 분자 수가 지수로 들어갑니다. $N = 5$일 때 0.031이던 확률이 $N = 10$에서는 0.00098로 약 1/32이 됩니다.'
+    x: {label: 부피비 V_2/V_1, min: 1, max: 4}
+    y: {label: 모든 분자가 V_1 안에 있을 확률, min: 0, max: 1}
+    param: {name: N, label: 분자 수 N, min: 1, max: 40, step: 1, value: 5, unit: 개}
+    curves:
+      - {label: '분자 N개: (V_1/V_2)^N', expr: 'x^(-N)'}
+      - {label: '분자 1개: V_1/V_2', expr: '1/x', dash: true}
+    readouts:
+      - {label: 'V_2/V_1 = 2일 때 확률', expr: '0.5^N', unit: ''}
+      - {label: 'V_2/V_1 = 2일 때 ΔS/k_B = N ln 2', expr: 'N*log(2)', unit: ''}
+  - id: heat-transfer-sgen-plot
+    kind: plot
+    section: 공학적 응용
+    title: 열전달 온도차와 엔트로피 생성률
+    caption: '열 $1\ \text{kW}$가 $T_L + \Delta T$인 고온 쪽에서 $T_L$인 저온 쪽으로 넘어갈 때의 $\dot S_{gen} = \dot Q\,(1/T_L - 1/T_H)$입니다. 온도차가 0에 가까워질수록 손실이 사라지고, 같은 온도차라도 낮은 온도에서 일어나는 열전달이 엔트로피를 더 많이 만듭니다.'
+    predict:
+      q: '온도차 $\Delta T = 100\ \text{K}$를 그대로 두고 저온 쪽 온도 $T_L$을 300 K에서 600 K로 올리면 엔트로피 생성률은 어떻게 될까요?'
+      options:
+        - 늘어난다
+        - 온도차가 같으므로 같다
+        - 줄어든다
+      answer: 2
+      explain: '$\dot S_{gen} = \dot Q\,\Delta T/(T_L T_H)$이므로 같은 온도차라도 온도 수준이 높을수록 작아집니다. $\Delta T = 100\ \text{K}$에서 $0.83\ \text{W/K}$가 $0.24\ \text{W/K}$로 줄어듭니다.'
+    x: {label: 온도차 ΔT = T_H − T_L (K), min: 0, max: 300}
+    y: {label: 엔트로피 생성률 (W/K), min: 0, max: 2.4}
+    param: {name: Tl, label: 저온 쪽 온도 T_L, min: 250, max: 600, step: 10, value: 300, unit: K}
+    consts: {Q: 1000}
+    curves:
+      - {label: 'Ṡ_gen = Q̇ (1/T_L − 1/T_H)', expr: 'Q*(1/Tl - 1/(Tl + x))'}
+    readouts:
+      - {label: 'ΔT = 10 K일 때', expr: 'Q*(1/Tl - 1/(Tl + 10))', unit: W/K}
+      - {label: 'ΔT = 100 K일 때', expr: 'Q*(1/Tl - 1/(Tl + 100))', unit: W/K}

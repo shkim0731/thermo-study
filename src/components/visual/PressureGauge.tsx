@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { num, scale, ticks } from "@/lib/plot";
 import type { VisualView } from "@/lib/view";
+import { Arr, BOX, DASH } from "./kit";
 
 type Props = Extract<VisualView, { kind: "pressure" }>;
 
@@ -48,22 +49,20 @@ export default function PressureGauge({ patm, fluid, rho, range }: Props) {
         <text x={250} y={y(0) + 15} textAnchor="end" className="fill-ink text-[11px]">
           완전 진공 (P = 0)
         </text>
-        <line x1={76} x2={250} y1={y(patm)} y2={y(patm)} className="stroke-cool" strokeWidth={2} strokeDasharray="6 4" />
-        <text x={250} y={y(patm) - 6} textAnchor="end" className="fill-cool text-[11px] font-medium">
+        <line x1={76} x2={250} y1={y(patm)} y2={y(patm)} className="stroke-mute" strokeWidth={1.5} strokeDasharray={DASH.aux} />
+        <text x={250} y={y(patm) - 6} textAnchor="end" className="fill-mute text-[11px] font-medium">
           대기압 {patm} kPa
         </text>
         {/* 절대압력 화살표: 0에서 P까지 */}
-        <line x1={110} x2={110} y1={y(0)} y2={y(P) + 7} className="stroke-ink" strokeWidth={3} />
-        <path d={`M104,${y(P) + 8}L110,${y(P)}L116,${y(P) + 8}Z`} className="fill-ink" />
+        <Arr x1={110} y1={y(0)} x2={110} y2={y(P)} tone="ink" />
         <text x={102} y={(y(0) + y(P)) / 2} textAnchor="end" className="fill-ink text-[11px] font-bold" transform={`rotate(-90 102 ${(y(0) + y(P)) / 2})`}>
           절대압력
         </text>
         {/* 게이지압력(또는 진공압) 화살표: 대기압에서 P까지 */}
         {Math.abs(gauge) > range[1] * 0.01 && (
-          <g className={up ? "fill-hot stroke-hot" : "fill-k-equation stroke-k-equation"}>
-            <line x1={170} x2={170} y1={y(patm)} y2={y(P) + (up ? 7 : -7)} strokeWidth={3} />
-            <path d={up ? `M164,${y(P) + 8}L170,${y(P)}L176,${y(P) + 8}Z` : `M164,${y(P) - 8}L170,${y(P)}L176,${y(P) - 8}Z`} stroke="none" />
-            <text x={178} y={(y(patm) + y(P)) / 2 + 4} className="text-[11px] font-bold" stroke="none">
+          <g>
+            <Arr x1={170} y1={y(patm)} x2={170} y2={y(P)} tone="heat" />
+            <text x={178} y={(y(patm) + y(P)) / 2 + 4} className="fill-hot text-[11px] font-bold">
               {up ? "게이지압력" : "진공압"}
             </text>
           </g>
@@ -72,7 +71,7 @@ export default function PressureGauge({ patm, fluid, rho, range }: Props) {
         <circle cx={110} cy={y(P)} r={4} className="fill-hot" />
 
         {/* 탱크와 U자관 액주계 */}
-        <rect x={300} y={110} width={90} height={110} rx={10} className="fill-cool/15 stroke-ink" strokeWidth={2} />
+        <rect x={300} y={110} width={90} height={110} rx={10} className={BOX} strokeWidth={2} />
         <text x={345} y={160} textAnchor="middle" className="fill-ink text-[12px] font-medium">
           탱크
         </text>
@@ -84,11 +83,11 @@ export default function PressureGauge({ patm, fluid, rho, range }: Props) {
         <path d={`M440,150V${bottom}a24,24 0 0 0 48,0V40`} className="fill-none stroke-ink" strokeWidth={2} />
         <path d={`M450,140V${bottom}a14,14 0 0 0 28,0V40`} className="fill-none stroke-ink" strokeWidth={2} />
         {/* 액체 기둥 */}
-        <path d={`M441,${yL}H449V${bottom}a15,15 0 0 0 30,0V${yR}H487V${bottom}a23,23 0 0 1 -46,0Z`} className="fill-k-equation/50" />
-        <line x1={430} x2={500} y1={yL} y2={yL} className="stroke-mute" strokeDasharray="3 3" />
-        <line x1={430} x2={520} y1={yR} y2={yR} className="stroke-mute" strokeDasharray="3 3" />
+        <path d={`M441,${yL}H449V${bottom}a15,15 0 0 0 30,0V${yR}H487V${bottom}a23,23 0 0 1 -46,0Z`} className="fill-cool/55" />
+        <line x1={430} x2={500} y1={yL} y2={yL} className="stroke-mute" strokeDasharray={DASH.aux} />
+        <line x1={430} x2={520} y1={yR} y2={yR} className="stroke-mute" strokeDasharray={DASH.aux} />
         {Math.abs(dh * k) > 6 && (
-          <g className="fill-k-equation stroke-k-equation">
+          <g className="fill-ink stroke-mute">
             <line x1={512} x2={512} y1={Math.min(yL, yR) + 4} y2={Math.max(yL, yR) - 4} strokeWidth={1.5} />
             <text x={518} y={mid + 4} className="text-[12px] font-bold" stroke="none">
               Δh

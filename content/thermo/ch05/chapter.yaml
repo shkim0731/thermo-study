@@ -22,6 +22,7 @@ keywords:
     term: 열역학 제2법칙
     en: Second law of thermodynamics
     kind: law
+    role: '열이 일로 바뀌는 방향과 한계를 정하는 법칙'
     desc:
       - '과정이 일어나는 방향과 에너지 변환의 한계를 정하는 법칙'
       - '제1법칙: 양의 보존 ↔ 제2법칙: 방향·질'
@@ -30,6 +31,7 @@ keywords:
     term: 열원
     en: Thermal reservoir
     kind: concept
+    role: '열을 받는 곳과 버리는 곳의 온도를 정해 주는 배경'
     desc:
       - '열을 주고받아도 온도가 변하지 않는 큰 물체 (열저장조)'
       - '고온 열원 $T_H$: 열 $Q_H$를 공급 / 저온 열원 $T_L$: 열 $Q_L$을 받음'
@@ -38,6 +40,7 @@ keywords:
     term: 열기관
     en: Heat engine
     kind: application
+    role: '주어진 열을 원하는 일로 바꾸는 장치의 원형'
     desc:
       - '사이클로 작동하며 열의 일부를 일로 바꾸는 장치'
       - '고온에서 $Q_H$ 받음 → 일 $W$ → 저온에 $Q_L$ 버림'
@@ -46,6 +49,7 @@ keywords:
     term: 열효율
     en: Thermal efficiency
     kind: equation
+    role: '받은 열 가운데 일이 된 몫을 재는 잣대'
     desc:
       - '얻은 일 ÷ 들인 열'
       - '$Q_L > 0$이므로 항상 $\eta_{th} < 1$'
@@ -55,6 +59,7 @@ keywords:
     term: 냉동기
     en: Refrigerator
     kind: application
+    role: '일을 들여 열의 흐름을 거꾸로 돌리는 장치'
     desc:
       - '일을 들여 저온 공간에서 열 $Q_L$을 빼내는 사이클 장치'
       - '목적: 저온 유지 → 얻는 것 = $Q_L$'
@@ -63,6 +68,7 @@ keywords:
     term: 열펌프
     en: Heat pump
     kind: application
+    role: '들인 일보다 많은 열을 고온 쪽에 올려 주는 장치'
     desc:
       - '냉동기와 같은 사이클, 목적만 반대'
       - '목적: 고온 공간 가열 → 얻는 것 = $Q_H$'
@@ -71,6 +77,7 @@ keywords:
     term: 성능계수
     en: Coefficient of performance (COP)
     kind: equation
+    role: '들인 일로 열을 얼마나 옮기는지 재는 잣대'
     desc:
       - '얻는 열 ÷ 들인 일 (효율과 달리 1보다 클 수 있음)'
       - '냉동기 $\beta = Q_L/W$, 열펌프 $\beta^\prime = Q_H/W$'
@@ -80,6 +87,7 @@ keywords:
     term: 켈빈–플랑크 서술
     en: Kelvin–Planck statement
     kind: law
+    role: '버리는 열 없이는 일을 얻을 수 없다는 선언'
     desc:
       - '열원 하나와만 열을 주고받으며 일을 내는 사이클 기관은 불가능'
       - '→ 열기관에는 열을 버릴 저온 열원이 꼭 필요'
@@ -88,6 +96,7 @@ keywords:
     term: 클라우지우스 서술
     en: Clausius statement
     kind: law
+    role: '열을 거꾸로 옮기려면 일을 치러야 한다는 선언'
     desc:
       - '다른 효과 없이 열을 저온에서 고온으로 옮기는 사이클 장치는 불가능'
       - '→ 냉동기에는 일 입력이 꼭 필요'
@@ -96,6 +105,7 @@ keywords:
     term: 영구기관
     en: Perpetual-motion machine
     kind: concept
+    role: '어느 법칙을 어겼는지 가려내는 불가능한 장치의 분류'
     desc:
       - '제1종: 에너지를 만들어 냄 → 제1법칙 위반'
       - '제2종: 열원 하나의 열을 모두 일로 → 제2법칙 위반'
@@ -104,6 +114,7 @@ keywords:
     term: 가역 과정
     en: Reversible process
     kind: condition
+    role: '손실이 전혀 없는 변환을 그려 보는 이상적 기준'
     desc:
       - '되돌렸을 때 계와 주위 모두에 변화가 남지 않는 과정'
       - '조건: 준평형 + 마찰 없음 + 온도 차 0에 가까운 열전달'
@@ -112,6 +123,7 @@ keywords:
     term: 비가역 요인
     en: Irreversibility factors
     kind: concept
+    role: '얻을 수 있던 일을 깎아 먹는 원인들'
     desc:
       - '마찰: 일 → 열 (되돌릴 수 없음)'
       - '자유 팽창: 일을 얻지 못한 팽창'
@@ -121,6 +133,7 @@ keywords:
     term: 카르노 사이클
     en: Carnot cycle
     kind: concept
+    role: '두 열원 사이에서 일을 가장 많이 얻는 기준 사이클'
     desc:
       - '두 열원 사이에서 작동하는 가역 사이클'
       - '가역 등온 팽창($T_H$) → 가역 단열 팽창 → 가역 등온 압축($T_L$) → 가역 단열 압축'
@@ -129,6 +142,7 @@ keywords:
     term: 카르노의 두 명제
     en: Carnot propositions
     kind: law
+    role: '가역 기관이 성능의 상한임을 보증하는 근거'
     desc:
       - '명제 1: 같은 두 열원 사이에서 가역 기관보다 효율이 높은 기관은 없음'
       - '명제 2: 같은 두 열원 사이의 가역 기관은 효율이 모두 같음'
@@ -137,6 +151,7 @@ keywords:
     term: 열역학적 온도 눈금
     en: Thermodynamic temperature scale
     kind: concept
+    role: '열량의 비를 온도의 비로 바꿔 주는 다리'
     desc:
       - '가역 사이클의 열량 비로 정의한 절대온도(켈빈 눈금)'
       - '물질의 성질과 무관'
@@ -146,6 +161,7 @@ keywords:
     term: 카르노 효율
     en: Carnot efficiency
     kind: equation
+    role: '열을 일로 바꾸는 비율의 넘을 수 없는 상한'
     desc:
       - '온도 $T_H$, $T_L$인 두 열원 사이 열기관의 최대 효율'
       - '온도는 절대온도(K)'
@@ -155,6 +171,7 @@ keywords:
     term: 카르노 성능계수
     en: Carnot COP
     kind: equation
+    role: '들인 일로 옮길 수 있는 열의 넘을 수 없는 상한'
     desc:
       - '두 열원 사이 냉동기·열펌프의 최대 성능계수'
       - '온도 차 $T_H - T_L$이 작을수록 큼'
@@ -164,6 +181,7 @@ keywords:
     term: 실제 기계
     en: Actual machines
     kind: application
+    role: '상한과 견주어 손실의 크기를 드러내는 현실의 장치'
     desc:
       - '내부 비가역: 작동 유체의 마찰·급격한 팽창'
       - '외부 비가역: 열원과 작동 유체 사이의 온도 차'
@@ -395,6 +413,14 @@ visuals:
     kind: schematic
     section: 제2법칙의 두 서술
     title: 제2법칙이 금지하는 두 장치
+    predict:
+      q: '열원 하나에서 받은 열 $Q$를 모두 일 $W = Q$로 바꾸는 사이클 장치는 어느 법칙에 어긋날까요?'
+      options:
+        - '제1법칙'
+        - '제2법칙'
+        - '두 법칙 모두'
+      answer: 1
+      explain: '받은 열과 낸 일이 $W = Q$로 같아 에너지는 보존되므로 제1법칙에는 어긋나지 않습니다. 그림의 두 장치를 금지하는 것은 제2법칙(켈빈–플랑크 서술과 클라우지우스 서술)뿐입니다.'
     figure: second-law
     labels:
       kp: 켈빈–플랑크 서술
@@ -437,3 +463,162 @@ visuals:
         text: '같은 두 열원의 $\eta_{Carnot}$, $\beta_{Carnot}$'
       - title: 비교
         text: '크면 불가능 · 같으면 가역 · 작으면 비가역'
+  - id: direction-plot
+    kind: plot
+    title: 저절로 일어나는 변화의 방향
+    predict:
+      q: '주위가 $25\ {}^\circ\text{C}$일 때 물체의 처음 온도를 $85\ {}^\circ\text{C}$에서 $5\ {}^\circ\text{C}$로 바꾸면 온도 곡선은 어떻게 될까요?'
+      options:
+        - '주위 온도를 지나쳐 더 올라간다'
+        - '아래에서 주위 온도로 다가가기만 한다'
+        - '$5\ {}^\circ\text{C}$에 그대로 머문다'
+      answer: 1
+      explain: '온도 차가 있으면 열은 저절로 고온에서 저온으로만 흐르므로 물체는 어느 쪽에서 출발하든 주위 온도 쪽으로만 움직입니다. 처음 온도 차 $20\ \text{K}$가 30분 뒤 약 $2.7\ \text{K}$로 줄 뿐 주위 온도를 넘어서지 않습니다.'
+    section: 제2법칙이 필요한 이유
+    caption: '처음 온도를 주위보다 높게도 낮게도 바꾸어 보세요. 물체의 온도는 언제나 주위 온도 쪽으로만 움직이며, 주위 온도에서 멀어지는 반대 과정은 에너지가 보존되어도 저절로 일어나지 않습니다.'
+    x: {label: 시간 (분), min: 0, max: 60}
+    y: {label: 온도 (°C), min: 0, max: 100}
+    param: {name: Ti, label: 물체의 처음 온도, min: 5, max: 95, step: 5, value: 85, unit: '°C'}
+    consts: {T0: 25, tau: 15}
+    curves:
+      - {label: 물체의 온도, expr: 'T0 + (Ti - T0) * exp(-x / tau)'}
+      - {label: '주위 온도 25 °C', expr: 'T0', dash: true}
+    readouts:
+      - {label: 처음 온도 차, expr: 'abs(Ti - T0)', unit: K}
+      - {label: 30분 뒤 온도 차, expr: 'abs(Ti - T0) * exp(-30 / tau)', unit: K}
+  - id: reversible-limit-plot
+    kind: plot
+    title: 단계를 잘게 나눌수록 가역에 가까워지는 일
+    predict:
+      q: '팽창과 되압축을 나누는 단계 수 $N$을 늘리면 팽창에서 얻는 일과 압축에 드는 일은 어떻게 될까요?'
+      options:
+        - '얻는 일은 늘고 드는 일은 줄어 한 값으로 모인다'
+        - '두 일이 함께 줄어든다'
+        - '두 일이 함께 늘어난다'
+        - '두 일의 차이는 그대로다'
+      answer: 0
+      explain: '단계를 잘게 나눌수록 계와 주위의 압력 차가 작아져 과정이 가역에 가까워집니다. 압력비 4에서 $N = 1$이면 얻는 일 0.75, 드는 일 3.00이지만 $N = 40$이면 1.36과 1.41로 가역 값 $\ln 4 \approx 1.39$에 모입니다.'
+    section: 가역 과정과 비가역 요인
+    caption: '이상기체를 등온에서 압력비가 같은 $N$단계로 나누어 팽창시켰다가 같은 단계로 되압축할 때의 일입니다. 단계가 적으면 팽창에서 얻는 일보다 압축에 드는 일이 훨씬 커서 그 차이가 주위에 흔적으로 남고, $N$이 커지면 두 곡선이 가역 과정의 값 $\ln(P_1/P_2)$로 모입니다.'
+    x: {label: 단계 수 N, min: 1, max: 40}
+    y: {label: 일 w / (RT), min: 0, max: 5.5}
+    param: {name: r, label: 압력비 P_1/P_2, min: 2, max: 6, step: 0.5, value: 4}
+    curves:
+      - {label: 압축에 드는 일, expr: 'x * (r^(1 / x) - 1)'}
+      - {label: 팽창에서 얻는 일, expr: 'x * (1 - r^(-1 / x))'}
+      - {label: '가역 과정 ln(P_1/P_2)', expr: 'log(r)', dash: true}
+    readouts:
+      - {label: 'N = 1로 왕복할 때 주위에 남는 일 / (RT)', expr: '(r - 1) - (1 - 1 / r)'}
+      - {label: 'N = 40으로 왕복할 때 주위에 남는 일 / (RT)', expr: '40 * (r^(1 / 40) - 1) - 40 * (1 - r^(-1 / 40))'}
+  - id: carnot-prop-plot
+    kind: plot
+    title: 가역 기관을 거꾸로 돌려 묶은 장치의 순 일
+    predict:
+      q: '가역 기관의 효율이 0.4일 때, 효율이 0.3인 기관과 역방향 가역 기관을 묶은 장치의 순 일은 어떻게 될까요?'
+      options:
+        - '양수 — 일을 낸다'
+        - '0 — 일을 주고받지 않는다'
+        - '음수 — 일을 넣어 주어야 한다'
+      answer: 2
+      explain: '순 일은 $(\eta - \eta_{rev})Q_H$이므로 $0.3 - 0.4 = -0.1$로 음수이고, 일을 넣어 저온 열원에 열로 버리는 장치라 제2법칙에 어긋나지 않습니다. 직선이 0을 넘어 양수가 되는 $\eta > \eta_{rev}$ 쪽만 불가능합니다.'
+    section: 카르노의 두 명제
+    caption: '어떤 기관과, 같은 $Q_H$를 고온 열원에 되돌려 주는 역방향 가역 기관을 묶으면 고온 열원에는 변화가 없습니다. 기관의 효율이 가역 기관의 효율을 넘는 순간 이 장치는 저온 열원 하나에서만 열을 받아 순 일을 내게 되므로 켈빈–플랑크 서술에 어긋납니다.'
+    x: {label: 어떤 기관의 효율 η, min: 0, max: 1}
+    y: {label: 묶은 장치의 순 일 / Q_H, min: -0.7, max: 0.7}
+    param: {name: e, label: 가역 기관의 효율 η_rev, min: 0.2, max: 0.7, step: 0.05, value: 0.4}
+    curves:
+      - {label: '순 일 / Q_H = η − η_rev', expr: 'x - e'}
+      - {label: '순 일 = 0 (이 선 위쪽은 불가능)', expr: '0', dash: true}
+    readouts:
+      - {label: 가능한 효율의 상한, expr: 'e'}
+  - id: temp-scale-plot
+    kind: plot
+    title: 가역 기관이 버리는 열과 저온 열원의 온도
+    predict:
+      q: '고온 열원의 온도 $T_H$를 $600\ \text{K}$에서 $1200\ \text{K}$로 올리면 버리는 열 $Q_L$의 직선은 어떻게 바뀔까요?'
+      options:
+        - '기울기가 절반이 되고 원점은 그대로 지난다'
+        - '기울기는 그대로이고 아래로 평행 이동한다'
+        - '기울기가 두 배가 된다'
+      answer: 0
+      explain: '가역 기관에서는 $Q_L/Q_H = T_L/T_H$이므로 $Q_L$은 $T_L$에 비례하고 직선은 항상 원점을 지납니다. $T_L = 273.16\ \text{K}$에서 읽는 $Q_L$이 약 $45.5\ \text{kJ}$에서 $22.8\ \text{kJ}$로 절반이 됩니다.'
+    section: 열역학적 온도 눈금
+    caption: '가역 기관이 $Q_H = 100\ \text{kJ}$을 받을 때 버리는 열 $Q_L$은 $T_L$에 비례하는 직선이며 $T_H$를 바꾸어도 항상 원점을 지납니다. $Q_L$이 0이 되는 극한이 절대영도이고, 눈금의 크기는 물의 삼중점 $273.16\ \text{K}$ 하나로 정합니다.'
+    x: {label: 저온 열원의 온도 T_L (K), min: 0, max: 600}
+    y: {label: 열량 (kJ), min: 0, max: 100}
+    param: {name: Th, label: 고온 열원의 온도 T_H, min: 600, max: 1200, step: 50, value: 600, unit: K}
+    curves:
+      - {label: '버리는 열 Q_L = 100 · T_L/T_H', expr: '100 * x / Th'}
+      - {label: '일 W = 100 − Q_L', expr: '100 - 100 * x / Th', dash: true}
+    readouts:
+      - {label: 'T_L = 273.16 K일 때 Q_L', expr: '100 * 273.16 / Th', unit: kJ}
+      - {label: 'T_L = 273.16 K일 때 Q_H/Q_L', expr: 'Th / 273.16'}
+  - id: carnot-eta-plot
+    kind: plot
+    title: 열원 온도와 카르노 효율
+    predict:
+      q: '$T_L = 300\ \text{K}$에서 고온 열원의 온도 $T_H$를 $1000\ \text{K}$에서 $2000\ \text{K}$로 두 배 올리면 카르노 효율은 어떻게 될까요?'
+      options:
+        - '두 배 가까이 오른다'
+        - '0.15쯤만 오른다'
+        - '거의 1에 닿는다'
+      answer: 1
+      explain: '효율은 $1 - T_L/T_H$라서 $T_H$가 높아질수록 곡선이 눕고 오름폭이 줄어듭니다. 실선에서 읽으면 0.70에서 0.85로 오르는 데 그칩니다.'
+    section: 이상기체 온도 눈금과 카르노 효율
+    caption: '$T_H$를 높이거나 $T_L$을 낮출수록 카르노 효율이 오르지만 1에는 닿지 못합니다. 점선은 같은 두 온도를 섭씨로 넣었을 때 나오는 틀린 값으로, 실선과 크게 어긋납니다.'
+    x: {label: 고온 열원의 온도 T_H (K), min: 400, max: 2000}
+    y: {label: 열효율 η, min: 0, max: 1}
+    param: {name: Tl, label: 저온 열원의 온도 T_L, min: 280, max: 400, step: 10, value: 300, unit: K}
+    curves:
+      - {label: '카르노 효율 1 − T_L/T_H (켈빈)', expr: '1 - Tl / x'}
+      - {label: 섭씨온도를 그대로 넣은 틀린 값, expr: '1 - (Tl - 273.15) / (x - 273.15)', dash: true}
+    readouts:
+      - {label: 'T_H = 873.15 K (600 °C)일 때 카르노 효율', expr: '1 - Tl / 873.15'}
+      - {label: 'T_H = 1500 K일 때 카르노 효율', expr: '1 - Tl / 1500'}
+  - id: external-irrev-plot
+    kind: plot
+    title: 열교환 온도 차와 열효율
+    predict:
+      q: '작동 유체 안의 과정이 모두 가역인 기관이 열원과 $50\ \text{K}$의 온도 차를 두고 열을 주고받으면, 효율은 열원 온도로 구한 카르노 한계와 견주어 어떨까요?'
+      options:
+        - '같다 — 안쪽이 모두 가역이므로'
+        - '더 높다'
+        - '더 낮다'
+      answer: 2
+      explain: '작동 유체가 겪는 사이클은 $T_H - \Delta T$와 $T_L + \Delta T$ 사이의 카르노 사이클이라 온도 범위가 좁아집니다. $T_H = 1000\ \text{K}$에서 한계는 0.70이지만 $\Delta T = 50\ \text{K}$이면 약 0.63으로 떨어집니다.'
+    section: 이상 기계와 실제 기계
+    caption: '저온 열원이 $300\ \text{K}$이고 작동 유체 안은 가역인 기관이, 양쪽 열교환기에서 열원과 $\Delta T$만큼 온도 차를 두고 열을 주고받을 때의 효율입니다. 온도 차가 0일 때만 카르노 한계에 닿고, 온도 차가 커질수록 효율이 떨어집니다.'
+    x: {label: 열원과 작동 유체의 온도 차 ΔT (K), min: 0, max: 200}
+    y: {label: 열효율 η, min: 0, max: 0.85}
+    param: {name: Th, label: 고온 열원의 온도 T_H, min: 700, max: 1500, step: 50, value: 1000, unit: K}
+    consts: {Tl: 300}
+    curves:
+      - {label: '실제 1 − (T_L + ΔT)/(T_H − ΔT)', expr: '1 - (Tl + x) / (Th - x)'}
+      - {label: '카르노 한계 1 − T_L/T_H', expr: '1 - Tl / Th', dash: true}
+    readouts:
+      - {label: 카르노 한계, expr: '1 - Tl / Th'}
+      - {label: 'ΔT = 50 K일 때 효율', expr: '1 - (Tl + 50) / (Th - 50)'}
+  - id: heatpump-power-plot
+    kind: plot
+    title: 바깥 기온과 난방에 드는 전력
+    predict:
+      q: '성능계수가 카르노 값의 30%뿐인 열펌프는 바깥 기온이 $-20\ {}^\circ\text{C}$까지 내려가면 $12\ \text{kW}$ 전기 히터와 견주어 전력이 얼마나 들까요?'
+      options:
+        - '여전히 히터의 절반 이하'
+        - '히터와 비슷해진다'
+        - '히터보다 더 든다'
+      answer: 0
+      explain: '온도 차가 $42\ \text{K}$로 커져도 실제 성능계수가 약 2.1로 1보다 크므로 열펌프의 전력은 약 $5.7\ \text{kW}$입니다. 전기 히터는 성능계수가 1인 셈이라 $12\ \text{kW}$가 그대로 듭니다.'
+    section: 공학적 응용
+    caption: '실내를 $22\ {}^\circ\text{C}$로 유지하며 $12\ \text{kW}$를 난방할 때의 소비 전력입니다. 바깥이 추워져 온도 차가 커질수록 열펌프의 전력이 늘지만, 전기 히터보다는 훨씬 적게 듭니다.'
+    x: {label: 바깥 기온 (°C), min: -20, max: 15}
+    y: {label: 소비 전력 (kW), min: 0, max: 13}
+    param: {name: f, label: 실제 성능계수 ÷ 카르노 성능계수, min: 0.2, max: 1, step: 0.05, value: 0.3}
+    consts: {Q: 12, Tin: 295.15}
+    curves:
+      - {label: 실제 열펌프, expr: 'Q * (1 - (x + 273.15) / Tin) / f'}
+      - {label: 카르노 열펌프(최소 전력), expr: 'Q * (1 - (x + 273.15) / Tin)'}
+      - {label: '전기 히터 12 kW', expr: 'Q', dash: true}
+    readouts:
+      - {label: '바깥 −3 °C일 때 실제 성능계수', expr: 'f * Tin / 25'}
+      - {label: '바깥 −3 °C일 때 실제 열펌프의 전력', expr: 'Q * 25 / Tin / f', unit: kW}

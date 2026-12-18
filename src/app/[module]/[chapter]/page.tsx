@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ChapterList from "@/components/ChapterList";
-import CheckQuestions from "@/components/CheckQuestions";
-import Derivation from "@/components/Derivation";
-import FormulaCards from "@/components/FormulaCards";
+import ChapterShell from "@/components/ChapterShell";
 import KeywordMap from "@/components/KeywordMap";
 import NotationBox from "@/components/NotationBox";
+import { sub } from "@/components/visual/rich";
 import Visual from "@/components/visual/Visual";
-import { chapterSlug, getModule, getModules } from "@/lib/content/load";
-import { band, block, card, hint, kicker, lead, mainPad, wrap } from "@/lib/ui";
+import { subHref, subItems } from "@/lib/chapterNav";
+import { getModule, getModules } from "@/lib/content/load";
+import { block, lead } from "@/lib/ui";
 import { chapterView } from "@/lib/view";
 
 type Params = Promise<{ module: string; chapter: string }>;
@@ -34,186 +33,90 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 const html = (s: string) => ({ __html: s });
-const pagerLink = "rounded-xl border border-line px-4 py-3 text-ink no-underline hover:border-hot";
 
-/** 챕터 학습 페이지: 설계서 4절의 7개 블록. 데이터가 없는 블록은 숨깁니다. */
+/** 챕터의 첫 소챕터: 학습목표·요약·키워드 맵과 소챕터 차례. 개념 본문은 소챕터 페이지([sub])에 있습니다. */
 export default async function ChapterPage({ params }: { params: Params }) {
   const { m, i, raw } = await load(params);
   const c = chapterView(m, raw);
   const loose = c.visuals.filter((v) => !v.sectionId);
-  const prev = m.chapterData[i - 1];
-  const next = m.chapterData[i + 1];
-  const items = m.chapters.map((no) => ({
-    no,
-    slug: chapterSlug(no),
-    title: m.chapterData.find((x) => x.no === no)?.title,
-  }));
+  const subs = subItems(raw).slice(1);
+  const role = m.flow?.roles.find((x) => x.chapter === raw.no);
 
   return (
-    <main className={`${band} ${mainPad}`}>
-      <div className={`${wrap} grid items-start gap-[clamp(20px,3vw,40px)] min-[901px]:grid-cols-[220px_minmax(0,1fr)]`}>
-        <aside aria-label="챕터 목록" className="min-[901px]:sticky min-[901px]:top-16 min-[901px]:max-h-[calc(100vh-80px)] min-[901px]:overflow-auto">
-          <ChapterList module={m.id} items={items} variant="side" />
-        </aside>
+    <ChapterShell m={m} index={i} sub="">
+      <p className={lead} dangerouslySetInnerHTML={html(c.lead)} />
+      {role && (
+        <dl className="m-0 mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="rounded-xl bg-soft px-4 py-3">
+            <dt className="text-sm font-bold text-mute">앞에서 받는 것</dt>
+            <dd className="m-0">{sub(role.takes)}</dd>
+          </div>
+          <div className="rounded-xl bg-soft px-4 py-3">
+            <dt className="text-sm font-bold text-mute">다음에 넘기는 것</dt>
+            <dd className="m-0">{sub(role.gives)}</dd>
+          </div>
+        </dl>
+      )}
+      <NotationBox notation={m.notation} />
 
-        <article className="min-w-0">
-          <p className={kicker}>
-            {c.no}장 · {c.en}
-          </p>
-          <h2>{c.title}</h2>
-          <NotationBox notation={m.notation} />
+      {c.map && c.keywords.length > 0 && (
+        <section className="pt-7" id="map">
+          <h3>키워드 맵</h3>
+          <KeywordMap keywords={c.keywords} map={c.map} />
+        </section>
+      )}
 
-          {c.objectives.length > 0 && (
-            <section className={block} id="objectives">
-              <h3>학습목표</h3>
-              <ul className="m-0 list-disc pl-5">
-                {c.objectives.map((o, j) => (
-                  <li key={j} className="my-1" dangerouslySetInnerHTML={html(o)} />
-                ))}
-              </ul>
-            </section>
-          )}
+      {c.objectives.length > 0 && (
+        <section className={block} id="objectives">
+          <h3>학습목표</h3>
+          <ul className="m-0 list-disc pl-5">
+            {c.objectives.map((o, j) => (
+              <li key={j} className="my-1" dangerouslySetInnerHTML={html(o)} />
+            ))}
+          </ul>
+        </section>
+      )}
 
-          <section className={block} id="summary">
-            <h3>챕터 요약</h3>
-            <p className={`${lead} mb-4`} dangerouslySetInnerHTML={html(c.lead)} />
-            {c.summary.length > 0 && (
-              <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3 p-0">
-                {c.summary.map((s, j) => (
-                  <li key={j} className="relative rounded-xl bg-soft py-3.5 pr-4 pl-[52px]">
-                    <span
-                      className="absolute top-3 left-4 grid size-[26px] place-items-center rounded-full bg-deep text-sm font-bold text-white"
-                      aria-hidden="true"
-                    >
-                      {j + 1}
-                    </span>
-                    <span dangerouslySetInnerHTML={html(s)} />
-                  </li>
-                ))}
-              </ol>
-            )}
-          </section>
+      {c.summary.length > 0 && (
+        <section className={block} id="summary">
+          <h3>챕터 요약</h3>
+          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3 p-0">
+            {c.summary.map((s, j) => (
+              <li key={j} className="relative rounded-xl bg-soft py-3.5 pr-4 pl-[52px]">
+                <span className="absolute top-3 left-4 grid size-[26px] place-items-center rounded-full bg-deep text-sm font-bold text-white" aria-hidden="true">
+                  {j + 1}
+                </span>
+                <span dangerouslySetInnerHTML={html(s)} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
-          {c.map && c.keywords.length > 0 && (
-            <section className={block} id="map">
-              <h3>키워드 맵</h3>
-              <KeywordMap keywords={c.keywords} map={c.map} />
-            </section>
-          )}
+      {loose.length > 0 && (
+        <section className={block} id="visuals">
+          <h3>그래프로 보기</h3>
+          <div className="grid gap-4">
+            {loose.map((v) => (
+              <Visual key={v.id} v={v} />
+            ))}
+          </div>
+        </section>
+      )}
 
-          {c.sections.length > 0 && (
-            <section className={block} id="concepts">
-              <h3>핵심 개념</h3>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-4">
-                {c.sections.map((s) => {
-                  const all = c.visuals.filter((v) => v.sectionId === s.id);
-                  const lead = all.filter((v) => v.light);
-                  const vs = all.filter((v) => !v.light);
-                  return (
-                    <article
-                      key={s.id}
-                      id={s.id}
-                      className={`min-w-0 rounded-b-[14px] border-t-3 border-accent-line bg-soft px-5 py-[18px] ${vs.length ? "col-span-full" : ""}`}
-                    >
-                      <h4 className="mb-2 text-[19px]">{s.h}</h4>
-                      {lead.length > 0 && (
-                        <div className="mb-3 grid gap-3">
-                          {lead.map((v) => (
-                            <Visual key={v.id} v={v} />
-                          ))}
-                        </div>
-                      )}
-                      <div className="prose" dangerouslySetInnerHTML={html(s.body)} />
-                      {vs.length > 0 && (
-                        <div className="mt-4 grid gap-4">
-                          {vs.map((v) => (
-                            <Visual key={v.id} v={v} />
-                          ))}
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-          )}
-
-          {loose.length > 0 && (
-            <section className={block} id="visuals">
-              <h3>그래프로 보기</h3>
-              <div className="grid gap-4">
-                {loose.map((v) => (
-                  <Visual key={v.id} v={v} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {c.formulas.length > 0 && (
-            <section className={block} id="formulas">
-              <h3>핵심 공식</h3>
-              <FormulaCards items={c.formulas} />
-              <p className={`${hint} mt-2.5`}>
-                모든 장의 공식은 <Link href={`/${m.id}/formulas`}>공식 카드</Link>에 모여 있습니다.
-              </p>
-            </section>
-          )}
-
-          {c.derivations.length > 0 && (
-            <section className={block} id="derivations">
-              <h3>관련식 유도</h3>
-              <div className="grid gap-3">
-                {c.derivations.map((d) => (
-                  <Derivation key={d.id} d={d} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {c.examples.length > 0 && (
-            <section className={block} id="examples">
-              <h3>예제</h3>
-              {c.examples.map((e, j) => (
-                <div key={e.id} className={`${card} mb-3 px-[18px] py-4`}>
-                  <p className="mt-0 mb-1.5 font-bold">
-                    예제 {c.no}-{j + 1} <span className={`${hint} ml-1.5 font-normal`}>{e.source}</span>
-                  </p>
-                  <div className="prose" dangerouslySetInnerHTML={html(e.question)} />
-                  <details className="mt-2">
-                    <summary className="cursor-pointer font-medium">풀이 보기</summary>
-                    <div className="prose" dangerouslySetInnerHTML={html(e.solution)} />
-                  </details>
-                  <p className="mt-2.5 mb-0">
-                    <b>답</b> <span dangerouslySetInnerHTML={html(e.answer)} />
-                  </p>
-                </div>
-              ))}
-            </section>
-          )}
-
-          {c.questions.length > 0 && (
-            <section className={block} id="quiz">
-              <h3>확인문제</h3>
-              <CheckQuestions storageKey={`${m.id}/${c.slug}`} questions={c.questions} />
-            </section>
-          )}
-
-          <nav className="mt-10 flex flex-wrap justify-between gap-3" aria-label="챕터 이동">
-            {prev ? (
-              <Link href={`/${m.id}/${prev.slug}`} className={pagerLink}>
-                ← {prev.no}장 {prev.title}
+      <section className={block} id="contents">
+        <h3>소챕터</h3>
+        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-2.5 p-0">
+          {subs.map((s, j) => (
+            <li key={s.slug}>
+              <Link href={subHref(m.id, c.slug, s.slug)} className="flex min-h-12 items-center gap-3 rounded-xl border border-line px-3.5 py-2.5 text-ink no-underline hover:border-hot">
+                <b className="min-w-[1.4em] text-hot">{j + 1}</b>
+                <span>{s.label}</span>
               </Link>
-            ) : (
-              <span />
-            )}
-            {next && (
-              <Link href={`/${m.id}/${next.slug}`} className={pagerLink}>
-                {next.no}장 {next.title} →
-              </Link>
-            )}
-          </nav>
-        </article>
-      </div>
-    </main>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </ChapterShell>
   );
 }

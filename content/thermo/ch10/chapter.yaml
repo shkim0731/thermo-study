@@ -25,6 +25,7 @@ keywords:
     sections: [공기표준 가정]
     en: Air-standard assumptions
     kind: condition
+    role: '실제 엔진의 연소·배기를 열 출입으로 바꿔 사이클을 닫는 약속'
     desc:
       - '작동유체 = 일정 질량의 공기(이상기체)가 닫힌 사이클을 순환'
       - '연소 → 외부에서 받는 열 $q_H$, 배기 → 주위로 버리는 열 $q_L$'
@@ -35,6 +36,7 @@ keywords:
     sections: [공기표준 가정]
     en: Cold air-standard assumption
     kind: condition
+    role: '사이클 효율을 간단한 식 하나로 정리하게 해 주는 단순화'
     desc:
       - '공기표준 가정 + 비열을 상온(300 K) 값으로 일정하게 둠'
       - '$C_{p0} = 1.004$, $C_{v0} = 0.717\ \text{kJ/kg·K}$, $k = 1.4$'
@@ -44,6 +46,7 @@ keywords:
     sections: [브레이튼 사이클]
     en: Brayton cycle
     kind: concept
+    role: '연소 열을 터빈의 축일로 바꾸는 가스터빈의 기본 틀'
     desc:
       - '가스터빈의 이상 사이클'
       - '등엔트로피 압축 → 정압 가열 → 등엔트로피 팽창 → 정압 방열'
@@ -53,6 +56,7 @@ keywords:
     sections: [브레이튼 사이클]
     en: Pressure ratio
     kind: concept
+    role: '가스터빈이 열을 얼마나 일로 바꿀지 정하는 설계 손잡이'
     desc:
       - '압축기 출구 압력 ÷ 입구 압력'
       - '등엔트로피 온도비: $T_2/T_1 = T_3/T_4 = r_p^{(k-1)/k}$'
@@ -63,6 +67,7 @@ keywords:
     sections: [브레이튼 사이클]
     en: Thermal efficiency of the Brayton cycle
     kind: equation
+    role: '받은 열 가운데 순일이 되는 몫을 압력비로 알려 주는 식'
     desc:
       - '냉공기 가정에서 압력비만의 함수'
       - '$r_p$ ↑ → $\eta_{th}$ ↑'
@@ -73,6 +78,7 @@ keywords:
     sections: [브레이튼 사이클, 실제 가스터빈 사이클]
     en: Back work ratio
     kind: concept
+    role: '터빈이 낸 일 가운데 압축기로 되돌아가는 몫을 재는 자'
     desc:
       - '터빈 일 가운데 압축기 구동에 쓰이는 몫'
       - '가스터빈 40~80 % ↔ 랭킨 사이클의 펌프 1 % 안팎'
@@ -83,6 +89,7 @@ keywords:
     sections: [실제 가스터빈 사이클]
     en: Actual gas-turbine cycle
     kind: application
+    role: '장치 손실이 순일을 얼마나 깎는지 보여 주는 현실 모델'
     desc:
       - '압축기·터빈의 비가역성을 등엔트로피 효율 $\eta_C$, $\eta_T$로 반영'
       - '$w_C = w_{C,s}/\eta_C$ (↑), $w_T = \eta_Tw_{T,s}$ (↓)'
@@ -92,6 +99,7 @@ keywords:
     sections: [재생 가스터빈 사이클]
     en: Regenerator (gas turbine)
     kind: application
+    role: '버려질 배기열을 되돌려 받을 열을 줄이는 장치'
     desc:
       - '터빈 배기로 압축기 출구 공기를 예열하는 열교환기'
       - '일은 그대로, 받을 열 $q_H$ ↓ → 열효율 ↑'
@@ -103,6 +111,7 @@ keywords:
     sections: [중간냉각·재열과 에릭슨 사이클]
     en: Intercooling and reheat
     kind: application
+    role: '압축 일은 줄이고 터빈 일은 늘려 순일을 키우는 방법'
     desc:
       - '다단 압축 사이 냉각 → 압축 일 ↓, 다단 팽창 사이 재열 → 터빈 일 ↑'
       - '역일비 ↓, 순일 ↑ (재생기와 함께 써야 효율 ↑)'
@@ -112,6 +121,7 @@ keywords:
     sections: [제트 추진 사이클]
     en: Jet propulsion cycle
     kind: application
+    role: '열을 축일 대신 분사 속도와 추력으로 바꾸는 사이클'
     desc:
       - '터빈은 압축기를 돌릴 만큼만 팽창: $w_T = w_C$'
       - '남은 엔탈피를 노즐에서 운동에너지로: $U_e^2/2 = h_i - h_e$'
@@ -122,6 +132,7 @@ keywords:
     sections: [공기표준 냉동 사이클]
     en: Air-standard refrigeration cycle
     kind: concept
+    role: '일을 넣어 저온의 열을 퍼 올리는, 거꾸로 돌린 가스 사이클'
     desc:
       - '브레이튼 사이클을 거꾸로 돌린 냉동 사이클'
       - '교축 밸브 대신 팽창기(터빈)로 온도를 낮추고 일을 회수'
@@ -132,6 +143,7 @@ keywords:
     sections: [왕복 기관의 용어]
     en: Compression ratio
     kind: concept
+    role: '왕복 기관의 열효율을 좌우하는 실린더 체적의 비'
     desc:
       - '실린더의 최대 체적(하사점) ÷ 최소 체적(상사점)'
       - '체적의 비 — 압력비와 다름'
@@ -142,6 +154,7 @@ keywords:
     sections: [왕복 기관의 용어]
     en: Mean effective pressure
     kind: equation
+    role: '크기가 다른 엔진의 순일을 같은 잣대로 비교하는 압력'
     desc:
       - '한 행정 내내 작용해 사이클과 같은 순일을 내는 가상의 일정 압력'
       - '순일 ÷ 행정 체적'
@@ -152,6 +165,7 @@ keywords:
     sections: [오토 사이클]
     en: Otto cycle
     kind: concept
+    role: '순간 연소의 열을 피스톤 일로 바꾸는 가솔린 기관의 틀'
     desc:
       - '불꽃 점화(가솔린) 기관의 이상 사이클'
       - '등엔트로피 압축 → 정적 가열 → 등엔트로피 팽창 → 정적 방열'
@@ -163,6 +177,7 @@ keywords:
     sections: [디젤 사이클]
     en: Diesel cycle
     kind: concept
+    role: '높은 압축비로 열을 더 많이 일로 바꾸는 압축 착화 기관의 틀'
     desc:
       - '압축 착화 기관의 이상 사이클'
       - '등엔트로피 압축 → 정압 가열 → 등엔트로피 팽창 → 정적 방열'
@@ -173,6 +188,7 @@ keywords:
     sections: [디젤 사이클]
     en: Cutoff ratio
     kind: concept
+    role: '열을 받는 구간이 길어질수록 효율이 깎이는 정도를 정하는 값'
     desc:
       - '정압 가열(연료 분사)이 끝날 때 체적 ÷ 시작할 때 체적'
       - '정압이므로 온도비와 같음'
@@ -183,6 +199,7 @@ keywords:
     sections: [스털링 사이클과 그 밖의 사이클]
     en: Stirling cycle
     kind: concept
+    role: '재생만으로 카르노 상한에 닿을 수 있음을 보여 주는 사이클'
     desc:
       - '등온 압축 → 정적 가열 → 등온 팽창 → 정적 냉각'
       - '두 정적 과정의 열을 재생기가 주고받음(이상 재생)'
@@ -194,6 +211,7 @@ keywords:
     sections: [스털링 사이클과 그 밖의 사이클, 공학적 응용]
     en: Combined (Brayton–Rankine) cycle
     kind: application
+    role: '가스터빈이 버린 열에서 일을 한 번 더 얻는 조합'
     desc:
       - '가스터빈의 고온 배기로 증기 사이클의 보일러를 가열'
       - '위쪽(브레이튼)이 버린 열을 아래쪽(랭킨)이 사용'
@@ -557,3 +575,218 @@ visuals:
         text: '$w_{net} = q_H - q_L$'
       - title: 성능
         text: '$\eta_{th}$, $\beta$, 역일비, $P_{meff}$'
+
+  - id: otto-eta-plot
+    kind: plot
+    title: 압축비와 오토 사이클의 열효율
+    section: 오토 사이클
+    predict:
+      q: '압축비를 10에서 20으로 두 배 올리면 오토 사이클의 열효율($k = 1.4$)은 어떻게 될까요?'
+      options:
+        - '두 배 가까이 오른다'
+        - '조금만 오른다'
+        - '변하지 않는다'
+      answer: 1
+      explain: '효율은 $1 - r_v^{1-k}$이라 압축비가 커질수록 오름폭이 줄어듭니다. $k = 1.4$에서 0.60이 0.70으로 오르는 데 그칩니다.'
+    caption: 압축비가 커질수록 효율이 오르지만 오름폭은 점점 줄어듭니다. 비열비 $k$를 바꾸어 작동 기체의 영향도 확인해 보세요.
+    x: {label: 압축비 r_v, min: 2, max: 20}
+    y: {label: 열효율 η, min: 0, max: 0.8}
+    param: {name: k, label: 비열비 k, min: 1.2, max: 1.67, step: 0.05, value: 1.4}
+    curves:
+      - {label: '오토 η = 1 − r_v^(1−k)', expr: '1 - x^(1 - k)'}
+    readouts:
+      - {label: 'r_v = 10일 때 η', expr: '1 - 10^(1 - k)'}
+
+  - id: air-isentropic-ratio-plot
+    kind: plot
+    title: 등엔트로피 압축의 온도비 — 압력비와 체적비
+    section: 공기표준 가정
+    predict:
+      q: '공기($k = 1.4$)를 등엔트로피 압축할 때 "압력비 10"과 "체적비 10" 가운데 어느 쪽이 온도를 더 많이 올릴까요?'
+      options:
+        - '체적비 10'
+        - '압력비 10'
+        - '둘이 같다'
+      answer: 0
+      explain: '체적을 1/10로 줄이면 압력은 $10^{1.4} \approx 25$배가 되므로 압력비 10보다 훨씬 센 압축입니다. 온도비는 체적비 10에서 2.51, 압력비 10에서 1.93입니다.'
+    caption: '같은 숫자라도 압력비로 주어졌는지 체적비(압축비)로 주어졌는지에 따라 온도 상승이 다릅니다. 가스터빈은 압력비 곡선을, 왕복 기관은 체적비 곡선을 씁니다. 냉공기 가정($k = 1.4$)에서 시작해 $k$를 바꾸면 두 곡선이 함께 움직입니다.'
+    x: {label: 압력비 P_2/P_1 또는 체적비 v_1/v_2, min: 1, max: 16}
+    y: {label: 온도비 T_2/T_1, min: 1, max: 4.1}
+    param: {name: k, label: 비열비 k, min: 1.2, max: 1.5, step: 0.02, value: 1.4}
+    curves:
+      - {label: '압력비로: (P_2/P_1)^((k−1)/k)', expr: 'x^((k - 1)/k)'}
+      - {label: '체적비로: (v_1/v_2)^(k−1)', expr: 'x^(k - 1)'}
+    readouts:
+      - {label: '압력비 10일 때 T_2/T_1', expr: '10^((k - 1)/k)'}
+      - {label: '체적비 10일 때 T_2/T_1', expr: '10^(k - 1)'}
+  - id: gas-actual-eta-plot
+    kind: plot
+    title: 압축기·터빈 효율과 가스터빈의 열효율
+    section: 실제 가스터빈 사이클
+    predict:
+      q: '압축기·터빈 효율이 0.85인 실제 가스터빈에서 압력비를 2에서 40까지 계속 올리면 열효율은 어떻게 될까요?'
+      options:
+        - '이상 사이클처럼 계속 오른다'
+        - '거의 변하지 않는다'
+        - '어느 압력비에서 최대가 된 뒤 내려간다'
+      answer: 2
+      explain: '압력비가 높아질수록 압축기 일이 터빈 일을 따라잡아 순일이 줄어들기 때문입니다. 장치 효율 0.85에서는 압력비 17 부근에서 약 0.33으로 최대가 되고, 40에서는 0.26으로 내려갑니다.'
+    caption: '$T_1 = 300\ \text{K}$, $T_3 = 1400\ \text{K}$, 냉공기 가정에서 압축기와 터빈의 등엔트로피 효율을 같은 값으로 낮춰 봅니다. 이상 사이클과 달리 실제 사이클은 효율이 최대인 압력비가 있고, 장치 효율이 조금만 내려가도 곡선 전체가 크게 내려앉습니다.'
+    x: {label: 압력비 r_p, min: 2, max: 40}
+    y: {label: 열효율 η_th, min: 0, max: 0.7}
+    param: {name: e, label: 압축기·터빈 등엔트로피 효율 η_C = η_T, min: 0.7, max: 1, step: 0.01, value: 0.85}
+    consts: {T1: 300, T3: 1400, a: 0.285714}
+    curves:
+      - {label: '실제 사이클 (η_C = η_T)', expr: '(e*T3*(1 - x^(-a)) - T1*(x^a - 1)/e) / (T3 - T1 - T1*(x^a - 1)/e)'}
+      - {label: '이상 사이클 1 − r_p^(−(k−1)/k)', expr: '1 - x^(-a)', dash: true}
+    readouts:
+      - {label: 'r_p = 10일 때 열효율', expr: '(e*T3*(1 - 10^(-a)) - T1*(10^a - 1)/e) / (T3 - T1 - T1*(10^a - 1)/e)'}
+      - {label: 'r_p = 10일 때 역일비', expr: '(T1*(10^a - 1)/e) / (e*T3*(1 - 10^(-a)))'}
+      - {label: 'r_p = 10일 때 순일', expr: '1.004*(e*T3*(1 - 10^(-a)) - T1*(10^a - 1)/e)', unit: kJ/kg}
+  - id: gas-regen-eta-plot
+    kind: plot
+    title: 재생기가 있을 때와 없을 때의 열효율
+    section: 재생 가스터빈 사이클
+    predict:
+      q: '이상 재생기를 단 브레이튼 사이클에서 압력비를 높이면 열효율은 어떻게 될까요?'
+      options:
+        - '오히려 내려간다'
+        - '단순 브레이튼처럼 오른다'
+        - '변하지 않는다'
+      answer: 0
+      explain: '압력비가 높을수록 터빈 배기 온도는 내려가고 압축기 출구 온도는 올라가 되돌려 받을 열이 줄어듭니다. $T_3 = 1400\ \text{K}$에서 압력비 2일 때 0.74이던 효율이 10에서는 0.59로 내려가고, 압력비 약 14.8에서 단순 브레이튼과 만납니다.'
+    caption: '$T_1 = 300\ \text{K}$, 냉공기 가정의 이상 사이클입니다. 재생 사이클은 압력비가 낮을수록 효율이 높아 단순 브레이튼과 경향이 반대입니다. 두 곡선이 만나는 압력비에서 $T_2 = T_4$가 되고, 그보다 높은 압력비에서는 재생기가 오히려 손해입니다. $T_3$를 올리면 재생기를 쓸 수 있는 범위가 넓어집니다.'
+    x: {label: 압력비 r_p, min: 1, max: 40}
+    y: {label: 열효율 η_th, min: 0, max: 0.9}
+    param: {name: T3, label: 터빈 입구 온도 T_3, min: 900, max: 1800, step: 50, value: 1400, unit: K}
+    consts: {T1: 300, a: 0.285714}
+    curves:
+      - {label: '단순 브레이튼 1 − r_p^(−(k−1)/k)', expr: '1 - x^(-a)'}
+      - {label: '이상 재생기 1 − (T_1/T_3)·r_p^((k−1)/k)', expr: '1 - (T1/T3)*x^a'}
+      - {label: '재생기 효율 0.8', expr: '(T3*(1 - x^(-a)) - T1*(x^a - 1)) / (T3 - T1*x^a - 0.8*(T3*x^(-a) - T1*x^a))', dash: true}
+    readouts:
+      - {label: 'T_2 = T_4가 되는 압력비', expr: '(T3/T1)^1.75'}
+      - {label: 'r_p = 10일 때 단순 브레이튼', expr: '1 - 10^(-a)'}
+      - {label: 'r_p = 10일 때 이상 재생', expr: '1 - (T1/T3)*10^a'}
+  - id: gas-intercool-px-plot
+    kind: plot
+    title: 중간 압력과 2단 압축 일
+    section: 중간냉각·재열과 에릭슨 사이클
+    predict:
+      q: '전체 압력비 16을 중간냉각을 둔 2단으로 나누어 압축합니다. 압축 일이 가장 작아지는 중간 압력 $P_x/P_1$은 얼마일까요?'
+      options:
+        - '8 부근 (두 압력의 가운데)'
+        - '4 (두 단의 압력비가 같음)'
+        - '2 (1단을 되도록 작게)'
+      answer: 1
+      explain: '압축 일은 각 단의 압력비로 정해지므로 두 단의 압력비가 같은 $P_x/P_1 = \sqrt{16} = 4$에서 최소입니다. 이때 일은 약 $293\ \text{kJ/kg}$으로 1단 압축의 $364\ \text{kJ/kg}$보다 작습니다.'
+    caption: '$300\ \text{K}$ 공기를 2단으로 압축하고 단 사이에서 다시 $300\ \text{K}$까지 식힙니다. 압축 일은 두 단의 압력비가 같아지는 $P_x = \sqrt{P_1P_2}$에서 최소이고, 중간 압력이 양 끝으로 갈수록 1단 압축의 일에 가까워집니다. 가로축은 로그 눈금입니다.'
+    x: {label: 중간 압력 P_x/P_1, min: 1, max: 36, log: true}
+    y: {label: 압축 일 (kJ/kg), min: 0, max: 600}
+    param: {name: rp, label: 전체 압력비 P_2/P_1, min: 4, max: 36, step: 2, value: 10}
+    consts: {T1: 300, cp: 1.004, a: 0.285714}
+    curves:
+      - {label: 중간냉각을 둔 2단 압축, expr: 'x <= rp ? cp*T1*(x^a + (rp/x)^a - 2) : NaN'}
+      - {label: 1단 압축, expr: 'x <= rp ? cp*T1*(rp^a - 1) : NaN', dash: true}
+    readouts:
+      - {label: '일이 최소인 P_x/P_1', expr: 'sqrt(rp)'}
+      - {label: 2단 압축의 최소 일, expr: '2*cp*T1*(rp^(a/2) - 1)', unit: kJ/kg}
+      - {label: 1단 압축 일, expr: 'cp*T1*(rp^a - 1)', unit: kJ/kg}
+  - id: gas-stages-isothermal-plot
+    kind: plot
+    title: 단 수를 늘리면 등온 압축에 가까워진다
+    section: 중간냉각·재열과 에릭슨 사이클
+    predict:
+      q: '중간냉각을 둔 압축의 단 수를 계속 늘리면 압축 일은 어디까지 줄어들까요?'
+      options:
+        - '단 수에 반비례해 0에 가까워진다'
+        - '2단부터는 더 줄지 않는다'
+        - '0이 아닌 한계값에 가까워진다'
+      answer: 2
+      explain: '단 수를 늘릴수록 등온 압축에 가까워질 뿐이고, 등온 압축에도 $RT_1\ln r_p$의 일은 필요합니다. 압력비 10에서 1단 280, 2단 235, 8단 207로 줄어들며 한계는 약 $198\ \text{kJ/kg}$입니다.'
+    caption: '각 단의 압력비를 같게 하고 단 사이마다 $300\ \text{K}$까지 식힐 때의 압축 일입니다(단 수는 정수 눈금에서 읽습니다). 단 수가 늘수록 등온 압축 일 $RT_1\ln r_p$에 다가가며, 재열을 둔 다단 팽창도 같은 방식으로 등온 팽창에 다가갑니다. 이 극한에 이상 재생기를 더한 것이 에릭슨 사이클입니다.'
+    x: {label: 압축 단 수 N, min: 1, max: 8}
+    y: {label: 압축 일 (kJ/kg), min: 0, max: 500}
+    param: {name: rp, label: 전체 압력비 P_2/P_1, min: 4, max: 30, step: 2, value: 10}
+    consts: {T1: 300, cp: 1.004, R: 0.287, a: 0.285714}
+    curves:
+      - {label: '중간냉각 N단 압축', expr: 'x*cp*T1*(rp^(a/x) - 1)'}
+      - {label: '등온 압축 R·T_1·ln r_p', expr: 'R*T1*log(rp)', dash: true}
+    readouts:
+      - {label: 1단 압축, expr: 'cp*T1*(rp^a - 1)', unit: kJ/kg}
+      - {label: 2단 압축, expr: '2*cp*T1*(rp^(a/2) - 1)', unit: kJ/kg}
+      - {label: 등온 압축(한계), expr: 'R*T1*log(rp)', unit: kJ/kg}
+  - id: gas-jet-nozzle-plot
+    kind: plot
+    title: 노즐의 온도 낙차와 출구 속도·추력
+    section: 제트 추진 사이클
+    predict:
+      q: '노즐의 온도 낙차를 $100\ \text{K}$에서 $400\ \text{K}$로 4배 키우면 출구 속도 $U_e$는 몇 배가 될까요?'
+      options:
+        - '2배'
+        - '4배'
+        - '16배'
+      answer: 0
+      explain: '엔탈피 낙차는 운동에너지 $U_e^2/2$가 되므로 속도는 낙차의 제곱근에 비례합니다. 출구 속도는 약 $448\ \text{m/s}$에서 $896\ \text{m/s}$로 2배가 됩니다.'
+    caption: '노즐에서 온도가 $T_i - T_e$만큼 떨어지면 그 엔탈피 차가 운동에너지가 되어 $U_e = \sqrt{2C_{p0}(T_i - T_e)}$입니다($C_{p0} = 1004\ \text{J/kg·K}$로 넣어야 m/s가 나옵니다). 공기 1 kg/s당 추력은 $U_e - U_i$이므로, 비행 속도가 빨라질수록 같은 제트 속도에서 얻는 추력이 줄어듭니다.'
+    x: {label: 노즐 온도 낙차 T_i − T_e (K), min: 0, max: 600}
+    y: {label: 속도 (m/s) = 유량 1 kg/s당 추력 (N), min: 0, max: 1200}
+    param: {name: Ui, label: 비행 속도 U_i, min: 0, max: 300, step: 10, value: 250, unit: m/s}
+    consts: {cp: 1004}
+    curves:
+      - {label: '출구 속도 U_e', expr: 'sqrt(2*cp*x)'}
+      - {label: '1 kg/s당 추력 U_e − U_i', expr: 'sqrt(2*cp*x) - Ui', dash: true}
+    readouts:
+      - {label: '낙차 400 K일 때 U_e', expr: 'sqrt(2*cp*400)', unit: m/s}
+      - {label: '낙차 400 K일 때 1 kg/s당 추력', expr: 'sqrt(2*cp*400) - Ui', unit: N}
+      - {label: '낙차 400 K일 때 1 kg/s당 추진 동력', expr: '(sqrt(2*cp*400) - Ui)*Ui/1000', unit: kW}
+  - id: air-mep-pv-plot
+    kind: plot
+    title: 압축비와 평균유효압력 — P–v 선도
+    section: 왕복 기관의 용어
+    predict:
+      q: '받는 열은 그대로 두고 압축비를 6에서 12로 두 배 올리면, 순일과 최고 압력 $P_3$ 가운데 어느 쪽이 더 큰 비율로 늘어날까요?'
+      options:
+        - '순일'
+        - '최고 압력'
+        - '둘이 비슷하게 늘어난다'
+      answer: 1
+      explain: '효율은 압축비에 완만하게 오르지만 압력은 $r_v^k$에 따라 가파르게 오릅니다. 순일은 767에서 $945\ \text{kJ/kg}$으로 1.2배가 되는 동안 최고 압력은 약 5400에서 $11600\ \text{kPa}$로 2.1배가 됩니다.'
+    caption: '$100\ \text{kPa}$, $300\ \text{K}$에서 압축을 시작해 $1500\ \text{kJ/kg}$의 열을 받는 오토 사이클(예제 10-5)입니다. 가로축은 피스톤 위치라서 왼쪽 끝이 $V_{min}$, 오른쪽 끝이 $V_{max}$이고, 양 끝의 수직 구간(정적 가열·방열)은 그리지 않았습니다. 팽창 곡선과 압축 곡선 사이의 넓이(순일)가 평균유효압력 선 아래 직사각형의 넓이와 같습니다.'
+    x: {label: '피스톤 위치 (0 = 상사점, 1 = 하사점)', min: 0, max: 1}
+    y: {label: 압력 P (kPa), min: 0, max: 12000}
+    param: {name: r, label: 압축비 r_v, min: 6, max: 12, step: 0.5, value: 9}
+    consts: {P1: 100, T1: 300, v1: 0.861, qH: 1500, cv: 0.717, k: 1.4}
+    curves:
+      - {label: '팽창 3 → 4', expr: 'P1*r^k*(1 + qH/(cv*T1*r^(k - 1))) / (1 + x*(r - 1))^k'}
+      - {label: '압축 1 → 2', expr: 'P1*(r/(1 + x*(r - 1)))^k'}
+      - {label: '평균유효압력 P_meff', expr: '(1 - r^(1 - k))*qH/(v1*(1 - 1/r))', dash: true}
+    readouts:
+      - {label: '평균유효압력 P_meff', expr: '(1 - r^(1 - k))*qH/(v1*(1 - 1/r))', unit: kPa}
+      - {label: '순일 w_net', expr: '(1 - r^(1 - k))*qH', unit: kJ/kg}
+      - {label: '행정 체적 v_1 − v_2', expr: 'v1*(1 - 1/r)', unit: m³/kg}
+      - {label: '최고 압력 P_3', expr: 'P1*r^k*(1 + qH/(cv*T1*r^(k - 1)))', unit: kPa}
+  - id: air-stirling-pv-plot
+    kind: plot
+    title: 스털링 사이클의 P–v 선도
+    section: 스털링 사이클과 그 밖의 사이클
+    predict:
+      q: '$T_L = 300\ \text{K}$인 스털링 사이클에서 고온 $T_H$를 $600\ \text{K}$에서 $1200\ \text{K}$로 두 배 올리면 순일은 몇 배가 될까요?'
+      options:
+        - '그대로이다'
+        - '두 배'
+        - '세 배'
+      answer: 2
+      explain: '순일은 두 등온선 사이의 넓이 $R(T_H - T_L)\ln 8$이라 온도 자체가 아니라 온도 차에 비례합니다. 온도 차가 300에서 $900\ \text{K}$로 세 배가 되어 순일도 179에서 $537\ \text{kJ/kg}$으로 세 배가 되고, 열효율은 0.50에서 0.75로 오릅니다.'
+    caption: '$T_L = 300\ \text{K}$, 체적비 8인 공기의 스털링 사이클입니다. 위 곡선이 $T_H$ 등온 팽창(3 → 4), 아래 곡선이 $T_L$ 등온 압축(1 → 2)이고, 양 끝의 수직 구간은 재생기와 열을 주고받는 정적 과정입니다. $T_H$를 올리면 두 등온선 사이의 넓이(순일)가 커지고, 순일 ÷ 받은 열은 언제나 $1 - T_L/T_H$입니다.'
+    x: {label: 체적 v/v_min, min: 1, max: 8}
+    y: {label: 압력 P (kPa), min: 0, max: 4500}
+    param: {name: TH, label: 고온 T_H, min: 400, max: 1500, step: 50, value: 900, unit: K}
+    consts: {TL: 300, R: 0.287, vmin: 0.1}
+    curves:
+      - {label: 'T_H 등온 팽창 (3 → 4)', expr: 'R*TH/(vmin*x)'}
+      - {label: 'T_L 등온 압축 (1 → 2)', expr: 'R*TL/(vmin*x)'}
+    readouts:
+      - {label: '받은 열 q_H = R·T_H·ln 8', expr: 'R*TH*log(8)', unit: kJ/kg}
+      - {label: '순일 w_net', expr: 'R*(TH - TL)*log(8)', unit: kJ/kg}
+      - {label: '열효율 1 − T_L/T_H', expr: '1 - TL/TH'}

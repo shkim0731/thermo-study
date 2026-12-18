@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { clamp, interp, lerp, num, pathD, scale } from "@/lib/plot";
 import type { Series, VisualView } from "@/lib/view";
 import Axes from "./Axes";
+import { ARROW, Arr, CurDot, DASH, FONT, StateDot, Tx } from "./kit";
 
 type Props = Extract<VisualView, { kind: "piston" }>;
 type Phase = { phase: string; x?: number; sat: boolean };
@@ -138,7 +139,7 @@ export default function PistonProcess({ id, diagram, stops, table: tb, states }:
       <div className="flex flex-wrap items-start justify-center gap-3">
         <svg viewBox="0 0 190 340" className="w-[170px] flex-none" role="img" aria-label={`피스톤-실린더: ${cur.phase}`}>
           {/* 실린더 */}
-          <path d={`M40,40V${base}H150V40`} className="fill-none stroke-ink" strokeWidth={3} />
+          <path d={`M40,40V${base}H150V40`} className="fill-none stroke-ink" strokeWidth={2} />
           <rect x={42} y={base - gasH} width={106} height={gasH - liqH} className="fill-cool/15" />
           <rect x={42} y={base - liqH} width={106} height={liqH} className="fill-cool/55" />
           {cur.x !== undefined && cur.x > 0 && cur.x < 1 && (
@@ -158,22 +159,20 @@ export default function PistonProcess({ id, diagram, stops, table: tb, states }:
           {/* 피스톤과 추 */}
           <rect x={42} y={pistonY} width={106} height={14} rx={2} className="fill-mute" />
           <rect x={72} y={pistonY - 16} width={46} height={16} rx={2} className="fill-deep" />
-          <text x={95} y={pistonY - 5} textAnchor="middle" className="fill-white text-[10px]">
+          <text x={95} y={pistonY - 5} textAnchor="middle" className="fill-white text-[11px]">
             추
           </text>
           {/* 열 */}
-          <g className="fill-hot">
-            <path d={`M95,${base + 34}l-9,-14h5v-10h8v10h5z`} />
-            <text x={112} y={base + 30} className="text-[13px] font-bold">
-              Q
-            </text>
-          </g>
+          <Arr x1={95} y1={base + 36} x2={95} y2={base + 6} tone="heat" w={ARROW.main} />
+          <Tx x={112} y={base + 30} a="start" tone="heat" bold size={FONT.title}>
+            Q
+          </Tx>
           {atStops && (
             <text x={95} y={24} textAnchor="middle" className="fill-hot text-[11px] font-bold">
               멈춤쇠에 닿음
             </text>
           )}
-          <text x={95} y={base + 50} textAnchor="middle" className="fill-mute text-[10px]">
+          <text x={95} y={base + 50} textAnchor="middle" className="fill-mute text-[11px]">
             높이는 로그 눈금
           </text>
         </svg>
@@ -187,8 +186,8 @@ export default function PistonProcess({ id, diagram, stops, table: tb, states }:
           <Axes x={vx} y={yS} xLabel="비체적 v [m³/kg] (로그 눈금)" yLabel={isTv ? "온도 T [°C]" : "압력 P [kPa] (로그)"} />
           <g clipPath={`url(#${clip})`}>
             <path d={dome} className="fill-k-equation/10 stroke-k-equation" strokeWidth={1.6} />
-            <path d={pathD(samples)} className="fill-none stroke-hot/40" strokeWidth={2} strokeDasharray="5 4" />
-            <path d={pathD(samples.slice(0, doneIdx + 1))} className="fill-none stroke-hot" strokeWidth={3} />
+            <path d={pathD(samples)} className="fill-none stroke-hot/40" strokeWidth={2} strokeDasharray={DASH.aux} />
+            <path d={pathD(samples.slice(0, doneIdx + 1))} className="fill-none stroke-hot" strokeWidth={2.6} />
           </g>
           <circle cx={vx(tb.vf[tb.vf.length - 1])} cy={yOf(Pc, Tc)} r={3.5} className="fill-k-equation" />
           <text x={vx(tb.vf[tb.vf.length - 1]) + 7} y={yOf(Pc, Tc) - 4} className="fill-k-equation text-[11px]">
@@ -209,16 +208,9 @@ export default function PistonProcess({ id, diagram, stops, table: tb, states }:
             // 이웃 상태점과 겹치지 않게 번갈아 왼쪽·오른쪽에 (왼쪽 축에 너무 가까우면 오른쪽)
             const sx = vx(st.v);
             const toLeft = k % 2 === 1 && sx - 16 > vx.r[0];
-            return (
-              <g key={k}>
-                <circle cx={sx} cy={yOf(st.P, st.T)} r={4} className="fill-page stroke-ink" strokeWidth={1.5} />
-                <text x={sx + (toLeft ? -8 : 7)} y={yOf(st.P, st.T) + (toLeft ? 4 : k % 2 ? 15 : -7)} textAnchor={toLeft ? "end" : "start"} className="fill-ink text-[11px] font-bold">
-                  {st.label}
-                </text>
-              </g>
-            );
+            return <StateDot key={k} x={sx} y={yOf(st.P, st.T)} n={st.label} dx={toLeft ? -8 : 7} dy={toLeft ? 4 : k % 2 ? 15 : -7} a={toLeft ? "end" : "start"} />;
           })}
-          <circle cx={vx(cur.v)} cy={yOf(cur.P, cur.T)} r={6.5} className="fill-hot stroke-page" strokeWidth={2} />
+          <CurDot x={vx(cur.v)} y={yOf(cur.P, cur.T)} />
         </svg>
       </div>
 

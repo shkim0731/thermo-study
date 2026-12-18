@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { clamp, num } from "@/lib/plot";
 import type { VisualView } from "@/lib/view";
+import { DASH } from "./kit";
 import { rich } from "./rich";
 
 type Props = Extract<VisualView, { kind: "balance" }>;
@@ -32,7 +33,7 @@ export default function Balance({ unit, max, inLabel, outLabel, rateLabel, store
       <svg viewBox="0 0 420 190" className="w-full max-w-[520px] justify-self-center" role="img" aria-label={`${inLabel}, ${outLabel}, ${storeLabel}`}>
         {/* 검사체적 */}
         <rect x={150} y={y} width={120} height={top + h - y} className="fill-cool/35" />
-        <rect x={150} y={top} width={120} height={h} rx={4} className="fill-none stroke-ink" strokeWidth={2} strokeDasharray="7 5" />
+        <rect x={150} y={top} width={120} height={h} rx={4} className="fill-none stroke-ink" strokeWidth={2} strokeDasharray={DASH.cv} />
         <text x={210} y={30} textAnchor="middle" className="fill-mute text-[11px]">
           {rich(storeLabel, 11)}
         </text>

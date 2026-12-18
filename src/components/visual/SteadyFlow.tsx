@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { num, scale } from "@/lib/plot";
 import type { VisualView } from "@/lib/view";
+import { ARROW, Arr, BOX, FONT, Tx } from "./kit";
 
 type Props = Extract<VisualView, { kind: "steady-flow" }>;
 type Device = Props["devices"][number];
@@ -11,7 +12,7 @@ const html = (s: string) => ({ __html: s });
 
 /** 장치 모양: 가운데(150, 80) 기준 */
 function Body({ shape }: { shape: Device["shape"] }) {
-  const cls = "fill-cool/15 stroke-ink";
+  const cls = BOX;
   switch (shape) {
     case "nozzle":
       return <path d="M70,40L230,62V98L70,120Z" className={cls} strokeWidth={2} />;
@@ -53,8 +54,8 @@ function Body({ shape }: { shape: Device["shape"] }) {
     case "hex":
       return (
         <g>
-          <rect x={80} y={42} width={140} height={76} rx={8} className="fill-hot/10 stroke-ink" strokeWidth={2} />
-          <path d="M70,80H95l8,-20l14,40l14,-40l14,40l14,-40l14,40l14,-40l8,20H230" className="fill-none stroke-cool" strokeWidth={2.5} />
+          <rect x={80} y={42} width={140} height={76} rx={8} className={cls} strokeWidth={2} />
+          <path d="M70,80H95l8,-20l14,40l14,-40l14,40l14,-40l14,40l14,-40l8,20H230" className="fill-none stroke-cool" strokeWidth={2.6} />
         </g>
       );
   }
@@ -99,36 +100,30 @@ export default function SteadyFlow({ devices }: Props) {
         <svg viewBox="0 0 300 180" className="w-full max-w-[340px] flex-[1_1_260px]" role="img" aria-label={`${d.name} 그림`}>
           <Body shape={d.shape} />
           {/* 흐름: 입구 i → 출구 e */}
-          <g className="fill-cool stroke-cool">
-            <line x1={14} x2={62} y1={80} y2={80} strokeWidth={3} />
-            <path d="M70,80l-10,-6v12z" stroke="none" />
-            <line x1={232} x2={280} y1={80} y2={80} strokeWidth={3} />
-            <path d="M290,80l-10,-6v12z" stroke="none" />
-          </g>
-          <text x={22} y={70} className="fill-cool text-[13px] font-bold">
+          <Arr x1={14} y1={80} x2={70} y2={80} tone="mass" w={ARROW.main} />
+          <Arr x1={232} y1={80} x2={290} y2={80} tone="mass" w={ARROW.main} />
+          <Tx x={22} y={70} a="start" tone="mass" bold size={FONT.title}>
             i
-          </text>
-          <text x={276} y={70} textAnchor="end" className="fill-cool text-[13px] font-bold">
+          </Tx>
+          <Tx x={276} y={70} a="end" tone="mass" bold size={FONT.title}>
             e
-          </text>
+          </Tx>
           {/* 열 */}
           {d.q !== 0 && (
-            <g className="fill-hot stroke-hot">
-              <line x1={150} x2={150} y1={d.q > 0 ? 176 : 138} y2={d.q > 0 ? 146 : 168} strokeWidth={3} />
-              <path d={d.q > 0 ? "M150,138l-6,10h12z" : "M150,176l-6,-10h12z"} stroke="none" />
-              <text x={160} y={166} className="text-[12px] font-bold" stroke="none">
-                q {d.q > 0 ? "들어옴" : "나감"}
-              </text>
+            <g>
+              {d.q > 0 ? <Arr x1={150} y1={176} x2={150} y2={138} tone="heat" w={ARROW.main} /> : <Arr x1={150} y1={138} x2={150} y2={176} tone="heat" w={ARROW.main} />}
+              <Tx x={160} y={166} a="start" tone="heat" bold>
+                {d.q > 0 ? "q 들어옴" : "q 나감"}
+              </Tx>
             </g>
           )}
           {/* 일 */}
           {d.w !== 0 && (
-            <g className="fill-k-equation stroke-k-equation">
-              <line x1={150} x2={150} y1={d.w > 0 ? 26 : 4} y2={d.w > 0 ? 10 : 20} strokeWidth={3} />
-              <path d={d.w > 0 ? "M150,2l-6,10h12z" : "M150,28l-6,-10h12z"} stroke="none" />
-              <text x={160} y={18} className="text-[12px] font-bold" stroke="none">
-                w {d.w > 0 ? "나감 (축일 생산)" : "들어옴 (축일 소비)"}
-              </text>
+            <g>
+              {d.w > 0 ? <Arr x1={150} y1={26} x2={150} y2={2} tone="work" w={ARROW.main} /> : <Arr x1={150} y1={4} x2={150} y2={28} tone="work" w={ARROW.main} />}
+              <Tx x={160} y={18} a="start" tone="work" bold>
+                {d.w > 0 ? "w 나감 (축일 생산)" : "w 들어옴 (축일 소비)"}
+              </Tx>
             </g>
           )}
         </svg>
@@ -156,7 +151,7 @@ export default function SteadyFlow({ devices }: Props) {
                 <text x={xs[k]} y={226} textAnchor="middle" className="fill-ink text-[13px] font-bold">
                   {b.label}
                 </text>
-                <text x={xs[k]} y={238} textAnchor="middle" className="fill-mute text-[9px]">
+                <text x={xs[k]} y={238} textAnchor="middle" className="fill-mute text-[11px]">
                   {b.sub}
                 </text>
               </g>
@@ -167,7 +162,7 @@ export default function SteadyFlow({ devices }: Props) {
               모든 항이 0 → hᵢ = hₑ
             </text>
           )}
-          <text x={322} y={y(0) - 4} textAnchor="end" className="fill-mute text-[9px]">
+          <text x={322} y={y(0) - 4} textAnchor="end" className="fill-mute text-[11px]">
             kJ/kg
           </text>
         </svg>

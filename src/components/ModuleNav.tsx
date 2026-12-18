@@ -26,11 +26,6 @@ export default function ModuleNav({ module }: { module: string }) {
         <span className="mx-2 my-3 w-px flex-none bg-line" aria-hidden="true" />
         {tab(`${base}/formulas`, path.startsWith(`${base}/formulas`), "공식 카드")}
         {tab(`${base}/glossary`, path.startsWith(`${base}/glossary`), "용어집")}
-        {/^\/[a-z]+\/ch\d{2}$/.test(path) && (
-          <a href="#quiz" className={tabCls}>
-            확인문제
-          </a>
-        )}
       </div>
     </nav>
   );

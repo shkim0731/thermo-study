@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { clamp, interp, invert, num, pathD, scale } from "@/lib/plot";
 import type { Series, VisualView } from "@/lib/view";
 import Axes from "./Axes";
+import { CurDot, DASH } from "./kit";
 
 type Props = Extract<VisualView, { kind: "phase" }>;
 
@@ -112,11 +113,11 @@ export default function PhaseDiagram({ id, sat, sub, fusion, scenes }: Props) {
         </g>
         <Axes x={x} y={y} xLabel="온도 T [°C]" yLabel="압력 P [kPa] (로그 눈금)" />
         <g clipPath={`url(#clip-${id})`}>
-          <line x1={x(T_MIN)} x2={x(T_MAX)} y1={y(101.325)} y2={y(101.325)} className="stroke-cool" strokeDasharray="6 4" />
-          <path d={pathD(vap)} className="fill-none stroke-ink" strokeWidth={2.2} />
-          {subl.length > 0 && <path d={pathD(subl)} className="fill-none stroke-ink" strokeWidth={2.2} />}
-          <path d={pathD(fus)} className="fill-none stroke-ink" strokeWidth={2.2} />
-          <path d={`M${x(Tc)},${y(Pc)}V${y(P_MAX)}M${x(Tc)},${y(Pc)}H${x(T_MAX)}`} className="stroke-k-equation" strokeDasharray="3 4" />
+          <line x1={x(T_MIN)} x2={x(T_MAX)} y1={y(101.325)} y2={y(101.325)} className="stroke-mute" strokeDasharray={DASH.aux} />
+          <path d={pathD(vap)} className="fill-none stroke-k-equation" strokeWidth={2} />
+          {subl.length > 0 && <path d={pathD(subl)} className="fill-none stroke-k-equation" strokeWidth={2} />}
+          <path d={pathD(fus)} className="fill-none stroke-k-equation" strokeWidth={2} />
+          <path d={`M${x(Tc)},${y(Pc)}V${y(P_MAX)}M${x(Tc)},${y(Pc)}H${x(T_MAX)}`} className="stroke-mute" strokeDasharray={DASH.aux} />
         </g>
         <g className="text-[12px] font-bold">
           <text x={x(-30)} y={y(3000)} className="fill-mute">
@@ -133,30 +134,30 @@ export default function PhaseDiagram({ id, sat, sub, fusion, scenes }: Props) {
           </text>
         </g>
         <g className="text-[11px]">
-          <text x={x(T_MAX) - 6} y={y(101.325) - 5} textAnchor="end" className="fill-cool">
+          <text x={x(T_MAX) - 6} y={y(101.325) - 5} textAnchor="end" className="fill-mute">
             1기압
           </text>
-          <text x={x(200)} y={y(1553.8) + 18} className="fill-ink" transform={`rotate(-27 ${x(200)} ${y(1553.8) + 18})`}>
+          <text x={x(200)} y={y(1553.8) + 18} className="fill-k-equation" transform={`rotate(-27 ${x(200)} ${y(1553.8) + 18})`}>
             증발선
           </text>
-          <text x={fusTop[0] + 12} y={fusTop[1] + 44} className="fill-ink">
+          <text x={fusTop[0] + 12} y={fusTop[1] + 44} className="fill-k-equation">
             융해선
           </text>
           {sub && (
-            <text x={x(-36)} y={y(0.03)} className="fill-ink">
+            <text x={x(-36)} y={y(0.03)} className="fill-k-equation">
               승화선
             </text>
           )}
         </g>
-        <circle cx={x(Tt)} cy={y(Pt)} r={4} className="fill-ink" />
-        <text x={x(Tt) + 7} y={y(Pt) + 15} className="fill-ink text-[11px] font-medium">
+        <circle cx={x(Tt)} cy={y(Pt)} r={4} className="fill-k-equation" />
+        <text x={x(Tt) + 7} y={y(Pt) + 15} className="fill-k-equation text-[11px] font-medium">
           삼중점 ({Tt} °C, {Pt} kPa)
         </text>
         <circle cx={x(Tc)} cy={y(Pc)} r={4} className="fill-k-equation" />
         <text x={x(Tc) - 7} y={y(Pc) - 8} textAnchor="end" className="fill-k-equation text-[11px] font-medium">
           임계점 ({Tc} °C, {num(Pc / 1000, 4)} MPa)
         </text>
-        <circle cx={x(T)} cy={y(P)} r={7} className="fill-hot stroke-page" strokeWidth={2} />
+        <CurDot x={x(T)} y={y(P)} />
       </svg>
 
       <div className="grid gap-2 sm:grid-cols-2">

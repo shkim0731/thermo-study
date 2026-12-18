@@ -7,11 +7,11 @@
 @theme {
   --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 
-  --color-page: light-dark(#ffffff, #10151b);
+  --color-page: light-dark(#ffffff, #222c38);
   --color-ink: light-dark(#18212b, #e8edf2);
-  --color-mute: light-dark(#566472, #9fb0c0);
-  --color-line: light-dark(#dfe5ea, #26313c);
-  --color-soft: light-dark(#f3f6f8, #18212b);
+  --color-mute: light-dark(#566472, #b3c1cf);
+  --color-line: light-dark(#dfe5ea, #3d4a59);
+  --color-soft: light-dark(#f3f6f8, #2c3846);
   --color-deep: #13344d;
   --color-deep2: #0d2639;
   --color-on-deep: #d3dfe9;

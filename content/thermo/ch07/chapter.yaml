@@ -22,6 +22,7 @@ keywords:
     term: 검사체적의 엔트로피 방정식
     en: Entropy equation for a control volume
     kind: law
+    role: '흐르는 장치에서 일의 손실을 찾아내는 세 번째 수지식'
     sections: [검사체적의 엔트로피 방정식]
     desc:
       - '검사체적 안 엔트로피 변화율 = 유입 − 유출 + 열에 따른 전달 + 생성'
@@ -32,6 +33,7 @@ keywords:
     term: 엔트로피 수송
     en: Entropy transport
     kind: concept
+    role: '엔트로피가 질량과 열에 실려 경계를 넘는 통로'
     sections: [검사체적의 엔트로피 방정식]
     desc:
       - '질량 유동: 유체 1 kg이 $s$를 실어 나름 → $\dot m s$'
@@ -41,6 +43,7 @@ keywords:
     term: 엔트로피 생성률
     en: Rate of entropy generation
     kind: concept
+    role: '장치 안에서 일이 될 기회가 사라진 양을 세는 값'
     sections: [검사체적의 엔트로피 방정식, 엔트로피 증가의 원리]
     desc:
       - '검사체적 내부의 비가역성(마찰·교축·혼합·유한 온도차 열전달)으로 생김'
@@ -50,6 +53,7 @@ keywords:
     term: 정상상태 엔트로피 식
     en: Steady-state entropy equation
     kind: equation
+    role: '입구와 출구만 보고 장치의 비가역성을 가려내는 식'
     sections: [정상상태 과정]
     desc:
       - '$dS_{cv}/dt=0$ → 나가는 엔트로피 = 들어온 것 + 열에 따른 전달 + 생성'
@@ -60,6 +64,7 @@ keywords:
     term: 가역 단열 유동
     en: Reversible adiabatic (isentropic) flow
     kind: condition
+    role: '터빈·압축기가 닿을 수 있는 가장 좋은 기준 과정'
     sections: [정상상태 과정, 등엔트로피 효율]
     desc:
       - '단열($q=0$) + 가역($s_{gen}=0$) → $s_e=s_i$'
@@ -69,6 +74,7 @@ keywords:
     term: 과도 과정의 엔트로피 식
     en: Entropy equation for a transient process
     kind: equation
+    role: '탱크를 채우고 비울 때 생긴 손실을 셈하는 식'
     sections: [과도 과정]
     desc:
       - '엔트로피 방정식을 시간에 대해 적분 (4장 과도 과정과 같은 가정)'
@@ -79,6 +85,7 @@ keywords:
     term: 가역 정상유동의 축일
     en: Reversible steady-flow shaft work
     kind: equation
+    role: '흐르는 유체에서 주고받는 일의 이상적인 한계값'
     sections: [가역 정상유동의 축일]
     desc:
       - '정상상태·단일 유동·가역 과정의 단위 질량당 축일'
@@ -90,6 +97,7 @@ keywords:
     term: 비압축성 유체의 축일
     en: Shaft work for an incompressible fluid
     kind: application
+    role: '펌프 일이 터빈 일보다 훨씬 작은 까닭을 보여 주는 식'
     sections: [베르누이 식과 펌프 일]
     desc:
       - '$v$ 일정 → $\int v\,dP=v(P_e-P_i)$'
@@ -100,6 +108,7 @@ keywords:
     term: 베르누이 식
     en: Bernoulli equation
     kind: equation
+    role: '일 없이 흐를 때 압력·속도·높이가 서로 바뀌는 규칙'
     sections: [베르누이 식과 펌프 일]
     desc:
       - '가정: 정상상태, 가역(마찰 없음), 비압축성, 축일 없음'
@@ -110,6 +119,7 @@ keywords:
     term: 폴리트로픽 축일
     en: Polytropic shaft work
     kind: equation
+    role: '냉각 정도에 따라 달라지는 기체 압축 일을 재는 식'
     sections: [이상기체의 폴리트로픽·등온 축일]
     desc:
       - '가역 폴리트로픽 $Pv^n=$ 일정, 운동·위치에너지 무시 ($n\ne1$)'
@@ -120,6 +130,7 @@ keywords:
     term: 등온 축일
     en: Isothermal shaft work
     kind: equation
+    role: '기체 압축에 들일 일의 가장 낮은 바닥'
     sections: [이상기체의 폴리트로픽·등온 축일]
     desc:
       - '이상기체 가역 등온($n=1$), $Pv=RT$ 일정'
@@ -130,6 +141,7 @@ keywords:
     term: 엔트로피 증가의 원리
     en: Principle of the increase of entropy
     kind: law
+    role: '어떤 과정이 가능한지 주위까지 합쳐 판정하는 기준'
     sections: [엔트로피 증가의 원리]
     desc:
       - '검사체적 + 주위의 엔트로피 합은 줄어들지 않음'
@@ -140,6 +152,7 @@ keywords:
     term: 터빈의 등엔트로피 효율
     en: Turbine isentropic efficiency
     kind: application
+    role: '실제 터빈이 이상적인 터빈에 얼마나 가까운지 재는 자'
     sections: [등엔트로피 효율]
     desc:
       - '실제 일 ÷ 등엔트로피 일 (같은 입구 상태, 같은 출구 압력)'
@@ -150,6 +163,7 @@ keywords:
     term: 압축기·펌프의 등엔트로피 효율
     en: Compressor and pump isentropic efficiency
     kind: application
+    role: '실제 압축기·펌프가 일을 얼마나 더 먹는지 재는 자'
     sections: [등엔트로피 효율]
     desc:
       - '등엔트로피 일 ÷ 실제 일 (터빈과 분자·분모가 반대)'
@@ -160,6 +174,7 @@ keywords:
     term: 노즐 효율
     en: Nozzle efficiency
     kind: application
+    role: '마찰로 잃은 출구 운동에너지의 몫을 재는 자'
     sections: [등엔트로피 효율]
     desc:
       - '실제 출구 운동에너지 ÷ 등엔트로피 출구 운동에너지'
@@ -170,6 +185,7 @@ keywords:
     term: 검사체적 해석 절차
     en: Control-volume analysis procedure
     kind: application
+    role: '세 수지식을 엮어 실제 장치의 일을 구하는 길잡이'
     sections: [검사체적 해석 절차]
     desc:
       - '경계·가정 → 질량 → 에너지 → 엔트로피 식 순서'
@@ -462,6 +478,14 @@ visuals:
     kind: steady-flow
     section: 등엔트로피 효율
     title: 이상 장치와 실제 장치의 에너지 수지 비교 (단위 질량당)
+    predict:
+      q: '같은 입구 상태·같은 출구 압력에서 실제 터빈($\eta = 0.85$)은 등엔트로피 터빈보다 일을 적게 냅니다. 줄어든 만큼의 에너지는 어디로 갈까요?'
+      options:
+        - '케이싱 밖으로 열이 되어 빠져나간다'
+        - '출구의 운동에너지로 바뀐다'
+        - '출구 공기의 엔탈피에 남는다'
+      answer: 2
+      explain: '단열이라 열로 빠져나갈 수 없으므로 줄어든 일 $580.8 - 493.7 = 87.1\ \text{kJ/kg}$은 그대로 출구 엔탈피에 남습니다. 그래서 실제 출구 온도가 621.5 K가 아니라 708.3 K로 더 높습니다.'
     devices:
       - name: 터빈 (등엔트로피)
         shape: turbine
@@ -528,3 +552,169 @@ visuals:
         dke: 0
     caption: |
       같은 입구 상태와 같은 출구 압력에서 이상(등엔트로피) 장치와 실제 장치를 번갈아 골라 보세요. 실제 터빈은 일 막대가 짧아지고, 실제 압축기는 일 막대가 길어집니다. 그 차이는 모두 출구 엔탈피에 남습니다.
+  - id: cv7-tank-fill-sgen
+    kind: plot
+    section: 과도 과정
+    title: 진공 탱크 충전의 엔트로피 생성
+    predict:
+      q: '단열된 진공 탱크를 공급관 압력까지 가득 채우면($P_2 = P_i$) 압력 차이가 사라집니다. 이때 들어온 기체 1 kg당 엔트로피 생성은 어떻게 될까요?'
+      options:
+        - '0이 된다'
+        - '0보다 큰 값이 남는다'
+        - '채우는 동안 가운데 가장 커진다'
+      answer: 1
+      explain: '압력 강하 몫 $-R\ln(P_2/P_i)$는 0이 되지만, 밀려 들어온 기체의 온도가 $T_2 = kT_i$로 오른 몫이 남습니다. $k = 1.4$이면 오른쪽 끝에서도 약 $0.34\ \text{kJ/kg·K}$입니다.'
+    caption: '단열된 진공 탱크에 공급관(압력 $P_i$, 온도 $T_i$)의 이상기체를 채우면 최종 온도는 $T_2 = kT_i$이고, 들어온 기체 1 kg당 $S_{gen}/m_2 = s_2 - s_i$만큼 엔트로피가 생깁니다. 탱크 압력을 공급관 압력까지 다 채워도 생성이 0이 되지 않는 것을 확인해 보세요.'
+    x: {label: '채운 압력비 P_2/P_i', min: 0.05, max: 1}
+    y: {label: '엔트로피 생성 S_gen/m_2 (kJ/kg·K)', min: 0, max: 1.4}
+    param: {name: k, label: 비열비 k, min: 1.2, max: 1.67, step: 0.05, value: 1.4}
+    consts: {R: 0.287}
+    curves:
+      - {label: '합계 s_2 − s_i', expr: 'k * R / (k - 1) * log(k) - R * log(x)'}
+      - {label: '온도 상승 몫 C_p0 ln(T_2/T_i)', expr: 'k * R / (k - 1) * log(k)', dash: true}
+      - {label: '압력 강하(교축) 몫 −R ln(P_2/P_i)', expr: '-R * log(x)', dash: true}
+    readouts:
+      - {label: '최종 온도비 T_2/T_i', expr: 'k'}
+      - {label: 'P_2 = P_i까지 채울 때 S_gen/m_2', expr: 'k * R / (k - 1) * log(k)', unit: 'kJ/kg·K'}
+  - id: cv7-liquid-gas-work
+    kind: plot
+    section: 가역 정상유동의 축일
+    title: 같은 압력 상승에 드는 일 (물과 공기)
+    predict:
+      q: '물과 공기를 똑같이 100 kPa에서 800 kPa로 가역으로 올립니다. 1 kg당 드는 일은 얼마나 차이 날까요?'
+      options:
+        - '거의 같다'
+        - '공기가 몇 배 크다'
+        - '공기가 수백 배 크다'
+      answer: 2
+      explain: '축일은 $\int v\,dP$라서 비체적이 작은 액체는 일이 거의 들지 않습니다. 800 kPa에서 물은 $0.7\ \text{kJ/kg}$, 공기(등엔트로피)는 약 $244\ \text{kJ/kg}$로 350배쯤 차이 납니다.'
+    caption: '100 kPa, 300 K에서 출발해 같은 출구 압력까지 가역으로 올릴 때 필요한 일 $\int v\,dP$입니다. 세로축이 로그 눈금이므로, 비체적이 작은 물의 펌프 일이 공기 압축 일의 백분의 일 수준임을 읽을 수 있습니다.'
+    x: {label: '출구 압력 P_e (kPa)', min: 200, max: 5000}
+    y: {label: '필요한 일 −w (kJ/kg)', min: 0.05, max: 1000, log: true}
+    curves:
+      - {label: '물 펌프 v(P_e − P_i), v = 0.001 m³/kg', expr: '0.001 * (x - 100)'}
+      - {label: '공기 등엔트로피 압축 C_p0(T_es − T_i)', expr: '1.004 * 300 * ((x / 100)^(0.4 / 1.4) - 1)'}
+      - {label: '공기 등온 압축 RT ln(P_e/P_i)', expr: '0.287 * 300 * log(x / 100)', dash: true}
+  - id: cv7-bernoulli-nozzle
+    kind: plot
+    section: 베르누이 식과 펌프 일
+    title: 압력 강하와 물의 출구 속도 (베르누이 식)
+    predict:
+      q: '높이 변화가 없을 때, 압력 강하를 150 kPa에서 300 kPa로 두 배 늘리면 물의 출구 속도는 어떻게 될까요?'
+      options:
+        - '약 1.4배가 된다'
+        - '두 배가 된다'
+        - '네 배가 된다'
+      answer: 0
+      explain: '압력 강하는 운동에너지 $\tfrac12U^2$로 바뀌므로 속도는 압력 강하의 제곱근에 비례합니다. 그림에서 약 $17.4\ \text{m/s}$가 $24.6\ \text{m/s}$로 늘어 1.4배쯤입니다.'
+    caption: '물이 $2\ \text{m/s}$로 들어가 마찰 없이 흐를 때의 출구 속도입니다. 압력이 떨어진 만큼 속도가 붙고, 출구가 높아지면 그만큼 위치에너지로 가서 속도가 줄어듭니다. 곡선이 끊긴 구간은 그 높이까지 올라갈 수 없다는 뜻입니다.'
+    x: {label: '압력 강하 P_i − P_e (kPa)', min: 0, max: 500}
+    y: {label: '출구 속도 U_e (m/s)', min: 0, max: 35}
+    param: {name: dz, label: '출구 높이 z_e − z_i', min: 0, max: 30, step: 2, value: 0, unit: m}
+    consts: {Ui: 2, v: 0.001, g: 9.81}
+    curves:
+      - {label: '출구 속도 U_e', expr: 'sqrt(Ui^2 + 2 * v * x * 1000 - 2 * g * dz)'}
+      - {label: '높이 변화 없을 때', expr: 'sqrt(Ui^2 + 2 * v * x * 1000)', dash: true}
+    readouts:
+      - {label: '압력 강하 300 kPa일 때 U_e', expr: 'sqrt(Ui^2 + 2 * v * 300 * 1000 - 2 * g * dz)', unit: m/s}
+      - {label: '높이를 올리는 데 드는 g·Δz', expr: 'g * dz', unit: J/kg}
+  - id: cv7-poly-pv
+    kind: plot
+    section: 이상기체의 폴리트로픽·등온 축일
+    title: 압축 경로와 P–v 선도
+    predict:
+      q: '압력을 8배로 올릴 때 폴리트로픽 지수 $n$을 1.4에서 1.05로 줄이면(압축 중에 열을 더 많이 빼내면) 출구의 비체적은 어떻게 될까요?'
+      options:
+        - '더 커진다'
+        - '변하지 않는다'
+        - '더 작아진다'
+      answer: 2
+      explain: '열을 빼내면 온도가 덜 올라 같은 압력에서 기체가 더 많이 줄어듭니다. $v_e/v_i$가 0.226에서 0.138로 작아지고, 곡선이 왼쪽으로 붙어 면적(일)도 줄어듭니다.'
+    caption: '같은 입구 상태에서 압력을 8배로 올리는 세 가지 가역 경로입니다. 축일의 크기는 곡선과 세로축(P축) 사이의 면적이므로, 곡선이 왼쪽에 있을수록 일이 작습니다. $n$을 1에 가깝게 줄이면 경로가 등온선 쪽으로 붙습니다.'
+    x: {label: '비체적비 v/v_i', min: 0.1, max: 1}
+    y: {label: '압력비 P/P_i', min: 1, max: 8}
+    param: {name: n, label: 폴리트로픽 지수 n, min: 1.05, max: 1.4, step: 0.05, value: 1.3}
+    curves:
+      - {label: '폴리트로픽 Pv^n = 일정', expr: 'x^(-n)'}
+      - {label: '등온 (n = 1)', expr: '1 / x', dash: true}
+      - {label: '등엔트로피 (n = k = 1.4)', expr: 'x^(-1.4)', dash: true}
+    readouts:
+      - {label: '압력비 8에서 v_e/v_i', expr: '8^(-1 / n)'}
+      - {label: '압력비 8에서 T_e/T_i', expr: '8^((n - 1) / n)'}
+  - id: cv7-poly-work
+    kind: plot
+    section: 이상기체의 폴리트로픽·등온 축일
+    title: 압력비와 공기 압축 일
+    predict:
+      q: '공기를 300 K에서 압력비 8로 가역 압축합니다. 등온 압축에 드는 일은 등엔트로피 압축의 얼마쯤일까요?'
+      options:
+        - '거의 같다(95 % 이상)'
+        - '약 4분의 3'
+        - '절반에도 못 미친다'
+      answer: 1
+      explain: '압력비 8에서 등온은 약 $179\ \text{kJ/kg}$, 등엔트로피는 약 $245\ \text{kJ/kg}$로 73 %쯤입니다. 압축하면서 식히면 비체적이 작게 유지되어 $\int v\,dP$가 줄어듭니다.'
+    caption: '공기를 300 K에서 가역 압축할 때 단위 질량당 필요한 일입니다. 같은 압력비에서 등온이 가장 작고 등엔트로피가 가장 크며, 압력비가 클수록 그 차이가 벌어집니다.'
+    x: {label: '압력비 P_e/P_i', min: 1, max: 10}
+    y: {label: '압축 일 −w (kJ/kg)', min: 0, max: 300}
+    param: {name: n, label: 폴리트로픽 지수 n, min: 1.05, max: 1.4, step: 0.05, value: 1.3}
+    consts: {R: 0.287, Ti: 300}
+    curves:
+      - {label: '폴리트로픽 nR(T_e − T_i)/(n − 1)', expr: 'n * R / (n - 1) * Ti * (x^((n - 1) / n) - 1)'}
+      - {label: '등온 RT ln(P_e/P_i)', expr: 'R * Ti * log(x)', dash: true}
+      - {label: '등엔트로피 C_p0(T_e − T_i)', expr: '1.4 * R / 0.4 * Ti * (x^(0.4 / 1.4) - 1)', dash: true}
+    readouts:
+      - {label: '압력비 8: 폴리트로픽', expr: 'n * R / (n - 1) * Ti * (8^((n - 1) / n) - 1)', unit: kJ/kg}
+      - {label: '압력비 8: 등온', expr: 'R * Ti * log(8)', unit: kJ/kg}
+      - {label: '압력비 8: 등엔트로피', expr: '1.4 * R / 0.4 * Ti * (8^(0.4 / 1.4) - 1)', unit: kJ/kg}
+  - id: cv7-net-entropy
+    kind: plot
+    section: 엔트로피 증가의 원리
+    title: 식는 공기와 주위의 엔트로피 변화
+    predict:
+      q: '500 K의 공기가 400 K로 식으며 주위에 열을 줍니다. 주위 온도 $T_0$를 250 K에서 350 K로 올리면 공기와 주위를 합친 엔트로피 변화(생성)는 어떻게 될까요?'
+      options:
+        - '작아진다'
+        - '변하지 않는다'
+        - '커진다'
+      answer: 0
+      explain: '공기의 엔트로피 감소는 그대로인데, 같은 열을 더 높은 온도에서 받는 주위의 증가분 $q/T_0$가 줄어듭니다. $T_e = 400\ \text{K}$에서 합은 약 0.178에서 $0.063\ \text{kJ/kg·K}$로 작아지며, 온도차가 줄수록 가역에 가까워집니다.'
+    caption: '500 K의 공기가 정상상태로 흐르며 일정한 압력에서 $T_e$까지 식고, 그 열을 온도 $T_0$인 주위가 받습니다. 흐르는 공기의 엔트로피는 줄지만 주위가 더 많이 늘어 합은 항상 0 이상입니다. $T_0$를 공기 온도에 가깝게 올리면 합(엔트로피 생성)이 작아집니다.'
+    x: {label: '출구 온도 T_e (K)', min: 350, max: 500}
+    y: {label: '공기 1 kg당 엔트로피 변화 (kJ/kg·K)', min: -0.4, max: 0.7}
+    param: {name: T0, label: '주위 온도 T_0', min: 250, max: 350, step: 10, value: 300, unit: K}
+    consts: {cp: 1.004, Ti: 500}
+    curves:
+      - {label: '흐르는 공기 s_e − s_i', expr: 'cp * log(x / Ti)'}
+      - {label: '주위 q_loss/T_0', expr: 'cp * (Ti - x) / T0'}
+      - {label: '합 = s_gen,total', expr: 'cp * log(x / Ti) + cp * (Ti - x) / T0'}
+      - {label: '0 (가역의 한계)', expr: '0', dash: true}
+    readouts:
+      - {label: 'T_e = 400 K: 공기', expr: 'cp * log(400 / Ti)', unit: 'kJ/kg·K'}
+      - {label: 'T_e = 400 K: 주위', expr: 'cp * (Ti - 400) / T0', unit: 'kJ/kg·K'}
+      - {label: 'T_e = 400 K: 합', expr: 'cp * log(400 / Ti) + cp * (Ti - 400) / T0', unit: 'kJ/kg·K'}
+  - id: cv7-intercooling
+    kind: plot
+    section: 공학적 응용
+    title: 2단 압축의 중간 압력과 압축 일
+    predict:
+      q: '공기를 100 kPa에서 800 kPa까지 두 단으로 압축하고 사이에서 300 K로 식힙니다. 전체 일이 가장 작아지는 중간 압력은 어디일까요?'
+      options:
+        - '450 kPa(두 압력의 산술 평균)'
+        - '약 283 kPa(두 압력의 기하 평균)'
+        - '어디로 잡아도 같다'
+      answer: 1
+      explain: '두 단의 압력비가 같을 때, 곧 $P_x = \sqrt{P_iP_e} \approx 283\ \text{kPa}$일 때 일이 가장 작습니다. 이때 약 $208\ \text{kJ/kg}$로 1단 압축 $244\ \text{kJ/kg}$보다 줄어듭니다.'
+    caption: '공기를 100 kPa, 300 K에서 $P_e$까지 두 단으로 등엔트로피 압축하고, 그 사이에서 300 K로 다시 식힐 때의 전체 일입니다. 중간 압력이 $\sqrt{P_iP_e}$일 때 일이 가장 작고, 1단 압축보다 등온 압축 쪽에 가까워집니다.'
+    x: {label: '중간 압력 P_x (kPa)', min: 100, max: 1600}
+    y: {label: '전체 압축 일 −w (kJ/kg)', min: 0, max: 400}
+    param: {name: Pe, label: '최종 압력 P_e', min: 400, max: 1600, step: 100, value: 800, unit: kPa}
+    consts: {cp: 1.004, R: 0.287, Ti: 300, a: 0.285714}
+    curves:
+      - {label: '2단 압축 + 중간 냉각', expr: 'x <= Pe ? cp * Ti * ((x / 100)^a + (Pe / x)^a - 2) : -1'}
+      - {label: '1단 등엔트로피 압축', expr: 'x <= Pe ? cp * Ti * ((Pe / 100)^a - 1) : -1', dash: true}
+      - {label: '등온 압축 (하한)', expr: 'x <= Pe ? R * Ti * log(Pe / 100) : -1', dash: true}
+    readouts:
+      - {label: '가장 좋은 중간 압력 √(P_i·P_e)', expr: 'sqrt(100 * Pe)', unit: kPa}
+      - {label: '그때의 2단 압축 일', expr: '2 * cp * Ti * ((Pe / 100)^(a / 2) - 1)', unit: kJ/kg}
+      - {label: '1단 등엔트로피 압축 일', expr: 'cp * Ti * ((Pe / 100)^a - 1)', unit: kJ/kg}
+      - {label: '등온 압축 일', expr: 'R * Ti * log(Pe / 100)', unit: kJ/kg}

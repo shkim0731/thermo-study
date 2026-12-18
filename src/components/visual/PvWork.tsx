@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { lerp, num, pathD, scale } from "@/lib/plot";
 import type { VisualView } from "@/lib/view";
 import Axes from "./Axes";
+import { CurDot, DASH, StateDot } from "./kit";
 
 type Props = Extract<VisualView, { kind: "pv-work" }>;
 type Pt = [number, number]; // [V, P]
@@ -68,22 +69,19 @@ export default function PvWork({ start, v2, p2, paths }: Props) {
         <Axes x={x} y={y} xLabel="체적 V [m³]" yLabel="압력 P [kPa]" />
         {area && <path d={area} className="fill-hot/20" />}
         {traces.map((tr, k) =>
-          k === sel ? null : <path key={k} d={pathD(tr.pts.map(([V, P]) => [x(V), y(P)]))} className="fill-none stroke-mute/60" strokeWidth={1.5} strokeDasharray="5 4" />,
+          k === sel ? null : <path key={k} d={pathD(tr.pts.map(([V, P]) => [x(V), y(P)]))} className="fill-none stroke-mute/60" strokeWidth={1.5} strokeDasharray={DASH.aux} />,
         )}
         <path d={pathD(pts.map(([V, P]) => [x(V), y(P)]))} className="fill-none stroke-hot" strokeWidth={2.6} />
         {[pts[0], pts[pts.length - 1]].map(([V, P], k) => (
           <g key={k}>
-            <line x1={x(V)} x2={x(V)} y1={y(P)} y2={y(0)} className="stroke-mute" strokeDasharray="3 3" />
-            <circle cx={x(V)} cy={y(P)} r={4.5} className="fill-page stroke-ink" strokeWidth={1.5} />
-            <text x={x(V) + (k ? 7 : -7)} y={y(P) - 7} textAnchor={k ? "start" : "end"} className="fill-ink text-[12px] font-bold">
-              {k + 1}
-            </text>
+            <line x1={x(V)} x2={x(V)} y1={y(P)} y2={y(0)} className="stroke-mute" strokeDasharray={DASH.aux} />
+            <StateDot x={x(V)} y={y(P)} n={`${k + 1}`} dx={k ? 7 : -7} dy={-7} a={k ? "start" : "end"} />
           </g>
         ))}
-        <circle cx={x(cur[0])} cy={y(cur[1])} r={6} className="fill-hot stroke-page" strokeWidth={2} />
+        <CurDot x={x(cur[0])} y={y(cur[1])} />
         {/* 실린더: 왼쪽이 닫힌 끝, 피스톤 면이 현재 V */}
         <rect x={x(0)} y={cy - ch / 2} width={x(vMax) - x(0)} height={ch} className="fill-none stroke-ink" strokeWidth={2} />
-        <rect x={x(0) + 1} y={cy - ch / 2 + 1} width={x(cur[0]) - x(0) - 1} height={ch - 2} className="fill-cool/20" />
+        <rect x={x(0) + 1} y={cy - ch / 2 + 1} width={x(cur[0]) - x(0) - 1} height={ch - 2} className="fill-cool/15" />
         <rect x={x(cur[0])} y={cy - ch / 2 + 1} width={9} height={ch - 2} className="fill-mute" />
         <rect x={x(cur[0]) + 9} y={cy - 3} width={Math.max(0, x(vMax) + 10 - x(cur[0]) - 9)} height={6} className="fill-mute/70" />
         <text x={(x(0) + x(cur[0])) / 2} y={cy + 4} textAnchor="middle" className="fill-ink text-[11px]">

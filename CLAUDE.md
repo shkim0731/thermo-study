@@ -19,7 +19,7 @@
 
 ## 챕터·표기
 - 챕터 = 교재 장 번호. 폴더·URL은 두 자리 `ch04`. 열역학은 1·2로 나누지 않는다.
-- 교재: 열역학 Borgnakke·Sonntag 10판(1~10장), 유체역학 Munson 9판(1~9장), 열전달 Incropera 8판(1~12장, 5장은 집중용량법만).
+- 교재 이름은 화면에 표기하지 않는다(내부 참고용). 열역학 Borgnakke·Sonntag 10판(1~10장), 유체역학 Munson 9판(1~9장), 열전달 Incropera 8판(1~12장, 5장은 집중용량법만).
 - 열역학 표기(강의노트): I·i = (비)내부에너지, H·h = (비)엔탈피, U = 속도. 모듈별 기호표는 `content/<module>/notation.yaml`.
 - 수식: 본문·YAML 모두 `$...$`(인라인), `$$...$$`(블록). YAML에서는 작은따옴표로 감싸 백슬래시를 그대로 쓴다. `eq`·`tex` 필드는 `$` 없이 TeX만.
 
@@ -47,8 +47,12 @@ scripts/validate.ts        `npm run validate`
   - `image`: `chNN/img/` 안의 파일 이름. `npm run images`(dev·build 전에 자동)가 `public/img/<module>/chNN/`로 복사한다(`public/img`는 gitignore).
   - `sections?`: 관련 섹션(concepts.md `##` 제목). 없으면 제목→본문 순으로 용어를 찾아 자동 연결. 관련 문제는 문항 `keywords` 태그로 자동 연결.
 - 맵(계층형 마인드맵): `nodes[{k, row, col, note?}]` — `row` 0이 맨 위(상위 개념), `col`은 왼쪽부터 칸(0~4 권장, 1.5처럼 칸 사이 가능), `note`는 상자에 적는 짧은 식·말. `edges[[상위, 하위, label, 'condition'?]]`는 위 → 아래(또는 같은 row의 옆 칸) 방향. 좌표 계산은 `src/lib/mapLayout.ts`, 틀은 `MapDiagram.tsx`(학습 맵·빈칸 맵 공용).
+- 과목 흐름 `module.yaml › flow`: `headline, tagline, given/want/waste{label,note}, system, sink, stages[{id,title,question,part(system|balance|limit|cycle),chapters}], roles[{chapter,question,takes,gives}], legend[{mark,label,note}]`. 그림은 `CourseFlow.tsx` 하나가 모듈 홈(크게)·모든 장 페이지 위(작게, 이 장의 단계만 진하게)에 그린다. 범위의 모든 장이 stages와 roles에 있어야 한다(검증). 그림 색 규칙: 열 = 주황, 일 = 보라, 유체 흐름 = 파랑, 드나드는 경계 = 점선.
+- 예측 질문 `visuals[].predict{q, options(2~4), answer(0부터), explain}`: 그림을 가린 채 먼저 묻고, 고르면 그림이 열려 직접 확인한 뒤 풀이를 연다(`PredictGate.tsx`, 점수 없음). 조작할 수 있는 그림에만 넣는다. 키워드 `role`: 과목 흐름에서의 역할 한 구절(뜻풀이 아님).
+- 그림 부품과 규칙 상수는 `src/components/visual/kit.tsx`(`Arr, Tx, Svg, Reservoir, StateDot, CurDot, BOX, DASH…`). 새 그림은 이 부품으로만 그린다: 과정선 = hot, 포화선·임계점 = k-equation, 단열선 = ink, 기준선 = mute 점선, 선 굵기 2 / 화살표 2.6·3.4, 글자 12·13·11px.
+- 소챕터: `concepts.md`의 `##` 섹션 하나가 한 페이지(`/[module]/chNN/s3`). 섹션마다 그림(visual)이 하나 이상 있어야 하고 본문은 빈 줄 제외 30줄 이하(검증에서 확인). 챕터 차례는 개요·키워드 맵 → 섹션들 → 공식 모음(`formulas`) → 예제(`examples`) → 개념 문제(`quiz`). 목록은 `src/lib/chapterNav.ts`, 틀은 `ChapterShell.tsx`.
 - 본문 문체: `concepts.md`와 키워드 `desc`는 개괄식(굵은 머리말 불릿·하위 불릿·표·블록 수식). `lead`·`summary`·예제 풀이·문항 해설은 문장.
-- 시각화 `visuals[{id, kind, title, section?, caption?, …}]`: kind = `pressure`(절대·게이지압·액주계) · `phase`(P-T 상평형도) · `piston`(피스톤-실린더 + T-v/P-v 선도, 상태점·멈춤쇠) · `pv-work`(P-V 면적=일, 경로 비교) · `steady-flow`(정상유동 장치 에너지 수지) · `compressibility`(Z–Pr 선도) · `schematic`(개념 도식: `figure` + 그림 속 글자 `labels`, 필요한 키는 schema.ts `SCHEMATIC_LABELS`) · `flow`(순서도 `steps`) · `balance`(검사체적 수지 슬라이더). schematic·flow·balance는 카드 본문 위에 놓이고 나머지는 본문 아래(카드가 전체 폭). `section`(concepts.md `##` 제목)을 주면 그 개념 카드 안에, 없으면 '그래프로 보기' 블록에 놓인다. 그리는 방법은 `src/components/visual/`, 상태값·설명은 YAML에.
+- 시각화 `visuals[{id, kind, title, section?, caption?, …}]`: kind = `pressure`(절대·게이지압·액주계) · `phase`(P-T 상평형도) · `piston`(피스톤-실린더 + T-v/P-v 선도, 상태점·멈춤쇠) · `pv-work`(P-V 면적=일, 경로 비교) · `steady-flow`(정상유동 장치 에너지 수지) · `compressibility`(Z–Pr 선도) · `schematic`(개념 도식: `figure` + 그림 속 글자 `labels`, 필요한 키는 schema.ts `SCHEMATIC_LABELS`) · `flow`(순서도 `steps`) · `balance`(검사체적 수지 슬라이더) · `plot`(함수 그래프: mathjs 식 `curves`, 슬라이더 `param`, 읽기 값 `readouts`. 값은 서버에서 미리 계산). schematic·flow·balance·plot은 본문 위에, 나머지는 본문 아래에 놓인다. `section`(concepts.md `##` 제목)을 주면 그 소챕터 페이지에, 없으면 챕터 개요의 '그래프로 보기'에 놓인다. 그리는 방법은 `src/components/visual/`, 상태값·설명은 YAML에.
   - 물성 숫자표는 `content/<module>/data/<이름>.yaml`(`title, source, columns, rows`). phase·piston이 `table`로 참조한다(예: `water-sat`: T, P, vf, vg).
   - 그래프는 강의노트 그림을 옮기지 않고 이 컴포넌트로 새로 그린다.
 - 한 줄에 `$…$`만 있으면 블록 수식으로 렌더링된다(`src/lib/markdown.ts`).
@@ -104,6 +108,7 @@ scripts/validate.ts        `npm run validate`
   - `image`: `chNN/img/` 안의 파일 이름. `npm run images`(dev·build 전에 자동)가 `public/img/<module>/chNN/`로 복사한다(`public/img`는 gitignore).
   - `sections?`: 관련 섹션(concepts.md `##` 제목). 없으면 제목→본문 순으로 용어를 찾아 자동 연결. 관련 문제는 문항 `keywords` 태그로 자동 연결.
 - 맵(계층형 마인드맵): `nodes[{k, row, col, note?}]` — `row` 0이 맨 위(상위 개념), `col`은 왼쪽부터 칸(0~4 권장, 1.5처럼 칸 사이 가능), `note`는 상자에 적는 짧은 식·말. `edges[[상위, 하위, label, 'condition'?]]`는 위 → 아래(또는 같은 row의 옆 칸) 방향. 좌표 계산은 `src/lib/mapLayout.ts`, 틀은 `MapDiagram.tsx`(학습 맵·빈칸 맵 공용).
+- 소챕터: `concepts.md`의 `##` 섹션 하나가 한 페이지(`/[module]/chNN/s3`). 섹션마다 그림(visual)이 하나 이상 있어야 하고 본문은 빈 줄 제외 30줄 이하(검증에서 확인). 챕터 차례는 개요·키워드 맵 → 섹션들 → 공식 모음(`formulas`) → 예제(`examples`) → 개념 문제(`quiz`). 목록은 `src/lib/chapterNav.ts`, 틀은 `ChapterShell.tsx`.
 - 본문 문체: `concepts.md`와 키워드 `desc`는 개괄식(굵은 머리말 불릿·하위 불릿·표·블록 수식). `lead`·`summary`·예제 풀이·문항 해설은 문장.
 - 챕터 선택 블록: `objectives, formulas[{name, tex, when}], derivations[{id, title, steps}], examples[{id, source, question, solution, answer}]`. 없는 블록은 화면에서 숨김.
 - 문항 공통: `id(모듈-챕터-유형-번호), type(ox|mc|derive|calc|case), chapters, difficulty(1~3), keywords, source, inChapter, q, explain`. `blank`는 저장하지 않고 맵에서 생성.
@@ -131,7 +136,7 @@ scripts/validate.ts        `npm run validate`
 - 활성 링크는 `aria-current="page"`를 붙이고 `aria-[current=page]:` 변형으로 꾸민다.
 
 ## 라우트 (설계서 3절)
-`/`, `/notation`, `/[module]`, `/[module]/chNN`, `/[module]/formulas`, `/[module]/glossary`, `/[module]/test`, `/[module]/test/random`, `/[module]/test/custom?ch=4,5&type=mc,calc&n=10`, `/[module]/test/case/[id]`.
+`/`, `/notation`, `/[module]`, `/[module]/chNN`(개요), `/[module]/chNN/[sub]`(소챕터), `/[module]/formulas`, `/[module]/glossary`, `/[module]/test`, `/[module]/test/random`, `/[module]/test/custom?ch=4,5&type=mc,calc&n=10`, `/[module]/test/case/[id]`.
 
 ## 명령
 - 개발 서버는 요청마다 content/를 다시 읽으므로 YAML·MD 수정은 새로고침으로 반영된다(오류는 화면에 목록으로 뜸).

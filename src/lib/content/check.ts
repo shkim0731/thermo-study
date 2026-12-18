@@ -2,7 +2,11 @@
 import { evaluate } from "mathjs";
 import type { Module } from "./load";
 import { checkVars } from "../quiz/vars";
+import { paramSteps, plotData } from "../plotData";
 import type { KeywordMap } from "./schema";
+
+/** 소챕터 본문의 최대 줄 수(빈 줄 제외). 화면 1~2쪽 분량 */
+const SECTION_MAX_LINES = 30;
 
 export function checkModules(modules: Module[]): string[] {
   const out: string[] = [];
@@ -30,9 +34,49 @@ export function checkModules(modules: Module[]): string[] {
       }
       if (c.map) out.push(...checkMap(c.map, new Set(c.keywords.map((k) => k.id)), `${file} › map`));
       dupes(c.derivations.map((d) => d.id), `${file} › derivations`, out);
+      dupes(c.visuals.map((v) => v.id), `${file} › visuals`, out);
+      for (const v of c.visuals) if (v.predict && v.predict.answer >= v.predict.options.length) out.push(`${file} › visuals › ${v.id}: predict.answer가 선택지 범위를 벗어났습니다`);
+      // 소챕터(## 섹션) 하나가 한 페이지: 그림이 하나 이상 있어야 하고, 길면 나눕니다
+      for (const s of c.sections) {
+        const where = `${at(`${c.slug}/concepts.md`)} › ## ${s.h}`;
+        if (!c.visuals.some((v) => v.section === s.h)) out.push(`${where}: 이 소챕터에 놓인 그림(visuals의 section)이 없습니다`);
+        const lines = s.body.split("\n").filter((l) => l.trim()).length;
+        if (lines > SECTION_MAX_LINES) out.push(`${where}: 본문이 ${lines}줄입니다(${SECTION_MAX_LINES}줄 이하). 소챕터를 나누세요`);
+      }
+      for (const v of c.visuals) {
+        const vf = `${file} › visuals.${v.id}`;
+        if (v.section && !c.sections.some((s) => s.h === v.section)) out.push(`${vf}: section '${v.section}'이 concepts.md의 ## 제목에 없습니다`);
+        if (v.kind !== "plot") continue;
+        if (v.x.max <= v.x.min || (v.x.log && v.x.min <= 0)) out.push(`${vf}: x 범위가 맞지 않습니다`);
+        else if (v.param && (v.param.max <= v.param.min || paramSteps(v.param).length > 41)) out.push(`${vf}: 슬라이더 단계는 2~41개여야 합니다(step을 키우세요)`);
+        else {
+          try {
+            const d = plotData(v);
+            d.frames[d.start].ys.forEach((ys, i) => {
+              if (ys.filter((y) => y !== null).length < ys.length / 2) out.push(`${vf}: 곡선 '${v.curves[i].label}'의 식이 대부분 구간에서 계산되지 않습니다`);
+            });
+            d.frames[d.start].reads.forEach((r, i) => {
+              if (r === null) out.push(`${vf}: 읽기 값 '${v.readouts[i].label}'의 식을 계산할 수 없습니다`);
+            });
+          } catch (e) {
+            out.push(`${vf}: 식을 읽을 수 없습니다: ${(e as Error).message}`);
+          }
+        }
+      }
       dupes(c.examples.map((e) => e.id), `${file} › examples`, out);
     }
     if (m.map) out.push(...checkMap(m.map, new Set(kwChapter.keys()), `${at("module.yaml")} › map`));
+    if (m.flow) {
+      const where = `${at("module.yaml")} › flow`;
+      const staged = m.flow.stages.flatMap((s) => s.chapters);
+      dupes(staged.map(String), `${where} › stages의 장 번호`, out);
+      dupes(m.flow.roles.map((r) => String(r.chapter)), `${where} › roles의 장 번호`, out);
+      for (const no of m.chapters) {
+        if (!staged.includes(no)) out.push(`${where}: ${no}장이 어느 단계(stages)에도 없습니다`);
+        if (!m.flow.roles.some((r) => r.chapter === no)) out.push(`${where}: ${no}장의 역할(roles)이 없습니다`);
+      }
+      for (const no of staged) if (!m.chapters.includes(no)) out.push(`${where}: ${no}장은 공개 범위(chapters)에 없습니다`);
+    }
 
     // 문제
     const derivations = new Map(m.chapterData.flatMap((c) => c.derivations.map((d) => [d.id, d] as const)));

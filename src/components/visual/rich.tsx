@@ -59,3 +59,10 @@ export function rich(s: string, size: number): ReactNode[] {
   flush();
   return out;
 }
+
+/** HTML 글자용: `_x`, `_{xy}` → 아래첨자 */
+export function sub(s: string): ReactNode[] {
+  return s.split(/(_\{[^}]*\}|_[A-Za-z0-9]+)/).map((t, i) =>
+    i % 2 ? <sub key={i}>{t.replace(/^_\{?|\}$/g, "")}</sub> : t,
+  );
+}

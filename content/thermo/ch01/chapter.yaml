@@ -24,6 +24,7 @@ keywords:
     term: 계
     en: System
     kind: concept
+    role: '열과 일이 드나드는 것을 셀 경계를 정하는 출발점'
     desc:
       - '분석 대상으로 경계를 정한 부분 (바깥 = 주위)'
       - '고립계: 질량·열·일 출입 없음'
@@ -33,6 +34,7 @@ keywords:
     term: 상태
     en: State
     kind: concept
+    role: '장치의 앞과 뒤를 성질의 값으로 고정해 주는 기준점'
     desc:
       - '열역학적 평형에 있는 계의 조건'
       - '성질(압력·온도 등)의 값으로 표현'
@@ -41,6 +43,7 @@ keywords:
     term: 과정
     en: Process
     kind: concept
+    role: '열과 일이 실제로 오가는 상태 사이의 구간'
     desc:
       - '계가 한 상태 → 다른 상태로 변하는 것'
       - '열 또는 일의 전달이 함께 일어남'
@@ -50,6 +53,7 @@ keywords:
     term: 사이클
     en: Cycle
     kind: concept
+    role: '열을 받아 일을 내는 일을 되풀이하게 해 주는 틀'
     desc:
       - '여러 과정을 거쳐 계가 처음 상태로 돌아오는 것'
       - '모든 성질이 처음 값으로 복귀'
@@ -58,6 +62,7 @@ keywords:
     term: 압력
     en: Pressure
     kind: concept
+    role: '기체가 피스톤을 밀어 일을 하게 만드는 힘의 세기'
     desc:
       - '단위 면적당 작용하는 수직 방향 힘 $P=F_n/A$'
       - '절대압력 $P_{abs}=P_{gauge}+P_{atm}$'
@@ -67,6 +72,7 @@ keywords:
     term: 온도
     en: Temperature
     kind: concept
+    role: '열이 어느 쪽으로 흐를지 정하는 높낮이'
     desc:
       - '뜨겁고 차가운 정도를 나타내는 성질'
       - '미시적: 분자의 병진 운동에너지의 척도'
@@ -75,6 +81,7 @@ keywords:
     term: 열역학 제0법칙
     en: Zeroth law
     kind: law
+    role: '온도를 재서 서로 비교해도 된다는 보증'
     desc:
       - 'A와 B, B와 C가 각각 열평형 → A와 C도 열평형'
       - '온도계(제3의 물체)로 온도를 비교하는 근거'
@@ -82,6 +89,7 @@ keywords:
     term: 강성적 성질
     en: Intensive property
     kind: concept
+    role: '계의 크기와 상관없이 상태를 가리키는 값'
     desc:
       - '계의 크기(질량)와 무관한 성질'
       - '예: 압력, 온도, 비체적, 밀도'
@@ -90,6 +98,7 @@ keywords:
     term: 종량적 성질
     en: Extensive property
     kind: concept
+    role: '계가 가진 에너지와 체적의 총량을 세는 값'
     desc:
       - '계의 질량에 비례하는 성질'
       - '예: 체적, 내부에너지, 엔탈피'
@@ -98,6 +107,7 @@ keywords:
     term: 상태함수
     en: Point function
     kind: concept
+    role: '경로를 몰라도 처음과 끝만으로 변화량을 주는 양'
     desc:
       - '처음과 끝 상태만으로 값이 정해지는 양 (점함수)'
       - '모든 성질: 온도, 에너지, 엔탈피, 엔트로피 등'
@@ -106,6 +116,7 @@ keywords:
     term: 경로함수
     en: Path function
     kind: concept
+    role: '어떤 경로를 택했는지에 따라 달라지는 열과 일의 몫'
     desc:
       - '과정의 경로에 따라 값이 달라지는 양 = 일과 열'
       - '미소량 $\delta W,\ \delta Q$, 적분 결과 $W_{1-2}$'
@@ -114,6 +125,7 @@ keywords:
     term: 거시적 관점
     en: Macroscopic viewpoint
     kind: concept
+    role: '분자를 세지 않고 측정값만으로 장치를 다루게 하는 시각'
     desc:
       - '수많은 분자의 평균 효과를 다루는 관점'
       - '압력·온도 같은 측정 가능한 성질 사용'
@@ -122,6 +134,7 @@ keywords:
     term: 상태 원리
     en: State postulate
     kind: law
+    role: '성질 두 개만 알면 나머지를 모두 찾게 해 주는 약속'
     desc:
       - '단순 압축성 물질의 상태 = 독립적인 강성적 성질 2개로 결정'
       - '포화 상태: 압력과 온도가 독립이 아님'
@@ -130,6 +143,7 @@ keywords:
     term: 준평형 과정
     en: Quasi-equilibrium process
     kind: condition
+    role: '일을 선도 위 넓이로 계산할 수 있게 해 주는 조건'
     desc:
       - '매 순간을 평형 상태로 볼 수 있을 만큼 천천히 진행하는 과정'
       - '경로를 선도 위의 선으로 그릴 수 있음'
@@ -138,6 +152,7 @@ keywords:
     term: 비체적
     en: Specific volume
     kind: concept
+    role: '작동 유체 1 kg이 차지하는 공간으로 팽창을 재는 값'
     desc:
       - '단위 질량당 체적 $v=V/m=1/\rho$'
       - '물(액체) 약 0.001 m³/kg'
@@ -146,6 +161,7 @@ keywords:
     term: 에너지의 형태
     en: Forms of energy
     kind: concept
+    role: '받은 열이 계 안에 쌓이는 세 가지 저장소'
     desc:
       - '계의 에너지 $E=I+\tfrac12 mU^2+mgz$'
       - '내부에너지: 분자의 병진·회전·진동·결합 에너지의 합 (미시적)'
@@ -154,6 +170,7 @@ keywords:
     term: 절대온도
     en: Absolute temperature
     kind: concept
+    role: '효율과 상태방정식 계산에 그대로 넣는 온도 눈금'
     desc:
       - '물질과 무관한 켈빈 눈금'
       - '$T[\text{K}] = T[{}^\circ\text{C}] + 273.15$'
@@ -298,6 +315,14 @@ visuals:
     range: [10, 250]
     caption: |
       슬라이더로 탱크 압력을 바꿔 보세요. 압력은 **완전 진공(0)** 에서 재면 절대압력, **대기압** 에서 재면 게이지압력입니다. 탱크 압력이 대기압보다 낮으면 게이지압력은 음수가 되며 이를 진공압으로 부릅니다. 액주계의 높이차는 $\Delta P=\rho g\,\Delta h$로 압력 차이를 보여 줍니다.
+    predict:
+      q: '탱크의 절대압력을 대기압의 약 두 배인 200 kPa로 올리면 수은 액주계의 높이차는 얼마가 될까요?'
+      options:
+        - 약 7.4 cm
+        - 약 74 cm
+        - 약 150 cm
+      answer: 1
+      explain: '액주계는 탱크와 대기의 압력 차이, 곧 게이지압력만 보여 줍니다. $200 - 101.3 = 98.7\ \text{kPa}$를 $\rho g$로 나누면 약 74 cm이고, 150 cm는 절대압력 200 kPa 전체를 수은 기둥으로 바꾼 값입니다.'
   - id: path-work
     kind: pv-work
     section: 상태함수와 경로함수
@@ -312,6 +337,15 @@ visuals:
       - { label: 'D: PV = 일정', }
     caption: |
       상태 1(300 kPa, 0.1 m³)과 상태 2(100 kPa, 0.3 m³)는 같지만, 경로마다 곡선 아래 넓이 $W_{1-2}=\int P\,dV$가 다릅니다. 반면 $P$·$V$ 같은 성질의 변화량은 경로와 상관없이 같습니다. 그래서 일(과 열)은 **경로함수**, 성질은 **상태함수**입니다. 아래 띠는 같은 순간의 피스톤 위치입니다.
+    predict:
+      q: '상태 1(300 kPa, 0.1 m³)에서 상태 2(100 kPa, 0.3 m³)로 팽창할 때, 기체가 한 일이 가장 큰 경로는 어느 것일까요?'
+      options:
+        - 'A: 정압 → 정적'
+        - 'B: 정적 → 정압'
+        - 'C: 직선'
+        - 처음과 끝이 같으니 모두 같다
+      answer: 0
+      explain: '일은 경로 아래 넓이라서 높은 압력을 유지한 채 팽창하는 A가 60 kJ로 가장 큽니다. B는 20 kJ, C는 40 kJ, D는 약 33 kJ로 처음과 끝 상태가 같아도 값이 모두 다릅니다.'
   - id: system-types
     kind: schematic
     section: 계의 종류
@@ -369,3 +403,71 @@ visuals:
       eq1: A와 C가 열평형
       eq2: B와 C가 열평형
       result: A와 B도 열평형
+  - id: continuum-fluct
+    kind: plot
+    section: 열역학이 다루는 것
+    title: 표본 부피와 밀도의 요동 — 연속체 가정의 근거
+    caption: 공기 속에 한 변이 $L$인 정육면체를 잡으면 그 안의 분자 수 $N$이 클수록 밀도가 한 값으로 정해집니다(상대 요동 약 $1/\sqrt{N}$). 고도를 올려 공기를 희박하게 만들면 같은 정확도에 필요한 부피가 얼마나 커지는지 보세요. 공기 분자 수는 고도 7 km마다 약 $1/e$로 줄어든다고 본 대략의 값입니다.
+    x: {label: 정육면체 한 변 L (μm), min: 0.001, max: 100, log: true}
+    y: {label: 밀도의 상대 요동 (%), min: 0.00001, max: 1000, log: true}
+    param: {name: h, label: 고도, min: 0, max: 120, step: 5, value: 0, unit: km}
+    consts: {n0: 24500000}
+    curves:
+      - {label: '상대 요동 100/√N', expr: '100 / sqrt(n0 * exp(-h / 7) * x^3)'}
+      - {label: '기준 1 %', expr: '1', dash: true}
+    readouts:
+      - {label: '한 변 1 μm 정육면체 안의 분자 수', expr: 'n0 * exp(-h / 7)', unit: 개}
+      - {label: '요동이 1 %로 줄어드는 한 변 길이', expr: '(10000 / (n0 * exp(-h / 7)))^(1/3)', unit: μm}
+    predict:
+      q: '고도를 0에서 70 km로 올리면 같은 부피 안의 분자 수가 약 2만분의 1로 줄어듭니다. 밀도 요동을 1 %로 유지하려면 정육면체의 한 변은 몇 배가 되어야 할까요?'
+      options:
+        - 약 2만 배
+        - 약 150배
+        - 약 28배
+      answer: 2
+      explain: '요동은 분자 수로 정해지고 분자 수는 부피, 곧 한 변의 세제곱에 비례하므로 한 변은 2만의 세제곱근인 약 28배면 됩니다. 읽기 값으로 보면 약 0.074 μm에서 약 2.1 μm로 늘어납니다.'
+  - id: density-volume
+    kind: plot
+    section: 단위, 비체적과 밀도
+    title: 밀도와 같은 질량이 차지하는 체적
+    caption: 체적은 $V = m/\rho = m\,v$라서 밀도가 1000배 작으면 같은 질량이 1000배 큰 공간을 차지합니다. 그래프 위를 짚어 공기(약 1.2), 물(1000), 수은(13 600 kg/m³) 근처의 값을 읽어 보세요. 질량이 1 kg일 때 세로축 값이 곧 비체적입니다.
+    x: {label: 밀도 ρ (kg/m³), min: 0.1, max: 20000, log: true}
+    y: {label: 체적 V (m³), min: 0.00001, max: 100, log: true}
+    param: {name: m, label: 질량 m, min: 1, max: 10, step: 1, value: 1, unit: kg}
+    curves:
+      - {label: 'V = m/ρ', expr: 'm / x'}
+    readouts:
+      - {label: '공기(ρ = 1.2)의 체적', expr: 'm / 1.2', unit: m³}
+      - {label: '물(ρ = 1000)의 체적', expr: 'm / 1000', unit: m³}
+      - {label: '공기 체적 ÷ 물 체적', expr: '1000 / 1.2', unit: 배}
+    predict:
+      q: '같은 질량의 공기(밀도 약 1.2 kg/m³)는 물(1000 kg/m³)보다 몇 배 큰 공간을 차지할까요?'
+      options:
+        - 약 830배
+        - 약 83배
+        - 약 8배
+      answer: 0
+      explain: '체적은 $V = m/\rho$라서 밀도의 비가 그대로 체적의 비가 됩니다. 1 kg일 때 공기는 약 0.83 m³, 물은 0.001 m³로 약 830배 차이이고, 질량을 바꿔도 이 비는 그대로입니다.'
+  - id: sensor-equilibrium
+    kind: plot
+    section: 공학적 응용
+    title: 온도 센서가 열평형에 이르는 과정
+    caption: 20 ℃였던 센서를 80 ℃의 유체에 넣으면 센서 온도가 유체 온도에 점점 다가갑니다. 센서가 읽는 것은 자기 자신의 온도이므로, 열평형이 되기 전에 읽으면 실제보다 낮은 값이 나옵니다. 센서가 크고 무거울수록(시간 상수가 클수록) 더 오래 기다려야 합니다.
+    x: {label: 시간 t (s), min: 0, max: 60}
+    y: {label: 온도 (℃), min: 0, max: 100}
+    param: {name: tau, label: 센서의 시간 상수 τ, min: 1, max: 20, step: 1, value: 5, unit: s}
+    consts: {T0: 20, Tf: 80}
+    curves:
+      - {label: 센서 온도, expr: 'Tf + (T0 - Tf) * exp(-x / tau)'}
+      - {label: '측정 대상 온도 80 ℃', expr: 'Tf', dash: true}
+    readouts:
+      - {label: '10초 뒤 센서가 읽는 온도', expr: 'Tf + (T0 - Tf) * exp(-10 / tau)', unit: ℃}
+      - {label: '오차가 1 ℃ 이내가 되는 시간', expr: 'tau * log((Tf - T0) / 1)', unit: s}
+    predict:
+      q: '시간 상수가 5 s인 센서를 80 ℃ 유체에 넣었습니다. 읽는 값의 오차가 1 ℃ 안으로 들어오려면 얼마나 기다려야 할까요?'
+      options:
+        - 약 5초
+        - 약 10초
+        - 약 20초
+      answer: 2
+      explain: '시간 상수는 온도 차이가 약 37 %로 줄어드는 시간일 뿐이라 5초 뒤 센서는 아직 약 58 ℃, 10초 뒤에도 약 72 ℃입니다. 처음 차이 60 ℃가 1 ℃로 줄려면 $5 \ln 60 \approx 20.5$초가 걸립니다.'

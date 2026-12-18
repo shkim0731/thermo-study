@@ -10,7 +10,7 @@ export default function Home() {
         <div className={wrap}>
           <h1 className="mb-3 text-[clamp(34px,5vw,52px)] leading-[1.05] font-bold">열유체 공학 학습</h1>
           <p className="m-0 max-w-[34em] text-on-deep">
-            열역학, 유체역학, 열전달을 교재 장 단위로 공부합니다. 챕터마다 학습목표, 요약, 키워드 맵, 핵심 개념,
+            열역학, 유체역학, 열전달을 장 단위로 공부합니다. 챕터마다 학습목표, 요약, 키워드 맵, 핵심 개념,
             확인문제가 있고, 테스트에서 챕터를 골라 문제를 풀 수 있습니다.
           </p>
         </div>
@@ -30,7 +30,6 @@ export default function Home() {
                     {m.title}
                   </Link>
                   <span className="text-sm text-mute">{m.en}</span>
-                  <span className="text-[15px]">{m.textbook}</span>
                   <span className="text-[15px]">
                     범위 {m.chapters.length}개 장 · {written ? `작성 ${written}개 장` : "준비 중"}
                   </span>

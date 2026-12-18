@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { clamp, interp, num, pathD, scale } from "@/lib/plot";
 import type { VisualView } from "@/lib/view";
 import Axes from "./Axes";
+import { CurDot, DASH } from "./kit";
 
 type Props = Extract<VisualView, { kind: "compressibility" }>;
 type Pt = [number, number]; // [Pr, Z]
@@ -63,8 +64,8 @@ export default function Compressibility({ tr, prMax, sat }: Props) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[620px] justify-self-center" role="img" aria-label="압축성 인자 Z와 환산 압력 Pr 선도">
         <Axes x={x} y={y} xLabel="환산 압력 Pr = P / Pc" yLabel="압축성 인자 Z = Pv / RT" />
         {/* 이상기체 Z = 1 */}
-        <line x1={x(0)} x2={x(prMax)} y1={y(1)} y2={y(1)} className="stroke-ok" strokeWidth={1.5} strokeDasharray="6 4" />
-        <text x={x(prMax) - 4} y={y(1) + 14} textAnchor="end" className="fill-ok text-[11px] font-medium">
+        <line x1={x(0)} x2={x(prMax)} y1={y(1)} y2={y(1)} className="stroke-mute" strokeWidth={1.5} strokeDasharray={DASH.aux} />
+        <text x={x(prMax) - 4} y={y(1) + 14} textAnchor="end" className="fill-mute text-[11px] font-medium">
           이상기체 Z = 1
         </text>
         {curves.map((c, k) => (
@@ -74,16 +75,16 @@ export default function Compressibility({ tr, prMax, sat }: Props) {
               className={k === sel ? "fill-none stroke-hot" : "fill-none stroke-mute/60"}
               strokeWidth={k === sel ? 2.6 : 1.4}
             />
-            <text x={x(c[c.length - 1][0]) + 3} y={labelY[k]} textAnchor="start" className={k === sel ? "fill-hot text-[11px] font-bold" : "fill-mute text-[10px]"}>
+            <text x={x(c[c.length - 1][0]) + 3} y={labelY[k]} textAnchor="start" className={k === sel ? "fill-hot text-[11px] font-bold" : "fill-mute text-[11px]"}>
               Tr = {tr[k]}
             </text>
           </g>
         ))}
         {showSat &&
-          satPts.map(([p, zz], k) => <circle key={k} cx={x(p)} cy={y(zz)} r={3} className="fill-cool/80 stroke-page" strokeWidth={0.8} />)}
+          satPts.map(([p, zz], k) => <circle key={k} cx={x(p)} cy={y(zz)} r={3} className="fill-k-equation stroke-page" strokeWidth={0.8} />)}
         {/* 현재 점 */}
-        <line x1={x(pr)} x2={x(pr)} y1={y(0)} y2={y(z)} className="stroke-mute" strokeDasharray="3 3" />
-        <circle cx={x(pr)} cy={y(z)} r={6} className="fill-hot stroke-page" strokeWidth={2} />
+        <line x1={x(pr)} x2={x(pr)} y1={y(0)} y2={y(z)} className="stroke-mute" strokeDasharray={DASH.aux} />
+        <CurDot x={x(pr)} y={y(z)} />
       </svg>
 
       <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="환산 온도">
@@ -102,8 +103,8 @@ export default function Compressibility({ tr, prMax, sat }: Props) {
         ))}
         {sat && (
           <label className="ml-auto flex items-center gap-1.5 text-sm">
-            <input type="checkbox" checked={showSat} onChange={(e) => setShowSat(e.target.checked)} className="accent-cool" />
-            <span className="inline-block size-2.5 rounded-full bg-cool" aria-hidden="true" />
+            <input type="checkbox" checked={showSat} onChange={(e) => setShowSat(e.target.checked)} className="accent-k-equation" />
+            <span className="inline-block size-2.5 rounded-full bg-k-equation" aria-hidden="true" />
             <span dangerouslySetInnerHTML={{ __html: sat.label }} />
           </label>
         )}

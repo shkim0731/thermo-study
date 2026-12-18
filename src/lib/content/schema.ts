@@ -30,6 +30,26 @@ export const keywordMapSchema = z.object({
   edges: z.array(mapEdgeSchema).default([]),
 });
 
+/** 과목의 큰 흐름(예: 열 → 일). 그림은 CourseFlow.tsx가 그리고, 글은 여기서 받습니다 */
+export const flowParts = ["system", "balance", "limit", "cycle"] as const;
+export const legendMarks = ["heat", "work", "mass", "boundary", "hot", "cold", "state"] as const;
+const flowEnd = z.object({ label: text, note: text });
+export const flowSchema = z.object({
+  headline: text,
+  tagline: text,
+  given: flowEnd,
+  want: flowEnd,
+  waste: flowEnd,
+  system: text,
+  sink: text,
+  /** 흐름의 단계: 그림의 어느 부분(part)을 맡는지, 어느 장이 속하는지 */
+  stages: z.array(z.object({ id, title: text, question: text, part: z.enum(flowParts), chapters: z.array(chapterNo).min(1) })).min(2).max(5),
+  /** 장별 역할: 이 장이 답하는 질문, 앞에서 받는 것, 다음에 넘기는 것 */
+  roles: z.array(z.object({ chapter: chapterNo, question: text, takes: text, gives: text })),
+  /** 그림 규칙(범례): 표시는 코드가 그리고 뜻은 여기서 */
+  legend: z.array(z.object({ mark: z.enum(legendMarks), label: text, note: text })).optional(),
+});
+
 export const moduleSchema = z.object({
   id,
   title: text,
@@ -43,6 +63,7 @@ export const moduleSchema = z.object({
   /** 모듈 폴더 안의 Markdown 파일 이름 */
   overview: z.string().regex(/^[\w.-]+\.md$/, "모듈 폴더 안의 .md 파일 이름만 쓸 수 있습니다").optional(),
   map: keywordMapSchema.optional(),
+  flow: flowSchema.optional(),
 });
 
 // ── 챕터 ────────────────────────────────────────────────
@@ -53,6 +74,8 @@ export const keywordSchema = z.object({
   term: text,
   en: text,
   kind: z.enum(keywordKinds),
+  /** 과목의 큰 흐름(module.yaml flow)에서 이 키워드가 맡는 역할, 한 줄 */
+  role: z.string().optional(),
   /** 요점: 짧은 구절 여러 줄(개괄식). 한 줄이면 문자열로 적어도 됩니다. */
   desc: z.union([text, z.array(text).min(1)]).transform((v) => (Array.isArray(v) ? v : [v])),
   /** 대표 수식(TeX, $ 없이) */
@@ -86,6 +109,8 @@ const visualBase = {
   caption: z.string().optional(),
   /** 넣을 섹션(concepts.md의 ## 제목). 없으면 '그래프로 보기' 블록에 모읍니다. */
   section: z.string().optional(),
+  /** 그림을 만지기 전에 묻는 예측 질문(선택): 고른 뒤 그림으로 확인하고 풀이를 엽니다 */
+  predict: z.object({ q: text, options: z.array(text).min(2).max(4), answer: z.number().int().min(0), explain: text }).optional(),
 };
 
 /** 절대압력·게이지압력·대기압 관계와 액주계 */
@@ -251,7 +276,28 @@ export const balanceVisualSchema = z.object({
   down: text,
 });
 
+/**
+ * 함수 그래프: 식(mathjs, 가로축 변수는 x)을 곡선으로 그리고, 슬라이더(param)로 조건을 바꿔 봅니다.
+ * 값은 서버에서 미리 계산하므로 슬라이더 단계는 41개 이하로 둡니다.
+ */
+const varName = z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/, "변수 이름은 영문·숫자만 씁니다");
+export const plotVisualSchema = z.object({
+  ...visualBase,
+  kind: z.literal("plot"),
+  x: z.object({ label: text, min: z.number(), max: z.number(), log: z.boolean().default(false) }),
+  /** min·max를 비우면 곡선에 맞춥니다 */
+  y: z.object({ label: text, min: z.number().optional(), max: z.number().optional(), log: z.boolean().default(false) }),
+  /** 슬라이더로 바꾸는 값 */
+  param: z.object({ name: varName, label: text, min: z.number(), max: z.number(), step: pos, value: z.number(), unit: z.string().default("") }).optional(),
+  /** 식에서 쓰는 상수 */
+  consts: z.record(varName, z.number()).default({}),
+  curves: z.array(z.object({ label: text, expr: text, dash: z.boolean().default(false) })).min(1).max(4),
+  /** 슬라이더 값에서 계산해 그림 아래에 보여 줄 값(식에 x는 쓰지 않습니다) */
+  readouts: z.array(z.object({ label: text, expr: text, unit: z.string().default("") })).default([]),
+});
+
 export const visualSchema = z.union([
+  plotVisualSchema,
   pressureVisualSchema,
   phaseVisualSchema,
   pistonVisualSchema,
@@ -359,6 +405,7 @@ export const notationSchema = z.object({
   terms: z.record(z.string(), z.string()).default({}),
 });
 
+export type Flow = z.infer<typeof flowSchema>;
 export type ModuleMeta = z.infer<typeof moduleSchema>;
 export type KeywordMap = z.infer<typeof keywordMapSchema>;
 export type MapEdge = z.infer<typeof mapEdgeSchema>;

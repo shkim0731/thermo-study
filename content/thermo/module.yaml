@@ -80,3 +80,83 @@ map:
     - [cv-eta-turbine, brayton, 기체 사이클]
     - [rankine, vcr-cycle, 역방향]
     - [brayton, otto, 왕복 기관]
+
+# 과목의 큰 흐름. 모듈 첫 화면과 모든 장 페이지 위에 같은 그림으로 놓입니다.
+flow:
+  headline: 주어진 열을, 원하는 일로
+  tagline: 열역학의 모든 장은 이 그림 하나의 어느 부분을 설명합니다. 열을 받아 일을 얻고, 남은 열은 버립니다. 각 장은 "무엇으로, 얼마나, 어디까지, 어떻게"라는 네 질문 가운데 하나에 답합니다.
+  given: {label: 열, note: 주어진 것}
+  want: {label: 일, note: 원하는 것}
+  waste: {label: 버려지는 열, note: 피할 수 없는 것}
+  system: 장치 · 작동 유체
+  sink: 주위(저온)
+  stages:
+    - id: what
+      title: 무엇으로
+      question: 열을 받아 일하는 물질은 어떤 상태에 있는가?
+      part: system
+      chapters: [1, 2]
+    - id: howmuch
+      title: 얼마나
+      question: 들어온 열 가운데 얼마가 일이 되는가?
+      part: balance
+      chapters: [3, 4]
+    - id: limit
+      title: 어디까지
+      question: 열을 전부 일로 바꿀 수 없는 까닭과 그 한계는 무엇인가?
+      part: limit
+      chapters: [5, 6, 7, 8]
+    - id: how
+      title: 어떻게
+      question: 실제 장치는 이 변환을 어떻게 구현하는가?
+      part: cycle
+      chapters: [9, 10]
+  roles:
+    - chapter: 1
+      question: 무엇을 계로 잡고, 그 상태를 무엇으로 나타내는가?
+      takes: 과목의 큰 그림(열 → 일)
+      gives: 계·상태·과정이라는 공통 언어
+    - chapter: 2
+      question: 작동 유체의 상태를 알면 나머지 성질을 어떻게 구하는가?
+      takes: 계·상태·과정의 언어(1장)
+      gives: 물성표와 상태방정식으로 구한 P·v·T
+    - chapter: 3
+      question: 계에 들어온 열은 어디로 가는가?
+      takes: 상태에서 읽은 성질(2장)
+      gives: 에너지 수지 ΔE = Q − W
+    - chapter: 4
+      question: 유체가 드나드는 장치에서는 에너지를 어떻게 세는가?
+      takes: 밀폐계의 제1법칙(3장)
+      gives: 터빈·압축기·열교환기의 일과 열
+    - chapter: 5
+      question: 왜 열을 전부 일로 바꿀 수 없는가?
+      takes: 장치별 에너지 수지(3·4장)
+      gives: 열효율의 상한(카르노 효율)
+    - chapter: 6
+      question: 그 한계를 상태량으로 어떻게 계산하는가?
+      takes: 가역 과정과 카르노 한계(5장)
+      gives: 엔트로피와 엔트로피 생성 S_gen
+    - chapter: 7
+      question: 실제 장치는 이상적인 장치에 얼마나 못 미치는가?
+      takes: 엔트로피(6장)와 검사체적(4장)
+      gives: 등엔트로피 효율과 가역 축일
+    - chapter: 8
+      question: 잃어버린 '일할 수 있는 능력'은 얼마인가?
+      takes: 엔트로피 생성(6·7장)
+      gives: 엑서지 파괴와 제2법칙 효율
+    - chapter: 9
+      question: 증기를 써서 열을 일로 바꾸는 사이클은 어떻게 짜는가?
+      takes: 장치 해석과 효율(4~8장)
+      gives: 랭킨 사이클과 증기압축 냉동 사이클의 성능
+    - chapter: 10
+      question: 기체를 쓰는 가스터빈과 엔진은 어떻게 해석하는가?
+      takes: 장치 해석과 효율(4~8장)
+      gives: 브레이튼·오토·디젤 사이클의 성능
+  legend:
+    - {mark: heat, label: 열 Q, note: 주황 화살표}
+    - {mark: work, label: 일 W, note: 보라 화살표}
+    - {mark: mass, label: 유체의 흐름, note: 파랑 화살표}
+    - {mark: boundary, label: 계의 경계, note: 유체가 드나들면 점선}
+    - {mark: hot, label: 고온 쪽, note: 주황 바탕}
+    - {mark: cold, label: 저온 쪽, note: 파랑 바탕}
+    - {mark: state, label: 상태점, note: 선도 위의 번호 점}

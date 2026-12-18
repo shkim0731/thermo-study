@@ -73,6 +73,12 @@ export default function KeywordMap({ keywords, map, scope = "chapter" }: { keywo
           <p className={`${kindBadge(k.kind)} mb-1.5`}>{KIND_LABEL[k.kind]}</p>
           <h4 className="m-0 text-[22px]">{k.term}</h4>
           <p className="mb-2.5 text-sm text-mute">{k.en}</p>
+          {k.role && (
+            <p className="mt-0 mb-2.5 border-l-[3px] border-hot pl-2.5 text-[15px]">
+              <span className="block text-xs font-bold text-hot">큰 그림에서의 역할</span>
+              <span dangerouslySetInnerHTML={{ __html: k.role }} />
+            </p>
+          )}
           {k.eq && <p className="mt-1 mb-2" dangerouslySetInnerHTML={{ __html: k.eq }} />}
           <ul className="m-0 grid list-disc gap-1 pl-5">
             {k.desc.map((d, i) => (

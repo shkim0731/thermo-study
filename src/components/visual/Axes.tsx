@@ -1,3 +1,4 @@
+import { rich } from "./rich";
 import { type Scale, tickLabel, ticks } from "@/lib/plot";
 
 /** 좌표축·격자·눈금 글자. x·y 스케일의 화면 영역이 그림 틀이 됩니다. */
@@ -26,10 +27,10 @@ export default function Axes({ x, y, xLabel, yLabel, xTicks, yTicks }: { x: Scal
       ))}
       <path d={`M${x0},${y1}V${y0}H${x1}`} className="fill-none stroke-mute" />
       <text x={(x0 + x1) / 2} y={y0 + 32} textAnchor="middle" className="fill-ink text-[12px] font-medium">
-        {xLabel}
+        {rich(xLabel, 12)}
       </text>
       <text x={x0 - 44} y={(y0 + y1) / 2} textAnchor="middle" transform={`rotate(-90 ${x0 - 44} ${(y0 + y1) / 2})`} className="fill-ink text-[12px] font-medium">
-        {yLabel}
+        {rich(yLabel, 12)}
       </text>
     </g>
   );

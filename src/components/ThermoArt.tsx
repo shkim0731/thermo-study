@@ -1,7 +1,7 @@
 /** 열역학 모듈 히어로 그림: 피스톤-실린더 계 (열 Q 유입, 일 W 출력) */
 export default function ThermoArt() {
   return (
-    <svg viewBox="0 0 440 400" aria-hidden="true">
+    <svg viewBox="0 0 440 400" aria-hidden="true" style={{ colorScheme: "dark" }}>
       <defs>
         <linearGradient id="gas" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="#f0a072" />
@@ -34,16 +34,16 @@ export default function ThermoArt() {
         <circle cx="185" cy="300" r="3" />
       </g>
       {/* 스톱 */}
-      <rect x="124" y="104" width="14" height="8" fill="#e2552d" />
-      <rect x="262" y="104" width="14" height="8" fill="#e2552d" />
+      <rect x="124" y="104" width="14" height="8" className="fill-on-deep-mute" />
+      <rect x="262" y="104" width="14" height="8" className="fill-on-deep-mute" />
       {/* 피스톤 */}
       <rect x="124" y="148" width="152" height="22" rx="2" fill="url(#steel)" />
       <rect x="193" y="40" width="14" height="108" fill="url(#steel)" />
       <rect x="160" y="26" width="80" height="16" rx="3" fill="#cfdbe5" />
       {/* 일 화살표 */}
-      <path d="M330 170 V70" stroke="#fff" strokeWidth="4" fill="none" />
-      <path d="M320 82 L330 62 L340 82 Z" fill="#fff" />
-      <text x="346" y="110" fill="#fff" fontSize="26" fontWeight="700" fontStyle="italic">
+      <path d="M330 170 V70" className="fill-none stroke-k-equation" strokeWidth="4" />
+      <path d="M320 82 L330 62 L340 82 Z" className="fill-k-equation" />
+      <text x="346" y="110" className="fill-k-equation" fontSize="26" fontWeight="700" fontStyle="italic">
         W
       </text>
       <text x="346" y="134" fill="#c9d8e4" fontSize="14">
@@ -53,9 +53,9 @@ export default function ThermoArt() {
       <path d="M175 368 C168 352 182 344 178 330 C192 340 196 352 190 368 Z" fill="url(#fire)" />
       <path d="M200 368 C190 348 206 336 202 316 C222 334 222 352 214 368 Z" fill="url(#fire)" />
       <path d="M226 368 C220 354 232 346 230 334 C242 344 244 356 238 368 Z" fill="url(#fire)" />
-      <path d="M70 360 C70 330 100 336 104 320" stroke="#ffc15e" strokeWidth="4" fill="none" />
-      <path d="M96 316 L112 314 L104 330 Z" fill="#ffc15e" />
-      <text x="36" y="350" fill="#ffc15e" fontSize="26" fontWeight="700" fontStyle="italic">
+      <path d="M70 360 C70 330 100 336 104 320" className="fill-none stroke-hot" strokeWidth="4" />
+      <path d="M96 316 L112 314 L104 330 Z" className="fill-hot" />
+      <text x="36" y="350" className="fill-hot" fontSize="26" fontWeight="700" fontStyle="italic">
         Q
       </text>
       <text x="20" y="376" fill="#c9d8e4" fontSize="14">
