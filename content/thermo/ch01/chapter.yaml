@@ -323,6 +323,18 @@ visuals:
         - 약 150 cm
       answer: 1
       explain: '액주계는 탱크와 대기의 압력 차이, 곧 게이지압력만 보여 줍니다. $200 - 101.3 = 98.7\ \text{kPa}$를 $\rho g$로 나누면 약 74 cm이고, 150 cm는 절대압력 200 kPa 전체를 수은 기둥으로 바꾼 값입니다.'
+  - id: scene-gas-piston-1
+    kind: schematic
+    section: 상태함수와 경로함수
+    title: '피스톤-실린더 속 기체가 상태 1에서 2로 팽창합니다'
+    figure: t1-gas-piston
+    labels:
+      gas: '기체'
+      s1: '상태 1'
+      s2: '상태 2'
+      w: '일 W (피스톤을 밀어 올림)'
+      q: '열 Q'
+    caption: '기체가 피스톤을 밀어 올리며 한 일이 아래 P-V 선도에서 경로 아래 넓이가 됩니다. 같은 1 → 2라도 도중에 압력을 어떻게 바꾸느냐(열을 어떻게 넣느냐)에 따라 경로가 달라집니다.'
   - id: path-work
     kind: pv-work
     section: 상태함수와 경로함수
@@ -403,6 +415,16 @@ visuals:
       eq1: A와 C가 열평형
       eq2: B와 C가 열평형
       result: A와 B도 열평형
+  - id: scene-sample-cube
+    kind: schematic
+    section: 열역학이 다루는 것
+    title: '기체에서 작은 부피를 떼어 보면'
+    figure: t1-sample-cube
+    labels:
+      gas: '기체가 든 용기'
+      small: '아주 작은 부피: 분자 몇 개'
+      large: '큰 부피: 분자 많음'
+    caption: '같은 기체라도 떼어 본 부피가 작으면 그 안의 분자 수가 들쭉날쭉해 밀도가 일정하지 않습니다. 아래 그래프의 가로축이 이 정육면체의 한 변입니다.'
   - id: continuum-fluct
     kind: plot
     section: 열역학이 다루는 것
@@ -418,14 +440,16 @@ visuals:
     readouts:
       - {label: '한 변 1 μm 정육면체 안의 분자 수', expr: 'n0 * exp(-h / 7)', unit: 개}
       - {label: '요동이 1 %로 줄어드는 한 변 길이', expr: '(10000 / (n0 * exp(-h / 7)))^(1/3)', unit: μm}
-    predict:
-      q: '고도를 0에서 70 km로 올리면 같은 부피 안의 분자 수가 약 2만분의 1로 줄어듭니다. 밀도 요동을 1 %로 유지하려면 정육면체의 한 변은 몇 배가 되어야 할까요?'
-      options:
-        - 약 2만 배
-        - 약 150배
-        - 약 28배
-      answer: 2
-      explain: '요동은 분자 수로 정해지고 분자 수는 부피, 곧 한 변의 세제곱에 비례하므로 한 변은 2만의 세제곱근인 약 28배면 됩니다. 읽기 값으로 보면 약 0.074 μm에서 약 2.1 μm로 늘어납니다.'
+  - id: scene-same-mass
+    kind: schematic
+    section: 단위, 비체적과 밀도
+    title: '같은 질량, 다른 체적'
+    figure: t1-same-mass
+    labels:
+      water: '물 1 kg'
+      air: '공기 1 kg'
+      note: '밀도 큼 → 작은 체적'
+    caption: '질량이 같아도 밀도가 작은 물질일수록 더 큰 공간을 차지합니다. 아래 그래프는 이 관계 $V = m/\rho$를 밀도 전 범위에서 보여 줍니다.'
   - id: density-volume
     kind: plot
     section: 단위, 비체적과 밀도
@@ -440,14 +464,17 @@ visuals:
       - {label: '공기(ρ = 1.2)의 체적', expr: 'm / 1.2', unit: m³}
       - {label: '물(ρ = 1000)의 체적', expr: 'm / 1000', unit: m³}
       - {label: '공기 체적 ÷ 물 체적', expr: '1000 / 1.2', unit: 배}
-    predict:
-      q: '같은 질량의 공기(밀도 약 1.2 kg/m³)는 물(1000 kg/m³)보다 몇 배 큰 공간을 차지할까요?'
-      options:
-        - 약 830배
-        - 약 83배
-        - 약 8배
-      answer: 0
-      explain: '체적은 $V = m/\rho$라서 밀도의 비가 그대로 체적의 비가 됩니다. 1 kg일 때 공기는 약 0.83 m³, 물은 0.001 m³로 약 830배 차이이고, 질량을 바꿔도 이 비는 그대로입니다.'
+  - id: scene-sensor-dip
+    kind: schematic
+    section: 공학적 응용
+    title: '뜨거운 유체에 넣은 온도 센서'
+    figure: t1-sensor-dip
+    labels:
+      fluid: '유체 80 ℃'
+      sensor: '센서'
+      q: '열 Q'
+      reading: '읽는 값 T(t)'
+    caption: '센서가 유체에서 열을 받아 같은 온도(열평형)에 이를 때까지 읽는 값이 따라 올라갑니다. 아래 그래프가 그 읽는 값의 시간 변화입니다.'
   - id: sensor-equilibrium
     kind: plot
     section: 공학적 응용
@@ -463,11 +490,3 @@ visuals:
     readouts:
       - {label: '10초 뒤 센서가 읽는 온도', expr: 'Tf + (T0 - Tf) * exp(-10 / tau)', unit: ℃}
       - {label: '오차가 1 ℃ 이내가 되는 시간', expr: 'tau * log((Tf - T0) / 1)', unit: s}
-    predict:
-      q: '시간 상수가 5 s인 센서를 80 ℃ 유체에 넣었습니다. 읽는 값의 오차가 1 ℃ 안으로 들어오려면 얼마나 기다려야 할까요?'
-      options:
-        - 약 5초
-        - 약 10초
-        - 약 20초
-      answer: 2
-      explain: '시간 상수는 온도 차이가 약 37 %로 줄어드는 시간일 뿐이라 5초 뒤 센서는 아직 약 58 ℃, 10초 뒤에도 약 72 ℃입니다. 처음 차이 60 ℃가 1 ℃로 줄려면 $5 \ln 60 \approx 20.5$초가 걸립니다.'

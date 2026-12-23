@@ -287,14 +287,6 @@ visuals:
     steady: 들어오는 질량유량과 나가는 질량유량이 같습니다 → 안의 질량이 변하지 않습니다(정상유동).
     down: 나가는 질량유량이 더 큽니다 → 안의 질량이 줄어듭니다(비정상, 탱크라면 수위 하강).
     caption: '두 슬라이더로 들어오는 질량유량과 나가는 질량유량을 바꿔 보세요. 점선이 검사면이고, 쌓이는 율 $dM_{cv}/dt$는 두 유량의 차이로만 정해집니다.'
-    predict:
-      q: '들어오는 유량 4 kg/s, 나가는 유량 3 kg/s인 탱크에서 두 유량을 모두 두 배(8, 6 kg/s)로 올리면 안의 질량이 쌓이는 빠르기는 어떻게 될까요?'
-      options:
-        - 그대로이다
-        - 두 배가 된다
-        - 0이 된다
-      answer: 1
-      explain: '쌓이는 율은 유량의 차이입니다. $4 - 3 = 1\ \text{kg/s}$이던 것이 $8 - 6 = 2\ \text{kg/s}$로 두 배가 됩니다. 슬라이더를 8과 6에 놓으면 $dM_{cv}/dt = 2\ \text{kg/s}$로 확인됩니다.'
   - id: continuity-diameter-plot
     kind: plot
     title: 관 지름과 평균 속도
@@ -309,14 +301,20 @@ visuals:
     readouts:
       - {label: 'D = 50 mm일 때 U_ave', expr: 'Q / 60000 / (pi / 4 * 0.05^2)', unit: m/s}
       - {label: 'D = 25 mm일 때 U_ave', expr: 'Q / 60000 / (pi / 4 * 0.025^2)', unit: m/s}
-    predict:
-      q: '유량이 같을 때 관 지름이 50 mm에서 25 mm로 절반이 되면 평균 속도는 몇 배가 될까요?'
-      options:
-        - 2배
-        - 4배
-        - 8배
-      answer: 1
-      explain: '비압축성 유동에서 $A_1U_1 = A_2U_2$이고 단면적은 지름의 제곱에 비례하므로 속도는 4배가 됩니다. 유량 60 L/min에서 0.51 m/s가 2.04 m/s로 읽힙니다.'
+  - id: moving-vane-scene
+    kind: schematic
+    title: 분류를 받으며 달아나는 날개
+    section: 움직이는·변형하는 검사체적
+    figure: f1-moving-vane
+    labels:
+      nozzle: '노즐'
+      theta: 'θ'
+      jet: 'U_1'
+      rel: '날개에서 본 속도 U_1 − U_cv'
+      cv: '검사체적'
+      ucv: 'U_cv'
+      vane: '날개'
+    caption: '검사체적이 날개와 함께 $U_{cv}$로 움직이므로, 날개에 닿는 물의 속도는 상대 속도 $U_1 - U_{cv}$입니다.'
   - id: relative-massflow-plot
     kind: plot
     title: 달아나는 날개에 닿는 질량유량
@@ -332,14 +330,6 @@ visuals:
     readouts:
       - {label: '노즐 유량', expr: 'rho * A * U1', unit: kg/s}
       - {label: 'U_cv = 10 m/s일 때 날개에 닿는 유량', expr: 'rho * A * max(U1 - 10, 0)', unit: kg/s}
-    predict:
-      q: '노즐에서 20 m/s로 20 kg/s의 물이 나옵니다. 분류와 같은 방향으로 10 m/s로 달아나는 날개에는 1초에 물이 얼마나 닿을까요?'
-      options:
-        - 20 kg
-        - 10 kg
-        - 5 kg
-      answer: 1
-      explain: '날개에서 보면 물은 $W = 20 - 10 = 10\ \text{m/s}$로 다가오므로 닿는 질량유량은 $\rho AW = 10\ \text{kg/s}$입니다. 나머지 10 kg/s는 노즐과 날개 사이에서 길어지는 분류에 쌓입니다.'
   - id: elbow-momentum-cv
     kind: schematic
     figure: momentum-cv
@@ -394,6 +384,20 @@ visuals:
         - 2배
       answer: 2
       explain: '평판에서는 분류 방향 운동량이 $\rho AU^2$에서 0이 되지만, 되돌리면 $-\rho AU^2$가 되어 변화가 두 배입니다. $U = 10\ \text{m/s}$에서 100 N과 200 N으로 읽힙니다.'
+  - id: nozzle-anchor-scene
+    kind: schematic
+    title: 관 끝에 볼트로 이은 노즐
+    section: 압력 힘과 고정력·추력
+    figure: f1-nozzle-anchor
+    labels:
+      p1: 'P_1 A_1'
+      u2: 'U_2'
+      fa: 'F_A'
+      pipe: '관'
+      nozzle: '노즐'
+      flange: '볼트 이음'
+      cv: '검사체적'
+    caption: '검사체적은 노즐을 감쌉니다. 입구 단면의 압력 힘, 빨라져 나가는 운동량, 볼트가 노즐을 붙잡는 힘 $F_A$가 한 식에서 맞섭니다.'
   - id: nozzle-anchor-plot
     kind: plot
     title: 노즐을 붙잡는 힘
@@ -419,6 +423,20 @@ visuals:
         - 힘을 받지 않는다
       answer: 1
       explain: '노즐 안의 높은 압력이 좁아지는 벽을 하류로 밀기 때문에 노즐은 앞으로 빠져나가려 하고 볼트는 당겨집니다. 출구 지름 20 mm, 유량 5 L/s에서 압력 힘 242 N이 운동량 증가분 67 N보다 커서 고정력 175 N이 필요합니다.'
+  - id: moving-vane-force-scene
+    kind: schematic
+    title: 달아나는 날개가 받는 힘
+    section: 움직이는 검사체적의 운동량
+    figure: f1-moving-vane
+    labels:
+      nozzle: '노즐'
+      theta: 'θ'
+      jet: 'U_1'
+      rel: '상대 속도 U_1 − U_cv'
+      cv: '검사체적'
+      ucv: 'U_cv'
+      vane: '날개'
+    caption: '날개가 달아나면 날개에 닿는 물의 상대 속도도, 닿는 유량도 함께 줄어듭니다. 그래서 힘은 상대 속도의 제곱으로 줄어듭니다.'
   - id: moving-vane-force-plot
     kind: plot
     title: 날개 속도와 받는 힘
@@ -442,6 +460,20 @@ visuals:
         - 100 N
       answer: 2
       explain: '상대 속도가 절반이 되면 날개에 닿는 질량유량도 절반, 유체 1 kg의 운동량 변화도 절반이라 힘은 $\tfrac14$이 됩니다. 꺾는 각 90°에서 날개 속도 10 m/s일 때 100 N으로 읽힙니다.'
+  - id: three-forms-scene
+    kind: schematic
+    title: 물 1 kg이 가질 수 있는 세 가지 역학적 에너지
+    section: 에너지 방정식
+    figure: f1-three-forms
+    labels:
+      kin: '움직임'
+      pot: '높이'
+      pres: '압력'
+      u: 'U'
+      dz: 'Δz'
+      dp: 'ΔP'
+      mass: '같은 물 1 kg: U²/2, gΔz, ΔP/ρ (모두 J/kg)'
+    caption: '같은 물 1 kg에 속도를 주거나, 들어 올리거나, 압력을 올리는 일은 모두 J/kg라는 같은 자로 잴 수 있습니다.'
   - id: enthalpy-split
     kind: schematic
     figure: bar-split
@@ -469,14 +501,6 @@ visuals:
       - {label: 'ΔP/ρ', expr: 'dP * 1000 / rho', unit: J/kg}
       - {label: '같은 에너지의 속도 √(2ΔP/ρ)', expr: 'sqrt(2 * dP * 1000 / rho)', unit: m/s}
       - {label: '같은 에너지의 높이 ΔP/ρg', expr: 'dP * 1000 / (rho * g)', unit: m}
-    predict:
-      q: '물의 압력을 100 kPa(약 1기압) 올리는 데 드는 역학적 에너지로 같은 물을 얼마나 높이 들어 올릴 수 있을까요?'
-      options:
-        - 약 1 m
-        - 약 10 m
-        - 약 100 m
-      answer: 1
-      explain: '$\Delta P/\rho = 100\ \text{J/kg}$이고 $g\Delta z$가 이와 같으려면 $\Delta z = \Delta P/\rho g \approx 10.2\ \text{m}$입니다. 그래프에서 압력 항의 수평선이 10 m 높이의 점선과 거의 겹치고, 속도로는 약 14.1 m/s에 해당합니다.'
   - id: energy-line-figure
     kind: schematic
     figure: energy-line
@@ -505,14 +529,6 @@ visuals:
       - {label: 'H = 5 m일 때 실제 속도', expr: 'sqrt(2 * g * max(5 - hL, 0))', unit: m/s}
       - {label: 'H = 5 m일 때 손실 없는 속도', expr: 'sqrt(2 * g * 5)', unit: m/s}
       - {label: '속도비(실제/이상)', expr: 'sqrt(max(5 - hL, 0) / 5)'}
-    predict:
-      q: '수면이 출구보다 5 m 높은데 관에서 손실수두 1 m(가진 수두의 20 %)를 잃습니다. 출구 속도는 손실이 없을 때보다 얼마나 줄어들까요?'
-      options:
-        - 약 10 %
-        - 20 %
-        - 약 40 %
-      answer: 0
-      explain: '출구의 속도수두가 $5 - 1 = 4\ \text{m}$이므로 속도는 $\sqrt{4/5} \approx 0.89$배, 곧 약 11 % 줄어듭니다. 그래프에서 9.90 m/s가 8.86 m/s로 읽힙니다. 에너지는 20 % 잃어도 속도는 그 제곱근만큼만 줄어듭니다.'
   - id: cv-analysis-steps
     kind: flow
     title: 검사체적 해석 절차

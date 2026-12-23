@@ -524,6 +524,21 @@ visuals:
       qin: 'q_H'
       qout: 'q_L'
     caption: '이상 사이클에서는 2–3 곡선 아래 면적이 받은 열 $q_H$, 4–1 선 아래 면적이 버린 열 $q_L$이고, 사이클이 둘러싼 면적이 순일입니다. 1 → 2는 펌프 일이 작아 선도에서 거의 한 점으로 보입니다.'
+  - id: rankine-plant-scene
+    kind: schematic
+    section: 압력과 온도가 랭킨 사이클에 미치는 영향
+    title: '랭킨 사이클 발전소의 네 장치'
+    figure: power-plant
+    labels:
+      boiler: '보일러 (압력·과열 ↑)'
+      turbine: '터빈'
+      condenser: '응축기 (압력 ↓)'
+      pump: '펌프'
+      qh: 'q_H'
+      wt: 'w_T'
+      ql: 'q_L'
+      wp: 'w_P'
+    caption: '효율을 바꾸는 손잡이는 보일러 쪽(압력·과열 온도)과 응축기 쪽(응축 압력) 두 군데입니다.'
   - id: rankine-improve-steps
     kind: flow
     section: 압력과 온도가 랭킨 사이클에 미치는 영향
@@ -539,6 +554,18 @@ visuals:
         text: '고압 + 건도 확보'
       - title: 재생
         text: '급수 예열, $\bar T_H$ ↑'
+  - id: actual-turbine-scene
+    kind: schematic
+    section: 실제 사이클과 열병합
+    title: '실제 터빈: 같은 압력까지 내려가도 일이 줄어듦'
+    figure: t2-turbine
+    labels:
+      device: '증기 터빈'
+      in: '입구 3: 보일러 출구'
+      out: '출구 4: 응축 압력'
+      w: 'w_T'
+      note: '실제 장치: 마찰·열손실·압력 강하'
+    caption: '실제 사이클에서는 터빈·펌프의 비가역성과 배관의 압력 강하·열손실 때문에 같은 조건에서도 일이 줄어듭니다.'
   - id: rankine-turbine-hs
     kind: schematic
     section: 실제 사이클과 열병합
@@ -580,19 +607,25 @@ visuals:
       qin: 'q_L'
       qout: 'q_H'
     caption: '4–1 선 아래 면적이 증발기에서 흡수한 열 $q_L$입니다. 3 → 4 교축은 비가역 과정이라 엔트로피가 늘어나며, 선도에는 경로가 아니라 처음과 끝을 잇는 점선으로 나타냅니다.'
+  - id: pump-vs-comp-scene
+    kind: schematic
+    section: 동력 시스템과 사이클
+    title: '물을 액체로 올릴 때와 증기로 올릴 때'
+    figure: t2-pump-compressor
+    labels:
+      pump: '펌프'
+      pumpIn: '10 kPa 포화액'
+      comp: '압축기'
+      compIn: '10 kPa 포화증기'
+      w1: 'w_P'
+      w2: 'w_C'
+      same: '같은 출구 압력까지 올림'
+    caption: '증기 동력 사이클은 증기를 응축기에서 액체로 바꾼 뒤 펌프로 올립니다. 증기 그대로 압축기로 올리면 일이 얼마나 더 드는지 그래프로 견줍니다.'
   - id: pump-vs-compress-plot
     kind: plot
     section: 동력 시스템과 사이클
     title: 액체로 올릴 때와 증기로 올릴 때의 압축 일
     caption: '10 kPa의 물을 같은 압력까지 올리는 데 드는 일을 포화액(펌프)과 포화증기(압축기, 이상기체 근사)로 견줍니다. 세로축이 로그 눈금이라 두 선의 간격이 곧 수백~수만 배의 차이이며, 증기 동력 사이클이 응축시킨 뒤에 압축하는 까닭입니다.'
-    predict:
-      q: '$10\ \text{kPa}$의 물을 $2\ \text{MPa}$까지 올릴 때, 응축시키지 않고 증기 그대로 압축하면 액체를 펌프로 올릴 때보다 일이 얼마나 더 들까요?'
-      options:
-        - '두세 배'
-        - '수십 배'
-        - '수백 배 이상'
-      answer: 2
-      explain: '가역 축일은 $\int v\,dP$라서 비체적이 만 배 넘게 큰 증기는 같은 압력차에도 일이 훨씬 많이 듭니다. $2\ \text{MPa}$에서 액체는 약 $2.0\ \text{kJ/kg}$, 증기는 약 $1523\ \text{kJ/kg}$으로 760배쯤 차이 납니다.'
     x: {label: 출구 압력 P_2 (kPa), min: 20, max: 10000, log: true}
     y: {label: 압축 일 (kJ/kg), min: 0.005, max: 5000, log: true}
     curves:
@@ -622,6 +655,25 @@ visuals:
     readouts:
       - {label: 'T̄_H = 457.8 K (예제 9-1)', expr: '1 - (Tc + 273.15)/457.8'}
       - {label: 'T̄_H = 493.1 K (예제 9-2)', expr: '1 - (Tc + 273.15)/493.1'}
+  - id: reheat-plant
+    kind: schematic
+    section: 재열 사이클
+    title: '재열 사이클의 장치 구성'
+    figure: t2-reheat-plant
+    labels:
+      boiler: '보일러'
+      reheater: '재열기'
+      hp: '고압'
+      lp: '저압 터빈'
+      condenser: '응축기'
+      pump: '펌프'
+      qh: 'q_H'
+      qr: '재열'
+      whp: 'w'
+      wlp: 'w'
+      ql: 'q_L'
+      wp: 'w_P'
+    caption: '고압 터빈에서 나온 증기(4)를 보일러로 돌려보내 다시 데운 뒤(5) 저압 터빈에서 마저 팽창시킵니다. 그래프는 저압 터빈 출구(6)의 건도입니다.'
   - id: reheat-quality-plot
     kind: plot
     section: 재열 사이클
@@ -644,6 +696,23 @@ visuals:
       - {label: 권장 하한 0.9, expr: '0.9 + 0*x', dash: true}
     readouts:
       - {label: 재열 뒤 저압 터빈 출구 건도, expr: 'min(1, (7.46235 - 0.471012*log(Pr) - 0.00446431*log(Pr)^2 - 0.0114356*log(Pr)^3 - 0.6492)/7.501)'}
+  - id: regen-plant
+    kind: schematic
+    section: 재생 사이클과 급수가열기
+    title: '개방형 급수가열기 하나인 재생 사이클'
+    figure: t2-regen-plant
+    labels:
+      boiler: '보일러'
+      turbine: '터빈'
+      fwh: '급수가열기'
+      condenser: '응축기'
+      p1: '펌프 1'
+      p2: '펌프 2'
+      qh: 'q_H'
+      wt: 'w_T'
+      ql: 'q_L'
+      bleed: '추기 y'
+    caption: '터빈 중간에서 뽑은 증기(6)가 급수가열기에서 급수(2)와 섞여 포화액(3)이 됩니다. 그래프의 가로축이 이 급수가열기의 압력입니다.'
   - id: regen-pressure-plot
     kind: plot
     section: 재생 사이클과 급수가열기
@@ -667,31 +736,30 @@ visuals:
     section: 재생 사이클과 급수가열기
     title: 급수가열기 압력과 추기 분율
     caption: '가열기 압력이 높을수록 급수를 더 높은 포화 온도까지 데워야 하므로 추기 분율 $y$가 커집니다. $400\ \text{kPa}$에서 예제 9-4의 $y \approx 0.165$를 읽을 수 있습니다.'
-    predict:
-      q: '급수가열기 압력을 $400\ \text{kPa}$에서 $2\ \text{MPa}$로 올리면 추기 분율 $y$는 어떻게 될까요?'
-      options:
-        - '커진다'
-        - '줄어든다'
-        - '거의 그대로이다'
-      answer: 0
-      explain: '추기 증기의 엔탈피가 높아지는 것보다, 급수를 더 높은 포화 온도까지 데우는 데 필요한 열이 더 빠르게 늘어납니다. $y$는 $400\ \text{kPa}$의 약 0.165에서 $2\ \text{MPa}$의 약 0.25로 커집니다.'
     x: {label: 급수가열기(추기) 압력 (kPa), min: 12, max: 3900, log: true}
     y: {label: 추기 분율 y, min: 0, max: 0.32}
     curves:
       - {label: 'y = (h_3 − h_2) / (h_6 − h_2)', expr: '((-47.4168 + 125.598*log(x) - 13.7043*log(x)^2 + 1.81245*log(x)^3) - (191.8 + 0.00101*(x - 10)))/((1811.41 + 165.839*log(x) - 13.1636*log(x)^2 + 1.63066*log(x)^3) - (191.8 + 0.00101*(x - 10)))'}
+  - id: vcr-actual-loop
+    kind: schematic
+    section: 냉매와 실제 냉동 사이클
+    title: '실제 증기압축 냉동 사이클의 네 장치'
+    figure: cycle-loop
+    labels:
+      mode: 'refrig'
+      left: '압축기 (효율 η_C)'
+      top: '응축기'
+      right: '팽창밸브'
+      bottom: '증발기'
+      topQ: 'q_H'
+      bottomQ: 'q_L'
+      leftW: 'w_C'
+    caption: '그래프의 두 손잡이는 압축기 효율과 응축기 출구의 과냉 정도입니다. 과냉하면 팽창밸브로 들어가는 액체(3)가 더 차가워집니다.'
   - id: vcr-actual-plot
     kind: plot
     section: 냉매와 실제 냉동 사이클
     title: 압축기 효율·과냉과 성능계수
     caption: '예제 9-6의 사이클(증발 $-20\ {}^\circ\text{C}$, 응축 $40\ {}^\circ\text{C}$)에서 압축기 효율이 떨어지면 성능계수가 그에 비례해 낮아지고, 응축기 출구를 과냉하면 $q_L$이 늘어 선 전체가 올라갑니다. 과냉 0 K, 효율 0.8에서 예제의 $\beta \approx 2.45$가 됩니다.'
-    predict:
-      q: '압축기는 그대로 두고 응축기 출구의 액체를 포화 온도보다 5 K 더 식혀(과냉) 팽창밸브로 보내면 성능계수는 어떻게 될까요?'
-      options:
-        - '변하지 않는다'
-        - '낮아진다'
-        - '높아진다'
-      answer: 2
-      explain: '과냉하면 $h_4 = h_3$이 낮아져 증발기에서 흡수하는 열 $q_L$이 늘어나는데 압축기 일은 그대로입니다. 압축기 효율 0.8에서 성능계수가 2.45에서 약 2.59로 오릅니다.'
     x: {label: 압축기 등엔트로피 효율 η_C, min: 0.5, max: 1}
     y: {label: 성능계수 β, min: 1, max: 4.5}
     param: {name: dT, label: 응축기 출구 과냉도, min: 0, max: 10, step: 1, value: 0, unit: K}
@@ -703,19 +771,24 @@ visuals:
     readouts:
       - {label: 'η_C = 0.8일 때 β', expr: '0.8*(qL + cL*dT)/wCs'}
       - {label: '흡수열 q_L', expr: 'qL + cL*dT', unit: kJ/kg}
+  - id: heat-pump-outdoor-scene
+    kind: schematic
+    section: 공학적 응용
+    title: '바깥 공기에서 열을 끌어오는 열펌프 난방'
+    figure: heat-pump
+    labels:
+      hot: '실내 (응축 45 °C)'
+      cold: '바깥 공기'
+      device: '열펌프'
+      qh: '난방 Q_H'
+      ql: 'Q_L'
+      w: '전기 W'
+    caption: '바깥이 추울수록 열을 끌어올리는 온도차가 커집니다. 그래프는 바깥 기온에 따라 성능계수가 어떻게 변하는지 보여 줍니다.'
   - id: heat-pump-outdoor-plot
     kind: plot
     section: 공학적 응용
     title: 바깥 기온과 열펌프 난방의 성능계수
     caption: '바깥 기온이 내려가면 증발 온도와 응축 온도의 차가 벌어져 난방 성능계수가 떨어지지만, 전기 히터의 1보다는 여전히 큽니다. 증발 온도는 바깥 기온보다 10 K 낮고 실제 기기는 카르노 값의 절반이라고 가정한 어림 곡선입니다.'
-    predict:
-      q: '바깥 기온이 $-15\ {}^\circ\text{C}$까지 내려간 날, 응축 온도 $45\ {}^\circ\text{C}$로 돌리는 열펌프의 난방 성능계수는 전기 히터(1)와 견주어 어떨까요?'
-      options:
-        - '1보다 작아진다'
-        - '1과 거의 같아진다'
-        - '여전히 2를 넘는다'
-      answer: 2
-      explain: '온도 차가 벌어져 성능계수가 떨어지기는 해도, 열펌프는 넣은 일에 바깥에서 퍼 온 열을 더해 내보내므로 1 아래로 내려가지 않습니다. 이 어림 곡선에서는 $0\ {}^\circ\text{C}$의 약 2.9에서 $-15\ {}^\circ\text{C}$의 약 2.3으로 줄어듭니다.'
     x: {label: 바깥 기온 (°C), min: -20, max: 15}
     y: {label: 난방 성능계수 β′, min: 0, max: 11}
     param: {name: Tc, label: 응축 온도, min: 35, max: 60, step: 1, value: 45, unit: '°C'}

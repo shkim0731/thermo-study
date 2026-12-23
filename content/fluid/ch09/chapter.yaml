@@ -269,14 +269,6 @@ visuals:
     kind: plot
     title: 면의 방향과 항력에 대한 몫
     section: 외부 유동과 물체가 받는 힘
-    predict:
-      q: '흐름과 나란히 놓인 면($\theta = 90^\circ$)에서 항력을 만드는 응력은 무엇일까요?'
-      options:
-        - 압력만
-        - 전단응력만
-        - 압력과 전단응력이 반반
-      answer: 1
-      explain: '압력은 면에 수직으로만 밀기 때문에 흐름과 나란한 면에서는 흐름 방향 성분 $P\cos\theta$가 0이 됩니다. 그래프의 오른쪽 끝에서 압력의 몫은 0이고 전단응력의 몫 $\tau_w\sin\theta$만 남습니다.'
     caption: '표면 요소 하나가 항력에 보태는 양 $P\cos\theta + \tau_w\sin\theta$를 압력 $P$를 1로 놓고 그렸습니다. 흐름을 마주 보는 면에서는 압력이, 흐름과 나란한 면에서는 전단응력이 항력을 만듭니다. 수직 평판의 항력이 거의 압력이고 나란한 평판의 항력이 모두 마찰인 까닭입니다.'
     x: {label: '면의 각 θ (°) — 0: 흐름을 마주 봄, 90: 흐름과 나란함', min: 0, max: 90}
     y: {label: 항력 방향 성분 (P = 1), min: 0, max: 1.2}
@@ -289,18 +281,20 @@ visuals:
       - {label: 'θ = 0°에서 합 (압력만)', expr: '1'}
       - {label: 'θ = 90°에서 합 (전단응력만)', expr: 'r'}
 
+  - id: car-drag-scene
+    kind: schematic
+    section: 항력계수와 양력계수
+    title: 달리는 자동차의 항력
+    figure: f2-car-drag
+    labels:
+      u: 'U_∞'
+      fd: '항력 F_D'
+      area: '정면 면적 A'
+    caption: '자동차 앞으로 공기가 $U_\infty$로 다가와 흐름 방향의 항력 $F_D$를 만듭니다. 항력계수 식의 기준 면적은 정면에서 본 넓이 $A$입니다.'
   - id: drag-speed-plot
     kind: plot
     title: 속도와 항력
     section: 항력계수와 양력계수
-    predict:
-      q: '자동차의 속도가 15 m/s에서 30 m/s로 두 배가 되면 공기 항력은 몇 배가 될까요? ($C_D$는 일정)'
-      options:
-        - 2배
-        - 4배
-        - 8배
-      answer: 1
-      explain: '$F_D = \tfrac12\rho U_\infty^2 A\,C_D$라서 항력은 속도의 제곱에 비례해 4배가 됩니다. $C_D = 0.3$이면 89 N이 356 N으로 늘고, 항력을 이기는 동력 $F_D U_\infty$는 1.3 kW에서 10.7 kW로 8배가 됩니다.'
     caption: '정면 면적 $A = 2.2\ \text{m}^2$인 자동차가 공기($\rho = 1.2\ \text{kg/m}^3$) 속을 달릴 때의 항력입니다. 항력계수를 바꾸면 곡선 전체가 같은 비율로 오르내립니다.'
     x: {label: 속도 U_∞ (m/s), min: 0, max: 50}
     y: {label: 항력 F_D (N), min: 0, max: 2000}
@@ -313,18 +307,22 @@ visuals:
       - {label: '30 m/s일 때 F_D', expr: '0.5*rho*30^2*A*Cd', unit: N}
       - {label: '30 m/s일 때 동력 F_D·U_∞', expr: '0.5*rho*30^3*A*Cd/1000', unit: kW}
 
+  - id: plate-regimes-scene
+    kind: schematic
+    section: 레이놀즈 수와 유동 모습
+    title: 평판 둘레에서 점성이 미치는 범위
+    figure: f2-plate-regimes
+    labels:
+      low: '작은 Re_L'
+      high: '큰 Re_L'
+      u: 'U_∞'
+      l: 'L'
+      viscous: '점성 영역(경계층)'
+    caption: '흐름과 나란한 평판 둘레에서 점성의 영향이 미치는 영역(회색)입니다. 레이놀즈 수가 작으면 판 길이만큼 넓게 퍼지고, 크면 판에 붙은 얇은 경계층으로 줄어듭니다.'
   - id: viscous-region-plot
     kind: plot
     title: 레이놀즈 수와 점성 영역의 두께
     section: 레이놀즈 수와 유동 모습
-    predict:
-      q: '평판의 레이놀즈 수 $Re_L$이 100배 커지면, 판 길이에 대한 경계층 두께의 비 $\delta/L$은 어떻게 될까요? (층류)'
-      options:
-        - '1/100로 줄어든다'
-        - '1/10로 줄어든다'
-        - 변하지 않는다
-      answer: 1
-      explain: '층류 평판 끝에서 $\delta/L = 5/\sqrt{Re_L}$이므로 $Re_L$이 100배가 되면 $1/10$이 됩니다. 그래프에서 $Re_L = 10^2$일 때 0.5이던 값이 $10^4$에서는 0.05입니다.'
     caption: '흐름과 나란한 평판 끝에서 경계층 두께를 판 길이로 나눈 값입니다. $Re_L$이 작으면 점성의 영향이 판 길이만큼 멀리 퍼지고, 클수록 판에 붙은 얇은 층으로 줄어듭니다. 층류가 유지되는 $Re_L \le 5\times10^5$ 범위만 그렸습니다.'
     x: {label: 평판의 레이놀즈 수 Re_L, min: 100, max: 500000, log: true}
     y: {label: 상대 두께 δ/L, min: 0.005, max: 1, log: true}
@@ -374,18 +372,22 @@ visuals:
       - {label: 'x = 0.1 m에서 Re_x', expr: 'U*0.1/nu'}
       - {label: '천이 위치 x_cr', expr: '500000*nu/U', unit: m}
 
+  - id: bl-station-scene
+    kind: schematic
+    section: 블라시우스 해
+    title: 두 위치에서 본 층류 경계층
+    figure: f2-bl-station
+    labels:
+      u: 'U_∞'
+      x1: 'x'
+      x2: '4x'
+      y: 'y'
+      delta: 'δ ∝ √x'
+    caption: '평판 앞전에서 $x$와 $4x$ 떨어진 두 곳의 층류 속도 분포입니다. 모양은 같고 높이만 2배로 늘어나며, 그래프는 한 위치에서 벽으로부터의 높이 $y$에 따른 속도입니다.'
   - id: blasius-profile-plot
     kind: plot
     title: 블라시우스 속도 분포
     section: 블라시우스 해
-    predict:
-      q: '앞전에서 0.2 m인 곳과 그보다 4배 먼 0.8 m인 곳의 속도 분포를 비교하면 어떨까요?'
-      options:
-        - 모양은 같고 높이 방향으로 2배 늘어난다
-        - 모양은 같고 높이 방향으로 4배 늘어난다
-        - 분포의 모양 자체가 달라진다
-      answer: 0
-      explain: '속도 분포는 $\eta = y\sqrt{U_\infty/\nu x}$ 하나의 함수라서 모양이 같고, 높이는 $\sqrt{x}$에 비례해 늘어납니다. 경계층 두께는 0.2 m에서 3.87 mm, 0.8 m에서 7.75 mm로 2배입니다.'
     caption: '공기가 $U_\infty = 5\ \text{m/s}$로 흐르는 평판의 한 위치에서 벽으로부터의 높이에 따른 속도입니다. 위치를 옮기면 곡선이 가로로 늘어나기만 합니다. 점선은 벽에서의 접선으로, 그 기울기 $f''''(0) = 0.332$가 마찰을 정합니다. 곡선은 블라시우스 수치해에 맞춘 근사식으로 그렸습니다.'
     x: {label: 벽에서의 높이 y (mm), min: 0, max: 12}
     y: {label: 속도비 u/U_∞, min: 0, max: 1.1}
@@ -399,6 +401,17 @@ visuals:
       - {label: 'y = 1 mm의 η', expr: '0.001*sqrt(U/(nu*xp))'}
       - {label: 'y = 1 mm에서 u/U_∞', expr: 'tanh(a*(0.001*sqrt(U/(nu*xp))) + b*(0.001*sqrt(U/(nu*xp)))^3 - c*(0.001*sqrt(U/(nu*xp)))^4)'}
 
+  - id: plate-shear-scene
+    kind: schematic
+    section: 평판의 마찰항력
+    title: 평판을 따라 줄어드는 벽면 전단응력
+    figure: f2-plate-shear
+    labels:
+      u: 'U_∞'
+      tau: '벽면 전단응력 τ_w'
+      fd: '마찰항력 F_D,f'
+      l: '판 길이 L'
+    caption: '평판 표면의 전단응력은 경계층이 얇은 앞쪽에서 크고 하류로 갈수록 작아집니다. 이를 판 전체에 더한 값이 마찰항력입니다.'
   - id: plate-friction-length-plot
     kind: plot
     title: 판 길이와 마찰항력
@@ -428,14 +441,6 @@ visuals:
     kind: plot
     title: 평판의 마찰항력계수와 레이놀즈 수
     section: 평판의 마찰항력
-    predict:
-      q: '$Re_L = 10^6$인 매끈한 평판에서 경계층이 처음부터 난류라면, 끝까지 층류일 때보다 마찰항력계수는 어떨까요?'
-      options:
-        - 거의 같다
-        - 3배 넘게 크다
-        - 오히려 작다
-      answer: 1
-      explain: '난류는 섞임 때문에 벽 근처의 속도 기울기가 훨씬 큽니다. $Re_L = 10^6$에서 층류 식은 0.00133, 난류 식은 0.00447로 약 3.4배입니다.'
     caption: '두 축 모두 로그 눈금입니다. 층류 곡선은 기울기 $-1/2$의 직선이고, 난류 곡선은 그보다 위에 있으며 더 천천히 내려갑니다. 점선은 앞부분이 층류이고 $Re_x = 5\times10^5$에서 난류로 바뀌는 판의 값입니다.'
     x: {label: 평판의 레이놀즈 수 Re_L, min: 10000, max: 1000000000, log: true}
     y: {label: 마찰항력계수 C_D,f, min: 0.001, max: 0.02, log: true}
@@ -484,6 +489,17 @@ visuals:
       - {label: '모형의 압력항력계수 C_D,p', expr: '(8/3)*((1 - cb)/4)^1.5'}
       - {label: '모형의 박리각', expr: 'asin(sqrt((1 - cb)/4))*180/pi', unit: '°'}
 
+  - id: three-bodies-scene
+    kind: schematic
+    section: 물체 모양·Re와 항력계수
+    title: 세 물체의 흐름과 후류
+    figure: f2-three-bodies
+    labels:
+      normal: '수직 평판'
+      cyl: '원기둥'
+      parallel: '나란한 평판'
+      u: 'U'
+    caption: '수직 평판은 모서리에서 흐름이 떨어져 넓은 후류(회색)를 남기고, 원기둥은 레이놀즈 수에 따라 박리 위치가 달라지며, 나란한 평판은 얇은 경계층의 마찰만 받습니다. 그래프는 이 세 물체의 항력계수입니다.'
   - id: cd-reynolds-plot
     kind: plot
     title: 물체 모양·레이놀즈 수와 항력계수
@@ -525,6 +541,19 @@ visuals:
         text: '$F_D = \tfrac12\rho U_\infty^2 A\,C_D$, $\dot W = F_D U_\infty$'
     caption: 속도장을 직접 풀지 않고도 계수 하나로 힘을 얻는 것이 공학의 길입니다. 계수가 어떤 레이놀즈 수 범위와 어떤 기준 면적에서 정해진 값인지가 계산의 절반입니다.
 
+  - id: airfoil-alpha-scene
+    kind: schematic
+    section: 양력과 날개
+    title: 받음각과 날개의 휨
+    figure: f2-airfoil-alpha
+    labels:
+      sym: '대칭 날개: 받음각 α'
+      camber: '휜 날개: 받음각 0°'
+      u: 'U_∞'
+      alpha: 'α'
+      chord: '시위선'
+      lift: '양력 F_L'
+    caption: '받음각 $\alpha$는 다가오는 흐름과 시위선 사이의 각입니다. 대칭 날개는 받음각이 있어야 양력이 생기고, 휜 날개는 받음각 0°에서도 위아래 흐름이 달라 양력이 생깁니다.'
   - id: lift-alpha-plot
     kind: plot
     title: 받음각과 양력계수

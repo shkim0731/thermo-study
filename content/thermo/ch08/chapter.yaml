@@ -445,6 +445,18 @@ visuals:
       q: '열 Q와 함께 전달'
       balance: 'ΔX = 전달된 엑서지 − 파괴된 엑서지'
     caption: 엔트로피 수지와 같은 틀이지만 부호가 반대입니다. 엔트로피는 계 안에서 생성되고, 엑서지는 계 안에서 파괴됩니다. 일과 질량이 드나들면 그 엑서지도 전달 항에 더합니다.
+  - id: exergy-turbine-scene
+    kind: schematic
+    section: 제2법칙 효율
+    title: '단열 터빈: 내놓는 일과 잃는 엑서지'
+    figure: t2-turbine
+    labels:
+      device: '단열 터빈'
+      in: '입구 1: 유동 엑서지 ψ_1'
+      out: '출구 2: ψ_2'
+      w: '실제 일 w'
+      note: '제2법칙 효율 = 실제 일 ÷ 줄어든 엑서지'
+    caption: '증기가 터빈을 지나며 잃은 엑서지 가운데 얼마가 실제 일로 나왔는지를 견주는 것이 제2법칙 효율입니다.'
   - id: exergy-turbine-hs
     kind: schematic
     section: 제2법칙 효율
@@ -473,6 +485,19 @@ visuals:
         text: '$X_{dest} = T_0S_{gen}$'
       - title: 가역 일 · 효율
         text: '$W_{rev} = W + X_{dest}$, $\eta_{II}$'
+  - id: exergy-body-engine
+    kind: schematic
+    section: 엑서지와 주위
+    title: '뜨거운 물체와 주위 사이에서 일을 뽑아내기'
+    figure: heat-engine
+    labels:
+      hot: '물체 (온도 T)'
+      cold: '주위 T_0'
+      device: '가역 기관'
+      qh: 'δQ'
+      ql: 'δQ_0'
+      w: '최대 일 = 엑서지'
+    caption: '물체가 주위 온도가 될 때까지 가역 기관을 돌려 뽑을 수 있는 일이 엑서지입니다. 물체가 주위보다 차가우면 열의 방향만 바뀝니다.'
   - id: exergy-dead-state-plot
     kind: plot
     title: 사장 상태에서 멀어질수록 커지는 엑서지
@@ -496,6 +521,18 @@ visuals:
     readouts:
       - {label: '600 K 물체의 주위 기준 에너지', expr: 'C * (600 - T0)', unit: kJ/kg}
       - {label: '600 K 물체의 엑서지', expr: 'C * ((600 - T0) - T0 * log(600 / T0))', unit: kJ/kg}
+  - id: exergy-tank-stream
+    kind: schematic
+    section: 유동 엑서지와 비유동 엑서지
+    title: '용기에 갇힌 공기와 관을 흐르는 공기'
+    figure: t2-tank-stream
+    labels:
+      tank: '밀폐 용기 속 공기'
+      tankNote: '비유동 엑서지 φ'
+      stream: '관을 흐르는 공기'
+      streamNote: '유동 엑서지 ψ (밀어 넣는 유동일 Pv 포함)'
+      surr: '주위 P_0, T_0'
+    caption: '같은 상태의 공기라도 용기에 갇혀 있는지, 관을 따라 흘러 들어오는지에 따라 엑서지의 정의가 다릅니다.'
   - id: exergy-flow-nonflow-plot
     kind: plot
     title: 압력에 따른 유동 엑서지 ψ와 비유동 엑서지 φ
@@ -521,6 +558,19 @@ visuals:
       - {label: 'P/P₀ = 10일 때 ψ', expr: 'R * T0 * log(10)', unit: kJ/kg}
       - {label: 'P/P₀ = 10일 때 φ (예제 8-4)', expr: 'R * T0 * (log(10) + 0.1 - 1)', unit: kJ/kg}
       - {label: 'P/P₀ = 0.2일 때 φ', expr: 'R * T0 * (log(0.2) + 5 - 1)', unit: kJ/kg}
+  - id: exergy-transfer-scene
+    kind: schematic
+    section: 엑서지 전달
+    title: '경계를 넘는 열과 일'
+    figure: energy-balance
+    labels:
+      system: '계 (주위 T_0)'
+      de: '엑서지 변화'
+      q: '열 Q'
+      qNote: '경계 온도 T'
+      w: '일 W'
+      wNote: '전부 엑서지'
+    caption: '일은 넘어가는 양 전부가 엑서지이고, 열은 넘어가는 경계의 온도 $T$에 따라 실린 엑서지가 다릅니다.'
   - id: exergy-transfer-fraction-plot
     kind: plot
     title: 전달되는 에너지 1 kJ에 실린 엑서지
@@ -544,19 +594,22 @@ visuals:
       - {label: '500 K에서 넘는 열', expr: '1 - T0 / 500'}
       - {label: '1000 K에서 넘는 열', expr: '1 - T0 / 1000'}
       - {label: '1500 K에서 넘는 열', expr: '1 - T0 / 1500'}
+  - id: exergy-boiler-scene
+    kind: schematic
+    section: 공학적 응용
+    title: '연소 가스에서 증기로 넘어가는 열'
+    figure: t2-heat-flow
+    labels:
+      hot: '열원 T_H (연소 가스)'
+      cold: '받는 유체 T_L (증기)'
+      q: '열 1 kJ'
+      wall: '관 벽: 에너지는 그대로, 엑서지는 일부 파괴'
+    caption: '보일러처럼 뜨거운 가스의 열이 훨씬 차가운 유체로 넘어가는 상황입니다. 그래프는 이때 열에 실린 엑서지가 얼마나 사라지는지 보여 줍니다.'
   - id: exergy-heat-transfer-loss-plot
     kind: plot
     title: 온도차 열전달이 파괴하는 엑서지
     section: 공학적 응용
     caption: '온도 $T_H$의 열원에서 온도 $T_L$의 유체로 열 1 kJ이 넘어갈 때의 엑서지입니다($T_0 = 300\ \text{K}$). 받는 쪽 온도가 열원에 가까울수록 파괴가 줄어듭니다. 연소 가스와 증기의 온도차가 큰 보일러에서 파괴가 큰 이유이고, 재열·재생으로 열을 받는 평균 온도를 높이는 까닭입니다.'
-    predict:
-      q: '$1500\ \text{K}$ 열원의 열 1 kJ이 $600\ \text{K}$ 유체로 손실 없이 모두 전달됩니다. 열원이 내준 엑서지 가운데 얼마나 파괴될까요?'
-      options:
-        - 3분의 1 넘게 파괴된다
-        - 10분의 1쯤 파괴된다
-        - 파괴되지 않는다
-      answer: 0
-      explain: '에너지는 1 kJ 그대로 넘어가지만 온도가 낮아진 만큼 일로 바꿀 수 있는 몫이 줄어듭니다. 그래프에서 열원이 내준 엑서지 $0.80\ \text{kJ}$ 가운데 $0.30\ \text{kJ}$이 파괴되고 $0.50\ \text{kJ}$만 남습니다.'
     x: {label: 열을 받는 쪽 온도 T_L (K), min: 300, max: 2000}
     y: {label: 열 1 kJ당 엑서지 (kJ), min: 0, max: 1}
     param: {name: Th, label: 열원 온도 T_H, min: 600, max: 2000, step: 50, value: 1500, unit: K}
@@ -568,19 +621,24 @@ visuals:
     readouts:
       - {label: 'T_L = 600 K일 때 파괴', expr: 'T0 * (1 / 600 - 1 / Th)', unit: kJ}
       - {label: '열원이 내준 엑서지', expr: '1 - T0 / Th', unit: kJ}
+  - id: exergy-heating-scene
+    kind: schematic
+    section: 공학적 응용
+    title: '열펌프로 실내 난방하기'
+    figure: heat-pump
+    labels:
+      hot: '실내 295 K'
+      cold: '바깥 T_0'
+      device: '열펌프'
+      qh: '난방 열 Q_H'
+      ql: 'Q_L'
+      w: '전기 W'
+    caption: '열펌프는 전기 일로 바깥의 열을 끌어와 실내에 넣습니다. 전기 히터는 이 그림에서 $Q_L = 0$인 경우입니다.'
   - id: exergy-heating-eta2-plot
     kind: plot
     title: 전기 난방과 열펌프의 제2법칙 효율
     section: 공학적 응용
     caption: '실내를 $295\ \text{K}$($22\ {}^\circ\text{C}$)로 유지할 때의 $\eta_{II}$입니다. 전기 히터는 에너지 효율이 100 %여도 $\eta_{II} = 1 - T_0/T$가 몇 %에 그치고, 성능계수 $\beta^\prime$인 열펌프는 그 $\beta^\prime$배입니다. 바깥이 추울수록 난방 열의 엑서지가 커져 두 값이 모두 올라갑니다.'
-    predict:
-      q: '바깥이 $273\ \text{K}$일 때 전기를 모두 열로 바꾸는 전기 히터로 실내를 $295\ \text{K}$로 유지합니다. 이 히터의 제2법칙 효율은 어느 정도일까요?'
-      options:
-        - 100 %에 가깝다
-        - 50 % 안팎이다
-        - 10 %에도 못 미친다
-      answer: 2
-      explain: '전기는 전부 엑서지인데 $295\ \text{K}$의 난방 열에 실린 엑서지는 $1 - T_0/T$뿐이라 약 0.075에 그칩니다. 성능계수 3.5인 열펌프는 그 3.5배인 약 0.26이고, 가역 열펌프($\beta^\prime \approx 13.4$)라야 1이 됩니다.'
     x: {label: 바깥 온도 T₀ (K), min: 250, max: 290}
     y: {label: 제2법칙 효율 η_II, min: 0, max: 1}
     param: {name: cop, label: "열펌프 성능계수 β′", min: 2, max: 6, step: 0.5, value: 3.5}

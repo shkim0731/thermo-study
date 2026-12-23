@@ -433,6 +433,20 @@ visuals:
       q: '열 Q̇ → Q̇/T'
       w: '축일 Ẇ (엔트로피 없음)'
     caption: '에너지 수지(4장)와 같은 그림에 엔트로피를 적은 것입니다. 축일은 엔트로피를 실어 나르지 않으므로 엔트로피 식에 나타나지 않습니다.'
+  - id: cv7-pump-vs-comp
+    kind: schematic
+    section: 가역 정상유동의 축일
+    title: '물을 올리는 펌프와 공기를 올리는 압축기'
+    figure: t2-pump-compressor
+    labels:
+      pump: '펌프'
+      pumpIn: '물 (v 작음)'
+      comp: '압축기'
+      compIn: '공기 (v 큼)'
+      w1: 'w = ∫v dP'
+      w2: 'w = ∫v dP'
+      same: '입구 100 kPa, 300 K → 같은 출구 압력'
+    caption: '두 장치 모두 같은 압력 상승을 만들지만, 드나드는 유체의 비체적이 크게 다릅니다. 축일 $-\int v\,dP$가 그 차이를 그대로 따라갑니다.'
   - id: cv7-ts-heat
     kind: schematic
     section: 가역 정상유동의 축일
@@ -444,6 +458,18 @@ visuals:
       path: '가역 과정 i → e'
       area: 'q = ∫T ds'
     caption: '가역 정상유동에서는 $s_{gen} = 0$이므로 $\delta q = T\,ds$입니다. 이 $q$를 에너지 방정식에 넣는 것이 축일 식 유도의 출발점입니다.'
+  - id: cv7-turbine-scene
+    kind: schematic
+    section: 등엔트로피 효율
+    title: '단열 터빈의 입구와 출구'
+    figure: t2-turbine
+    labels:
+      device: '단열 터빈'
+      in: '입구: P_1, T_1'
+      out: '출구: P_2'
+      w: '일 w'
+      note: '실제 터빈: 마찰·난류로 엔트로피 증가'
+    caption: '입구 상태와 출구 압력은 정해져 있고, 터빈 안의 비가역성이 출구 상태와 일을 바꿉니다. 아래 선도는 이 두 상태를 $h$–$s$ 위에 옮긴 것입니다.'
   - id: cv7-isentropic-eff
     kind: schematic
     section: 등엔트로피 효율
@@ -552,6 +578,17 @@ visuals:
         dke: 0
     caption: |
       같은 입구 상태와 같은 출구 압력에서 이상(등엔트로피) 장치와 실제 장치를 번갈아 골라 보세요. 실제 터빈은 일 막대가 짧아지고, 실제 압축기는 일 막대가 길어집니다. 그 차이는 모두 출구 엔탈피에 남습니다.
+  - id: cv7-tank-fill-scene
+    kind: schematic
+    section: 과도 과정
+    title: '공급관에서 진공 탱크 채우기'
+    figure: tank-fill
+    labels:
+      line: '공급관 (P_i, T_i 일정)'
+      valve: '밸브'
+      tank: '단열 탱크: 처음 진공'
+      result: '다 채우면 P_2 = P_i, T_2 = kT_i'
+    caption: '밸브를 열면 공급관의 기체가 단열 탱크로 밀려 들어오고, 압력이 같아질 때까지 채워집니다.'
   - id: cv7-tank-fill-sgen
     kind: plot
     section: 과도 과정
@@ -595,18 +632,22 @@ visuals:
       - {label: '물 펌프 v(P_e − P_i), v = 0.001 m³/kg', expr: '0.001 * (x - 100)'}
       - {label: '공기 등엔트로피 압축 C_p0(T_es − T_i)', expr: '1.004 * 300 * ((x / 100)^(0.4 / 1.4) - 1)'}
       - {label: '공기 등온 압축 RT ln(P_e/P_i)', expr: '0.287 * 300 * log(x / 100)', dash: true}
+  - id: cv7-nozzle-scene
+    kind: schematic
+    section: 베르누이 식과 펌프 일
+    title: '마찰 없이 흐르는 물: 압력·높이·속도'
+    figure: t2-nozzle-rise
+    labels:
+      in: '입구: P_1, U_1 = 2 m/s'
+      out: '출구: P_2, U_2'
+      dz: '높이 차 z_2 − z_1'
+      flow: '물 (비압축성, 마찰 없음)'
+      datum: '기준 높이'
+    caption: '압력이 떨어진 만큼 물은 빨라지거나 높이 올라갑니다. 그래프는 압력 강하와 출구 높이에 따라 출구 속도가 얼마가 되는지 보여 줍니다.'
   - id: cv7-bernoulli-nozzle
     kind: plot
     section: 베르누이 식과 펌프 일
     title: 압력 강하와 물의 출구 속도 (베르누이 식)
-    predict:
-      q: '높이 변화가 없을 때, 압력 강하를 150 kPa에서 300 kPa로 두 배 늘리면 물의 출구 속도는 어떻게 될까요?'
-      options:
-        - '약 1.4배가 된다'
-        - '두 배가 된다'
-        - '네 배가 된다'
-      answer: 0
-      explain: '압력 강하는 운동에너지 $\tfrac12U^2$로 바뀌므로 속도는 압력 강하의 제곱근에 비례합니다. 그림에서 약 $17.4\ \text{m/s}$가 $24.6\ \text{m/s}$로 늘어 1.4배쯤입니다.'
     caption: '물이 $2\ \text{m/s}$로 들어가 마찰 없이 흐를 때의 출구 속도입니다. 압력이 떨어진 만큼 속도가 붙고, 출구가 높아지면 그만큼 위치에너지로 가서 속도가 줄어듭니다. 곡선이 끊긴 구간은 그 높이까지 올라갈 수 없다는 뜻입니다.'
     x: {label: '압력 강하 P_i − P_e (kPa)', min: 0, max: 500}
     y: {label: '출구 속도 U_e (m/s)', min: 0, max: 35}
@@ -618,18 +659,23 @@ visuals:
     readouts:
       - {label: '압력 강하 300 kPa일 때 U_e', expr: 'sqrt(Ui^2 + 2 * v * 300 * 1000 - 2 * g * dz)', unit: m/s}
       - {label: '높이를 올리는 데 드는 g·Δz', expr: 'g * dz', unit: J/kg}
+  - id: cv7-cooled-comp
+    kind: schematic
+    section: 이상기체의 폴리트로픽·등온 축일
+    title: '식히면서 공기를 압축하는 압축기'
+    figure: t2-compressor
+    labels:
+      device: '압축기'
+      in: '1: P_1, 300 K'
+      out: '2: P_2 = 8P_1'
+      w: '축일 w (들어옴)'
+      q: '냉각 q (나감)'
+      cv: '검사체적 (정상유동)'
+    caption: '같은 압력비로 압축하더라도 압축 중에 열을 얼마나 빼내느냐에 따라 경로($n$)와 드는 일이 달라집니다.'
   - id: cv7-poly-pv
     kind: plot
     section: 이상기체의 폴리트로픽·등온 축일
     title: 압축 경로와 P–v 선도
-    predict:
-      q: '압력을 8배로 올릴 때 폴리트로픽 지수 $n$을 1.4에서 1.05로 줄이면(압축 중에 열을 더 많이 빼내면) 출구의 비체적은 어떻게 될까요?'
-      options:
-        - '더 커진다'
-        - '변하지 않는다'
-        - '더 작아진다'
-      answer: 2
-      explain: '열을 빼내면 온도가 덜 올라 같은 압력에서 기체가 더 많이 줄어듭니다. $v_e/v_i$가 0.226에서 0.138로 작아지고, 곡선이 왼쪽으로 붙어 면적(일)도 줄어듭니다.'
     caption: '같은 입구 상태에서 압력을 8배로 올리는 세 가지 가역 경로입니다. 축일의 크기는 곡선과 세로축(P축) 사이의 면적이므로, 곡선이 왼쪽에 있을수록 일이 작습니다. $n$을 1에 가깝게 줄이면 경로가 등온선 쪽으로 붙습니다.'
     x: {label: '비체적비 v/v_i', min: 0.1, max: 1}
     y: {label: '압력비 P/P_i', min: 1, max: 8}
@@ -666,18 +712,22 @@ visuals:
       - {label: '압력비 8: 폴리트로픽', expr: 'n * R / (n - 1) * Ti * (8^((n - 1) / n) - 1)', unit: kJ/kg}
       - {label: '압력비 8: 등온', expr: 'R * Ti * log(8)', unit: kJ/kg}
       - {label: '압력비 8: 등엔트로피', expr: '1.4 * R / 0.4 * Ti * (8^(0.4 / 1.4) - 1)', unit: kJ/kg}
+  - id: cv7-cooler-scene
+    kind: schematic
+    section: 엔트로피 증가의 원리
+    title: '관 속에서 식으며 주위에 열을 주는 공기'
+    figure: t2-cooler
+    labels:
+      in: '입구 500 K'
+      out: '출구 T_e'
+      pipe: '정압 냉각 (정상유동)'
+      q: 'Q̇ → 주위'
+      surr: '주위 온도 T_0'
+    caption: '흐르는 공기는 열을 잃어 엔트로피가 줄고, 그 열을 받은 주위는 엔트로피가 늘어납니다. 그래프는 둘을 따로, 그리고 합쳐서 보여 줍니다.'
   - id: cv7-net-entropy
     kind: plot
     section: 엔트로피 증가의 원리
     title: 식는 공기와 주위의 엔트로피 변화
-    predict:
-      q: '500 K의 공기가 400 K로 식으며 주위에 열을 줍니다. 주위 온도 $T_0$를 250 K에서 350 K로 올리면 공기와 주위를 합친 엔트로피 변화(생성)는 어떻게 될까요?'
-      options:
-        - '작아진다'
-        - '변하지 않는다'
-        - '커진다'
-      answer: 0
-      explain: '공기의 엔트로피 감소는 그대로인데, 같은 열을 더 높은 온도에서 받는 주위의 증가분 $q/T_0$가 줄어듭니다. $T_e = 400\ \text{K}$에서 합은 약 0.178에서 $0.063\ \text{kJ/kg·K}$로 작아지며, 온도차가 줄수록 가역에 가까워집니다.'
     caption: '500 K의 공기가 정상상태로 흐르며 일정한 압력에서 $T_e$까지 식고, 그 열을 온도 $T_0$인 주위가 받습니다. 흐르는 공기의 엔트로피는 줄지만 주위가 더 많이 늘어 합은 항상 0 이상입니다. $T_0$를 공기 온도에 가깝게 올리면 합(엔트로피 생성)이 작아집니다.'
     x: {label: '출구 온도 T_e (K)', min: 350, max: 500}
     y: {label: '공기 1 kg당 엔트로피 변화 (kJ/kg·K)', min: -0.4, max: 0.7}
@@ -692,18 +742,24 @@ visuals:
       - {label: 'T_e = 400 K: 공기', expr: 'cp * log(400 / Ti)', unit: 'kJ/kg·K'}
       - {label: 'T_e = 400 K: 주위', expr: 'cp * (Ti - 400) / T0', unit: 'kJ/kg·K'}
       - {label: 'T_e = 400 K: 합', expr: 'cp * log(400 / Ti) + cp * (Ti - 400) / T0', unit: 'kJ/kg·K'}
+  - id: cv7-two-stage
+    kind: schematic
+    section: 공학적 응용
+    title: '중간냉각을 둔 2단 압축'
+    figure: t2-two-stage
+    labels:
+      c1: '1단'
+      c2: '2단'
+      cooler: '중간 냉각기'
+      w1: 'w_1'
+      w2: 'w_2'
+      q: '300 K까지 냉각'
+      mid: '2–3: 중간 압력 P_x'
+    caption: '1단에서 중간 압력까지 압축한 공기를 300 K로 식힌 뒤 2단에서 마저 압축합니다. 그래프의 가로축이 이 중간 압력입니다.'
   - id: cv7-intercooling
     kind: plot
     section: 공학적 응용
     title: 2단 압축의 중간 압력과 압축 일
-    predict:
-      q: '공기를 100 kPa에서 800 kPa까지 두 단으로 압축하고 사이에서 300 K로 식힙니다. 전체 일이 가장 작아지는 중간 압력은 어디일까요?'
-      options:
-        - '450 kPa(두 압력의 산술 평균)'
-        - '약 283 kPa(두 압력의 기하 평균)'
-        - '어디로 잡아도 같다'
-      answer: 1
-      explain: '두 단의 압력비가 같을 때, 곧 $P_x = \sqrt{P_iP_e} \approx 283\ \text{kPa}$일 때 일이 가장 작습니다. 이때 약 $208\ \text{kJ/kg}$로 1단 압축 $244\ \text{kJ/kg}$보다 줄어듭니다.'
     caption: '공기를 100 kPa, 300 K에서 $P_e$까지 두 단으로 등엔트로피 압축하고, 그 사이에서 300 K로 다시 식힐 때의 전체 일입니다. 중간 압력이 $\sqrt{P_iP_e}$일 때 일이 가장 작고, 1단 압축보다 등온 압축 쪽에 가까워집니다.'
     x: {label: '중간 압력 P_x (kPa)', min: 100, max: 1600}
     y: {label: '전체 압축 일 −w (kJ/kg)', min: 0, max: 400}

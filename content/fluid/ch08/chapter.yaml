@@ -458,18 +458,22 @@ examples:
       원관의 $64$ 대신 $72.9$를 쓰는 만큼 같은 $Re_{D_h}$의 원관보다 마찰계수가 약 14 % 큽니다.
     answer: '$D_h = 32\ \text{mm}$, $Re_{D_h} = 544$(층류), $\Delta P/L \approx 17.8\ \text{Pa/m}$'
 visuals:
+  - id: dye-pipe-scene
+    kind: schematic
+    section: 층류와 난류
+    title: 레이놀즈의 염료 실험
+    figure: f2-dye-pipe
+    labels:
+      laminar: '층류'
+      transition: '천이'
+      turbulent: '난류'
+      dye: '염료'
+      u: 'U'
+    caption: '관 중심에 염료를 흘려 넣으면 느릴 때는 곧은 줄기로 흐르고, 빨라지면 흔들리다가 결국 관 전체로 섞입니다. 그래프는 이 갈림을 정하는 레이놀즈 수입니다.'
   - id: re-velocity-plot
     kind: plot
     title: 속도와 레이놀즈 수
     section: 층류와 난류
-    predict:
-      q: '지름 $25\ \text{mm}$인 수도관에 $20\ ^\circ\text{C}$의 물이 평균 $1\ \text{m/s}$로 흐릅니다. 이 흐름은 층류일까요, 난류일까요?'
-      options:
-        - 층류
-        - 층류와 난류의 경계(천이)
-        - 난류
-      answer: 2
-      explain: '$Re = UD/\nu = 1\times0.025/(1.0\times10^{-6}) = 25000$으로 임계값 2300의 열 배가 넘습니다. 그림의 읽기 값처럼 이 관에서 물이 층류로 흐르려면 속도가 약 $0.09\ \text{m/s}$보다 느려야 하므로, 일상의 물 배관은 거의 언제나 난류입니다.'
     caption: '관 지름을 정했을 때 평균 속도에 따른 레이놀즈 수입니다(두 축 모두 로그 눈금). 점선이 임계값 2300이고, 그 아래가 층류입니다. 동점성계수가 큰 기름은 같은 속도에서도 층류로 남고, 지름을 줄이면 세 곡선이 모두 내려갑니다.'
     x: {label: '평균 속도 U (m/s)', min: 0.01, max: 10, log: true}
     y: {label: '레이놀즈 수 Re', min: 1, max: 1000000, log: true}
@@ -516,6 +520,19 @@ visuals:
     readouts:
       - {label: 'Re = 2000(층류)일 때 l_e/D', expr: '0.06 * 2000'}
       - {label: 'Re = 20000(난류)일 때 l_e/D', expr: '4.4 * 20000^(1/6)'}
+  - id: pipe-force-scene
+    kind: schematic
+    section: 힘의 균형과 벽면 전단응력
+    title: 관 속 유체 기둥의 힘의 균형
+    figure: f2-pipe-force
+    labels:
+      p1: 'P·πr²'
+      p2: '(P − ΔP)·πr²'
+      tau: 'τ·2πrL'
+      r: 'r'
+      l: 'L'
+      cv: '반지름 r인 유체 기둥'
+    caption: '관 속에서 반지름 $r$인 유체 기둥을 떼어 보면, 양 끝 압력 차이가 미는 힘과 옆면 전단응력이 막는 힘이 맞섭니다. 그래프는 이 균형에서 나온 반지름별 전단응력입니다.'
   - id: shear-linear-plot
     kind: plot
     title: 반지름에 따른 전단응력
@@ -539,18 +556,24 @@ visuals:
       - {label: '벽면 전단응력 τ_w', expr: 'g * D / 4', unit: Pa}
       - {label: '길이 1 m의 압력 힘 ΔP·πD²/4', expr: 'g * pi * D^2 / 4', unit: N}
       - {label: '길이 1 m의 벽 마찰력 τ_w·πD·L', expr: 'g * D / 4 * pi * D', unit: N}
+  - id: hp-pipe-scene
+    kind: schematic
+    section: 층류 속도 분포와 하겐–푸아죄유 법칙
+    title: 원관 속 층류의 속도 분포
+    figure: f2-pipe-laminar
+    labels:
+      p1: 'P_1'
+      p2: 'P_2'
+      r: 'r'
+      R: 'R = D/2'
+      umax: 'U_c'
+      L: 'L'
+      tau: 'τ_w'
+    caption: '압력차가 미는 층류 원관 흐름입니다. 중심 속도 $U_c$에서 벽의 0까지 포물선으로 줄어들며, 유량은 이 분포를 단면 전체에 더한 값입니다.'
   - id: laminar-flow-share-plot
     kind: plot
     title: 포물선 분포와 유량의 몫
     section: 층류 속도 분포와 하겐–푸아죄유 법칙
-    predict:
-      q: '층류 원관에서 반지름의 절반 안쪽(단면적의 25 %)은 전체 유량의 몇 %를 나를까요?'
-      options:
-        - '25 %'
-        - '약 44 %'
-        - '약 75 %'
-      answer: 1
-      explain: '포물선 분포를 $r$까지 적분하면 유량의 몫은 $2(r/R)^2 - (r/R)^4$입니다. $r/R = 0.5$에서 $0.4375$이므로 넓이로는 4분의 1인 중심부가 유량의 약 44 %를 나릅니다. 벽 근처의 유체는 넓이는 넓지만 느립니다.'
     caption: '층류의 속도 분포 $u/U_c = 1 - (r/R)^2$와, 중심에서 반지름 $r$까지의 원이 차지하는 넓이의 몫·유량의 몫입니다($R = D/2$). 유량 곡선이 넓이 곡선보다 위에 있는 만큼 빠른 중심부가 유량을 더 많이 나릅니다.'
     x: {label: '반지름 방향 위치 r/R', min: 0, max: 1}
     y: {label: '비 (–)', min: 0, max: 1.05}
@@ -566,14 +589,6 @@ visuals:
     kind: plot
     title: 관 지름과 층류의 압력강하
     section: 층류 속도 분포와 하겐–푸아죄유 법칙
-    predict:
-      q: '층류로 흐르는 관의 안쪽에 때가 끼어 지름이 10 % 줄었습니다. 같은 유량을 보내려면 압력강하는 얼마나 커져야 할까요?'
-      options:
-        - '약 10 %'
-        - '약 20 %'
-        - '약 50 %'
-      answer: 2
-      explain: '$\Delta P \propto Q/D^4$이므로 $1/0.9^4 \approx 1.52$배, 곧 약 52 % 늘어납니다. 그림의 읽기 값에서 유량 비가 1일 때 $D/D_0 = 0.9$의 압력강하 비가 1.52이고, $D/D_0 = 0.5$에서는 16입니다.'
     caption: '처음 상태($D_0$, $Q_0$)의 압력강하를 1로 두고, 지름과 유량을 바꾸었을 때의 압력강하 비입니다(세로축은 로그 눈금). 유량에는 비례할 뿐이지만 지름에는 네제곱으로 반응합니다.'
     x: {label: '지름 비 D/D_0', min: 0.5, max: 1.5}
     y: {label: '압력강하 비 ΔP/ΔP_0', min: 0.05, max: 40, log: true}
@@ -584,6 +599,19 @@ visuals:
     readouts:
       - {label: 'D/D_0 = 0.9일 때 ΔP/ΔP_0', expr: 'q / 0.9^4'}
       - {label: 'D/D_0 = 0.5일 때 ΔP/ΔP_0', expr: 'q / 0.5^4'}
+  - id: piezometer-scene
+    kind: schematic
+    section: 마찰계수와 손실수두
+    title: 수평 관을 따라 내려가는 액주
+    figure: f2-pipe-dp
+    labels:
+      u: 'U'
+      d: 'D'
+      l: '거리 x'
+      dp: 'ΔP'
+      fluid: '기름 (ρ, μ)'
+      ideal: '손실 없을 때'
+    caption: '수평 관 벽에 세운 액주관의 높이가 하류로 갈수록 일정하게 낮아집니다. 점성을 무시하면 높이가 모두 같아야 하지만(점선), 벽 마찰 때문에 압력이 거리에 비례해 내려갑니다.'
   - id: pressure-along-pipe-plot
     kind: plot
     title: 관을 따라 내려가는 압력
@@ -609,6 +637,17 @@ visuals:
       - {label: '마찰계수 f = 64/Re', expr: '64 / (rho * U * D / mu)'}
       - {label: '10 m에서 ΔP = f (L/D) ½ρU²', expr: '64 / (rho * U * D / mu) * (10 / D) * 0.5 * rho * U^2 / 1000', unit: kPa}
       - {label: '손실수두 h_L', expr: '64 / (rho * U * D / mu) * (10 / D) * U^2 / (2 * 9.81)', unit: m}
+  - id: turb-probe-scene
+    kind: schematic
+    section: 난류의 요동과 전단응력
+    title: 난류 속 한 점의 속도
+    figure: f2-turb-probe
+    labels:
+      probe: '속도계: 한 점에서 잼'
+      mean: '평균 ū'
+      fluct: '요동 u′, v′'
+      eddy: '소용돌이'
+    caption: '난류 관 속에 크고 작은 소용돌이가 떠다니며, 한 점에 둔 속도계에는 평균 속도에 요동이 더해진 값이 잡힙니다. 그래프는 이 속도계가 기록한 신호입니다.'
   - id: turbulent-fluctuation-plot
     kind: plot
     title: 난류의 속도 요동
@@ -648,14 +687,6 @@ visuals:
     kind: plot
     title: 멱법칙 속도 분포
     section: 난류 속도 분포
-    predict:
-      q: '층류에서는 평균 속도가 중심 속도의 0.5배입니다. 멱법칙 지수 $n = 7$인 난류에서는 몇 배일까요?'
-      options:
-        - '0.5배 (층류와 같다)'
-        - '약 0.65배'
-        - '약 0.82배'
-      answer: 2
-      explain: '멱법칙을 단면에 대해 적분하면 $U_{ave}/U_c = 2n^2/[(n+1)(2n+1)]$이고 $n = 7$에서 $0.817$입니다. 분포가 납작해서 평균이 중심값에 가깝습니다. $n$을 10으로 올리면 $0.866$까지 커집니다.'
     caption: '중심 속도로 나눈 속도 분포입니다. 가로축 0이 관 중심, 1이 벽입니다. 지수 $n$을 키우면($Re$가 커지면) 난류 분포가 더 납작해지고 벽 근처의 기울기가 더 가팔라집니다. 점선의 층류 포물선과 견주어 보세요.'
     x: {label: '반지름 방향 위치 r/R', min: 0, max: 1}
     y: {label: '속도 ū/U_c', min: 0, max: 1.05}
@@ -667,6 +698,18 @@ visuals:
     readouts:
       - {label: '난류 U_ave/U_c', expr: '2 * n^2 / ((n + 1) * (2 * n + 1))'}
       - {label: '층류 U_ave/U_c', expr: '0.5'}
+  - id: rough-pipe-scene
+    kind: schematic
+    section: 주손실과 무디 선도
+    title: 관 벽의 거칠기와 점성저층
+    figure: f2-rough-pipe
+    labels:
+      smooth: '매끈한 관: 돌기가 점성저층 속'
+      rough: '거친 관: 돌기가 드러남'
+      eps: 'ε'
+      sub: '점성저층'
+      u: 'ū(y)'
+    caption: '관 벽을 확대한 그림입니다. 돌기 높이 $\varepsilon$이 벽 옆의 얇은 점성저층보다 낮으면 매끈한 관처럼, 높으면 돌기 둘레에 소용돌이가 생겨 마찰이 커집니다. 무디 선도의 상대 조도 $\varepsilon/D$가 이 높이입니다.'
   - id: moody-plot
     kind: plot
     title: 무디 선도
@@ -704,14 +747,6 @@ visuals:
     kind: plot
     title: 속도와 압력강하 — 층류에서 난류로
     section: 주손실과 무디 선도
-    predict:
-      q: '매끈한 관을 난류로 흐르는 물의 속도를 $1\ \text{m/s}$에서 $2\ \text{m/s}$로 2배 올리면 압력강하는 약 몇 배가 될까요?'
-      options:
-        - '2배 (층류와 같다)'
-        - '약 3.4배'
-        - 8배
-      answer: 1
-      explain: '난류에서는 $f$가 속도에 따라 조금만 줄어들어 $\Delta P$가 $U$의 1.75 ~ 2제곱에 비례합니다. 그림의 매끈한 관($\varepsilon/D = 0$)에서 $0.65\ \text{kPa/m}$가 $2.19\ \text{kPa/m}$로 약 3.4배가 되고, 조도를 키우면 4배에 가까워집니다. 층류의 2배와 견주어 보세요.'
     caption: '$20\ ^\circ\text{C}$의 물이 지름 $20\ \text{mm}$인 관을 흐를 때 길이 $1\ \text{m}$당 압력강하입니다(두 축 모두 로그 눈금). 약 $0.12\ \text{m/s}$($Re = 2300$)에서 난류로 바뀌면 압력강하가 뛰어오르고 기울기도 가팔라집니다. 점선은 층류 식을 그대로 연장한 것입니다.'
     x: {label: '평균 속도 U (m/s)', min: 0.02, max: 3, log: true}
     y: {label: '길이당 압력강하 ΔP/L (kPa/m)', min: 0.001, max: 20, log: true}
@@ -769,18 +804,25 @@ visuals:
     readouts:
       - {label: '부속과 같은 손실을 내는 관 길이 L/D', expr: 'K / f'}
       - {label: 'L/D = 100인 배관에서 부차적 손실의 몫', expr: 'K / (f * 100 + K)'}
+  - id: duct-orifice-scene
+    kind: schematic
+    section: 비원형 관과 유량 측정
+    title: 비원형 단면과 오리피스
+    figure: f2-duct-orifice
+    labels:
+      circle: '원'
+      square: '정사각형'
+      flat: '납작한 직사각형'
+      dh: 'D_h = 4A/P'
+      orifice: '오리피스'
+      vena: '축류부'
+      p1: 'P_1'
+      p2: 'P_2'
+    caption: '왼쪽은 넓이가 같은 세 단면으로, 납작할수록 둘레 $P$가 길어 수력지름이 작아집니다. 오른쪽은 관 속 구멍판(오리피스)으로, 흐름이 구멍보다 더 좁게 오므라든 뒤 퍼지며 그 앞뒤 압력차로 유량을 잽니다.'
   - id: duct-aspect-plot
     kind: plot
     title: 직사각형 관의 종횡비와 압력강하
     section: 비원형 관과 유량 측정
-    predict:
-      q: '단면적이 같은 원관과 정사각형 관에 같은 유량을 층류로 보냅니다. 압력강하가 더 큰 쪽은 어느 것일까요?'
-      options:
-        - 원관
-        - 정사각형 관
-        - 둘이 같다
-      answer: 1
-      explain: '정사각형은 넓이가 같은 원보다 벽 둘레가 길어 수력지름이 원 지름의 $0.89$배로 작습니다. $C = 56.9$가 $64$보다 작은 것을 감안해도 압력강하는 원관의 약 $1.13$배입니다. 종횡비 4에서는 약 $2.3$배, 10에서는 약 $5.1$배로 납작할수록 손실이 커집니다.'
     caption: '단면적과 유량을 같게 두고 직사각형의 종횡비만 바꾸었습니다. 넓이가 같은 원관의 지름 $D$에 대한 수력지름의 비와, 원관에 대한 층류 압력강하의 비입니다($C$는 표의 값을 잇는 곡선으로 계산). 납작할수록 벽이 가까워져 수력지름이 줄고 손실이 커집니다.'
     x: {label: '종횡비 a/b', min: 1, max: 10}
     y: {label: '원관에 대한 비', min: 0, max: 6}

@@ -15,7 +15,8 @@ export default function FlowSteps({ steps }: Props) {
               <span className="mr-1.5 text-hot">{k + 1}</span>
               <span dangerouslySetInnerHTML={html(s.title)} />
             </p>
-            {s.text && <p className="m-0 mt-0.5 text-[13px] text-mute" dangerouslySetInnerHTML={html(s.text)} />}
+            {/* text는 Markdown이라 목록(<ul>)이 될 수 있어 <p> 대신 <div>로 감쌉니다 */}
+            {s.text && <div className="m-0 mt-0.5 text-[13px] text-mute" dangerouslySetInnerHTML={html(s.text)} />}
           </div>
           {k < steps.length - 1 && (
             <span className="self-center text-mute" aria-hidden="true">

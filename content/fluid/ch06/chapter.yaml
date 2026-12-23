@@ -488,18 +488,24 @@ visuals:
       - {label: '단순 전단(∂v/∂x = 0)의 ω_z', expr: '-a / 2', unit: 1/s}
       - {label: '회전이 사라지는 ∂v/∂x', expr: 'a', unit: 1/s}
       - {label: '각 변형이 사라지는 ∂v/∂x', expr: '-a', unit: 1/s}
+  - id: continuity-element-scene
+    kind: schematic
+    section: 미분형 연속 방정식
+    title: 미소 요소를 드나드는 질량
+    figure: f2-element-flux
+    labels:
+      inX: 'ρu'
+      outX: 'ρu + ∂(ρu)/∂x·δx'
+      inY: 'ρv'
+      outY: 'ρv + ∂(ρv)/∂y·δy'
+      dx: 'δx'
+      dy: 'δy'
+      deformed: '점선: 잠시 뒤의 모양'
+    caption: '네 면으로 드나드는 질량 유속의 차이가 요소 안 질량의 변화율과 같습니다. 비압축성이면 가로로 늘어난 만큼 세로로 줄어들어 넓이가 그대로입니다.'
   - id: element-area-plot
     kind: plot
     section: 미분형 연속 방정식
     title: 늘어나는 요소의 넓이와 비압축성 조건
-    predict:
-      q: '2차원 비압축성 유동에서 유체 요소가 $x$ 방향으로 $\partial u/\partial x = 0.5\ \text{s}^{-1}$의 율로 늘어나고 있습니다. $y$ 방향의 $\partial v/\partial y$는 얼마여야 할까요?'
-      options:
-        - '0 (서로 상관없다)'
-        - '$-0.5\ \text{s}^{-1}$'
-        - '$-2\ \text{s}^{-1}$ (역수)'
-      answer: 1
-      explain: '비압축성이면 체적 팽창률 $\partial u/\partial x + \partial v/\partial y$가 0이어야 합니다. 슬라이더를 $-0.5$에 두면 넓이 곡선이 1에서 움직이지 않고, 0에 두면 2초 뒤 넓이가 약 2.7배로 불어나 질량 보존에 어긋납니다.'
     caption: '$\partial u/\partial x = 0.5\ \text{s}^{-1}$로 늘어나는 요소의 가로·세로 길이와 넓이(처음 값에 대한 비)입니다. 슬라이더로 $\partial v/\partial y$를 바꿔 넓이가 변하지 않는 값을 찾아보세요. 그 값이 비압축성 연속 방정식이 요구하는 조건입니다.'
     x: {label: '시간 t (s)', min: 0, max: 2}
     y: {label: '처음 값에 대한 비', min: 0, max: 4}
@@ -512,18 +518,22 @@ visuals:
     readouts:
       - {label: '체적 팽창률 ∂u/∂x + ∂v/∂y', expr: 'a + c', unit: 1/s}
       - {label: '2초 뒤 넓이 (처음의 몇 배)', expr: 'exp((a + c) * 2)'}
+  - id: stream-tube-scene
+    kind: schematic
+    section: 유동함수
+    title: 두 유선 사이를 지나는 유량
+    figure: f2-stream-tube
+    labels:
+      psi1: 'ψ_1'
+      psi2: 'ψ_2'
+      q: 'q = ψ_2 − ψ_1'
+      wide: '간격 넓음 → 느림'
+      narrow: '간격 좁음 → 빠름'
+    caption: '두 유선 사이로는 어느 단면에서나 같은 유량 $q = \psi_2 - \psi_1$이 흐릅니다. 그래서 유선 간격이 좁아진 곳에서는 속도가 커집니다.'
   - id: stream-function-plot
     kind: plot
     section: 유동함수
     title: 유선의 간격과 속도
-    predict:
-      q: '이웃한 두 유선 사이의 간격이 하류에서 절반으로 좁아졌습니다. 그 사이를 지나는 유체의 속도는 어떻게 될까요? (2차원 비압축성 유동)'
-      options:
-        - 그대로다
-        - 2배가 된다
-        - 4배가 된다
-      answer: 1
-      explain: '두 유선 사이의 유량 $q = \psi_2 - \psi_1$은 어디서나 같으므로 속도 × 간격이 일정합니다. 그림에서 $x = 1\ \text{m}$와 $x = 2\ \text{m}$를 비교하면 간격이 절반이 되고 속도 $u$는 2배가 됩니다.'
     caption: '유동 $u = ax$, $v = -ay$의 유동함수는 $\psi = axy$입니다. $\psi = 1, 2, 3\ \text{m}^2/\text{s}$인 세 유선을 그렸으므로 이웃한 유선 사이에는 언제나 $1\ \text{m}^2/\text{s}$가 흐릅니다. 오른쪽으로 갈수록 유선이 촘촘해지는 것과 속도가 커지는 것을 함께 읽어 보세요.'
     x: {label: 'x (m)', min: 0.25, max: 4}
     y: {label: 'y (m)', min: 0, max: 4}
@@ -548,15 +558,18 @@ visuals:
       body: '체적력 ρg'
       dx: 'δx'
       dy: 'δy'
-    predict:
-      q: '유체 요소의 모든 면에 크기가 같은 응력이 걸려 있습니다(응력이 위치에 따라 변하지 않음). 이 요소가 받는 순 표면력은 얼마일까요?'
-      options:
-        - '응력 × 면적만큼의 힘을 받는다'
-        - '0이다'
-        - '점성이 있으면 0이 아니다'
-      answer: 1
-      explain: '마주 보는 두 면의 힘이 크기가 같고 방향이 반대라 서로 지워집니다. 순 표면력은 응력의 차이, 곧 기울기 $\partial\sigma_{xx}/\partial x$, $\partial\tau_{yx}/\partial y$에서만 나옵니다. 운동 방정식에 응력이 아니라 응력의 도함수가 들어가는 까닭입니다.'
     caption: '수직응력은 면에 수직으로, 전단응력은 면을 따라 작용하고, 중력은 요소 전체에 작용합니다. 요소를 가속시키는 것은 마주 보는 면 사이의 응력 차이입니다.'
+  - id: corner-flow-scene
+    kind: schematic
+    section: 비회전 유동과 속도 퍼텐셜
+    title: 직각 모서리로 흘러드는 흐름
+    figure: f2-corner-flow
+    labels:
+      wall: '벽'
+      streamline: '유선 ψ = 일정'
+      potential: '등퍼텐셜선 φ = 일정'
+      right: '어디서나 직각으로 만남'
+    caption: '직각으로 꺾인 두 벽 사이로 흘러드는 흐름($\phi = x^2 - y^2$, $\psi = 2xy$)입니다. 아래 그래프는 이 흐름의 유선과 등퍼텐셜선을 확대해 그린 것입니다.'
   - id: flow-hierarchy
     kind: flow
     section: 비회전 유동과 속도 퍼텐셜
@@ -575,14 +588,6 @@ visuals:
     kind: plot
     section: 비회전 유동과 속도 퍼텐셜
     title: 유선과 등퍼텐셜선
-    predict:
-      q: '퍼텐셜 유동에서 유선($\psi$ = 일정)과 등퍼텐셜선($\phi$ = 일정)은 어떤 각도로 만날까요?'
-      options:
-        - 유동과 위치에 따라 다르다
-        - 항상 직각으로 만난다
-        - 항상 45°로 만난다
-      answer: 1
-      explain: '유선의 기울기는 $v/u$, 등퍼텐셜선의 기울기는 $-u/v$이므로 곱이 항상 $-1$입니다. 슬라이더로 유선을 바꿔도 교점에서 읽은 두 기울기의 곱은 $-1$에서 변하지 않습니다.'
     caption: '$\phi = x^2 - y^2$, $\psi = 2xy$인 유동(모서리로 흘러드는 흐름)입니다. 실선이 슬라이더로 고른 유선, 점선이 등퍼텐셜선입니다. 아래 값은 유선과 $\phi = -2$ 선이 만나는 점에서 읽은 두 선의 기울기입니다.'
     x: {label: 'x (m)', min: 0.2, max: 3}
     y: {label: 'y (m)', min: 0, max: 3}
@@ -632,18 +637,23 @@ visuals:
     readouts:
       - {label: 'r = a에서 와도 ζ_z·a/U_a', expr: 'n + 1'}
       - {label: 'r = 2a에서 속도 u_θ/U_a', expr: '2^n'}
+  - id: half-body-scene
+    kind: schematic
+    section: 중첩과 반무한체
+    title: 균일류와 용출이 만드는 반무한체
+    figure: f2-half-body
+    labels:
+      u: 'U_0'
+      source: '용출 m'
+      stag: '정체점'
+      b: 'b'
+      width: '폭 2πb'
+      body: '반무한체'
+    caption: '균일류에 용출을 더하면 정체점에서 시작해 하류로 갈수록 폭 $2\pi b$에 다가가는 물체 모양의 유선이 생깁니다. 첫 그래프는 정체점 앞쪽 축 위, 둘째 그래프는 이 물체의 표면을 따라간 값입니다.'
   - id: half-body-axis-plot
     kind: plot
     section: 중첩과 반무한체
     title: 용출 앞쪽 축 위의 속도와 정체점
-    predict:
-      q: '균일류 속에 둔 용출의 세기 $m$을 두 배로 키우면, 정체점은 용출에서 얼마나 떨어진 곳에 생길까요?'
-      options:
-        - 같은 자리에 생긴다
-        - '약 1.4배($\sqrt2$배) 먼 곳'
-        - 2배 먼 곳
-      answer: 2
-      explain: '정체점은 용출이 내는 속도 $m/(2\pi r)$가 $U_0$와 같아지는 곳이라 $b = m/(2\pi U_0)$로 $m$에 비례합니다. $U_0 = 2\ \text{m/s}$에서 $m = 1.2$이면 $b \approx 0.095\ \text{m}$, $m = 2.4$이면 $b \approx 0.19\ \text{m}$입니다. 물체의 폭도 같은 비율로 커집니다.'
     caption: '균일류 $U_0 = 2\ \text{m/s}$가 왼쪽에서 다가오고 용출이 $x = 0$에 있습니다. 축 위에서는 균일류와 용출의 속도가 정반대라, 다가갈수록 속도가 줄어 정체점에서 0이 되고 압력계수는 1까지 오릅니다. 곡선이 끝나는 곳이 물체의 앞 끝입니다.'
     x: {label: '용출에서 본 위치 x (m)', min: -1, max: -0.02}
     y: {label: '속도 u/U_0, 압력계수 C_p', min: 0, max: 1.1}
@@ -674,6 +684,18 @@ visuals:
       - {label: '표면 속도 U/U_0', expr: 'sqrt(1 + 2 * sin(x * pi / 180) * cos(x * pi / 180) / (pi - x * pi / 180) + (sin(x * pi / 180) / (pi - x * pi / 180))^2)'}
       - {label: '압력계수 C_p', expr: '-2 * sin(x * pi / 180) * cos(x * pi / 180) / (pi - x * pi / 180) - (sin(x * pi / 180) / (pi - x * pi / 180))^2'}
       - {label: '균일류 U/U_0 = 1', expr: '1', dash: true}
+  - id: cylinder-flow-scene
+    kind: schematic
+    section: 원기둥 둘레 유동과 달랑베르 역설
+    title: 원기둥 둘레의 비점성 흐름
+    figure: f2-cylinder-flow
+    labels:
+      u: 'U_0'
+      front: '앞 정체점 (θ = 180°)'
+      rear: '뒤 정체점 (θ = 0°)'
+      top: 'θ = 90°: 가장 빠름'
+      theta: 'θ'
+    caption: '비점성 이론의 원기둥 둘레 흐름은 앞뒤·위아래가 대칭입니다. 각 $\theta$는 뒤 정체점에서 잰 표면의 위치이며, 그래프는 이 각에 따른 표면 압력입니다.'
   - id: cylinder-cp-plot
     kind: plot
     section: 원기둥 둘레 유동과 달랑베르 역설
@@ -759,18 +781,24 @@ visuals:
       - {label: '유량 q/(U_0·b)', expr: '1 / 2 + G / 6'}
       - {label: '아래 판의 전단응력 τ/(μU_0/b)', expr: '1 + G'}
       - {label: '위 판의 전단응력 τ/(μU_0/b)', expr: '1 - G'}
+  - id: pipe-laminar-scene
+    kind: schematic
+    section: 원관 속의 층류
+    title: 압력차가 미는 원관 속 층류
+    figure: f2-pipe-laminar
+    labels:
+      p1: 'P_1'
+      p2: 'P_2 < P_1'
+      r: 'r'
+      R: 'R'
+      umax: 'u_max'
+      L: 'L'
+      tau: 'τ_w'
+    caption: '관 양 끝의 압력차가 유체를 밀고 벽 전단응력이 막아, 중심이 가장 빠른 포물선 분포가 생깁니다. 그래프의 가로축은 중심에서 잰 반지름 방향 위치 $r/R$입니다.'
   - id: pipe-profile-plot
     kind: plot
     section: 원관 속의 층류
     title: 원관 속 층류의 속도 분포
-    predict:
-      q: '원관 속 층류에서 단면 평균 속도는 중심의 최대 속도의 몇 배일까요?'
-      options:
-        - 1/2
-        - 2/3
-        - 약 0.8
-      answer: 0
-      explain: '포물선 분포를 단면에 대해 적분하면 $U_{ave} = \tfrac12u_{max}$입니다. 넓이가 큰 바깥쪽 고리에서 속도가 느리기 때문에, 폭 방향으로만 평균하는 평판 사이 유동의 $\tfrac23$보다 작습니다. 그림에서 $10\ \text{kPa/m}$일 때 중심 $0.625\ \text{m/s}$, 평균 $0.3125\ \text{m/s}$입니다.'
     caption: '점성계수 $0.1\ \text{Pa·s}$인 기름이 반지름 $5\ \text{mm}$인 관을 흐를 때의 속도 분포입니다. 압력 기울기를 키우면 포물선의 모양은 그대로이고 크기만 비례해서 커집니다. 벽($r/R = \pm1$)에서는 언제나 0입니다.'
     x: {label: '반지름 방향 위치 r/R', min: -1, max: 1}
     y: {label: '속도 u_z (m/s)', min: 0, max: 1.4}

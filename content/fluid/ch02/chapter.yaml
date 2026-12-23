@@ -436,6 +436,18 @@ examples:
     answer: '잠긴 길이 약 $0.76\ \text{m}$, 누르는 힘 약 $312\ \text{N}$'
 
 visuals:
+  - id: hydraulic-press-scene
+    kind: schematic
+    title: '유압기: 작은 피스톤과 큰 피스톤'
+    section: 정지한 유체와 파스칼 법칙
+    figure: f1-hydraulic-press
+    labels:
+      f1: 'F_1'
+      f2: 'F_2'
+      d1: 'D_1'
+      d2: 'D_2'
+      p: '같은 압력 P'
+    caption: '작은 피스톤을 $F_1$으로 누르면 그 압력이 액체 전체에 똑같이 전해져 큰 피스톤을 넓이에 비례하는 힘 $F_2$로 밀어 올립니다.'
   - id: hydraulic-press-plot
     kind: plot
     title: 유압기의 지름비와 출력 힘
@@ -456,6 +468,18 @@ visuals:
       answer: 1
       explain: '두 피스톤의 압력이 같으므로 힘은 넓이에 비례하고, 넓이는 지름의 제곱에 비례합니다. $F_1 = 200\ \text{N}$일 때 지름비 2에서 $0.8\ \text{kN}$이던 힘이 지름비 4에서 $3.2\ \text{kN}$으로 4배가 됩니다.'
 
+  - id: static-element-scene
+    kind: schematic
+    title: 정지한 유체 속의 작은 요소
+    section: 유체 요소의 힘 평형과 압력장
+    figure: f1-static-element
+    labels:
+      top: '위 면: (P + ∂P/∂y · δy/2) δA'
+      bottom: '아래 면: (P − ∂P/∂y · δy/2) δA'
+      w: '무게 δW'
+      dy: 'δy'
+      y: 'y'
+    caption: '요소의 위·아래 면 압력을 가운데 압력에서 1차 근사로 나타내고, 그 차이가 무게와 맞서도록 둡니다. 옆면의 압력은 서로 지워집니다.'
   - id: taylor-approx-plot
     kind: plot
     title: 곡선과 1차 근사(접선)
@@ -470,11 +494,6 @@ visuals:
     readouts:
       - {label: 'a에서 1 떨어진 곳의 오차', expr: 'sqrt(a) + 1 / (2 * sqrt(a)) - sqrt(a + 1)'}
       - {label: 'a에서 0.1 떨어진 곳의 오차', expr: 'sqrt(a) + 0.1 / (2 * sqrt(a)) - sqrt(a + 0.1)'}
-    predict:
-      q: '전개 위치 $a$에서 떨어진 거리를 1에서 0.1로, 곧 1/10로 줄이면 1차 근사의 오차는 어떻게 될까요?'
-      options: ['1/10로 줄어든다', '1/10보다 훨씬 더 줄어든다', 거의 그대로다]
-      answer: 1
-      explain: '버린 항 가운데 가장 큰 것이 거리의 제곱에 비례하므로 오차는 대략 1/100로 줄어듭니다. $a = 1$에서 오차는 0.086에서 0.0012로 약 1/70이 됩니다.'
   - id: pressure-field-steps
     kind: flow
     title: 압력장의 식을 얻는 순서
@@ -524,6 +543,17 @@ visuals:
       answer: 1
       explain: '$\rho g h = 1000 \times 9.81 \times 10 \approx 98\ \text{kPa}$로 대기압 하나와 거의 같습니다. 물속에서는 약 10.3 m 내려갈 때마다 압력이 대기압만큼씩 늘어납니다.'
 
+  - id: atmosphere-scene
+    kind: schematic
+    title: 지표에서 위로 이어진 공기 기둥
+    section: 압축성 유체의 압력 분포
+    figure: f1-atmosphere
+    labels:
+      z: '높이 z'
+      p: '높이 z의 압력 P(z)'
+      p0: '지표의 압력 P_0'
+      note: '위로 갈수록 공기가 성겨집니다(밀도 감소)'
+    caption: '공기는 압축되므로 아래쪽이 위쪽보다 촘촘합니다. 높이에 따라 밀도가 바뀌는지에 따라 압력이 줄어드는 모양이 달라집니다.'
   - id: atmosphere-pressure-plot
     kind: plot
     title: 높이에 따른 공기의 압력 — 밀도 일정과 등온 이상기체
@@ -539,12 +569,6 @@ visuals:
       - {label: 'z = 1 km, 등온 이상기체', expr: '101.325 * exp(-9.81 * 1000 / (287 * T))', unit: kPa}
       - {label: 'z = 1 km, 밀도 일정', expr: '101.325 - 101.325 / (0.287 * T) * 9.81', unit: kPa}
       - {label: 'z = 8 km, 등온 이상기체', expr: '101.325 * exp(-9.81 * 8000 / (287 * T))', unit: kPa}
-    predict:
-      q: '지상에서 높이 1 km인 곳의 기압을 구할 때, 공기 밀도를 지표 값으로 일정하다고 두면 등온 이상기체 식과 얼마나 다를까요? (288 K)'
-      options: ['1% 정도밖에 다르지 않다', '10% 정도 다르다', 절반 가까이 다르다]
-      answer: 0
-      explain: '1 km에서 등온 이상기체 식은 약 90.0 kPa, 밀도 일정 식은 약 89.3 kPa로 1%도 다르지 않습니다. 8 km에서는 39.2 kPa와 5.1 kPa로 크게 벌어지므로, 높이 차가 $RT/g \approx 8.4\ \text{km}$에 견주어 작을 때만 밀도를 일정하게 둘 수 있습니다.'
-
   - id: abs-gauge-pressure
     kind: pressure
     title: 절대압력·게이지압력과 수은 액주계
@@ -554,11 +578,17 @@ visuals:
     rho: 13600
     range: [20, 250]
     caption: '슬라이더로 탱크의 절대압력을 바꾸어 보세요. 대기압보다 높으면 게이지압력이 양수, 낮으면 음수(진공압)가 됩니다. 액주계의 높이 차는 절대압력이 아니라 대기압과의 차이에 비례합니다.'
-    predict:
-      q: '탱크의 절대압력을 대기압보다 낮은 60 kPa로 내리면 수은 액주계의 높이 차는 얼마쯤 될까요?'
-      options: [약 4 cm, 약 31 cm, 약 45 cm]
-      answer: 1
-      explain: '액주계는 대기압과의 차이를 잽니다. $(101.3 - 60)\ \text{kPa} = \rho g\,\Delta h$에서 $\Delta h \approx 0.31\ \text{m}$입니다. 45 cm는 절대압력 60 kPa를 그대로 높이로 바꾼 값입니다.'
+  - id: barometer-scene
+    kind: schematic
+    title: 수은 기압계
+    section: 절대압력·게이지압력과 기압계
+    figure: f1-barometer
+    labels:
+      vacuum: '진공 (P ≈ 0)'
+      patm: 'P_atm'
+      h: '액주 높이 h'
+      liquid: '수은'
+    caption: '거꾸로 세운 관 위쪽은 진공이므로, 그릇 표면을 누르는 대기압이 관 속 액주의 무게와 맞섭니다. 같은 대기압이면 가벼운 액체일수록 기둥이 높아집니다.'
   - id: barometer-height-plot
     kind: plot
     title: 기압계 액체의 비중과 액주 높이
@@ -572,12 +602,19 @@ visuals:
     readouts:
       - {label: '물(SG = 1)의 높이', expr: 'Patm / 9.81', unit: m}
       - {label: '수은(SG = 13.6)의 높이', expr: 'Patm / (9.81 * 13.6) * 1000', unit: mm}
-    predict:
-      q: '수은 기압계는 대기압에서 약 76 cm를 가리킵니다. 수은 대신 물을 넣어 기압계를 만들면 물기둥의 높이는 얼마쯤 될까요?'
-      options: [약 76 cm, 약 1 m, 약 10 m]
-      answer: 2
-      explain: '같은 압력을 받치려면 밀도가 1/13.6인 만큼 기둥이 13.6배 길어야 합니다. 대기압 100 kPa에서 수은은 약 750 mm, 물은 약 10.2 m입니다.'
-
+  - id: utube-scene
+    kind: schematic
+    title: 기름 관에 이은 U자관 액주계
+    section: 액주계
+    figure: f1-u-manometer
+    labels:
+      a: 'A'
+      oil: '기름'
+      hg: '수은'
+      atm: '대기에 열림'
+      h1: 'h_1'
+      h2: 'h_2'
+    caption: 'A점에서 기름 기둥 $h_1$을 내려가 수은 계면에 닿고, 수은 높이 차 $h_2$를 올라가면 대기에 열린 끝에 이릅니다. 눈금은 이 길을 따라 압력을 더하고 빼서 읽습니다.'
   - id: utube-manometer-plot
     kind: plot
     title: U자관 눈금과 A점의 압력
@@ -631,6 +668,19 @@ visuals:
       answer: 0
       explain: '도심 깊이 $h/2$와 잠긴 넓이 $bh$가 함께 2배가 되므로 합력은 4배입니다. 폭 2 m인 벽에서 수심 2 m일 때 약 39 kN, 4 m일 때 약 157 kN입니다.'
 
+  - id: submerged-plate-scene
+    kind: schematic
+    title: 수직 벽의 잠긴 수문
+    section: 압력 중심
+    figure: f1-submerged-plate
+    labels:
+      surface: '자유표면'
+      plate: '수문'
+      a: '높이 a'
+      yc: '도심 y_c'
+      yr: '압력 중심 y_R'
+      fr: 'F_R'
+    caption: '깊을수록 압력이 크므로 합력 $F_R$은 수문의 도심보다 조금 아래, 압력 중심에 작용합니다. 그래프는 수문을 더 깊이 달 때 이 차이가 어떻게 변하는지 보여 줍니다.'
   - id: cp-offset-plot
     kind: plot
     title: 잠긴 깊이와 압력 중심의 위치
@@ -652,6 +702,19 @@ visuals:
       answer: 2
       explain: '깊어질수록 판 위아래의 압력 차는 그대로인데 평균 압력만 커지므로 분포가 균일한 쪽에 가까워집니다. 높이 2 m인 판에서 이 거리는 윗변이 수면일 때 0.33 m, 깊이 2 m일 때 0.11 m, 10 m일 때 0.03 m입니다.'
 
+  - id: wall-moment-scene
+    kind: schematic
+    title: 물이 벽을 바닥 축 둘레로 미는 모습
+    section: 압력 프리즘
+    figure: f1-wall-moment
+    labels:
+      surface: '자유표면'
+      h: '수심 h'
+      fr: 'F_R'
+      pivot: '바닥 축'
+      m: '모멘트 M'
+      arm: 'h/3'
+    caption: '삼각형 압력 프리즘의 합력은 바닥에서 $h/3$ 높이에 작용합니다. 바닥 축에 대한 모멘트는 이 합력에 팔 길이 $h/3$을 곱한 값입니다.'
   - id: prism-moment-plot
     kind: plot
     title: 수심과 벽을 넘어뜨리려는 모멘트
@@ -666,12 +729,6 @@ visuals:
     readouts:
       - {label: 'h = 2 m일 때 M', expr: '9.81 * b * 8 / 6', unit: kN·m}
       - {label: 'h = 4 m일 때 M', expr: '9.81 * b * 64 / 6', unit: kN·m}
-    predict:
-      q: '수심이 2배가 되면, 물이 수직 벽을 바닥을 축으로 넘어뜨리려는 모멘트는 몇 배가 될까요?'
-      options: [2배, 4배, 8배]
-      answer: 2
-      explain: '합력이 4배가 되고 작용점의 높이 $h/3$도 2배가 되므로 모멘트는 8배입니다. 폭 2 m인 벽에서 수심 2 m일 때 약 26 kN·m, 4 m일 때 약 209 kN·m입니다.'
-
   - id: buoyancy-body
     kind: schematic
     title: 잠긴 물체에 걸리는 압력과 부력

@@ -430,18 +430,22 @@ examples:
       물보다 동점성계수가 500배나 작은 액체는 없으므로 두 수를 함께 맞출 수 없습니다. 그래서 배의 모형 시험에서는 프루드 수를 맞추고, 점성에 의한 마찰 저항은 따로 보정합니다.
     answer: '$U_m = 1.5\ \text{m/s}$ ($Fr \approx 0.35$), 동점성계수는 $1/512$배'
 visuals:
+  - id: dim-pipe-scene
+    kind: schematic
+    section: 차원해석이 필요한 이유
+    title: 관 압력강하 실험
+    figure: f2-pipe-dp
+    labels:
+      u: 'U'
+      d: 'D'
+      l: '길이 l'
+      dp: 'ΔP'
+      fluid: '기름 (ρ, μ)'
+    caption: '지름 $D$인 관에 기름을 평균 속도 $U$로 보내며 길이 $l$ 사이의 압력차를 액주 높이로 잽니다. 구하려는 값은 단위 길이당 압력강하 $\Delta P_l = \Delta P/l$이고, 바꿀 수 있는 변수는 $\rho$, $U$, $D$, $\mu$입니다.'
   - id: dim-pipe-raw-plot
     kind: plot
     title: 조건마다 달라지는 압력강하 곡선
     section: 차원해석이 필요한 이유
-    predict:
-      q: '층류로 흐르는 관에서 평균 속도는 그대로 두고 지름만 10 mm에서 20 mm로 키우면, 단위 길이당 압력강하는 몇 배가 될까요?'
-      options:
-        - '1/2배'
-        - '1/4배'
-        - '1/16배'
-      answer: 1
-      explain: '층류에서는 $\Delta P_l = 32\mu U/D^2$이라 속도가 같으면 지름의 제곱에 반비례합니다. $\mu = 0.1\ \text{Pa·s}$, $U = 1\ \text{m/s}$일 때 $32\ \text{kPa/m}$에서 $8\ \text{kPa/m}$로 줄어듭니다. $1/16$배는 유량을 같게 둘 때의 값입니다.'
     caption: '밀도 $900\ \text{kg/m}^3$인 기름이 층류로 흐를 때의 $\Delta P_l = 32\mu U/D^2$입니다. 지름마다 곡선이 다르고, 점성계수를 바꾸면 세 곡선이 모두 움직입니다. 식을 모른 채 실험만으로 이 곡선들을 모두 얻으려면 얼마나 많이 재야 할지 생각해 보세요.'
     x: {label: 평균 속도 U (m/s), min: 0, max: 1.5}
     y: {label: 단위 길이당 압력강하 ΔP_l (kPa/m), min: 0, max: 100}
@@ -454,6 +458,18 @@ visuals:
       - {label: 'U = 1 m/s, D = 10 mm일 때 ΔP_l', expr: '320 * mu', unit: kPa/m}
       - {label: 'U = 1 m/s, D = 20 mm일 때 ΔP_l', expr: '80 * mu', unit: kPa/m}
       - {label: 'U = 1 m/s, D = 10 mm일 때 Re', expr: '9 / mu'}
+  - id: dim-pipe-vars-scene
+    kind: schematic
+    section: 버킹엄 π 정리
+    title: 변수 네 개를 바꾸는 실험
+    figure: f2-pipe-dp
+    labels:
+      u: '① U'
+      d: '② D'
+      l: '길이 l'
+      dp: 'ΔP'
+      fluid: '③ ρ, ④ μ'
+    caption: '같은 관 실험에서 $\rho$, $U$, $D$, $\mu$를 하나씩 바꾸어 가며 모든 조합을 재면, 실험 횟수가 변수 개수만큼 거듭제곱으로 불어납니다.'
   - id: dim-experiment-count-plot
     kind: plot
     title: 변수의 개수와 실험 횟수
@@ -478,6 +494,18 @@ visuals:
       - {label: 'π 항의 개수 k − r', expr: 'k - r'}
       - {label: 'n = 10일 때 변수 그대로', expr: '10^(k - 1)', unit: 번}
       - {label: 'n = 10일 때 π 항으로', expr: '10^(k - r - 1)', unit: 번}
+  - id: dim-pipe-pi-scene
+    kind: schematic
+    section: 관 압력강하의 π 항 구하기
+    title: 다섯 변수의 관 실험
+    figure: f2-pipe-dp
+    labels:
+      u: 'U'
+      d: 'D'
+      l: '길이 l'
+      dp: 'ΔP_l = ΔP/l'
+      fluid: '유체 (ρ, μ)'
+    caption: '같은 실험의 다섯 변수 $\Delta P_l$, $\rho$, $U$, $D$, $\mu$를 무차원 묶음 둘로 줄여 봅니다.'
   - id: dim-pi-procedure
     kind: flow
     title: π 항을 구하는 순서
@@ -520,18 +548,21 @@ visuals:
       - {label: 'Re', expr: 'U * D / 1000 / nu'}
       - {label: 'Π_1', expr: '32 * nu / (U * D / 1000)'}
       - {label: 'ΔP_l', expr: '32 * rho * nu * U / (D / 1000)^2 / 1000', unit: kPa/m}
+  - id: re-regimes-scene
+    kind: schematic
+    section: 레이놀즈 수
+    title: 레이놀즈 수에 따른 흐름 모습
+    figure: f2-re-regimes
+    labels:
+      low: 'Re ≪ 1: 점성력이 지배'
+      high: 'Re ≫ 1: 관성력이 지배'
+      u: 'U'
+      l: 'l'
+    caption: '같은 물체라도 레이놀즈 수가 작으면 점성의 영향(회색)이 물체에서 멀리까지 퍼져 흐름이 앞뒤 대칭에 가깝고, 크면 흐름이 물체를 비켜 간 뒤 뒤쪽에 후류가 남습니다.'
   - id: dim-re-force-plot
     kind: plot
     title: 관성력과 점성력의 크기
     section: 레이놀즈 수
-    predict:
-      q: '물속에서 크기 1 mm인 물체 둘레의 흐름에서 관성력과 점성력의 크기가 같아지는 속도는 어느 정도일까요?'
-      options:
-        - '약 1 m/s'
-        - '약 1 mm/s'
-        - '약 10 m/s'
-      answer: 1
-      explain: '$Re = \rho Ul/\mu = 1$이 되는 속도는 $U = \mu/(\rho l) = 10^{-3}/(1000 \times 10^{-3}) = 10^{-3}\ \text{m/s}$, 곧 $1\ \text{mm/s}$입니다. 이보다 빠른 일상의 물 흐름은 대부분 관성력이 훨씬 큽니다.'
     caption: '물($\rho = 1000\ \text{kg/m}^3$, $\mu = 0.001\ \text{Pa·s}$) 속에서 관성력 $\rho U^2l^2$과 점성력 $\mu Ul$의 크기를 어림한 것입니다. 두 선이 만나는 곳이 $Re = 1$이고, 그 왼쪽은 점성력이, 오른쪽은 관성력이 지배합니다. 크기 $l$을 바꾸면 만나는 속도가 어떻게 옮겨 가는지 보세요.'
     x: {label: 속도 U (mm/s), min: 0.01, max: 1000, log: true}
     y: {label: 힘의 크기 (nN), min: 0.001, max: 1000000, log: true}
@@ -542,18 +573,25 @@ visuals:
     readouts:
       - {label: '두 힘이 같아지는 속도 (Re = 1)', expr: '1 / l', unit: mm/s}
       - {label: 'U = 100 mm/s일 때 Re', expr: '100 * l'}
+  - id: fr-ma-scene
+    kind: schematic
+    section: 오일러·프루드·스트로할·마하 수
+    title: 표면파와 음파
+    figure: f2-fr-ma
+    labels:
+      channel: '개수로의 흐름'
+      depth: '수심 l'
+      u: 'U'
+      wave: '표면파 √(gl)'
+      gas: '기체 속을 나는 물체'
+      sound: '음파 c'
+      fr: 'Fr = U/√(gl)'
+      ma: 'Ma = U/c'
+    caption: '프루드 수는 흐름 속도를 표면파가 퍼지는 속도에, 마하 수는 음파가 퍼지는 속도에 견준 값입니다. 아래 두 그래프가 각각 이 두 상황입니다.'
   - id: dim-froude-plot
     kind: plot
     title: 유속과 프루드 수
     section: 오일러·프루드·스트로할·마하 수
-    predict:
-      q: '개수로의 수심이 4배로 깊어지면, 프루드 수가 1이 되는 유속(표면파의 전파 속도)은 몇 배가 될까요?'
-      options:
-        - '2배'
-        - '4배'
-        - '변하지 않는다'
-      answer: 0
-      explain: '표면파의 전파 속도는 $\sqrt{gl}$이라 수심의 제곱근에 비례합니다. 수심 1 m에서 약 $3.13\ \text{m/s}$, 4 m에서 약 $6.26\ \text{m/s}$입니다.'
     caption: '대표 길이 $l$을 수심으로 잡은 프루드 수입니다. 점선 $Fr = 1$과 만나는 유속이 표면파의 전파 속도 $\sqrt{gl}$이며, 같은 유속이라도 얕은 흐름일수록 프루드 수가 큽니다.'
     x: {label: 유속 U (m/s), min: 0, max: 10}
     y: {label: 프루드 수 Fr, min: 0, max: 3}
@@ -585,18 +623,22 @@ visuals:
       - {label: '허용하는 밀도 변화', expr: 'e', dash: true}
     readouts:
       - {label: '비압축성으로 다룰 수 있는 마하 수의 한계', expr: 'sqrt(e / 50)'}
+  - id: scales-scene
+    kind: schematic
+    section: 지배 방정식의 무차원화
+    title: 무차원화에 쓰는 기준량
+    figure: f2-scales
+    labels:
+      u: '기준 속도 U'
+      l: '기준 길이 l'
+      p: '기준 압력 ρU²'
+      g: '중력 g'
+      t: '기준 시간 l/U'
+    caption: '물체 둘레 흐름의 속도·길이·압력·시간을 이 기준량으로 나누면, 식의 각 항 앞에 $1/Re$, $1/Fr^2$ 같은 계수만 남습니다.'
   - id: dim-ns-terms-plot
     kind: plot
     title: 무차원 식에서 각 항의 계수
     section: 지배 방정식의 무차원화
-    predict:
-      q: '레이놀즈 수가 아주 커지면 무차원 나비에–스토크스 방정식에서 어떤 항이 가장 먼저 작아져 버릴 수 있게 될까요?'
-      options:
-        - '압력 항'
-        - '대류 가속도 항'
-        - '점성 항'
-      answer: 2
-      explain: '점성 항의 계수는 $1/Re$이므로 $Re = 10^4$이면 대류 가속도 항(계수 1)의 만분의 일입니다. 이 항을 버린 것이 오일러 방정식이고, 3장과 6장의 비점성 유동이 그 경우입니다.'
     caption: '대류 가속도 항의 계수를 1로 놓았을 때 점성 항($1/Re$)과 중력 항($1/Fr^2$)의 계수입니다. $Re \ll 1$에서는 점성 항이 가속도 항보다 훨씬 커서 오히려 가속도 항을 버립니다(크리핑 유동). 다만 $Re$가 커도 벽 바로 옆의 얇은 층에서는 점성 항이 남으며, 이것이 9장의 경계층입니다.'
     x: {label: 레이놀즈 수 Re, min: 0.01, max: 1000000, log: true}
     y: {label: 무차원 식의 계수, min: 0.000001, max: 1000, log: true}

@@ -1,6 +1,10 @@
 // 콘텐츠 파일 스키마 (설계서 docs/architecture.md 6·7절).
 // YAML/Markdown 파일은 이 스키마로 검증된 뒤에만 화면에 쓰입니다.
 import { z } from "zod";
+import { LABELS as FLUID1_SCENES } from "./scenes/fluid1";
+import { LABELS as FLUID2_SCENES } from "./scenes/fluid2";
+import { LABELS as THERMO1_SCENES } from "./scenes/thermo1";
+import { LABELS as THERMO2_SCENES } from "./scenes/thermo2";
 
 z.config(z.locales.ko());
 
@@ -211,7 +215,7 @@ export const compressibilityVisualSchema = z.object({
 });
 
 /** 개념 도식: 모양은 코드(Schematic.tsx), 그림 속 글자는 labels. 도식마다 꼭 필요한 글자 키가 정해져 있습니다. */
-export const SCHEMATIC_LABELS = {
+const BASE_SCHEMATIC_LABELS = {
   "system-types": ["isolated", "closed", "open", "mass", "heat", "work"],
   "split-properties": ["whole", "half", "same", "split", "extensive", "intensive"],
   "pv-cycle": ["p", "v", "a", "b"],
@@ -270,6 +274,19 @@ export const SCHEMATIC_LABELS = {
   "boundary-layer": ["laminar", "transition", "turbulent", "delta", "u", "x"],
   separation: ["bluff", "streamlined", "wake", "sep"],
 } as const;
+
+/** 그래프 앞의 상황 도식(묶음별 파일). 이름이 겹치면 뒤의 것이 앞을 덮으므로 여기서 막습니다. */
+const SCENE_GROUPS = [THERMO1_SCENES, THERMO2_SCENES, FLUID1_SCENES, FLUID2_SCENES] as const;
+{
+  const seen = new Set<string>(Object.keys(BASE_SCHEMATIC_LABELS));
+  for (const g of SCENE_GROUPS)
+    for (const k of Object.keys(g)) {
+      if (seen.has(k)) throw new Error(`도식 이름 ${k}가 두 번 정의되었습니다`);
+      seen.add(k);
+    }
+}
+
+export const SCHEMATIC_LABELS = { ...BASE_SCHEMATIC_LABELS, ...THERMO1_SCENES, ...THERMO2_SCENES, ...FLUID1_SCENES, ...FLUID2_SCENES };
 type SchematicFigure = keyof typeof SCHEMATIC_LABELS;
 
 export const schematicVisualSchema = z

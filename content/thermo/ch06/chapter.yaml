@@ -461,6 +461,18 @@ visuals:
       ql: 'q_L = T_L Δs'
       net: 'w_net = q_H − q_L'
     caption: '등온 과정은 수평선, 가역 단열(등엔트로피) 과정은 수직선이라 카르노 사이클은 T–s 선도에서 직사각형입니다. 위쪽 변 아래 전체 넓이가 $q_H$, 아래쪽 변 아래 넓이가 $q_L$, 둘러싼 넓이가 순 일이므로 $\eta = 1 - T_L/T_H$가 바로 보입니다.'
+  - id: ideal-gas-compress
+    kind: schematic
+    section: 이상기체의 엔트로피 변화
+    title: '실린더 속 공기의 상태 변화'
+    figure: t2-gas-states
+    labels:
+      s1: '상태 1: P_1, T_1'
+      s2: '상태 2: P_2, T_2'
+      process: '압축 (온도·압력 모두 변함)'
+      q: '열 q'
+      w: '일 w'
+    caption: '공기를 압축해 압력과 온도가 함께 바뀌는 상황입니다. 엔트로피 변화는 온도가 오른 효과(+)와 압력이 오른 효과(−)를 더한 값입니다.'
   - id: entropy-change-method
     kind: flow
     section: 이상기체의 엔트로피 변화
@@ -505,19 +517,24 @@ visuals:
       - { title: '$\Delta S_{surr}$', text: '$-Q/T_0$' }
       - { title: 판정, text: '$\Delta S_{net} \ge 0$?' }
     caption: '제1법칙으로 에너지 수지를 먼저 맞춘 뒤, 계와 주위의 엔트로피 변화를 더해 부호를 봅니다. 양수면 실제로 일어나는 과정, 0이면 가역 과정, 음수면 일어날 수 없는 과정입니다.'
+  - id: clausius-engine
+    kind: schematic
+    section: 클라우지우스 부등식
+    title: '두 열원 사이에서 도는 열기관'
+    figure: heat-engine
+    labels:
+      hot: '고온 열원 T_H = 1000 K'
+      cold: '저온 열원 T_L'
+      device: '열기관'
+      qh: 'Q_H'
+      ql: 'Q_L'
+      w: 'W = Q_H − Q_L'
+    caption: '열기관이 한 바퀴 도는 동안 $T_H$에서 $Q_H$를 받고 $T_L$에 $Q_L$을 버립니다. 그래프의 $\oint\delta Q/T$는 이 두 열을 각 열원 온도로 나누어 더한 값입니다.'
   - id: clausius-cycle-plot
     kind: plot
     section: 클라우지우스 부등식
     title: 열기관 사이클의 ∮δQ/T와 열효율
     caption: '$T_H = 1000\ \text{K}$에서 열 $Q_H = 1000\ \text{kJ}$을 받는 열기관의 $\oint\delta Q/T = Q_H/T_H - Q_L/T_L$입니다. 효율이 카르노 효율과 같을 때만 0이 되고, 그보다 낮으면(비가역) 음수이며, 0 위쪽은 제2법칙에 어긋나 불가능합니다.'
-    predict:
-      q: '효율 $\eta = 0.3$인 열기관에서 저온 열원 온도 $T_L$을 300 K에서 400 K로 올리면 $\oint\delta Q/T$는 어떻게 될까요?'
-      options:
-        - 더 큰 음수가 된다
-        - 0에 가까워진다
-        - 변하지 않는다
-      answer: 1
-      explain: '$T_L$이 오르면 카르노 효율이 0.70에서 0.60으로 내려가, 같은 효율 0.3의 기관이 가역 사이클에 더 가까워집니다. $\oint\delta Q/T$는 $-1.33\ \text{kJ/K}$에서 $-0.75\ \text{kJ/K}$로 0에 가까워집니다.'
     x: {label: 열효율 η, min: 0, max: 0.8}
     y: {label: ∮δQ/T (kJ/K), min: -3.2, max: 1}
     param: {name: Tl, label: 저온 열원 온도 T_L, min: 250, max: 400, step: 10, value: 300, unit: K}
@@ -528,6 +545,19 @@ visuals:
     readouts:
       - {label: '카르노 효율 1 − T_L/T_H', expr: '1 - Tl/Th', unit: ''}
       - {label: 'η = 0.3일 때 ∮δQ/T', expr: 'Qh/Th - Qh*0.7/Tl', unit: kJ/K}
+  - id: entropy-two-paths
+    kind: schematic
+    section: 엔트로피의 정의
+    title: '같은 두 상태를 잇는 두 가역 경로'
+    figure: t2-two-paths
+    labels:
+      s1: '상태 1: 300 K, v_1'
+      s2: '상태 2: T_2, 3v_1'
+      a: '경로 A: 정적 가열 → 등온 팽창'
+      c: '경로 C: 등온 팽창 → 정적 가열'
+      qa: 'q'
+      qc: 'q'
+    caption: '실린더 속 공기를 상태 1에서 상태 2로 바꾸되, 위쪽 경로는 먼저 데우고 나중에 팽창하며 아래쪽 경로는 그 순서가 반대입니다.'
   - id: entropy-path-plot
     kind: plot
     section: 엔트로피의 정의
@@ -552,19 +582,23 @@ visuals:
       - {label: 's_2 − s_1 (두 경로 공통)', expr: 'Cv*log(T2/T1) + R*log(r)', unit: kJ/kg·K}
       - {label: '경로 A의 열 q_A', expr: 'Cv*(T2 - T1) + R*T2*log(r)', unit: kJ/kg}
       - {label: '경로 C의 열 q_C', expr: 'Cv*(T2 - T1) + R*T1*log(r)', unit: kJ/kg}
+  - id: boiling-cylinder
+    kind: schematic
+    section: 순수물질의 엔트로피
+    title: '압력이 일정한 채 끓는 물'
+    figure: t2-boiling
+    labels:
+      weight: '추: 압력 P 일정'
+      vapor: '포화증기 m_g'
+      liquid: '포화액 m_f'
+      q: '열 Q'
+      x: '건도 x = m_g/(m_f + m_g)'
+    caption: '열을 받으면 온도는 포화온도에 머문 채 증기 몫(건도)만 늘어납니다. 그래프는 이때 건도에 따라 엔트로피가 어떻게 커지는지 보여 줍니다.'
   - id: sat-mixture-s-plot
     kind: plot
     section: 순수물질의 엔트로피
     title: 건도에 따른 물의 비엔트로피
     caption: '포화 혼합물의 엔트로피는 건도 0의 $s_f$에서 건도 1의 $s_g$까지 직선으로 늘어납니다. 압력이 높을수록 $s_f$는 커지고 $s_{fg} = h_{fg}/T_{sat}$는 작아져 선이 완만해집니다.'
-    predict:
-      q: '압력이 높아지면 포화온도도 올라갑니다. 포화증기(건도 1)의 엔트로피 $s_g$는 압력이 높을수록 어떻게 될까요?'
-      options:
-        - 커진다
-        - 거의 같다
-        - 작아진다
-      answer: 2
-      explain: '압력이 높을수록 $s_f$는 커지지만 $s_{fg} = h_{fg}/T_{sat}$가 더 크게 줄어듭니다. 건도 1에서 읽으면 100 kPa는 7.36, 1000 kPa는 6.59, 5000 kPa는 $5.97\ \text{kJ/kg·K}$로 작아집니다.'
     x: {label: 건도 x, min: 0, max: 1}
     y: {label: s (kJ/kg·K), min: 0, max: 8}
     curves:
@@ -584,6 +618,17 @@ visuals:
       w: δw
       wNote: '가역: P dv'
     caption: '제1법칙 $\delta q = di + \delta w$의 열과 일을 가역 과정의 식으로 바꾸면 $T\,ds = di + P\,dv$가 됩니다. 남은 것이 모두 성질이므로 이 식은 과정이 가역인지와 관계없이 두 상태 사이에서 성립합니다.'
+  - id: heat-solid-block
+    kind: schematic
+    section: 고체·액체의 엔트로피 변화
+    title: '고체·액체 덩어리를 데우기'
+    figure: t2-heat-block
+    labels:
+      before: '처음 온도 T_1'
+      after: '끝 온도 T_2'
+      q: '열 Q'
+      note: '부피가 거의 그대로 → 경계 일 없음, 받은 열 = 내부에너지 증가'
+    caption: '물·알루미늄·철 덩어리에 열을 주어 $T_1$에서 $T_2$로 데우는 상황입니다. 비압축성으로 보므로 $ds = C\,dT/T$만 남습니다.'
   - id: solid-liquid-ds-plot
     kind: plot
     section: 고체·액체의 엔트로피 변화
@@ -629,6 +674,18 @@ visuals:
     readouts:
       - {label: '압력 항 −R ln(P_2/P_1)', expr: '-R*log(pr)', unit: kJ/kg·K}
       - {label: 's_2 = s_1이 되는 T_2/T_1', expr: 'pr^(R/Cp)', unit: ''}
+  - id: polytropic-compress
+    kind: schematic
+    section: 등엔트로피 과정과 가역 폴리트로픽 과정
+    title: '피스톤으로 공기를 압축하며 열을 빼내기'
+    figure: t2-gas-states
+    labels:
+      s1: '상태 1: v_1'
+      s2: '상태 2: v_2 = 0.2v_1'
+      process: '가역 압축 Pv^n = 일정'
+      q: '열 q (n < k이면 나감)'
+      w: '일 w'
+    caption: '피스톤을 밀어 공기를 압축하는 동안 벽으로 열을 얼마나 빼내느냐가 지수 $n$을 정합니다. 단열이면 $n = k$, 충분히 식히면 $n = 1$(등온)입니다.'
   - id: polytropic-pv-plot
     kind: plot
     section: 등엔트로피 과정과 가역 폴리트로픽 과정
@@ -654,19 +711,23 @@ visuals:
       - {label: 'v_2/v_1 = 0.2까지 압축: T_2/T_1', expr: '0.2^(1 - n)', unit: ''}
       - {label: '열 q/(R·T_1)', expr: 'abs(n - 1) < 1e-6 ? log(0.2) : (0.2^(1 - n) - 1)*(1/(k - 1) + 1/(1 - n))', unit: ''}
       - {label: '엔트로피 변화 (s_2 − s_1)/R', expr: '(k - n)/(k - 1)*log(0.2)', unit: ''}
+  - id: free-expansion-box
+    kind: schematic
+    section: 엔트로피와 무질서
+    title: '칸막이를 걷어 낸 용기'
+    figure: t2-free-expansion
+    labels:
+      before: '처음: 기체는 V_1에만'
+      after: '나중: 기체가 V_2 전체로'
+      gas: '기체 분자'
+      vacuum: '진공'
+      wall: '단열 강체 용기: 열도 일도 드나들지 않음'
+    caption: '칸막이를 걷으면 기체가 용기 전체로 퍼지고, 저절로 처음 칸으로 되모이지는 않습니다. 그래프는 분자들이 모두 처음 칸에 모여 있을 확률입니다.'
   - id: microstate-prob-plot
     kind: plot
     section: 엔트로피와 무질서
     title: 팽창한 기체가 원래 부피로 되모일 확률
     caption: '분자 하나가 원래 부피 $V_1$ 안에 있을 확률은 $V_1/V_2$이고, $N$개가 모두 그럴 확률은 $(V_1/V_2)^N$입니다. 분자 수를 늘리면 확률이 급격히 0으로 떨어지며, 그만큼 미시상태 수가 늘어 $\Delta S = Nk_B\ln(V_2/V_1)$만큼 엔트로피가 커집니다.'
-    predict:
-      q: '부피가 2배로 팽창한 기체에서 분자 수를 5개에서 10개로 두 배 늘리면, 모든 분자가 원래 부피 안에 모여 있을 확률은 어떻게 될까요?'
-      options:
-        - 절반으로 줄어든다
-        - 약 1/32로 줄어든다
-        - 거의 변하지 않는다
-      answer: 1
-      explain: '확률은 $(1/2)^N$이라 분자 수가 지수로 들어갑니다. $N = 5$일 때 0.031이던 확률이 $N = 10$에서는 0.00098로 약 1/32이 됩니다.'
     x: {label: 부피비 V_2/V_1, min: 1, max: 4}
     y: {label: 모든 분자가 V_1 안에 있을 확률, min: 0, max: 1}
     param: {name: N, label: 분자 수 N, min: 1, max: 40, step: 1, value: 5, unit: 개}
@@ -676,19 +737,22 @@ visuals:
     readouts:
       - {label: 'V_2/V_1 = 2일 때 확률', expr: '0.5^N', unit: ''}
       - {label: 'V_2/V_1 = 2일 때 ΔS/k_B = N ln 2', expr: 'N*log(2)', unit: ''}
+  - id: heat-across-wall
+    kind: schematic
+    section: 공학적 응용
+    title: '온도차를 두고 벽을 건너는 열'
+    figure: t2-heat-flow
+    labels:
+      hot: '고온 쪽 T_H = T_L + ΔT'
+      cold: '저온 쪽 T_L'
+      q: 'Q̇ = 1 kW'
+      wall: '벽 (정상상태: 에너지는 그대로 통과, 엔트로피는 생성)'
+    caption: '같은 열 1 kW가 고온 쪽에서 저온 쪽으로 넘어갑니다. 에너지는 줄지 않지만 받는 쪽 온도가 낮아 엔트로피는 늘어납니다.'
   - id: heat-transfer-sgen-plot
     kind: plot
     section: 공학적 응용
     title: 열전달 온도차와 엔트로피 생성률
     caption: '열 $1\ \text{kW}$가 $T_L + \Delta T$인 고온 쪽에서 $T_L$인 저온 쪽으로 넘어갈 때의 $\dot S_{gen} = \dot Q\,(1/T_L - 1/T_H)$입니다. 온도차가 0에 가까워질수록 손실이 사라지고, 같은 온도차라도 낮은 온도에서 일어나는 열전달이 엔트로피를 더 많이 만듭니다.'
-    predict:
-      q: '온도차 $\Delta T = 100\ \text{K}$를 그대로 두고 저온 쪽 온도 $T_L$을 300 K에서 600 K로 올리면 엔트로피 생성률은 어떻게 될까요?'
-      options:
-        - 늘어난다
-        - 온도차가 같으므로 같다
-        - 줄어든다
-      answer: 2
-      explain: '$\dot S_{gen} = \dot Q\,\Delta T/(T_L T_H)$이므로 같은 온도차라도 온도 수준이 높을수록 작아집니다. $\Delta T = 100\ \text{K}$에서 $0.83\ \text{W/K}$가 $0.24\ \text{W/K}$로 줄어듭니다.'
     x: {label: 온도차 ΔT = T_H − T_L (K), min: 0, max: 300}
     y: {label: 엔트로피 생성률 (W/K), min: 0, max: 2.4}
     param: {name: Tl, label: 저온 쪽 온도 T_L, min: 250, max: 600, step: 10, value: 300, unit: K}

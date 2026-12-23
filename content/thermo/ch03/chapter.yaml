@@ -325,6 +325,18 @@ examples:
       일정 비열 계산이 약 8% 작습니다. 공기의 비열은 온도가 오르면 커지는데, 상온값을 700 K 범위 전체에 썼기 때문입니다. 온도 변화가 크면 성질표를 씁니다.
     answer: '(1) $501.9\ \text{kJ}$, (2) $544.8\ \text{kJ}$ — 성질표 값이 더 정확'
 visuals:
+  - id: scene-gas-piston-3
+    kind: schematic
+    section: 경계 이동 일과 폴리트로픽 과정
+    title: '피스톤을 밀어 올리며 팽창하는 기체'
+    figure: t1-gas-piston
+    labels:
+      gas: '기체'
+      s1: '상태 1'
+      s2: '상태 2'
+      w: '경계 이동 일 W'
+      q: '열 Q'
+    caption: '팽창하는 동안 열을 얼마나 넣느냐에 따라 압력이 떨어지는 모습($PV^n$ = 일정의 $n$)이 달라지고, 그에 따라 피스톤에 한 일도 달라집니다.'
   - id: polytropic-work
     kind: pv-work
     section: 경계 이동 일과 폴리트로픽 과정
@@ -446,24 +458,38 @@ visuals:
       cpNote: 'Q = ΔI + W = ΔH → 정압비열 C_p'
       heat: Q
       work: W
+  - id: scene-sat-mixture
+    kind: schematic
+    section: 내부에너지와 물성표
+    title: '포화액과 포화증기가 함께 있는 용기'
+    figure: t1-sat-mixture
+    labels:
+      vapor: '포화증기 m_g'
+      liquid: '포화액 m_f'
+      x: '건도 x = m_g / (m_f + m_g)'
+    caption: '같은 압력에서 포화액과 포화증기가 섞여 있을 때 증기의 질량 비율이 건도 $x$입니다. 아래 그래프의 가로축이 이 $x$입니다.'
   - id: sat-internal-energy
     kind: plot
     section: 내부에너지와 물성표
     title: 건도에 따른 포화 혼합물의 내부에너지 (물)
-    predict:
-      q: '압력을 100 kPa에서 1000 kPa로 높이면, 포화액을 모두 증발시키는 데 드는 내부에너지 변화 $i_{fg}$(직선의 기울기)는 어떻게 될까요?'
-      options:
-        - '커진다'
-        - '작아진다'
-        - '변하지 않는다'
-      answer: 1
-      explain: '압력이 높을수록 포화액과 포화증기의 상태가 서로 가까워져 $i_{fg}$가 줄어듭니다. 그림에서 기울기가 2088.7 kJ/kg에서 1822.0 kJ/kg으로 작아지고, 출발점 $i_f$는 417.3에서 761.7 kJ/kg으로 올라갑니다.'
     caption: 건도가 0(포화액)에서 1(포화증기)로 가면 내부에너지가 $i_f$에서 $i_g$까지 직선으로 늘어납니다. 그래프 위를 짚어 값을 읽고, 압력이 높을수록 $i_f$는 커지고 증발에 드는 $i_{fg}$는 작아지는 것을 확인합니다.
     x: {label: 건도 x, min: 0, max: 1}
     y: {label: 비내부에너지 i (kJ/kg), min: 0, max: 2800}
     curves:
       - {label: '100 kPa: i = 417.3 + 2088.7x', expr: '417.33 + 2088.72 * x'}
       - {label: '1000 kPa: i = 761.7 + 1822.0x', expr: '761.67 + 1821.97 * x', dash: true}
+  - id: scene-evap-piston
+    kind: schematic
+    section: 엔탈피
+    title: '일정 압력에서 물을 증발시킵니다'
+    figure: t1-evap-piston
+    labels:
+      vapor: '수증기'
+      liquid: '물'
+      p: '추: 압력 100 kPa 일정'
+      q: '열 Q'
+      w: '일 W'
+    caption: '넣은 열은 물을 증발시켜 내부에너지를 올리고, 늘어난 부피만큼 피스톤을 밀어 일도 합니다. 아래 그래프에서 이 두 몫과 엔탈피 변화를 비교합니다.'
   - id: const-p-evaporation
     kind: plot
     section: 엔탈피
@@ -488,6 +514,19 @@ visuals:
       - {label: 모두 증발(x = 1)시키는 열 Q, expr: 'm * 2258.02', unit: kJ}
       - {label: 그중 내부에너지 증가, expr: 'm * 2088.72', unit: kJ}
       - {label: 그중 경계 이동 일, expr: 'm * 100 * (1.694 - 0.001043)', unit: kJ}
+  - id: scene-air-heating
+    kind: schematic
+    section: 이상기체의 내부에너지와 엔탈피
+    title: '공기를 300 K에서 T₂까지 가열하는 두 방법'
+    figure: cv-cp
+    labels:
+      cv: '정적 가열 (강체 용기)'
+      cvNote: 'Q = ΔI = m Δi'
+      cp: '정압 가열 (피스톤)'
+      cpNote: 'Q = ΔH = m Δh'
+      heat: 'Q'
+      work: 'W'
+    caption: '강체 용기에서 가열하면 열이 내부에너지 변화가 되고, 피스톤 아래에서 가열하면 엔탈피 변화가 됩니다. 아래 그래프는 두 변화량을 나중 온도에 따라 보여 줍니다.'
   - id: ideal-gas-dh
     kind: plot
     section: 이상기체의 내부에너지와 엔탈피
@@ -518,14 +557,6 @@ visuals:
     kind: balance
     section: 질량 보존
     title: 밀폐계와 검사체적의 질량 수지
-    predict:
-      q: '들어오는 유량과 나가는 유량을 둘 다 3 kg/s로 둘 때와 둘 다 9 kg/s로 둘 때, 경계 안의 질량은 어떻게 다를까요?'
-      options:
-        - '9 kg/s 쪽이 더 빨리 늘어난다'
-        - '9 kg/s 쪽이 더 빨리 줄어든다'
-        - '둘 다 변하지 않는다'
-      answer: 2
-      explain: '안의 질량 변화율은 유량의 크기가 아니라 들어온 유량에서 나간 유량을 뺀 차이로 정해집니다. 두 슬라이더를 같은 값에 두면 값이 얼마든 $dm/dt = 0$으로 표시됩니다.'
     unit: kg/s
     max: 10
     inLabel: 들어오는 질량유량
@@ -536,18 +567,20 @@ visuals:
     steady: 들어온 만큼 나갑니다 → 경계 안의 질량이 변하지 않습니다. 둘 다 0이면 밀폐계($m_1 = m_2$)입니다.
     down: 나가는 질량이 더 많습니다 → 경계 안의 질량이 줄어듭니다.
     caption: 두 슬라이더를 모두 0에 두면 질량 출입이 없는 밀폐계입니다. 값을 주면 검사체적이 되어 안의 질량 변화가 들어온 질량에서 나간 질량을 뺀 값과 같아집니다.
+  - id: scene-kettle
+    kind: schematic
+    section: 공학적 응용
+    title: '전기 주전자로 물을 데웁니다'
+    figure: t1-kettle
+    labels:
+      power: '전력 (전기 일)'
+      water: '물 m'
+      t: '20 ℃ → 100 ℃'
+    caption: '전기 일이 물의 내부에너지로 바뀝니다. 필요한 에너지가 정해져 있으므로 전력이 클수록 시간이 짧아지고, 아래 그래프가 그 관계입니다.'
   - id: kettle-time
     kind: plot
     section: 공학적 응용
     title: 전기 주전자의 전력과 물 끓이는 시간
-    predict:
-      q: '물 1 kg을 20 ℃에서 100 ℃까지 끓입니다. 전력을 1 kW에서 2 kW로 올릴 때와 2 kW에서 3 kW로 올릴 때, 줄어드는 가열 시간은 어떨까요?'
-      options:
-        - '두 경우 모두 같은 폭으로 줄어든다'
-        - '2 → 3 kW에서 훨씬 덜 줄어든다'
-        - '2 → 3 kW에서 더 많이 줄어든다'
-      answer: 1
-      explain: '필요한 에너지가 334 kJ로 정해져 있어 시간은 전력에 반비례합니다($t = mC\,\Delta T/\dot W$). 그림에서 1 kW 334 s, 2 kW 167 s, 3 kW 약 111 s이므로 줄어드는 폭이 167 s에서 56 s로 작아집니다.'
     caption: 전기 일이 모두 물의 내부에너지가 된다고 보면 가열 시간은 $t = mC\,\Delta T/\dot W$입니다. 전력이 두 배면 시간이 절반이 되고, 슬라이더로 물의 양을 늘리면 곡선이 그만큼 위로 올라갑니다.
     x: {label: '전력 (kW)', min: 0.5, max: 3}
     y: {label: '가열 시간 (s)', min: 0, max: 1400}

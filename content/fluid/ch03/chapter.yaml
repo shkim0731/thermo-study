@@ -294,6 +294,19 @@ visuals:
       - {label: '입구 가속도 a_s·L/U_1²', expr: '1 - r'}
       - {label: '출구 가속도 a_s·L/U_1²', expr: '(1 - r)/r^3'}
 
+  - id: streamline-two-points-scene
+    kind: schematic
+    title: 유선 위의 두 점
+    section: 유선 방향의 베르누이 방정식
+    figure: f1-streamline-two-points
+    labels:
+      p1: 'P_1, U_1'
+      p2: 'P_2, U_2'
+      z1: 'z_1'
+      z2: 'z_2'
+      datum: '기준면'
+      s: '유선 s'
+    caption: '점성을 무시한 정상 유동에서 한 유선 위의 두 점은 압력·속도·높이를 서로 맞바꿀 뿐, 세 항의 합은 같습니다.'
   - id: bernoulli-terms-fig
     kind: schematic
     title: 베르누이 방정식의 세 항
@@ -325,6 +338,17 @@ visuals:
       - {label: 'U = 10 m/s일 때 P', expr: '300 - 50 - 9.81*z', unit: kPa}
       - {label: 'U = 20 m/s일 때 P', expr: '300 - 200 - 9.81*z', unit: kPa}
 
+  - id: curved-streamlines-scene
+    kind: schematic
+    title: 회전 중심 둘레를 도는 유선
+    section: 유선에 수직한 방향의 식
+    figure: f1-curved-streamlines
+    labels:
+      center: '회전 중심'
+      u: 'U'
+      p: 'P 증가'
+      r: 'r'
+    caption: '유선이 굽으려면 입자를 중심 쪽으로 당기는 힘이 필요합니다. 그래서 같은 높이에서는 바깥쪽 압력이 안쪽보다 큽니다.'
   - id: curved-streamline-plot
     kind: plot
     title: 굽은 유선을 가로지르는 압력 변화
@@ -363,11 +387,6 @@ visuals:
     kind: plot
     title: 유속과 정체관 수위 차
     section: 정압·동압·정체압
-    predict:
-      q: '사람이 걷는 빠르기(1 m/s)로 흐르는 물에 정체관과 정압관을 세우면 두 관의 수위 차는 얼마쯤일까요?'
-      options: [약 5 cm, 약 50 cm, 약 1 m]
-      answer: 0
-      explain: '수위 차는 $U^2/2g = 1/(2 \times 9.81) \approx 0.051\ \text{m}$로 약 5 cm입니다. 유속이 4.4 m/s쯤 되어야 수위 차가 1 m가 됩니다.'
     caption: '수위 차는 유속의 제곱에 비례합니다. 느린 흐름에서는 차이가 아주 작아 재기 어렵고, 유속이 두 배가 되면 네 배로 벌어집니다. 슬라이더로 유속을 골라 동압과 수위 차를 읽어 보세요.'
     x: {label: 유속 U (m/s), min: 0, max: 5}
     y: {label: 수위 차 H − h (cm), min: 0, max: 130}
@@ -429,14 +448,6 @@ visuals:
     kind: plot
     title: 단면적 비와 압력 변화
     section: 연속 방정식과 관 유동
-    predict:
-      q: '수평한 관이 점점 좁아집니다. 물이 좁은 곳에 이르면 압력은 어떻게 될까요?'
-      options:
-        - '낮아진다'
-        - '좁은 곳에 몰리므로 높아진다'
-        - '변하지 않는다'
-      answer: 0
-      explain: '좁은 곳에서 속도가 늘어난 만큼 압력이 내려갑니다. $U_1 = 2\ \text{m/s}$에서 단면적이 절반이 되면 6 kPa, 4분의 1이 되면 30 kPa 낮아집니다.'
     caption: '물이 수평 관의 넓은 단면 1에서 좁은 단면 2로 흐를 때의 압력 변화 $P_2 - P_1$입니다. 면적비가 1에서 멀어질수록 압력이 급하게 내려가고, 입구 속도를 올리면 낙폭이 속도의 제곱으로 커집니다.'
     x: {label: 면적비 A_2/A_1, min: 0.3, max: 1}
     y: {label: 압력 변화 P_2 − P_1 (kPa), min: -50, max: 5}
@@ -447,15 +458,22 @@ visuals:
       - {label: 'A_2/A_1 = 0.5일 때 U_2', expr: '2*U1', unit: m/s}
       - {label: 'A_2/A_1 = 0.5일 때 P_2 − P_1', expr: '0.5*U1^2*(1 - 4)', unit: kPa}
 
+  - id: orifice-scene
+    kind: schematic
+    title: 관 속의 오리피스 유량계
+    section: 차압 유량계
+    figure: f1-orifice-meter
+    labels:
+      q: '유량 Q'
+      p1: 'P_1'
+      p2: 'P_2'
+      dp: 'ΔP = P_1 − P_2'
+      plate: '오리피스판'
+    caption: '판의 구멍을 지나며 흐름이 빨라지면 압력이 내려갑니다. 판 앞뒤의 압력 차 $\Delta P$를 재면 유량을 거꾸로 계산할 수 있습니다.'
   - id: flowmeter-plot
     kind: plot
     title: 압력 차와 유량
     section: 차압 유량계
-    predict:
-      q: '차압 유량계에서 읽은 압력 차가 4배가 되었습니다. 유량은 몇 배가 되었을까요?'
-      options: [16배, 4배, 2배]
-      answer: 2
-      explain: '$Q \propto \sqrt{\Delta P}$이므로 2배입니다. 면적비 0.25에서 압력 차 25 kPa일 때 14.3 L/s, 100 kPa일 때 28.7 L/s입니다.'
     caption: '좁은 단면의 지름이 50 mm인 유량계에 물이 흐를 때의 이론 유량입니다. 유량은 압력 차의 제곱근을 따르므로 유량이 작은 구간에서는 압력 차가 아주 작습니다. 면적비 $r_A$가 작을수록 점선(면적비를 무시한 근사)에 가까워집니다.'
     x: {label: 압력 차 ΔP = P_1 − P_2 (kPa), min: 0, max: 100}
     y: {label: 유량 Q (L/s), min: 0, max: 42}
@@ -468,6 +486,19 @@ visuals:
       - {label: 'ΔP = 25 kPa일 때 Q', expr: '1000*A2*sqrt(2*25*1000/(1000*(1 - r^2)))', unit: L/s}
       - {label: 'ΔP = 100 kPa일 때 Q', expr: '1000*A2*sqrt(2*100*1000/(1000*(1 - r^2)))', unit: L/s}
 
+  - id: rising-pipe-scene
+    kind: schematic
+    title: 좁아지며 올라가는 관과 두 선
+    section: 에너지선과 수력구배선
+    figure: f1-rising-pipe
+    labels:
+      el: '에너지선 EL'
+      hgl: '수력구배선 HGL'
+      datum: '기준면'
+      z: 'z'
+      p: 'P/ρg'
+      v: 'U²/2g'
+    caption: '피에조미터의 액면을 이은 선이 수력구배선, 그 위로 속도수두 $U^2/2g$만큼 더한 선이 에너지선입니다. 관이 좁아질수록 두 선의 간격이 벌어집니다.'
   - id: el-hgl-plot
     kind: plot
     title: 좁아지며 올라가는 관의 에너지선과 수력구배선
@@ -492,6 +523,18 @@ visuals:
       - {label: '좁은 끝의 속도수두 U²/2g', expr: '((Q/1000)/(pi/4*0.05^2))^2/(2*9.81)', unit: m}
       - {label: '좁은 끝의 압력수두 P/ρg', expr: '4 - ((Q/1000)/(pi/4*0.05^2))^2/(2*9.81) - 2', unit: m}
 
+  - id: air-stagnation-scene
+    kind: schematic
+    title: 빠른 공기가 물체 앞에서 멈추는 곳
+    section: 베르누이 방정식의 제약
+    figure: f1-air-stagnation
+    labels:
+      body: '물체'
+      stag: '정체점 P_stag'
+      flow: '공기 U'
+      p: 'P'
+      note: '정체점 근처에서 공기가 눌려 밀도가 커집니다'
+    caption: '정체점에서 공기가 멈추며 압력이 오릅니다. 유속이 빠르면 이때 공기가 눈에 띄게 압축되어, 밀도를 일정하게 둔 베르누이 식과 차이가 생깁니다.'
   - id: bernoulli-check-flow
     kind: flow
     title: 베르누이 방정식을 쓰기 전에 확인할 것
@@ -510,14 +553,6 @@ visuals:
     kind: plot
     title: 공기의 정체압 상승과 비압축성 가정의 오차
     section: 베르누이 방정식의 제약
-    predict:
-      q: '표준 대기의 공기가 100 m/s(마하 수 약 0.3)로 흐릅니다. 정체압 상승을 비압축성 식 ½ρU²으로 계산하면 압축성을 고려한 값과 얼마나 다를까요?'
-      options:
-        - '약 2 %'
-        - '약 10 %'
-        - '약 30 %'
-      answer: 0
-      explain: '100 m/s에서 비압축성 식은 6.13 kPa, 등엔트로피 식은 6.26 kPa로 약 2 % 차이입니다. 200 m/s에서는 약 9 %, 300 m/s에서는 약 21 %로 벌어집니다.'
     caption: '표준 대기(101.3 kPa, 밀도 1.225 kg/m³, 음속 340 m/s)의 공기를 세울 때 압력이 오르는 양입니다. 느린 흐름에서는 두 곡선이 겹치지만 속도가 음속에 가까워질수록 밀도 변화 때문에 비압축성 식이 실제보다 작게 나옵니다.'
     x: {label: 유속 U (m/s), min: 0, max: 300}
     y: {label: 정체압 상승 P_stag − P (kPa), min: 0, max: 70}
